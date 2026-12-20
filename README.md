@@ -1,0 +1,57 @@
+# Lawyer Navigator
+
+AI-платформа для поиска, проверки и сравнения адвокатов в США. MVP — штат **Washington**.
+
+> ⚠️ Все адвокаты в репозитории **вымышленные** (помечены DEMO). Сервис не даёт юридических консультаций.
+
+📄 **[Выводы и риски по ТЗ → docs/REVIEW.md](docs/REVIEW.md)** · [Источники данных](docs/DATA_SOURCES.md) · [Схема БД](db/schema.sql)
+
+## Что умеет MVP
+| ТЗ | Где |
+|---|---|
+| AI-диалог, уточняющие вопросы, экстренные ситуации (3.2) | `backend/app/core/triage.py` |
+| Определение специализации (3.3) | `backend/app/core/specializations.py`, `llm.py` |
+| Поиск и фильтры (4), AI Matching с объяснением (9) | `backend/app/core/matching.py` |
+| Раздельные показатели и методология (7) | `backend/app/core/scoring.py` |
+| Аналитический отчёт из 9 разделов с источниками (6) | `backend/app/core/reports.py` |
+| Сравнение адвокатов (8) | `POST /api/compare`, `frontend/app/compare` |
+| Профиль, «сообщить об ошибке» (10, 18) | `frontend/app/attorneys/[id]` |
+| Источники и политики доступа (13) | `backend/app/sources/connectors.py` |
+| Админ: ошибки, свежесть данных (12) | `/api/admin/*` (⚠ без auth) |
+
+## Запуск
+
+```bash
+# Backend
+cd backend
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+pytest -q                      # тесты
+uvicorn app.main:app --reload  # http://localhost:8000/docs
+
+# Frontend (в другом терминале)
+cd frontend
+npm install
+npm run dev                    # http://localhost:3000
+```
+
+Или всё сразу: `docker compose up`.
+
+AI-часть работает и без ключа (правила). С `OPENAI_API_KEY` модель используется для классификации проблемы и формулировки обзора. При этом ответ модели проверяется по закрытому списку категорий, а новые факты она добавлять не может.
+
+## Архитектура
+```
+frontend (Next.js, TS) ──/api──▶ backend (FastAPI)
+                                   ├─ core/triage      диалог + экстренный экран
+                                   ├─ core/matching    поиск, подбор, причины
+                                   ├─ core/scoring     4 раздельных показателя
+                                   ├─ core/reports     отчёт, каждый факт → источник
+                                   ├─ sources/*        коннекторы (выключены до подтверждения прав)
+                                   └─ data/repository  in-memory → PostgreSQL (db/schema.sql)
+```
+
+## Принципы, закреплённые в коде и тестах
+* Платное продвижение не участвует в ранжировании (`test_sponsored_does_not_change_order`).
+* Жалоба ≠ нарушение (`test_complaint_is_never_counted_as_violation`).
+* Нет отзывов → «нет данных», а не 0 (`test_no_reviews_returns_none_not_zero`).
+* Утверждения в отчёте без источника уходят в «Information Gaps».
