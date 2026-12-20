@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lawyer Navigator AI — demo</title>
-<meta name="claude:search" content="Interactive demo of an attorney search service for Washington State. A visitor describes a legal problem in a chat, answers a few questions, and gets attorney cards with license status, discipline records, ratings and sources, plus profiles, reports and a side-by-side comparison. Dark background with gold accents and scales-of-justice, gavel and courthouse line art. Similar to a lawyer directory or legal-help finder.">
+<title>Lawyer Navigator AI</title>
+<meta name="claude:search" content="Interactive demo of an attorney search service for Washington State. A visitor describes a legal problem in a chat, answers a few questions, and gets attorney cards with license status, discipline records, ratings and sources, plus profiles, reports and a side-by-side comparison. Dark background with gold accents and scales-of-justice, gavel and courthouse line art. Available in English, Spanish and Russian. Similar to a lawyer directory or legal-help finder.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -24,12 +24,12 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:10px;paddi
 .logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--gold)}
 .logo b{font-family:var(--serif);font-size:1.3rem;color:#f4ecd6;white-space:nowrap}
 .logo i{font-style:normal;font-size:.7rem;color:var(--gold);border:1px solid var(--lg);padding:1px 6px;border-radius:4px}
-.links{display:flex;gap:16px}.links a{text-decoration:none;color:var(--muted);font-size:.9rem;white-space:nowrap;padding:10px 0}.links a:hover{color:var(--hi)}
+.links{display:flex;gap:16px;align-items:center}.langs{display:flex;border:1px solid var(--lg);border-radius:8px;overflow:hidden}.lg{background:transparent;color:var(--muted);border:0;padding:0 9px;min-height:36px;min-width:40px;cursor:pointer;font-size:.8rem;font-weight:600}.lg+.lg{border-left:1px solid var(--lg)}.lg.on{background:var(--grad);color:#1a1408}.links a{text-decoration:none;color:var(--muted);font-size:.9rem;white-space:nowrap;padding:10px 0}.links a:hover{color:var(--hi)}
 .demo-strip{background:rgba(227,180,91,.1);color:var(--warn);text-align:center;font-size:.8rem;padding:6px 12px;border-bottom:1px solid rgba(227,180,91,.25)}
 </style>
 <nav><a class="logo" href="#home" aria-label="Lawyer Navigator AI home"><svg width="28" height="28" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8v46M22 56h20M26 54h12M12 16h40M32 12l-20 4M32 12l20 4M12 16 5 32M12 16l7 16M52 16l-7 16M52 16l7 16M4 32h16a8 6 0 0 1-16 0ZM44 32h16a8 6 0 0 1-16 0Z"/><circle cx="32" cy="8" r="2.4" fill="currentColor"/></svg><b>Lawyer Navigator</b><i>AI</i></a>
-<div class="links"><a href="#compare" id="navcmp">Compare</a><a href="#method">Method</a></div></nav>
-<div class="demo-strip">Demo · all attorneys and records on this page are fictional · not legal advice</div>
+<div class="links" id="navlinks"></div></nav>
+<div class="demo-strip" id="strip"></div>
 
 <style>
 .hero{position:relative;text-align:center;padding:44px 0 10px;overflow:hidden}
@@ -88,292 +88,12 @@ table{border-collapse:collapse;width:100%;min-width:620px}th,td{border-bottom:1p
 th{background:var(--panel2);color:var(--gold);font-weight:500;white-space:nowrap}td{background:var(--panel)}
 .fab{position:fixed;right:16px;bottom:92px;z-index:6;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 footer{max-width:1000px;margin:0 auto;padding:26px 16px 40px;color:var(--muted);font-size:.8rem;border-top:1px solid var(--lg);text-align:center}footer svg{color:var(--gold)}
-@media (max-width:600px){.logo b{font-size:1.08rem}.links{gap:12px}.links a{font-size:.82rem}.bub{max-width:96%}}
+@media (max-width:600px){nav{flex-wrap:wrap;row-gap:4px}.logo b{font-size:1.08rem}.links{gap:12px;width:100%;justify-content:space-between}.links a{font-size:.85rem}.bub{max-width:96%}}
 </style>
-<footer><svg width="26" height="26" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M32 8v46M22 56h20M12 16h40M12 16 5 32M12 16l7 16M52 16l-7 16M52 16l7 16M4 32h16a8 6 0 0 1-16 0ZM44 32h16a8 6 0 0 1-16 0Z"/></svg><br>Lawyer Navigator AI is an independent information service. It is not a law firm or a lawyer referral service, does not give legal advice and does not recommend any attorney. Paid placements are labelled and never change rankings.</footer>
+<footer><svg width="26" height="26" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M32 8v46M22 56h20M12 16h40M12 16 5 32M12 16l7 16M52 16l-7 16M52 16l7 16M4 32h16a8 6 0 0 1-16 0ZM44 32h16a8 6 0 0 1-16 0Z"/></svg><br><span id="foottext"></span></footer>
 
-<script>
-{
-const D = {"att":[{"id":"demo-00001","first_name":"Maren","last_name":"Holloway","firm":"Holloway Injury Law (Demo)","address":"100 Demo Ave, Seattle, WA 98101","city":"Seattle","county":"King","state":"WA","zip_code":"98101","phone":"(555) 010-0001","email":null,"website":"https://example.org/demo/demo-00001","bar_number":"DEMO-00001","admitted_on":"2009-05-12","license_status":"active","license_source_id":"demo-00001-bar","practice_areas":["car-accident","personal-injury"],"languages":["English","Spanish"],"education":["J.D., Demo School of Law"],"bio":null,"photo_url":null,"discipline":[],"discipline_checked_source_id":"demo-00001-disc","reviews":[{"platform":"Google","average":4.8,"count":142,"latest_review_date":"2026-11-30","url":"https://example.org/demo/demo-00001/google","positive_themes":["responsive","explains clearly"],"negative_themes":["slow to return calls at times"],"source_id":"demo-00001-google"},{"platform":"Avvo","average":4.9,"count":37,"latest_review_date":"2026-10-02","url":"https://example.org/demo/demo-00001/avvo","positive_themes":["knowledgeable"],"negative_themes":[],"source_id":"demo-00001-avvo"}],"publications":[{"title":"Pedestrian safety panel","kind":"talk","date":"2025-04-10","url":"https://example.org/demo/demo-00001/pub0","source_id":"demo-00001-pub0"},{"title":"WSBA Section member","kind":"membership","date":null,"url":"https://example.org/demo/demo-00001/pub1","source_id":"demo-00001-pub1"}],"cases":[{"caption":"Doe v. Example Transit","court":"King County Superior Court","year":2024,"role":"counsel for plaintiff","url":"https://example.org/demo/demo-00001/case0","source_id":"demo-00001-case0"}],"sources":[{"id":"demo-00001-bar","name":"WSBA Legal Directory (DEMO)","url":"https://example.org/demo/demo-00001/bar","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":true},{"id":"demo-00001-disc","name":"WSBA Discipline Notices (DEMO)","url":"https://example.org/demo/demo-00001/disc","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":true},{"id":"demo-00001-google","name":"Google (DEMO)","url":"https://example.org/demo/demo-00001/google","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":false},{"id":"demo-00001-avvo","name":"Avvo (DEMO)","url":"https://example.org/demo/demo-00001/avvo","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":false},{"id":"demo-00001-pub0","name":"Public web (DEMO)","url":"https://example.org/demo/demo-00001/pub0","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":false},{"id":"demo-00001-pub1","name":"Public web (DEMO)","url":"https://example.org/demo/demo-00001/pub1","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":false},{"id":"demo-00001-case0","name":"Washington Courts case search (DEMO)","url":"https://example.org/demo/demo-00001/case0","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":true}],"is_demo":true,"sponsored":false},{"id":"demo-00002","first_name":"Tomasz","last_name":"Wierzbicki","firm":"Cascade Trial Group (Demo)","address":"100 Demo Ave, Bellevue, WA 98004","city":"Bellevue","county":"King","state":"WA","zip_code":"98004","phone":"(555) 010-0002","email":null,"website":"https://example.org/demo/demo-00002","bar_number":"DEMO-00002","admitted_on":"2016-11-01","license_status":"active","license_source_id":"demo-00002-bar","practice_areas":["car-accident","personal-injury","civil-litigation"],"languages":["English","Polish","Russian"],"education":["J.D., Demo University"],"bio":null,"photo_url":null,"discipline":[],"discipline_checked_source_id":"demo-00002-disc","reviews":[{"platform":"Google","average":4.6,"count":58,"latest_review_date":"2026-12-01","url":"https://example.org/demo/demo-00002/google","positive_themes":["kept me informed"],"negative_themes":["high fees"],"source_id":"demo-00002-google"}],"publications":[],"cases":[],"sources":[{"id":"demo-00002-bar","name":"WSBA Legal Directory (DEMO)","url":"https://example.org/demo/demo-00002/bar","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":true},{"id":"demo-00002-disc","name":"WSBA Discipline Notices (DEMO)","url":"https://example.org/demo/demo-00002/disc","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":true},{"id":"demo-00002-google","name":"Google (DEMO)","url":"https://example.org/demo/demo-00002/google","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":false}],"is_demo":true,"sponsored":false},{"id":"demo-00003","first_name":"Priya","last_name":"Raman","firm":null,"address":"100 Demo Ave, Tacoma, WA 98402","city":"Tacoma","county":"Pierce","state":"WA","zip_code":"98402","phone":"(555) 010-0003","email":null,"website":"https://example.org/demo/demo-00003","bar_number":"DEMO-00003","admitted_on":"2002-06-20","license_status":"active","license_source_id":"demo-00003-bar","practice_areas":["personal-injury","medical-malpractice"],"languages":["English"],"education":["J.D., Demo State University"],"bio":null,"photo_url":null,"discipline":[{"kind":"confirmed_sanction","date":"2019-03-08","summary":"Fictional example: failure to communicate with a client about case status.","sanction":"Reprimand","source_id":"demo-00003-disc"}],"discipline_checked_source_id":"demo-00003-disc","reviews":[{"platform":"Google","average":4.2,"count":9,"latest_review_date":"2026-08-14","url":"https://example.org/demo/demo-00003/google","positive_themes":["thorough"],"negative_themes":["hard to reach"],"source_id":"demo-00003-google"}],"publications":[],"cases":[],"sources":[{"id":"demo-00003-bar","name":"WSBA Legal Directory (DEMO)","url":"https://example.org/demo/demo-00003/bar","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":true},{"id":"demo-00003-disc","name":"WSBA Discipline Notices (DEMO)","url":"https://example.org/demo/demo-00003/disc","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":true},{"id":"demo-00003-google","name":"Google (DEMO)","url":"https://example.org/demo/demo-00003/google","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":false}],"is_demo":true,"sponsored":false},{"id":"demo-00004","first_name":"Luis","last_name":"Navarro-Pike","firm":"Navarro Immigration (Demo)","address":"100 Demo Ave, Seattle, WA 98104","city":"Seattle","county":"King","state":"WA","zip_code":"98104","phone":"(555) 010-0004","email":null,"website":"https://example.org/demo/demo-00004","bar_number":"DEMO-00004","admitted_on":"2012-09-14","license_status":"active","license_source_id":"demo-00004-bar","practice_areas":["immigration"],"languages":["English","Spanish","Portuguese"],"education":[],"bio":null,"photo_url":null,"discipline":[],"discipline_checked_source_id":"demo-00004-disc","reviews":[{"platform":"Google","average":4.9,"count":211,"latest_review_date":"2026-12-10","url":"https://example.org/demo/demo-00004/google","positive_themes":["compassionate","fast"],"negative_themes":[],"source_id":"demo-00004-google"},{"platform":"Yelp","average":4.5,"count":40,"latest_review_date":"2026-09-03","url":"https://example.org/demo/demo-00004/yelp","positive_themes":["organized"],"negative_themes":["long wait for appointments"],"source_id":"demo-00004-yelp"}],"publications":[{"title":"Asylum process explainer interview","kind":"interview","date":"2024-02-01","url":"https://example.org/demo/demo-00004/pub0","source_id":"demo-00004-pub0"}],"cases":[],"sources":[{"id":"demo-00004-bar","name":"WSBA Legal Directory (DEMO)","url":"https://example.org/demo/demo-00004/bar","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":true},{"id":"demo-00004-disc","name":"WSBA Discipline Notices (DEMO)","url":"https://example.org/demo/demo-00004/disc","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":true},{"id":"demo-00004-google","name":"Google (DEMO)","url":"https://example.org/demo/demo-00004/google","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":false},{"id":"demo-00004-yelp","name":"Yelp (DEMO)","url":"https://example.org/demo/demo-00004/yelp","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":false},{"id":"demo-00004-pub0","name":"Public web (DEMO)","url":"https://example.org/demo/demo-00004/pub0","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":false}],"is_demo":true,"sponsored":false},{"id":"demo-00005","first_name":"Olena","last_name":"Kravets","firm":"Kravets Law (Demo)","address":"100 Demo Ave, Spokane, WA 99201","city":"Spokane","county":"Spokane","state":"WA","zip_code":"99201","phone":"(555) 010-0005","email":null,"website":"https://example.org/demo/demo-00005","bar_number":"DEMO-00005","admitted_on":"2018-04-30","license_status":"active","license_source_id":"demo-00005-bar","practice_areas":["immigration","family"],"languages":["English","Ukrainian","Russian"],"education":[],"bio":null,"photo_url":null,"discipline":[],"discipline_checked_source_id":"demo-00005-disc","reviews":[{"platform":"Google","average":5.0,"count":6,"latest_review_date":"2026-07-22","url":"https://example.org/demo/demo-00005/google","positive_themes":["speaks my language"],"negative_themes":[],"source_id":"demo-00005-google"}],"publications":[],"cases":[],"sources":[{"id":"demo-00005-bar","name":"WSBA Legal Directory (DEMO)","url":"https://example.org/demo/demo-00005/bar","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":true},{"id":"demo-00005-disc","name":"WSBA Discipline Notices (DEMO)","url":"https://example.org/demo/demo-00005/disc","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":true},{"id":"demo-00005-google","name":"Google (DEMO)","url":"https://example.org/demo/demo-00005/google","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":false}],"is_demo":true,"sponsored":false},{"id":"demo-00006","first_name":"Gideon","last_name":"Marsh","firm":"Marsh Defense (Demo)","address":"100 Demo Ave, Seattle, WA 98121","city":"Seattle","county":"King","state":"WA","zip_code":"98121","phone":"(555) 010-0006","email":null,"website":"https://example.org/demo/demo-00006","bar_number":"DEMO-00006","admitted_on":"1998-10-10","license_status":"active","license_source_id":"demo-00006-bar","practice_areas":["criminal-defense"],"languages":["English"],"education":[],"bio":null,"photo_url":null,"discipline":[],"discipline_checked_source_id":"demo-00006-disc","reviews":[{"platform":"Avvo","average":4.4,"count":25,"latest_review_date":"2026-06-30","url":"https://example.org/demo/demo-00006/avvo","positive_themes":["aggressive in court"],"negative_themes":["expensive"],"source_id":"demo-00006-avvo"}],"publications":[],"cases":[{"caption":"State v. Example","court":"King County Superior Court","year":2025,"role":"counsel for defendant","url":"https://example.org/demo/demo-00006/case0","source_id":"demo-00006-case0"},{"caption":"State v. Sample","court":"Seattle Municipal Court","year":2023,"role":"counsel for defendant","url":"https://example.org/demo/demo-00006/case1","source_id":"demo-00006-case1"}],"sources":[{"id":"demo-00006-bar","name":"WSBA Legal Directory (DEMO)","url":"https://example.org/demo/demo-00006/bar","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":true},{"id":"demo-00006-disc","name":"WSBA Discipline Notices (DEMO)","url":"https://example.org/demo/demo-00006/disc","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":true},{"id":"demo-00006-avvo","name":"Avvo (DEMO)","url":"https://example.org/demo/demo-00006/avvo","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":false},{"id":"demo-00006-case0","name":"Washington Courts case search (DEMO)","url":"https://example.org/demo/demo-00006/case0","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":true},{"id":"demo-00006-case1","name":"Washington Courts case search (DEMO)","url":"https://example.org/demo/demo-00006/case1","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":true}],"is_demo":true,"sponsored":false},{"id":"demo-00007","first_name":"Hannah","last_name":"Okafor","firm":"Okafor Family Law (Demo)","address":"100 Demo Ave, Everett, WA 98201","city":"Everett","county":"Snohomish","state":"WA","zip_code":"98201","phone":"(555) 010-0007","email":null,"website":"https://example.org/demo/demo-00007","bar_number":"DEMO-00007","admitted_on":"2014-01-15","license_status":"active","license_source_id":"demo-00007-bar","practice_areas":["family"],"languages":["English"],"education":[],"bio":null,"photo_url":null,"discipline":[{"kind":"complaint","date":"2023-05-02","summary":"Fictional example: complaint filed, dismissed with no finding of misconduct.","sanction":null,"source_id":"demo-00007-disc"}],"discipline_checked_source_id":"demo-00007-disc","reviews":[{"platform":"Google","average":4.7,"count":64,"latest_review_date":"2026-11-11","url":"https://example.org/demo/demo-00007/google","positive_themes":["calm","practical"],"negative_themes":[],"source_id":"demo-00007-google"}],"publications":[],"cases":[],"sources":[{"id":"demo-00007-bar","name":"WSBA Legal Directory (DEMO)","url":"https://example.org/demo/demo-00007/bar","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":true},{"id":"demo-00007-disc","name":"WSBA Discipline Notices (DEMO)","url":"https://example.org/demo/demo-00007/disc","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":true},{"id":"demo-00007-google","name":"Google (DEMO)","url":"https://example.org/demo/demo-00007/google","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":false}],"is_demo":true,"sponsored":false},{"id":"demo-00008","first_name":"Dmitri","last_name":"Sokolov","firm":null,"address":"100 Demo Ave, Seattle, WA 98109","city":"Seattle","county":"King","state":"WA","zip_code":"98109","phone":"(555) 010-0008","email":null,"website":"https://example.org/demo/demo-00008","bar_number":"DEMO-00008","admitted_on":"2011-02-02","license_status":"suspended","license_source_id":"demo-00008-bar","practice_areas":["car-accident","personal-injury"],"languages":["English","Russian"],"education":[],"bio":null,"photo_url":null,"discipline":[{"kind":"confirmed_sanction","date":"2025-10-01","summary":"Fictional example: trust account violations.","sanction":"Suspension, 18 months","source_id":"demo-00008-disc"}],"discipline_checked_source_id":"demo-00008-disc","reviews":[{"platform":"Google","average":3.1,"count":33,"latest_review_date":"2025-09-30","url":"https://example.org/demo/demo-00008/google","positive_themes":[],"negative_themes":["missed deadlines"],"source_id":"demo-00008-google"}],"publications":[],"cases":[],"sources":[{"id":"demo-00008-bar","name":"WSBA Legal Directory (DEMO)","url":"https://example.org/demo/demo-00008/bar","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":true},{"id":"demo-00008-disc","name":"WSBA Discipline Notices (DEMO)","url":"https://example.org/demo/demo-00008/disc","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":true},{"id":"demo-00008-google","name":"Google (DEMO)","url":"https://example.org/demo/demo-00008/google","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":false}],"is_demo":true,"sponsored":false},{"id":"demo-00009","first_name":"Rebecca","last_name":"Lindqvist","firm":"Sound Business Counsel (Demo)","address":"100 Demo Ave, Seattle, WA 98101","city":"Seattle","county":"King","state":"WA","zip_code":"98101","phone":"(555) 010-0009","email":null,"website":null,"bar_number":"DEMO-00009","admitted_on":"2007-07-07","license_status":"active","license_source_id":"demo-00009-bar","practice_areas":["business","real-estate"],"languages":["English"],"education":[],"bio":null,"photo_url":null,"discipline":[],"discipline_checked_source_id":"demo-00009-disc","reviews":[],"publications":[{"title":"Small business lease checklist","kind":"article","date":"2025-08-19","url":"https://example.org/demo/demo-00009/pub0","source_id":"demo-00009-pub0"}],"cases":[],"sources":[{"id":"demo-00009-bar","name":"WSBA Legal Directory (DEMO)","url":"https://example.org/demo/demo-00009/bar","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":true},{"id":"demo-00009-disc","name":"WSBA Discipline Notices (DEMO)","url":"https://example.org/demo/demo-00009/disc","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":true},{"id":"demo-00009-pub0","name":"Public web (DEMO)","url":"https://example.org/demo/demo-00009/pub0","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":false}],"is_demo":true,"sponsored":false},{"id":"demo-00010","first_name":"Anh","last_name":"Tran","firm":"Tran & Associates (Demo)","address":"100 Demo Ave, Kent, WA 98032","city":"Kent","county":"King","state":"WA","zip_code":"98032","phone":"(555) 010-0010","email":null,"website":"https://example.org/demo/demo-00010","bar_number":"DEMO-00010","admitted_on":"2020-08-01","license_status":"active","license_source_id":"demo-00010-bar","practice_areas":["car-accident","personal-injury","employment"],"languages":["English","Vietnamese"],"education":[],"bio":null,"photo_url":null,"discipline":[],"discipline_checked_source_id":null,"reviews":[{"platform":"Google","average":4.9,"count":4,"latest_review_date":"2026-12-05","url":"https://example.org/demo/demo-00010/google","positive_themes":["friendly"],"negative_themes":[],"source_id":"demo-00010-google"}],"publications":[],"cases":[],"sources":[{"id":"demo-00010-bar","name":"WSBA Legal Directory (DEMO)","url":"https://example.org/demo/demo-00010/bar","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":true},{"id":"demo-00010-google","name":"Google (DEMO)","url":"https://example.org/demo/demo-00010/google","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":false}],"is_demo":true,"sponsored":true},{"id":"demo-00011","first_name":"Samuel","last_name":"Achterberg","firm":"Achterberg Bankruptcy (Demo)","address":"100 Demo Ave, Olympia, WA 98501","city":"Olympia","county":"Thurston","state":"WA","zip_code":"98501","phone":"(555) 010-0011","email":null,"website":"https://example.org/demo/demo-00011","bar_number":"DEMO-00011","admitted_on":"2005-03-03","license_status":"restricted","license_source_id":"demo-00011-bar","practice_areas":["bankruptcy","consumer-protection"],"languages":["English"],"education":[],"bio":null,"photo_url":null,"discipline":[{"kind":"pending_proceeding","date":"2026-09-15","summary":"Fictional example: public hearing scheduled; no decision yet.","sanction":null,"source_id":"demo-00011-disc"}],"discipline_checked_source_id":"demo-00011-disc","reviews":[{"platform":"Google","average":4.3,"count":19,"latest_review_date":"2026-10-10","url":"https://example.org/demo/demo-00011/google","positive_themes":["affordable"],"negative_themes":["paperwork errors"],"source_id":"demo-00011-google"}],"publications":[],"cases":[],"sources":[{"id":"demo-00011-bar","name":"WSBA Legal Directory (DEMO)","url":"https://example.org/demo/demo-00011/bar","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":true},{"id":"demo-00011-disc","name":"WSBA Discipline Notices (DEMO)","url":"https://example.org/demo/demo-00011/disc","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":true},{"id":"demo-00011-google","name":"Google (DEMO)","url":"https://example.org/demo/demo-00011/google","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":false}],"is_demo":true,"sponsored":false},{"id":"demo-00012","first_name":"Grace","last_name":"Whitfield","firm":"Whitfield Estate Planning (Demo)","address":"100 Demo Ave, Vancouver, WA 98660","city":"Vancouver","county":"Clark","state":"WA","zip_code":"98660","phone":"(555) 010-0012","email":null,"website":"https://example.org/demo/demo-00012","bar_number":"DEMO-00012","admitted_on":"2010-12-12","license_status":"active","license_source_id":"demo-00012-bar","practice_areas":["estate-planning"],"languages":["English","Korean"],"education":[],"bio":null,"photo_url":null,"discipline":[],"discipline_checked_source_id":"demo-00012-disc","reviews":[{"platform":"Google","average":4.8,"count":51,"latest_review_date":"2026-11-01","url":"https://example.org/demo/demo-00012/google","positive_themes":["patient"],"negative_themes":[],"source_id":"demo-00012-google"}],"publications":[],"cases":[],"sources":[{"id":"demo-00012-bar","name":"WSBA Legal Directory (DEMO)","url":"https://example.org/demo/demo-00012/bar","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":true},{"id":"demo-00012-disc","name":"WSBA Discipline Notices (DEMO)","url":"https://example.org/demo/demo-00012/disc","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":true},{"id":"demo-00012-google","name":"Google (DEMO)","url":"https://example.org/demo/demo-00012/google","retrieved_at":"2026-12-15","last_verified_at":"2026-12-15","official":false}],"is_demo":true,"sponsored":false}],"spec":[{"slug":"car-accident","label":"Car Accident Attorneys","parent":"personal-injury","kw":["car accident","car crash","auto accident","collision","rear-ended","hit and run","truck accident","motorcycle accident","авари","дтп","машин"]},{"slug":"personal-injury","label":"Personal Injury","parent":null,"kw":["injury","injured","slip and fall","dog bite","hurt","wrongful death","травм"]},{"slug":"immigration","label":"Immigration Law","parent":null,"kw":["visa","green card","deport","asylum","uscis","immigration","citizenship","ice detain","ice detention","detained by ice","removal","h-1b","иммиграц","виза","грин карт","убежищ","депорт"]},{"slug":"family","label":"Divorce & Family Law","parent":null,"kw":["divorce","custody","child support","alimony","spousal","separation","adoption","parenting plan","развод","опек","алимент"]},{"slug":"criminal-defense","label":"Criminal Defense","parent":null,"kw":["arrested","charged","dui","dwi","criminal","felony","misdemeanor","police","warrant","probation","арест","уголовн","полиц"]},{"slug":"employment","label":"Employment Law","parent":null,"kw":["fired","wrongful termination","discrimination at work","harassment at work","unpaid wages","overtime","employer","workplace","уволи","работодател","зарплат"]},{"slug":"business","label":"Business Law","parent":null,"kw":["llc","contract","partnership","business","startup","incorporate","shareholder","бизнес","контракт","договор"]},{"slug":"real-estate","label":"Real Estate Law","parent":null,"kw":["landlord","tenant","eviction","lease","property","closing","hoa","real estate","аренд","выселен","недвижим"]},{"slug":"bankruptcy","label":"Bankruptcy","parent":null,"kw":["bankruptcy","chapter 7","chapter 13","debt","creditor","foreclosure","банкрот","долг"]},{"slug":"medical-malpractice","label":"Medical Malpractice","parent":"personal-injury","kw":["malpractice","misdiagnosis","surgical error","hospital negligence","врачебн"]},{"slug":"estate-planning","label":"Estate Planning","parent":null,"kw":["last will","my will","a will","living trust","trust fund","probate","estate","inheritance","power of attorney","завещан","наследств"]},{"slug":"civil-litigation","label":"Civil Litigation","parent":null,"kw":["lawsuit","sue","sued","small claims","litigation","суд","подать иск","иском"]},{"slug":"consumer-protection","label":"Consumer Protection","parent":null,"kw":["scam","fraud","debt collector","lemon","credit report","warranty","мошенни","потребител"]}],"q":{"car-accident":[{"key":"injuries","text":"Was anyone injured?","choices":["Yes, I was","Yes, someone else","No injuries","Not sure yet"]},{"key":"insurance","text":"Has an insurance company contacted you or offered a settlement?","choices":["Yes","No","Not yet"]},{"key":"prior_attorney","text":"Have you already worked with an attorney on this?","choices":["No","Yes, I want a second opinion","Yes, I want to switch"]},{"key":"goal","text":"What kind of help do you want?","choices":["Claim compensation","I'm being blamed / sued","Just understand my options"]},{"key":"urgency","text":"How soon do you need help?","choices":["Today","This week","This month","No rush"]}],"immigration":[{"key":"matter","text":"What is this about?","choices":["Visa / work permit","Green card","Citizenship","Asylum","Removal / deportation","Other"]},{"key":"deadline","text":"Do you have a hearing date or a deadline from USCIS or the court?","choices":["Yes","No","Not sure"]},{"key":"urgency","text":"How soon do you need help?","choices":["Today","This week","This month","No rush"]}],"family":[{"key":"matter","text":"What is this about?","choices":["Divorce","Custody / parenting plan","Child support","Adoption","Other"]},{"key":"children","text":"Are children involved?","choices":["Yes","No"]},{"key":"filed","text":"Has anything been filed in court yet?","choices":["Yes","No","Not sure"]},{"key":"urgency","text":"How soon do you need help?","choices":["Today","This week","This month","No rush"]}],"criminal-defense":[{"key":"stage","text":"Where are things now?","choices":["Under investigation","Arrested / charged","Court date set","Already convicted (appeal / expungement)"]},{"key":"court_date","text":"Do you have a court date?","choices":["Yes, within 7 days","Yes, later","No"]},{"key":"urgency","text":"How soon do you need help?","choices":["Today","This week","This month"]}],"default":[{"key":"summary_ok","text":"Is there anything important to add — for example dates, amounts, or who else is involved?","choices":["No, that's all"]},{"key":"urgency","text":"How soon do you need help?","choices":["Today","This week","This month","No rush"]}]},"cities":{"seattle":"King","bellevue":"King","kent":"King","renton":"King","redmond":"King","kirkland":"King","federal way":"King","auburn":"King","tacoma":"Pierce","lakewood":"Pierce","puyallup":"Pierce","spokane valley":"Spokane","spokane":"Spokane","everett":"Snohomish","lynnwood":"Snohomish","vancouver":"Clark","olympia":"Thurston","yakima":"Yakima","bellingham":"Whatcom","kennewick":"Benton","richland":"Benton","pasco":"Franklin","wenatchee":"Chelan"}};
-const SPEC = Object.fromEntries(D.spec.map(s => [s.slug, s]));
-const YEAR = new Date().getFullYear();
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
-/* ---------- icons ---------- */
-const svg = (p, s = 28, extra = "") => `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}${extra}</svg>`;
-const I = {
-  scales: s => svg('<path d="M32 8v46M22 56h20M26 54h12M12 16h40M32 12l-20 4M32 12l20 4M12 16 5 32M12 16l7 16M52 16l-7 16M52 16l7 16M4 32h16a8 6 0 0 1-16 0ZM44 32h16a8 6 0 0 1-16 0Z"/><circle cx="32" cy="8" r="2.4" fill="currentColor"/>', s),
-  gavel: s => svg('<g transform="rotate(45 38 20)"><rect x="24" y="14" width="28" height="12" rx="2"/><path d="M28 14v12M48 14v12"/></g><path d="M33.8 24.2 12 46" stroke-width="4"/><path d="M38 50h18v5H38zM33 58h28"/>', s),
-  column: s => svg('<path d="M8 22 32 8l24 14H8ZM10 26h44M14 30v20M24 30v20M34 30v20M44 30v20M50 30v20M10 52h44M6 57h52"/>', s),
-  shield: (s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>`,
-};
-const courthouse = () => `<svg class="ct" viewBox="0 0 600 300" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M30 90 300 18l270 72H30ZM30 98h540M40 108h520M20 272h560M10 282h580M0 292h600"/>${[60,120,180,240,300,360,420,480,540].map(x => `<path d="M${x-14} 116h28M${x-10} 116v150M${x+10} 116v150M${x-14} 266h28"/>`).join("")}</svg>`;
-const divider = () => `<div class="divider"><span></span>${I.scales(22)}<span></span></div>`;
-
-/* ---------- navigator logic (port of backend/app/core) ---------- */
-const hit = (t, kw) => new RegExp("(?<![\\p{L}\\p{N}_])" + kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "iu").test(t);
-function classify(text) {
-  const t = text.toLowerCase(), sc = {};
-  for (const s of D.spec) { const h = s.kw.filter(k => hit(t, k)).length; if (h) sc[s.slug] = h; }
-  const keys = Object.keys(sc); if (!keys.length) return [null, 0];
-  keys.sort((a, b) => sc[b] - sc[a] || (SPEC[b].parent ? 1 : 0) - (SPEC[a].parent ? 1 : 0));
-  const tot = keys.reduce((n, k) => n + sc[k], 0);
-  return [keys[0], Math.min(0.95, 0.5 + 0.45 * sc[keys[0]] / tot)];
-}
-const OTHER = "alabama alaska arizona arkansas california colorado connecticut delaware florida georgia hawaii idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada ohio oklahoma oregon pennsylvania tennessee texas utah vermont virginia wisconsin wyoming".split(" ").concat(["new york","new jersey","north carolina","south carolina","new mexico","new hampshire","north dakota","south dakota","rhode island","west virginia"]);
-function loc(text) {
-  const t = text.toLowerCase();
-  const city = Object.keys(D.cities).sort((a, b) => b.length - a.length).find(c => hit(t, c));
-  if (city || /\bwashington\b|\bwa\b|вашингтон|сиэтл/.test(t)) return ["WA", city ? city.replace(/\b\w/g, c => c.toUpperCase()) : (/сиэтл/.test(t) ? "Seattle" : null)];
-  const o = OTHER.find(s => hit(t, s));
-  return o ? [o.replace(/\b\w/g, c => c.toUpperCase()), null] : [null, null];
-}
-const LANGS = { spanish: "Spanish", "español": "Spanish", russian: "Russian", "русск": "Russian", "по-русски": "Russian", ukrainian: "Ukrainian", "украин": "Ukrainian", vietnamese: "Vietnamese", chinese: "Chinese", korean: "Korean", polish: "Polish", portuguese: "Portuguese" };
-function language(text) {
-  const t = text.toLowerCase();
-  for (const k in LANGS) if (t.includes(k)) return LANGS[k];
-  if (t.includes("english is fine") || t.trim() === "english") return "English";
-  return null;
-}
-const EMERG = [
-  ["danger", /\b(he|she|they|my (husband|wife|partner|ex|boyfriend|girlfriend))\b.{0,30}\b(beats?|attack(s|ed)?|chok(es|ed)|threaten(s|ed)?( to kill)?)\b.{0,10}\bme\b|\bin danger\b|\bnot safe\b|\bdomestic violence\b|абьюз|избива|угрожа/i,
-    [["Emergency services", "911", "If you are in immediate danger, call 911 now."], ["National Domestic Violence Hotline", "1-800-799-7233 (text START to 88788)", "Free, confidential, 24/7."]]],
-  ["self", /suicid|kill myself|end my life|want to die|покончить с собой|суицид/i, [["988 Suicide & Crisis Lifeline", "Call or text 988", "Free, 24/7 support. If you are in immediate danger, call 911."]]],
-  ["custody", /\b(arrested|in custody|in jail|detained|ice detention|being held)\b|задержа|арестова/i,
-    [["Criminal / detention matters", "Ask for a lawyer before answering questions", "If you cannot afford a lawyer in a criminal case, ask the court about a public defender."], ["WSBA — Find Legal Help", "https://www.wsba.org/for-the-public/find-legal-help", "Official list of free and low-cost legal help in Washington."]]],
-];
-const DEADLINE = /\b(court date|hearing|deadline|tomorrow|served|summons|eviction notice|notice to appear|this week)\b|срок|завтра|повестк|заседани/i;
-const QLOC = { key: "location", text: "Which city in Washington are you in (or where did this happen)?", choices: ["Seattle", "Tacoma", "Spokane", "Bellevue", "Everett", "Vancouver"] };
-const QLANG = { key: "language", text: "Do you prefer an attorney who speaks a language other than English?", choices: ["English is fine", "Spanish", "Russian", "Vietnamese", "Ukrainian", "Korean"] };
-function questions(slug) {
-  let base = slug === "personal-injury" || slug === "medical-malpractice" ? D.q["car-accident"].filter(q => q.key !== "insurance") : (D.q[slug] || D.q.default);
-  return [QLOC, ...base, QLANG];
-}
-const S = { hist: [], spec: null, conf: 0, state: null, city: null, lang: null, ans: {}, pending: null, urgent: false, emg: [], results: [], last: null };
-function nextQ() {
-  for (const q of questions(S.spec)) {
-    if (q.key === "location" && S.state && (S.city || S.state !== "WA")) continue;
-    if (q.key === "language" && S.lang) continue;
-    if (!(q.key in S.ans)) return q;
-  }
-  return null;
-}
-function processMsg(text) {
-  S.hist.push({ r: "u", t: text });
-  const res = [];
-  for (const [n, rx, r] of EMERG) if (rx.test(text) && !S.emg.includes(n)) { S.emg.push(n); res.push(...r); }
-  if (DEADLINE.test(text)) S.urgent = true;
-  if (S.pending) { S.ans[S.pending] = text; if (S.pending === "urgency" && /^(today|this week)/i.test(text)) S.urgent = true; S.pending = null; }
-  const [st, city] = loc(text); if (st) { S.state = st; S.ans.location ??= text; } if (city) S.city = city;
-  const lg = language(text); if (lg) { S.lang = lg; S.ans.language ??= lg; }
-  if (S.conf < 0.8) { const [s, c] = classify(S.hist.filter(m => m.r === "u").map(m => m.t).join(" ")); if (s && c >= S.conf) { S.spec = s; S.conf = c; } }
-  const parts = []; let q;
-  if (res.length) parts.push("Your safety comes first. Please see the resources below — you can keep using the navigator at any time.");
-  if (S.state && S.state !== "WA") parts.push(`Right now Lawyer Navigator AI only covers Washington State, and you mentioned ${esc(S.state)}. You can look up licensed attorneys with that state bar's official directory.`);
-  if (!S.spec) { q = { key: "describe", text: "Could you tell me a bit more — what happened, and what outcome do you want?", choices: [] }; parts.push("I want to make sure I point you to the right kind of attorney."); }
-  else { q = nextQ(); if (S.hist.length <= 2) parts.push(`This looks like a matter for: **${SPEC[S.spec].label}**. A few quick questions so I can find the right attorneys:`); }
-  if (S.urgent && !S.ans.urgent_note) { S.ans.urgent_note = 1; parts.push("Because this may be time-sensitive, contact an attorney as soon as you can — legal deadlines can affect your options."); }
-  const ready = S.spec && !q;
-  if (ready) parts.push("Thanks — I have what I need. Here are attorneys that match your situation. Each card shows where every fact comes from.");
-  if (q) { S.pending = q.key; parts.push(q.text); }
-  S.hist.push({ r: "a", t: parts.join("\n\n") });
-  return { q, res, ready };
-}
-
-/* ---------- scoring ---------- */
-const years = a => a.admitted_on ? YEAR - +a.admitted_on.slice(0, 4) : null;
-const src = (a, id) => a.sources.find(s => s.id === id);
-const eligible = a => a.license_status === "active" || a.license_status === "restricted";
-const full = a => a.first_name + " " + a.last_name;
-function rating(a) {
-  const r = a.reviews.filter(x => x.average != null && x.count > 0); if (!r.length) return null;
-  const n = r.reduce((s, x) => s + x.count, 0), raw = r.reduce((s, x) => s + x.average * x.count, 0) / n;
-  return { avg: Math.round(raw * 100) / 100, adj: Math.round((raw * n + 40) / (n + 10) * 100) / 100, n, low: n < 10 };
-}
-function disc(a, yrs) {
-  const r = a.discipline.filter(d => !yrs || +d.date.slice(0, 4) >= YEAR - yrs);
-  return { checked: !!a.discipline_checked_source_id, conf: r.filter(d => d.kind === "confirmed_sanction").length, pend: r.filter(d => d.kind === "pending_proceeding").length };
-}
-function discLabel(a) {
-  const d = disc(a); if (!d.checked) return "Not yet checked";
-  if (!d.conf && !d.pend) return "No public discipline found in the official registry";
-  return [d.conf && `${d.conf} confirmed sanction(s)`, d.pend && `${d.pend} pending public proceeding(s) — not a finding`].filter(Boolean).join(", ");
-}
-function relevance(a, spec, city, lang) {
-  const it = [];
-  if (spec) {
-    const rel = new Set([spec, SPEC[spec].parent].filter(Boolean));
-    if (a.practice_areas.includes(spec)) it.push([45, 45, `Lists ${SPEC[spec].label}`]);
-    else { const p = a.practice_areas.find(x => rel.has(x)); it.push(p ? [30, 45, `Lists related area: ${SPEC[p].label}`] : [0, 45, "Different practice area"]); }
-  }
-  if (city) {
-    const cnty = D.cities[city.toLowerCase()];
-    if (a.city.toLowerCase() === city.toLowerCase()) it.push([20, 20, `Office in ${a.city}`]);
-    else if (cnty && a.county === cnty) it.push([12, 20, `Same county (${a.county})`]);
-    else it.push([5, 20, `Elsewhere in ${a.state}`]);
-  }
-  if (lang && lang !== "English") it.push(a.languages.includes(lang) ? [15, 15, `Speaks ${lang}`] : [0, 15, `${lang} not listed`]);
-  const y = years(a); it.push([y == null ? 0 : Math.round(Math.min(y, 15) / 15 * 10), 10, y == null ? "Admission date unknown" : `Licensed ${y} years`]);
-  const got = it.reduce((s, x) => s + x[0], 0), mx = it.reduce((s, x) => s + x[1], 0);
-  return { total: Math.round(100 * got / mx), items: it };
-}
-const COMP = [["Bar number", a => a.bar_number], ["Admission date", a => a.admitted_on], ["License verified with official registry", a => a.license_source_id], ["Discipline record checked", a => a.discipline_checked_source_id], ["Practice areas", a => a.practice_areas.length], ["Phone or email", a => a.phone || a.email], ["Website", a => a.website], ["Education", a => a.education.length], ["Client reviews", a => a.reviews.some(r => r.count)], ["Languages", a => a.languages.length]];
-const completeness = a => { const miss = COMP.filter(([, f]) => !f(a)).map(([l]) => l); return { pct: Math.round(100 * (COMP.length - miss.length) / COMP.length), miss }; };
-
-function search(p) {
-  const out = [];
-  for (const a of D.att) {
-    if (!p.inel && !eligible(a)) continue;
-    if (p.spec) { const rel = [p.spec, SPEC[p.spec].parent].filter(Boolean); if (!rel.some(r => a.practice_areas.includes(r))) continue; }
-    if (p.strictCity && p.city && a.city.toLowerCase() !== p.city.toLowerCase()) continue;
-    if (p.strictLang && p.lang && !a.languages.includes(p.lang)) continue;
-    if (p.minYears && (years(a) || 0) < p.minYears) continue;
-    const rel = relevance(a, p.spec, p.city, p.lang), d10 = disc(a, 10);
-    const reasons = rel.items.filter(i => i[0] > 0).map(i => i[2]);
-    if (eligible(a)) reasons.unshift(`License ${a.license_status} per WSBA Legal Directory`);
-    const flags = [];
-    if (!eligible(a)) flags.push(`License status: ${a.license_status} — not eligible to practice`);
-    if (a.license_status === "restricted") flags.push("Practice is subject to conditions — see official record");
-    if (d10.conf) flags.push(`${d10.conf} confirmed disciplinary sanction(s) in the last 10 years`);
-    if (d10.pend) flags.push(`${d10.pend} pending public disciplinary proceeding(s) — not a finding`);
-    if (!a.discipline_checked_source_id) flags.push("Discipline record not yet checked");
-    out.push({ a, rel, reasons, flags, sort: rel.total - 10 * d10.conf, comp: completeness(a) });
-  }
-  // sponsored is intentionally not part of the ordering
-  return out.sort((x, y) => y.sort - x.sort || y.comp.pct - x.comp.pct || x.a.last_name.localeCompare(y.a.last_name)).slice(0, 10);
-}
-
-/* ---------- compare tray ---------- */
-let CMP = []; try { CMP = JSON.parse(localStorage.getItem("ln-cmp") || "[]"); } catch {}
-const saveCmp = () => { try { localStorage.setItem("ln-cmp", JSON.stringify(CMP)); } catch {} $("#navcmp").textContent = CMP.length ? `Compare (${CMP.length})` : "Compare"; };
-
-/* ---------- views ---------- */
-const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
-const CATS = ["Car accident", "Immigration", "Divorce or custody", "Criminal charge", "Problem at work", "Landlord / tenant", "Debt / bankruptcy", "Will or estate"];
-let busy = false, filt = { city: "", lang: "", minYears: "", strictCity: false, inel: false };
-
-function card(m) {
-  const a = m.a, r = rating(a), ok = eligible(a), s = src(a, a.license_source_id), ini = a.first_name[0] + a.last_name[0], inC = CMP.includes(a.id);
-  return `<article class="card"><div class="chd"><div class="cid"><div class="mono">${ini}</div><div><a class="name" href="#a-${a.id}">${esc(full(a))}</a><div class="muted small">${esc(a.firm || "Solo practice")} · ${esc(a.city)}, WA</div></div></div>
-  <div><span class="badge b-demo">DEMO</span> ${a.sponsored ? '<span class="badge b-ad">Sponsored · does not affect ranking</span>' : ""}</div></div>
-  <div class="scores"><div class="sc"><span class="l">${I.scales(14)} Fit for request</span><span class="v">${m.rel.total}/100</span></div>
-  <div class="sc"><span class="l">${I.column(14)} Client rating</span><span class="v">${r ? r.avg + "★" : "—"}</span><span class="s">${r ? r.n + " reviews" + (r.low ? " · few" : "") : "No reviews found"}</span></div>
-  <div class="sc ${ok ? "ok" : "bad"}"><span class="l">${I.shield(14)} License</span><span class="v">${a.license_status}</span><span class="s">checked ${s ? s.last_verified_at : "—"}</span></div>
-  <div class="sc"><span class="l">${I.gavel(14)} Data completeness</span><span class="v">${m.comp.pct}%</span></div></div>
-  <p class="small"><b>Discipline:</b> ${esc(discLabel(a))}</p>
-  <p class="small"><b>Practice areas:</b> ${a.practice_areas.map(p => SPEC[p].label).join(", ")} · <b>Languages:</b> ${a.languages.join(", ")}</p>
-  <details><summary>Why this attorney is shown</summary><ul>${m.reasons.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>
-  ${m.flags.length ? `<ul class="flags">${m.flags.map(f => `<li>⚠ ${esc(f)}</li>`).join("")}</ul>` : ""}
-  <div class="cft"><a class="btn" href="#a-${a.id}">Profile & report</a><button class="btn gh ${inC ? "on" : ""}" data-cmp="${a.id}">${inC ? "✓ In comparison" : "+ Compare"}</button>${a.phone ? `<span class="btn gh" title="Fictional number">☎ ${a.phone}</span>` : ""}</div></article>`;
-}
-
-function home() {
-  const started = S.hist.length > 0, last = S.last;
-  $("#app").innerHTML = `${started ? "" : `<section class="hero">${courthouse()}<div class="emblem">${I.scales(72)}</div>
-    <h1>What legal issue can we help you with?</h1>
-    <p class="muted">Describe it in your own words — English or Russian. We'll ask a few questions, then show Washington attorneys with license status, discipline records and reviews, each fact linked to its source.</p>
-    <div class="trust"><span>${I.shield()} License checked with the State Bar</span><span>${I.gavel(18)} Official discipline records</span><span>${I.column(18)} Sources for every fact</span></div>
-    <div class="chips">${CATS.map(c => `<button class="chip" data-say="I need help with: ${c}">${c}</button>`).join("")}</div></section>`}
-  <section class="chat" aria-live="polite">${S.hist.map(m => m.r === "u" ? `<div class="bub u"><p>${esc(m.t)}</p></div>` : `<div class="bub a">${I.scales(20)}<div>${m.t.split("\n\n").map(p => `<p>${md(p)}</p>`).join("")}</div></div>`).join("")}
-  ${last && last.res.length ? `<div class="emg">${last.res.map(([n, c, t]) => `<div><b>${esc(n)}:</b> ${c.startsWith("http") ? `<a href="${c}" target="_blank" rel="noopener">${c}</a>` : esc(c)} — ${esc(t)}</div>`).join("")}</div>` : ""}
-  ${last && last.q && last.q.choices.length ? `<div class="chips">${last.q.choices.map(c => `<button class="chip" data-say="${esc(c)}">${esc(c)}</button>`).join("")}</div>` : ""}</section>
-  <form class="comp" id="cf"><textarea id="msg" rows="${started ? 1 : 2}" aria-label="Describe your legal issue" placeholder="${started ? "Type your answer…" : "e.g. I was rear-ended in Seattle and the other driver's insurer keeps calling"}"></textarea><button class="btn">Send</button>${started ? '<button type="button" class="btn gh" id="restart" title="Start over">↺</button>' : ""}</form>
-  <p class="disc">Not legal advice. Lawyer Navigator AI is not a law firm and does not recommend attorneys.</p>
-  ${S.results.length ? `${divider()}<h2 class="ptitle">${I.gavel(30)} Attorneys matching your request</h2>
-  <p class="muted small">Ordered by fit for your request. The four scores are kept separate on purpose — see <a href="#method">method</a>.</p>
-  <form class="filters" id="ff"><input type="text" id="fcity" placeholder="City" value="${esc(filt.city)}" aria-label="City"><select id="flang" aria-label="Language"><option value="">Any language</option>${["Spanish","Russian","Ukrainian","Vietnamese","Korean","Polish","Portuguese"].map(l => `<option ${filt.lang === l ? "selected" : ""}>${l}</option>`).join("")}</select>
-  <input type="text" inputmode="numeric" id="fyrs" placeholder="Min. years" value="${esc(filt.minYears)}" aria-label="Minimum years licensed"><label><input type="checkbox" id="fsc" ${filt.strictCity ? "checked" : ""}> This city only</label><label><input type="checkbox" id="fin" ${filt.inel ? "checked" : ""}> Show suspended</label><button class="btn">Update</button></form>
-  <div class="grid">${S.results.map(card).join("")}</div>${CMP.length >= 2 ? `<a class="btn fab" href="#compare">Compare ${CMP.length} →</a>` : ""}` : ""}`;
-  const ta = $("#msg");
-  $("#cf").onsubmit = e => { e.preventDefault(); say(ta.value); };
-  ta.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); say(ta.value); } };
-  if ($("#restart")) $("#restart").onclick = () => { Object.assign(S, { hist: [], spec: null, conf: 0, state: null, city: null, lang: null, ans: {}, pending: null, urgent: false, emg: [], results: [], last: null }); home(); };
-  if ($("#ff")) $("#ff").onsubmit = e => { e.preventDefault(); filt = { city: $("#fcity").value.trim(), lang: $("#flang").value, minYears: $("#fyrs").value, strictCity: $("#fsc").checked, inel: $("#fin").checked }; runSearch(); home(); };
-}
-function runSearch() {
-  S.results = search({ spec: S.spec, city: filt.city || S.city, lang: filt.lang || (S.lang !== "English" ? S.lang : null), minYears: +filt.minYears || 0, strictCity: filt.strictCity, inel: filt.inel });
-}
-function say(t) {
-  t = (t || "").trim(); if (!t || busy) return;
-  S.last = processMsg(t);
-  if (S.last.ready) { filt.city = S.city || ""; filt.lang = S.lang && S.lang !== "English" ? S.lang : ""; runSearch(); }
-  home();
-  const el = S.last.ready ? document.querySelector(".ptitle") : document.querySelector(".chat").lastElementChild;
-  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  $("#msg").focus({ preventScroll: true });
-}
-
-const KIND = { confirmed_sanction: "Confirmed sanction", pending_proceeding: "Pending public proceeding (not a finding)", complaint: "Complaint (allegation only — not a finding of misconduct)" };
-function report(a) {
-  const st = (t, s) => ({ t, s }), r = rating(a), d = disc(a), comp = completeness(a), y = years(a);
-  const sec = {
-    "Professional Overview": [st(`${full(a)}${a.firm ? " practices at " + a.firm : ""} in ${a.city}, WA.`, a.license_source_id), st(`Listed practice areas: ${a.practice_areas.map(p => SPEC[p].label).join(", ")}.`, a.license_source_id), a.admitted_on && st(`Admitted to the Washington bar in ${a.admitted_on.slice(0, 4)}.`, a.license_source_id)],
-    "License Status": [st(`License status: ${a.license_status}.`, a.license_source_id), st(`Bar number ${a.bar_number}.`, a.license_source_id), st(`Last checked against the WSBA Legal Directory on ${src(a, a.license_source_id).last_verified_at}.`, a.license_source_id)],
-    "Experience": [y != null && st(`Licensed for about ${y} years.`, a.license_source_id), ...a.education.map(e => st(`Education: ${e}.`, a.license_source_id)), ...a.cases.map(c => st(`${c.caption} (${c.court}, ${c.year}) — role: ${c.role}.`, c.source_id)), a.cases.length && st("Appearing in a case is a normal part of practice and is not a negative indicator.")],
-    "Client Reviews": a.reviews.filter(x => x.count).flatMap(x => [st(`${x.platform}: ${x.average}★ from ${x.count} reviews, most recent ${x.latest_review_date}.`, x.source_id), x.positive_themes.length && st(`${x.platform} — common positive themes: ${x.positive_themes.join(", ")}.`, x.source_id), x.negative_themes.length && st(`${x.platform} — common negative themes: ${x.negative_themes.join(", ")}.`, x.source_id)]),
-    "Disciplinary History": d.checked ? (a.discipline.length ? a.discipline.map(x => st(`${KIND[x.kind]} — ${x.date}: ${x.summary}${x.sanction ? " Sanction: " + x.sanction + "." : ""}`, x.source_id)) : [st("No public discipline found in the official registry as of the last check. Older or non-public matters may not appear.", a.discipline_checked_source_id)]) : [],
-    "Public Information": a.publications.map(p => st(`${p.kind[0].toUpperCase() + p.kind.slice(1)}: ${p.title}${p.date ? " (" + p.date + ")" : ""}`, p.source_id)),
-    "Positive Indicators": [a.license_status === "active" && st("Active license confirmed by the official registry.", a.license_source_id), d.checked && !d.conf && !d.pend && st("No public discipline found.", a.discipline_checked_source_id), r && r.n >= 20 && r.avg >= 4.5 && st(`Consistently high client ratings (${r.avg}★ across ${r.n} reviews).`)],
-    "Potential Concerns": [!eligible(a) && st(`License status is '${a.license_status}'. This person may not currently practice law in Washington.`, a.license_source_id), a.license_status === "restricted" && st("Practice is subject to conditions. Read the official record to see what they are.", a.license_source_id), ...a.discipline.filter(x => x.kind !== "complaint").map(x => st(`${KIND[x.kind]} on record (${x.date}). Ask the attorney about it.`, x.source_id)), r && r.low && st("Few reviews — a rating based on under 10 reviews can easily change."), ...a.reviews.filter(x => x.negative_themes.length).map(x => st(`Recurring complaints on ${x.platform}: ${x.negative_themes.join(", ")}.`, x.source_id))],
-    "Information Gaps": [...comp.miss.map(m => st(`Not available or not verified: ${m}.`)), !a.cases.length && st("No court records reviewed yet.")],
-  };
-  for (const k in sec) sec[k] = sec[k].filter(Boolean);
-  return sec;
-}
-const SICON = { "License Status": I.shield(18), "Disciplinary History": I.gavel(18), "Public Information": I.column(18), "Experience": I.column(18) };
-function profile(id) {
-  const a = D.att.find(x => x.id === id); if (!a) return home();
-  const r = rating(a), ok = eligible(a), s = src(a, a.license_source_id), sec = report(a), cp = completeness(a);
-  const cite = sid => { const x = src(a, sid); return x ? ` <a class="cite" href="#a-${a.id}" title="Retrieved ${x.retrieved_at}, verified ${x.last_verified_at}">[${esc(x.name)}]</a>` : ""; };
-  $("#app").innerHTML = `<p><a href="#home">← Back to results</a></p><div class="banner">DEMO PROFILE — fictional person and data, for testing only.</div>
-  <div class="phd"><div class="av">${a.first_name[0] + a.last_name[0]}</div><div><h1 style="margin:.1em 0;font-size:2.3rem">${esc(full(a))}</h1><div class="muted">${esc(a.firm || "Solo practice")} · ${esc(a.city)}, WA</div><div class="small">${esc(a.address)}</div>
-  <div class="cft">${a.phone ? `<span class="btn">☎ ${a.phone}</span>` : ""}<button class="btn gh ${CMP.includes(a.id) ? "on" : ""}" data-cmp="${a.id}">${CMP.includes(a.id) ? "✓ In comparison" : "+ Compare"}</button></div></div></div>
-  <div class="scores"><div class="sc ${ok ? "ok" : "bad"}"><span class="l">${I.shield(14)} License</span><span class="v">${a.license_status}</span><span class="s">WSBA · checked ${s.last_verified_at}</span></div>
-  <div class="sc"><span class="l">${I.column(14)} Client rating</span><span class="v">${r ? r.avg + "★" : "—"}</span><span class="s">${r ? r.n + " reviews · adjusted " + r.adj + "★" : "No reviews found"}</span></div>
-  <div class="sc"><span class="l">${I.gavel(14)} Data completeness</span><span class="v">${cp.pct}%</span></div></div>
-  ${divider()}<h2 class="ptitle">${I.scales(30)} Analytical report</h2><p class="muted small">This report summarises public information with links to its sources. It is not a recommendation or legal advice.</p>
-  ${Object.entries(sec).map(([k, v]) => `<section class="rs"><h3>${SICON[k] || I.scales(18)}${k}</h3>${v.length ? `<ul>${v.map(x => `<li>${esc(x.t)}${cite(x.s)}</li>`).join("")}</ul>` : '<p class="muted small">Nothing to show.</p>'}</section>`).join("")}
-  <h2 class="ptitle">${I.column(28)} Sources</h2><ul class="small">${a.sources.map(x => `<li>${esc(x.name)} ${x.official ? '<span class="badge b-ok">official</span>' : ""} — retrieved ${x.retrieved_at}, last verified ${x.last_verified_at}</li>`).join("")}</ul>
-  <div id="efw"><button class="btn gh" id="efo">Report an error in this profile</button></div>`;
-  $("#efo").onclick = () => {
-    $("#efw").innerHTML = `<form class="ef" id="ef"><h3>Report an error</h3><select id="erole" aria-label="Who are you"><option>I am a user</option><option>I am this attorney</option><option>Other</option></select><input id="efield" required placeholder="Which information is wrong?" aria-label="Field"><textarea id="edesc" required minlength="5" rows="3" placeholder="What is correct, and where can we verify it?" aria-label="Details"></textarea><button class="btn">Send report</button></form>`;
-    $("#ef").onsubmit = e => { e.preventDefault(); $("#efw").innerHTML = '<p class="okb">Thanks — in the full app this goes to the review queue. In this demo nothing is sent.</p>'; };
-  };
-  scrollTo(0, 0);
-}
-function compare() {
-  const as = CMP.map(id => D.att.find(x => x.id === id)).filter(Boolean);
-  if (as.length < 2) { $("#app").innerHTML = `<h1 class="ptitle">${I.scales(36)} Compare attorneys</h1><p class="muted">Add at least two attorneys with “+ Compare” on the results or a profile.</p><p><a class="btn" href="#home">Find attorneys</a></p>`; return; }
-  const rows = [["Rating", a => { const r = rating(a); return r ? `${r.avg}★ (${r.n} reviews)` : "No reviews found"; }], ["License", a => a.license_status], ["Experience", a => years(a) + " years licensed"], ["Specialization", a => a.practice_areas.map(p => SPEC[p].label).join(", ")], ["Reviews", a => a.reviews.filter(r => r.count).map(r => `${r.platform}: ${r.count}`).join("; ") || "—"], ["Disciplinary history", discLabel], ["Location", a => a.city + ", WA"], ["Languages", a => a.languages.join(", ")], ["Data completeness", a => completeness(a).pct + "%"]];
-  const notes = [];
-  const ys = as.map(a => [full(a), years(a)]).sort((x, y) => x[1] - y[1]);
-  if (ys.at(-1)[1] - ys[0][1] >= 5) notes.push(`Experience differs: ${ys.at(-1)[0]} has been licensed ${ys.at(-1)[1]} years, ${ys[0][0]} ${ys[0][1]} years. Years licensed is not the same as experience with cases like yours — ask each.`);
-  const un = as.filter(a => !rating(a)).map(full); if (un.length) notes.push(`No reviews found for ${un.join(", ")}. That is missing information, not a negative.`);
-  const low = as.filter(a => rating(a)?.low).map(full); if (low.length) notes.push(`Ratings for ${low.join(", ")} rest on fewer than 10 reviews, so treat them with care.`);
-  const dc = as.filter(a => disc(a).conf).map(full); if (dc.length) notes.push(`${dc.join(", ")} has a confirmed disciplinary record. Open the official source to read what it was, when, and whether conditions still apply.`);
-  const ne = as.filter(a => !eligible(a)).map(full); if (ne.length) notes.push(`${ne.join(", ")} is not currently eligible to practice law in Washington.`);
-  notes.push("Languages besides English: " + as.map(a => `${full(a)}: ${a.languages.filter(l => l !== "English").join(", ") || "none listed"}`).join("; "));
-  $("#app").innerHTML = `<h1 class="ptitle">${I.scales(36)} Compare attorneys</h1><div class="scroll"><table><thead><tr><th>Attorney</th>${as.map(a => `<td><a href="#a-${a.id}" style="font-family:var(--serif);font-size:1.15rem">${esc(full(a))}</a></td>`).join("")}</tr></thead><tbody>
-  ${rows.map(([k, f]) => `<tr><th>${k}</th>${as.map(a => `<td>${esc(f(a))}</td>`).join("")}</tr>`).join("")}<tr><th></th>${as.map(a => `<td><button class="btn gh" data-cmp="${a.id}">Remove</button></td>`).join("")}</tr></tbody></table></div>
-  <h2 class="ptitle">${I.gavel(28)} What differs, and why it may matter</h2><ul>${notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>
-  <p class="muted small">These notes describe the data; they are not a recommendation. Ask each attorney about experience with cases like yours, fees, and who will handle your matter.</p>`;
-}
-const METHOD = [["Client rating", "Count-weighted average of star ratings on every review platform we can access, shown as-is. We also show an 'adjusted' figure that blends in a neutral 4.0★ prior worth 10 reviews, so 2 five-star reviews do not outrank 200 reviews at 4.8★."], ["Verified professional status", "Taken only from the official state bar registry, with the date we last checked. Discipline is split into confirmed sanctions, pending public proceedings and complaints. A complaint is an allegation, not a finding, and is never counted as a violation."], ["Fit for your request", "Practice area (45 pts exact / 30 related), location (20 same city / 12 same county / 5 same state), requested language (15) and years licensed (up to 10, capped at 15 years), normalised to 100 over the criteria that apply."], ["Data completeness", "Share of key profile facts we could verify from a cited source. Low completeness does not mean a bad attorney — it means you should verify more yourself."], ["How results are ordered", "By fit for your request. A confirmed sanction in the last 10 years lowers the position by 10 points per sanction and is always shown on the card. Sponsored status never affects order or scores and is labelled."]];
-function method() {
-  $("#app").innerHTML = `<h1 class="ptitle">${I.scales(36)} How we score</h1><p class="muted">Four separate indicators instead of one opaque number. Attorneys can dispute any fact with “Report an error” on their profile.</p>${METHOD.map(([t, d]) => `<section class="rs"><h3>${t}</h3><p>${d}</p></section>`).join("")}`;
-}
-function route() {
-  const h = location.hash.slice(1);
-  if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else home();
-}
-document.addEventListener("click", e => {
-  const c = e.target.closest("[data-cmp]"); if (c) { const id = c.dataset.cmp; CMP = CMP.includes(id) ? CMP.filter(x => x !== id) : [...CMP, id].slice(-4); saveCmp(); route(); return; }
-  const s = e.target.closest("[data-say]"); if (s) say(s.dataset.say);
-});
-addEventListener("hashchange", route);
-saveCmp(); route();
-}
-</script>
+<script src="data.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,335 @@
+/* Lawyer Navigator AI — browser demo. Port of backend/app/core (triage, matching, scoring, reports). */
+{
+const D = window.D, I18N = window.I18N, LANG_LIST = window.LANG_LIST;
+const YEAR = new Date().getFullYear();
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* ---------- language ---------- */
+let LANG = "en";
+try { LANG = localStorage.getItem("ln-lang") || ""; } catch {}
+if (!I18N[LANG]) LANG = (navigator.language || "en").slice(0, 2);
+if (!I18N[LANG]) LANG = "en";
+const get = (obj, path) => path.split(".").reduce((o, k) => o == null ? o : o[k], obj);
+function t(key, vars) {
+  let v = get(I18N[LANG], key); if (v == null) v = get(I18N.en, key); if (v == null) return key;
+  if (typeof v === "string" && vars) v = v.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m);
+  return v;
+}
+const specLabel = s => t("spec." + s);
+const langName = l => t("lang_names." + l) || l;
+const statusLabel = s => t("status." + s);
+
+/* ---------- icons ---------- */
+const svg = (p, s) => `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I = {
+  scales: (s = 28) => svg('<path d="M32 8v46M22 56h20M26 54h12M12 16h40M32 12l-20 4M32 12l20 4M12 16 5 32M12 16l7 16M52 16l-7 16M52 16l7 16M4 32h16a8 6 0 0 1-16 0ZM44 32h16a8 6 0 0 1-16 0Z"/><circle cx="32" cy="8" r="2.4" fill="currentColor"/>', s),
+  gavel: (s = 28) => svg('<g transform="rotate(45 38 20)"><rect x="24" y="14" width="28" height="12" rx="2"/><path d="M28 14v12M48 14v12"/></g><path d="M33.8 24.2 12 46" stroke-width="4"/><path d="M38 50h18v5H38zM33 58h28"/>', s),
+  column: (s = 28) => svg('<path d="M8 22 32 8l24 14H8ZM10 26h44M14 30v20M24 30v20M34 30v20M44 30v20M50 30v20M10 52h44M6 57h52"/>', s),
+  shield: (s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>`,
+};
+const courthouse = () => `<svg class="ct" viewBox="0 0 600 300" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M30 90 300 18l270 72H30ZM30 98h540M40 108h520M20 272h560M10 282h580M0 292h600"/>${[60,120,180,240,300,360,420,480,540].map(x => `<path d="M${x-14} 116h28M${x-10} 116v150M${x+10} 116v150M${x-14} 266h28"/>`).join("")}</svg>`;
+const divider = () => `<div class="divider"><span></span>${I.scales(22)}<span></span></div>`;
+
+/* ---------- classifier & extraction ---------- */
+const SPEC = Object.fromEntries(D.spec.map(s => [s.slug, s]));
+for (const lang in window.EXTRA_KEYWORDS) for (const slug in window.EXTRA_KEYWORDS[lang]) SPEC[slug].kw.push(...window.EXTRA_KEYWORDS[lang][slug]);
+const rxCache = {};
+const hit = (t, kw) => (rxCache[kw] ||= new RegExp("(?<![\\p{L}\\p{N}_])" + kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "iu")).test(t);
+function classify(text) {
+  const tx = text.toLowerCase(), sc = {};
+  for (const s of Object.values(SPEC)) { const h = s.kw.filter(k => hit(tx, k)).length; if (h) sc[s.slug] = h; }
+  const keys = Object.keys(sc); if (!keys.length) return [null, 0];
+  keys.sort((a, b) => sc[b] - sc[a] || (SPEC[b].parent ? 1 : 0) - (SPEC[a].parent ? 1 : 0));
+  const tot = keys.reduce((n, k) => n + sc[k], 0);
+  return [keys[0], Math.min(0.95, 0.5 + 0.45 * sc[keys[0]] / tot)];
+}
+const OTHER = ["alabama","alaska","arizona","arkansas","california","colorado","connecticut","delaware","florida","georgia","hawaii","idaho","illinois","indiana","iowa","kansas","kentucky","louisiana","maine","maryland","massachusetts","michigan","minnesota","mississippi","missouri","montana","nebraska","nevada","ohio","oklahoma","oregon","pennsylvania","tennessee","texas","utah","vermont","virginia","wisconsin","wyoming","new york","new jersey","north carolina","south carolina","new mexico","new hampshire","north dakota","south dakota","rhode island","west virginia","калифорни","техас","флорид","нью-йорк","орегон"];
+const RU_CITIES = { "сиэтл": "Seattle", "такома": "Tacoma", "спокан": "Spokane", "белвью": "Bellevue", "беллевью": "Bellevue", "эверетт": "Everett", "ванкувер": "Vancouver", "кент": "Kent", "рентон": "Renton", "редмонд": "Redmond", "олимпи": "Olympia" };
+function findLocation(text) {
+  const tx = text.toLowerCase();
+  let city = Object.keys(D.cities).sort((a, b) => b.length - a.length).find(c => hit(tx, c));
+  city = city ? city.replace(/\b\w/g, c => c.toUpperCase()) : (Object.entries(RU_CITIES).find(([k]) => hit(tx, k)) || [])[1];
+  if (city || /\bwashington\b|\bwa\b|вашингтон/.test(tx)) return ["WA", city || null];
+  const o = OTHER.find(s => hit(tx, s));
+  return o ? [o.replace(/(^|\s)\S/g, c => c.toUpperCase()), null] : [null, null];
+}
+const LANG_WORDS = { spanish: "Spanish", "español": "Spanish", "espanol": "Spanish", "испанск": "Spanish", russian: "Russian", "ruso": "Russian", "русск": "Russian", "по-русски": "Russian", ukrainian: "Ukrainian", "ucraniano": "Ukrainian", "украин": "Ukrainian", vietnamese: "Vietnamese", "vietnamita": "Vietnamese", korean: "Korean", "coreano": "Korean", polish: "Polish", portuguese: "Portuguese" };
+function findLanguage(text) {
+  const tx = text.toLowerCase();
+  for (const k in LANG_WORDS) if (tx.includes(k)) return LANG_WORDS[k];
+  return null;
+}
+const EMERG = [
+  ["danger", /\b(he|she|they|my (husband|wife|partner|ex|boyfriend|girlfriend))\b.{0,30}\b(beats?|attack(s|ed)?|chok(es|ed)|threaten(s|ed)?( to kill)?)\b.{0,10}\bme\b|\bin danger\b|\bnot safe\b|\bdomestic violence\b|абьюз|избива|угрожа|me amenaz|me pega|me golpea|violencia doméstica|violencia domestica|estoy en peligro/i, ["e911", "dv"]],
+  ["self", /suicid|kill myself|end my life|want to die|покончить с собой|quitarme la vida/i, ["c988"]],
+  ["custody", /\b(arrested|in custody|in jail|detained|ice detention|being held)\b|задержа|арестова|arrestad|detenid/i, ["cust", "wsba"]],
+];
+const DEADLINE = /\b(court date|hearing|deadline|tomorrow|served|summons|eviction notice|notice to appear|this week)\b|срок|завтра|повестк|заседани|audiencia|fecha de corte|mañana|plazo|citatorio|aviso de desalojo/i;
+const FLOW = {
+  "car-accident": ["injuries", "insurance", "prior_attorney", "goal", "urgency"],
+  "personal-injury": ["injuries", "prior_attorney", "goal", "urgency"],
+  "medical-malpractice": ["injuries", "prior_attorney", "goal", "urgency"],
+  immigration: ["imm_matter", "deadline", "urgency"],
+  family: ["fam_matter", "children", "filed", "urgency"],
+  "criminal-defense": ["stage", "court_date", "urgency"],
+  default: ["more", "urgency"],
+};
+const CITY_CHOICES = ["Seattle", "Tacoma", "Spokane", "Bellevue", "Everett", "Vancouver"];
+const URGENT_CHOICES = { urgency: ["today", "week"], court_date: ["soon"], deadline: ["yes"] };
+
+/* ---------- conversation state (messages stored as keys so they re-translate) ---------- */
+const fresh = () => ({ hist: [], spec: null, conf: 0, state: null, city: null, lang: null, ans: {}, pending: null, urgent: false, emg: [], results: [], last: null });
+let S = fresh();
+function nextQ() {
+  for (const k of ["location", ...(FLOW[S.spec] || FLOW.default), "language"]) {
+    if (k === "location" && S.state && (S.city || S.state !== "WA")) continue;
+    if (k === "language" && S.lang) continue;
+    if (!(k in S.ans)) return k;
+  }
+  return null;
+}
+function processMsg(text, opt = {}) {
+  S.hist.push({ r: "u", t: text });
+  const res = [];
+  for (const [n, rx, keys] of EMERG) if (rx.test(text) && !S.emg.includes(n)) { S.emg.push(n); res.push(...keys); }
+  if (DEADLINE.test(text)) S.urgent = true;
+  if (opt.spec) { S.spec = opt.spec; S.conf = 0.95; }
+  if (S.pending) {
+    const k = S.pending; S.ans[k] = opt.choice || text;
+    if (URGENT_CHOICES[k]?.includes(opt.choice)) S.urgent = true;
+    if (k === "language" && opt.choice) S.lang = opt.choice === "en" ? "English" : opt.choice;
+    if (k === "location" && opt.choice) { S.state = "WA"; S.city = opt.choice; }
+    S.pending = null;
+  }
+  const [st, city] = findLocation(text); if (st) { S.state = st; S.ans.location ??= text; } if (city) S.city = city;
+  const lg = findLanguage(text); if (lg && !opt.choice) { S.lang = lg; S.ans.language ??= lg; }
+  if (S.conf < 0.8) { const [s, c] = classify(S.hist.filter(m => m.r === "u").map(m => m.t).join(" ")); if (s && c >= S.conf) { S.spec = s; S.conf = c; } }
+  const parts = []; let q = null;
+  if (res.length) parts.push(["b_safety"]);
+  if (S.state && S.state !== "WA") parts.push(["b_other_state", { state: S.state }]);
+  if (!S.spec) { q = "describe"; parts.push(["b_unclear"]); }
+  else { q = nextQ(); if (S.hist.length <= 2) parts.push(["b_matter", { spec: S.spec }]); }
+  if (S.urgent && !S.ans.urgent_note) { S.ans.urgent_note = 1; parts.push(["b_urgent"]); }
+  const ready = !!S.spec && !q;
+  if (ready) parts.push(["b_ready"]);
+  if (q) { S.pending = q; parts.push(["q." + q + ".0"]); }
+  S.hist.push({ r: "a", parts });
+  return { q, res, ready };
+}
+const renderPart = ([key, vars]) => key === "b_matter" ? t(key, { label: specLabel(vars.spec) }) : t(key, vars);
+function choicesFor(q) {
+  if (!q) return [];
+  if (q === "location") return CITY_CHOICES.map(c => [c, c]);
+  const m = t("q." + q + ".1"); return m && typeof m === "object" ? Object.entries(m) : [];
+}
+
+/* ---------- scoring ---------- */
+const years = a => a.admitted_on ? YEAR - +a.admitted_on.slice(0, 4) : null;
+const src = (a, id) => a.sources.find(s => s.id === id);
+const eligible = a => a.license_status === "active" || a.license_status === "restricted";
+const full = a => a.first_name + " " + a.last_name;
+function rating(a) {
+  const r = a.reviews.filter(x => x.average != null && x.count > 0); if (!r.length) return null;
+  const n = r.reduce((s, x) => s + x.count, 0), raw = r.reduce((s, x) => s + x.average * x.count, 0) / n;
+  return { avg: Math.round(raw * 100) / 100, adj: Math.round((raw * n + 40) / (n + 10) * 100) / 100, n, low: n < 10 };
+}
+function disc(a, yrs) {
+  const r = a.discipline.filter(d => !yrs || +d.date.slice(0, 4) >= YEAR - yrs);
+  return { checked: !!a.discipline_checked_source_id, conf: r.filter(d => d.kind === "confirmed_sanction").length, pend: r.filter(d => d.kind === "pending_proceeding").length };
+}
+function discLabel(a) {
+  const d = disc(a); if (!d.checked) return t("disc_unchecked");
+  if (!d.conf && !d.pend) return t("disc_none");
+  return [d.conf && t("disc_conf", { n: d.conf }), d.pend && t("disc_pend", { n: d.pend })].filter(Boolean).join(", ");
+}
+function relevance(a, spec, city, lang) {
+  const it = [];
+  if (spec) {
+    const rel = [spec, SPEC[spec].parent].filter(Boolean);
+    if (a.practice_areas.includes(spec)) it.push([45, 45, t("r_exact", { label: specLabel(spec) })]);
+    else { const p = a.practice_areas.find(x => rel.includes(x)); it.push(p ? [30, 45, t("r_related", { label: specLabel(p) })] : [0, 45, t("r_other")]); }
+  }
+  if (city) {
+    const cnty = D.cities[city.toLowerCase()];
+    if (a.city.toLowerCase() === city.toLowerCase()) it.push([20, 20, t("r_city", { city: a.city })]);
+    else if (cnty && a.county === cnty) it.push([12, 20, t("r_county", { county: a.county })]);
+    else it.push([5, 20, t("r_state")]);
+  }
+  if (lang && lang !== "English") it.push(a.languages.includes(lang) ? [15, 15, t("r_lang", { lang: langName(lang) })] : [0, 15, t("r_nolang", { lang: langName(lang) })]);
+  const y = years(a); it.push([y == null ? 0 : Math.round(Math.min(y, 15) / 15 * 10), 10, y == null ? t("r_noyears") : t("r_years", { n: y })]);
+  const got = it.reduce((s, x) => s + x[0], 0), mx = it.reduce((s, x) => s + x[1], 0);
+  return { total: Math.round(100 * got / mx), items: it };
+}
+const COMP = [a => a.bar_number, a => a.admitted_on, a => a.license_source_id, a => a.discipline_checked_source_id, a => a.practice_areas.length, a => a.phone || a.email, a => a.website, a => a.education.length, a => a.reviews.some(r => r.count), a => a.languages.length];
+const completeness = a => { const miss = COMP.map((f, i) => f(a) ? null : t("comp_fields")[i]).filter(Boolean); return { pct: Math.round(100 * (COMP.length - miss.length) / COMP.length), miss }; };
+
+function search(p) {
+  const out = [];
+  for (const a of D.att) {
+    if (!p.inel && !eligible(a)) continue;
+    if (p.spec) { const rel = [p.spec, SPEC[p.spec].parent].filter(Boolean); if (!rel.some(r => a.practice_areas.includes(r))) continue; }
+    if (p.strictCity && p.city && a.city.toLowerCase() !== p.city.toLowerCase()) continue;
+    if (p.minYears && (years(a) || 0) < p.minYears) continue;
+    const rel = relevance(a, p.spec, p.city, p.lang), d10 = disc(a, 10);
+    out.push({ a, rel, d10, sort: rel.total - 10 * d10.conf, comp: completeness(a) });
+  }
+  // a.sponsored is intentionally not part of the ordering
+  return out.sort((x, y) => y.sort - x.sort || y.comp.pct - x.comp.pct || x.a.last_name.localeCompare(y.a.last_name)).slice(0, 10).map(m => m.a.id);
+}
+function matchView(id) {
+  const a = D.att.find(x => x.id === id), p = S.params, rel = relevance(a, p.spec, p.city, p.lang), d10 = disc(a, 10);
+  const reasons = rel.items.filter(i => i[0] > 0).map(i => i[2]);
+  if (eligible(a)) reasons.unshift(t("r_license", { status: statusLabel(a.license_status) }));
+  const flags = [];
+  if (!eligible(a)) flags.push(t("fl_inel", { status: statusLabel(a.license_status) }));
+  if (a.license_status === "restricted") flags.push(t("fl_restr"));
+  if (d10.conf) flags.push(t("fl_conf", { n: d10.conf }));
+  if (d10.pend) flags.push(t("fl_pend", { n: d10.pend }));
+  if (!a.discipline_checked_source_id) flags.push(t("fl_unchecked"));
+  return { a, rel, reasons, flags, comp: completeness(a) };
+}
+
+/* ---------- compare tray ---------- */
+let CMP = []; try { CMP = JSON.parse(localStorage.getItem("ln-cmp") || "[]"); } catch {}
+const saveCmp = () => { try { localStorage.setItem("ln-cmp", JSON.stringify(CMP)); } catch {} };
+
+/* ---------- chrome (nav, footer) ---------- */
+function chrome() {
+  document.documentElement.lang = LANG;
+  document.title = "Lawyer Navigator AI";
+  $("#navlinks").innerHTML = `<a href="#compare">${t("nav_compare")}${CMP.length ? ` (${CMP.length})` : ""}</a><a href="#method">${t("nav_method")}</a>
+    <div class="langs" role="group" aria-label="${t("lang_label")}">${LANG_LIST.map(l => `<button class="lg ${l.code === LANG ? "on" : ""}" data-lang="${l.code}" title="${l.label}" aria-pressed="${l.code === LANG}">${l.short}</button>`).join("")}</div>`;
+  $("#strip").textContent = t("demo_strip");
+  $("#foottext").textContent = t("footer");
+}
+
+/* ---------- views ---------- */
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+let filt = { city: "", lang: "", minYears: "", strictCity: false, inel: false };
+
+function card(id) {
+  const m = matchView(id), a = m.a, r = rating(a), ok = eligible(a), s = src(a, a.license_source_id), inC = CMP.includes(a.id);
+  return `<article class="card"><div class="chd"><div class="cid"><div class="mono">${a.first_name[0] + a.last_name[0]}</div><div><a class="name" href="#a-${a.id}">${esc(full(a))}</a><div class="muted small">${esc(a.firm || t("solo"))} · ${esc(a.city)}, WA</div></div></div>
+  <div><span class="badge b-demo">${t("demo")}</span> ${a.sponsored ? `<span class="badge b-ad">${t("sponsored")}</span>` : ""}</div></div>
+  <div class="scores"><div class="sc"><span class="l">${I.scales(14)} ${t("s_fit")}</span><span class="v">${m.rel.total}/100</span></div>
+  <div class="sc"><span class="l">${I.column(14)} ${t("s_rating")}</span><span class="v">${r ? r.avg + "★" : "—"}</span><span class="s">${r ? t("reviews_n", { n: r.n }) + (r.low ? " · " + t("few") : "") : t("no_reviews")}</span></div>
+  <div class="sc ${ok ? "ok" : "bad"}"><span class="l">${I.shield(14)} ${t("s_license")}</span><span class="v">${statusLabel(a.license_status)}</span><span class="s">${t("checked_on", { date: s ? s.last_verified_at : "—" })}</span></div>
+  <div class="sc"><span class="l">${I.gavel(14)} ${t("s_complete")}</span><span class="v">${m.comp.pct}%</span></div></div>
+  <p class="small"><b>${t("discipline")}:</b> ${esc(discLabel(a))}</p>
+  <p class="small"><b>${t("practice_areas")}:</b> ${a.practice_areas.map(specLabel).join(", ")} · <b>${t("languages")}:</b> ${a.languages.map(langName).join(", ")}</p>
+  <details><summary>${t("why")}</summary><ul>${m.reasons.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>
+  ${m.flags.length ? `<ul class="flags">${m.flags.map(f => `<li>⚠ ${esc(f)}</li>`).join("")}</ul>` : ""}
+  <div class="cft"><a class="btn" href="#a-${a.id}">${t("profile_btn")}</a><button class="btn gh ${inC ? "on" : ""}" data-cmp="${a.id}">${inC ? t("compare_in") : t("compare_add")}</button>${a.phone ? `<span class="btn gh" title="${t("fictional_phone")}">☎ ${a.phone}</span>` : ""}</div></article>`;
+}
+
+function home() {
+  const started = S.hist.length > 0, last = S.last;
+  const cats = t("cats");
+  const choices = last && !last.ready ? choicesFor(last.q) : [];
+  $("#app").innerHTML = `${started ? "" : `<section class="hero">${courthouse()}<div class="emblem">${I.scales(72)}</div>
+    <h1>${t("hero_title")}</h1><p class="muted">${t("hero_sub")}</p>
+    <div class="trust"><span>${I.shield()} ${t("trust_license")}</span><span>${I.gavel(18)} ${t("trust_disc")}</span><span>${I.column(18)} ${t("trust_src")}</span></div>
+    <div class="chips">${Object.entries(cats).map(([slug, label]) => `<button class="chip" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}">${esc(label)}</button>`).join("")}</div></section>`}
+  <section class="chat" aria-live="polite">${S.hist.map(m => m.r === "u" ? `<div class="bub u"><p>${esc(m.t)}</p></div>` : `<div class="bub a">${I.scales(20)}<div>${m.parts.map(p => `<p>${md(renderPart(p))}</p>`).join("")}</div></div>`).join("")}
+  ${last && last.res.length ? `<div class="emg">${last.res.map(k => { const [n, c, x] = t("em." + k); return `<div><b>${esc(n)}:</b> ${c.startsWith("http") ? `<a href="${c}" target="_blank" rel="noopener">${c}</a>` : esc(c)} — ${esc(x)}</div>`; }).join("")}</div>` : ""}
+  ${choices.length ? `<div class="chips">${choices.map(([id, label]) => `<button class="chip" data-choice="${esc(id)}" data-say="${esc(label)}">${esc(label)}</button>`).join("")}</div>` : ""}</section>
+  <form class="comp" id="cf"><textarea id="msg" rows="${started ? 1 : 2}" aria-label="${t("input_label")}" placeholder="${esc(started ? t("ph_next") : t("ph_first"))}"></textarea><button class="btn">${t("send")}</button>${started ? `<button type="button" class="btn gh" id="restart" title="${t("restart")}" aria-label="${t("restart")}">↺</button>` : ""}</form>
+  <p class="disc">${t("disclaimer")}</p>
+  ${S.results.length ? `${divider()}<h2 class="ptitle">${I.gavel(30)} ${t("results_title")}</h2>
+  <p class="muted small">${t("results_sub", { link: `<a href="#method">${t("nav_method").toLowerCase()}</a>` })}</p>
+  <form class="filters" id="ff"><input type="text" id="fcity" placeholder="${t("f_city")}" value="${esc(filt.city)}" aria-label="${t("f_city")}"><select id="flang" aria-label="${t("languages")}"><option value="">${t("f_any_lang")}</option>${["Spanish","Russian","Ukrainian","Vietnamese","Korean","Polish","Portuguese"].map(l => `<option value="${l}" ${filt.lang === l ? "selected" : ""}>${langName(l)}</option>`).join("")}</select>
+  <input type="text" inputmode="numeric" id="fyrs" placeholder="${t("f_min_years")}" value="${esc(filt.minYears)}" aria-label="${t("f_min_years")}"><label><input type="checkbox" id="fsc" ${filt.strictCity ? "checked" : ""}> ${t("f_this_city")}</label><label><input type="checkbox" id="fin" ${filt.inel ? "checked" : ""}> ${t("f_suspended")}</label><button class="btn">${t("f_update")}</button></form>
+  <div class="grid">${S.results.map(card).join("")}</div>${CMP.length >= 2 ? `<a class="btn fab" href="#compare">${t("compare_n", { n: CMP.length })}</a>` : ""}` : ""}`;
+  const ta = $("#msg");
+  $("#cf").onsubmit = e => { e.preventDefault(); say(ta.value); };
+  ta.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); say(ta.value); } };
+  if ($("#restart")) $("#restart").onclick = () => { S = fresh(); filt = { city: "", lang: "", minYears: "", strictCity: false, inel: false }; home(); };
+  if ($("#ff")) $("#ff").onsubmit = e => { e.preventDefault(); filt = { city: $("#fcity").value.trim(), lang: $("#flang").value, minYears: $("#fyrs").value, strictCity: $("#fsc").checked, inel: $("#fin").checked }; runSearch(); home(); };
+}
+function runSearch() {
+  S.params = { spec: S.spec, city: filt.city || S.city, lang: filt.lang || (S.lang !== "English" ? S.lang : null), minYears: +filt.minYears || 0, strictCity: filt.strictCity, inel: filt.inel };
+  S.results = search(S.params);
+}
+function say(text, opt) {
+  text = (text || "").trim(); if (!text) return;
+  S.last = processMsg(text, opt);
+  if (S.last.ready) { filt.city = S.city || ""; filt.lang = S.lang && S.lang !== "English" ? S.lang : ""; runSearch(); }
+  if (location.hash && location.hash !== "#home") location.hash = "home"; else home();
+  const el = S.last.ready ? document.querySelector(".ptitle") : document.querySelector(".chat").lastElementChild;
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  $("#msg")?.focus({ preventScroll: true });
+}
+
+function report(a) {
+  const st = (x, s) => ({ x, s }), r = rating(a), d = disc(a), comp = completeness(a), y = years(a);
+  const sec = {
+    overview: [st(a.firm ? t("rp_practices", { name: full(a), firm: a.firm, city: a.city }) : t("rp_practices_solo", { name: full(a), city: a.city }), a.license_source_id), st(t("rp_areas", { areas: a.practice_areas.map(specLabel).join(", ") }), a.license_source_id), a.admitted_on && st(t("rp_admitted", { year: a.admitted_on.slice(0, 4) }), a.license_source_id)],
+    license: [st(t("rp_status", { status: statusLabel(a.license_status) }), a.license_source_id), st(t("rp_bar", { n: a.bar_number }), a.license_source_id), st(t("rp_checked", { date: src(a, a.license_source_id).last_verified_at }), a.license_source_id)],
+    experience: [y != null && st(t("rp_years", { n: y }), a.license_source_id), ...a.education.map(e => st(t("rp_edu", { e }), a.license_source_id)), ...a.cases.map(c => st(t("rp_case", { caption: c.caption, court: c.court, year: c.year, role: c.role }), c.source_id)), a.cases.length && st(t("rp_case_note"))],
+    reviews: a.reviews.filter(x => x.count).flatMap(x => [st(t("rp_rev", { p: x.platform, avg: x.average, n: x.count, date: x.latest_review_date }), x.source_id), x.positive_themes.length && st(t("rp_pos", { p: x.platform, t: x.positive_themes.join(", ") }), x.source_id), x.negative_themes.length && st(t("rp_neg", { p: x.platform, t: x.negative_themes.join(", ") }), x.source_id)]),
+    discipline: d.checked ? (a.discipline.length ? a.discipline.map(x => st(`${t("kind." + x.kind)} — ${x.date}: ${x.summary}${x.sanction ? " " + t("rp_sanction", { s: x.sanction }) : ""}`, x.source_id)) : [st(t("rp_disc_none"), a.discipline_checked_source_id)]) : [],
+    public: a.publications.map(p => st(`${t("pub_kind." + p.kind)}: ${p.title}${p.date ? " (" + p.date + ")" : ""}`, p.source_id)),
+    positive: [a.license_status === "active" && st(t("pi_active"), a.license_source_id), d.checked && !d.conf && !d.pend && st(t("pi_nodisc"), a.discipline_checked_source_id), r && r.n >= 20 && r.avg >= 4.5 && st(t("pi_rating", { avg: r.avg, n: r.n }))],
+    concerns: [!eligible(a) && st(t("pc_inel", { status: statusLabel(a.license_status) }), a.license_source_id), a.license_status === "restricted" && st(t("pc_restr"), a.license_source_id), ...a.discipline.filter(x => x.kind !== "complaint").map(x => st(t("pc_record", { kind: t("kind." + x.kind), date: x.date }), x.source_id)), r && r.low && st(t("pc_few")), ...a.reviews.filter(x => x.negative_themes.length).map(x => st(t("pc_neg", { p: x.platform, t: x.negative_themes.join(", ") }), x.source_id))],
+    gaps: [...comp.miss.map(m => st(t("gap", { m }))), !a.cases.length && st(t("gap_cases"))],
+  };
+  for (const k in sec) sec[k] = sec[k].filter(Boolean);
+  return sec;
+}
+const SICON = { license: I.shield(18), discipline: I.gavel(18), public: I.column(18), experience: I.column(18) };
+function profile(id) {
+  const a = D.att.find(x => x.id === id); if (!a) return home();
+  const r = rating(a), ok = eligible(a), s = src(a, a.license_source_id), sec = report(a), cp = completeness(a), inC = CMP.includes(a.id);
+  const cite = sid => { const x = src(a, sid); return x ? ` <span class="cite" title="${esc(t("retrieved", { r: x.retrieved_at, v: x.last_verified_at }))}">[${esc(x.name)}]</span>` : ""; };
+  $("#app").innerHTML = `<p><a href="#home">${t("back")}</a></p><div class="banner">${t("demo_profile")}</div>
+  <div class="phd"><div class="av">${a.first_name[0] + a.last_name[0]}</div><div><h1 style="margin:.1em 0;font-size:2.3rem">${esc(full(a))}</h1><div class="muted">${esc(a.firm || t("solo"))} · ${esc(a.city)}, WA</div><div class="small">${esc(a.address)}</div>
+  <div class="cft">${a.phone ? `<span class="btn" title="${t("fictional_phone")}">☎ ${a.phone}</span>` : ""}<button class="btn gh ${inC ? "on" : ""}" data-cmp="${a.id}">${inC ? t("compare_in") : t("compare_add")}</button></div></div></div>
+  <div class="scores"><div class="sc ${ok ? "ok" : "bad"}"><span class="l">${I.shield(14)} ${t("s_license")}</span><span class="v">${statusLabel(a.license_status)}</span><span class="s">WSBA · ${t("checked_on", { date: s.last_verified_at })}</span></div>
+  <div class="sc"><span class="l">${I.column(14)} ${t("s_rating")}</span><span class="v">${r ? r.avg + "★" : "—"}</span><span class="s">${r ? t("reviews_n", { n: r.n }) + " · " + t("adjusted") + " " + r.adj + "★" : t("no_reviews")}</span></div>
+  <div class="sc"><span class="l">${I.gavel(14)} ${t("s_complete")}</span><span class="v">${cp.pct}%</span></div></div>
+  ${divider()}<h2 class="ptitle">${I.scales(30)} ${t("report_title")}</h2><p class="muted small">${t("report_note")} ${LANG !== "en" ? t("data_lang_note") : ""}</p>
+  ${Object.entries(sec).map(([k, v]) => `<section class="rs"><h3>${SICON[k] || I.scales(18)}${t("sections." + k)}</h3>${v.length ? `<ul>${v.map(x => `<li>${esc(x.x)}${cite(x.s)}</li>`).join("")}</ul>` : `<p class="muted small">${t("nothing")}</p>`}</section>`).join("")}
+  <h2 class="ptitle">${I.column(28)} ${t("sources")}</h2><ul class="small">${a.sources.map(x => `<li>${esc(x.name)} ${x.official ? `<span class="badge b-ok">${t("official")}</span>` : ""} — ${t("retrieved", { r: x.retrieved_at, v: x.last_verified_at })}</li>`).join("")}</ul>
+  <div id="efw"><button class="btn gh" id="efo">${t("err_open")}</button></div>`;
+  $("#efo").onclick = () => {
+    $("#efw").innerHTML = `<form class="ef" id="ef"><h3>${t("err_title")}</h3><select id="erole" aria-label="${t("err_title")}">${t("err_roles").map(x => `<option>${x}</option>`).join("")}</select><input id="efield" required placeholder="${t("err_field")}" aria-label="${t("err_field")}"><textarea id="edesc" required minlength="5" rows="3" placeholder="${t("err_desc")}" aria-label="${t("err_desc")}"></textarea><button class="btn">${t("err_send")}</button></form>`;
+    $("#ef").onsubmit = e => { e.preventDefault(); $("#efw").innerHTML = `<p class="okb">${t("err_done")}</p>`; };
+  };
+}
+function compare() {
+  const as = CMP.map(id => D.att.find(x => x.id === id)).filter(Boolean);
+  if (as.length < 2) { $("#app").innerHTML = `<h1 class="ptitle">${I.scales(36)} ${t("cmp_title")}</h1><p class="muted">${t("cmp_empty")}</p><p><a class="btn" href="#home">${t("cmp_find")}</a></p>`; return; }
+  const R = t("cmp_rows");
+  const rows = [[R.rating, a => { const r = rating(a); return r ? `${r.avg}★ (${t("reviews_n", { n: r.n })})` : t("no_reviews"); }], [R.license, a => statusLabel(a.license_status)], [R.experience, a => t("cmp_years", { n: years(a) })], [R.spec, a => a.practice_areas.map(specLabel).join(", ")], [R.reviews, a => a.reviews.filter(r => r.count).map(r => `${r.platform}: ${r.count}`).join("; ") || "—"], [R.disc, discLabel], [R.location, a => a.city + ", WA"], [R.langs, a => a.languages.map(langName).join(", ")], [R.complete, a => completeness(a).pct + "%"]];
+  const notes = [], names = l => l.map(full).join(", ");
+  const ys = as.map(a => [full(a), years(a)]).sort((x, y) => x[1] - y[1]);
+  if (ys.at(-1)[1] - ys[0][1] >= 5) notes.push(t("d_years", { a: ys.at(-1)[0], x: ys.at(-1)[1], b: ys[0][0], y: ys[0][1] }));
+  const un = as.filter(a => !rating(a)); if (un.length) notes.push(t("d_unrated", { names: names(un) }));
+  const low = as.filter(a => rating(a)?.low); if (low.length) notes.push(t("d_low", { names: names(low) }));
+  const dc = as.filter(a => disc(a).conf); if (dc.length) notes.push(t("d_disc", { names: names(dc) }));
+  const ne = as.filter(a => !eligible(a)); if (ne.length) notes.push(t("d_inel", { names: names(ne) }));
+  notes.push(t("d_langs", { list: as.map(a => `${full(a)}: ${a.languages.filter(l => l !== "English").map(langName).join(", ") || t("none_listed")}`).join("; ") }));
+  $("#app").innerHTML = `<h1 class="ptitle">${I.scales(36)} ${t("cmp_title")}</h1><div class="scroll"><table><thead><tr><th>${R.attorney}</th>${as.map(a => `<td><a href="#a-${a.id}" style="font-family:var(--serif);font-size:1.15rem">${esc(full(a))}</a></td>`).join("")}</tr></thead><tbody>
+  ${rows.map(([k, f]) => `<tr><th>${k}</th>${as.map(a => `<td>${esc(f(a))}</td>`).join("")}</tr>`).join("")}<tr><th></th>${as.map(a => `<td><button class="btn gh" data-cmp="${a.id}">${t("remove")}</button></td>`).join("")}</tr></tbody></table></div>
+  <h2 class="ptitle">${I.gavel(28)} ${t("cmp_diff")}</h2><ul>${notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul><p class="muted small">${t("cmp_note")}</p>`;
+}
+function method() {
+  $("#app").innerHTML = `<h1 class="ptitle">${I.scales(36)} ${t("m_title")}</h1><p class="muted">${t("m_sub")}</p>${t("method").map(([h, d]) => `<section class="rs"><h3>${h}</h3><p>${d}</p></section>`).join("")}`;
+}
+function route() {
+  chrome();
+  const h = location.hash.slice(1);
+  if (h.startsWith("a-")) { profile(h.slice(2)); scrollTo(0, 0); } else if (h === "compare") compare(); else if (h === "method") method(); else home();
+}
+document.addEventListener("click", e => {
+  const lg = e.target.closest("[data-lang]");
+  if (lg) { LANG = lg.dataset.lang; try { localStorage.setItem("ln-lang", LANG); } catch {} route(); return; }
+  const c = e.target.closest("[data-cmp]");
+  if (c) { const id = c.dataset.cmp; CMP = CMP.includes(id) ? CMP.filter(x => x !== id) : [...CMP, id].slice(-4); saveCmp(); route(); return; }
+  const s = e.target.closest("[data-say]");
+  if (s) say(s.dataset.say, { choice: s.dataset.choice, spec: s.dataset.spec });
+});
+addEventListener("hashchange", route);
+route();
+}
