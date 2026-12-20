@@ -1,7 +1,9 @@
 "use client";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import type { ReactElement } from "react";
 import { api, type Report, type SourceRef } from "@/lib/api";
+import { Column, Divider, Gavel, Scales, Shield } from "@/components/Icons";
 
 export default function Profile() {
   const { id } = useParams<{ id: string }>();
@@ -48,11 +50,12 @@ export default function Profile() {
           <span className="value">{p.scores.completeness.percent}%</span></div>
       </div>
 
-      <h2>Analytical report</h2>
+      <Divider />
+      <h2 className="page-title"><Scales size={30} /> Analytical report</h2>
       <p className="muted small">{rep.disclaimer}</p>
       {Object.entries(rep.sections).map(([title, items]) => (
         <section key={title} className="report-section">
-          <h3>{title}</h3>
+          <h3>{ICON[title] ?? <Scales size={18} />}{title}</h3>
           {items.length === 0 ? <p className="muted small">Nothing to show.</p> : (
             <ul>
               {items.map((s, i) => {
@@ -70,7 +73,7 @@ export default function Profile() {
         </section>
       ))}
 
-      <h2>Sources</h2>
+      <h2 className="page-title"><Column size={28} /> Sources</h2>
       <ul className="small">
         {rep.sources.map((s) => (
           <li key={s.id}><a href={s.url} target="_blank" rel="noreferrer">{s.name}</a>
@@ -82,6 +85,11 @@ export default function Profile() {
     </article>
   );
 }
+
+const ICON: Record<string, ReactElement> = {
+  "License Status": <Shield size={18} />, "Disciplinary History": <Gavel size={18} />,
+  "Public Information": <Column size={18} />, "Experience": <Column size={18} />,
+};
 
 function ErrorForm({ id }: { id: string }) {
   const [open, setOpen] = useState(false);

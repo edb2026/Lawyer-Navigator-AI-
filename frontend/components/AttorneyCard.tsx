@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import type { Card } from "@/lib/api";
+import { Column, Gavel, Scales, Shield } from "./Icons";
 
 export default function AttorneyCard({ c, inCompare, onCompare }: { c: Card; inCompare: boolean; onCompare: () => void }) {
   const r = c.scores.client_rating;
@@ -8,9 +9,12 @@ export default function AttorneyCard({ c, inCompare, onCompare }: { c: Card; inC
   return (
     <article className="card">
       <header className="card-head">
-        <div>
-          <Link href={`/attorneys/${c.id}`} className="name">{c.name}</Link>
-          <div className="muted">{c.firm ?? "Solo practice"} · {c.city}, {c.state}</div>
+        <div className="card-id">
+          <div className="monogram">{c.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}</div>
+          <div>
+            <Link href={`/attorneys/${c.id}`} className="name">{c.name}</Link>
+            <div className="muted small">{c.firm ?? "Solo practice"} · {c.city}, {c.state}</div>
+          </div>
         </div>
         <div className="badges">
           {c.is_demo && <span className="badge demo">DEMO</span>}
@@ -20,21 +24,21 @@ export default function AttorneyCard({ c, inCompare, onCompare }: { c: Card; inC
 
       <div className="scores">
         <div className="score">
-          <span className="label">Fit for your request</span>
+          <span className="label"><Scales size={14} /> Fit for request</span>
           <span className="value">{c.scores.relevance.total}/100</span>
         </div>
         <div className="score">
-          <span className="label">Client rating</span>
+          <span className="label"><Column size={14} /> Client rating</span>
           <span className="value">{r ? `${r.average}★` : "—"}</span>
           <span className="sub">{r ? `${r.total_reviews} reviews${r.low_volume ? " · few" : ""}` : "No reviews found"}</span>
         </div>
         <div className={`score ${v.eligible_to_practice ? "ok" : "bad"}`}>
-          <span className="label">License</span>
+          <span className="label"><Shield size={14} /> License</span>
           <span className="value">{v.license_status}</span>
           <span className="sub">{v.last_verified_at ? `checked ${v.last_verified_at}` : "not verified"}</span>
         </div>
         <div className="score">
-          <span className="label">Data completeness</span>
+          <span className="label"><Gavel size={14} /> Data completeness</span>
           <span className="value">{c.scores.completeness.percent}%</span>
         </div>
       </div>

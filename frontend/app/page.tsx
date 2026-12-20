@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import AttorneyCard from "@/components/AttorneyCard";
+import { Column, Courthouse, Divider, Gavel, Scales, Shield } from "@/components/Icons";
 import { api, getCompare, toggleCompare, type Card, type ChatReply } from "@/lib/api";
 
 type Msg = { role: "user" | "assistant"; text: string };
@@ -57,9 +58,17 @@ export default function Home() {
     <>
       {!started && (
         <section className="hero">
-          <h1>What legal issue can we help you with?</h1>
+          <Courthouse className="courthouse" />
+          <Scales size={72} className="emblem" />
+          <div className="eyebrow">Washington State · Verified attorneys</div>
+          <h1>What legal issue can we <span className="gold-text">help you with?</span></h1>
           <p className="muted">Describe it in your own words. We&apos;ll ask a few questions, then show Washington
             attorneys with verified license status, discipline records and reviews — every fact linked to its source.</p>
+          <div className="trust">
+            <span><Shield /> License checked with the State Bar</span>
+            <span><Gavel size={18} /> Official discipline records</span>
+            <span><Column size={18} /> Sources for every fact</span>
+          </div>
           <div className="chips">
             {CATEGORIES.map((c) => <button key={c} className="chip" onClick={() => send(`I need help with: ${c}`)}>{c}</button>)}
           </div>
@@ -69,7 +78,8 @@ export default function Home() {
       <section className="chat">
         {msgs.map((m, i) => (
           <div key={i} className={`bubble ${m.role}`}>
-            {m.text.split("\n\n").map((p, j) => <p key={j} dangerouslySetInnerHTML={{ __html: md(p) }} />)}
+            {m.role === "assistant" && <Scales size={20} className="who" />}
+            <div>{m.text.split("\n\n").map((p, j) => <p key={j} dangerouslySetInnerHTML={{ __html: md(p) }} />)}</div>
           </div>
         ))}
 
@@ -101,7 +111,8 @@ export default function Home() {
 
       {results.length > 0 && (
         <section>
-          <h2>Attorneys matching your request</h2>
+          <Divider />
+          <h2 className="page-title"><Gavel size={30} /> Attorneys matching your request</h2>
           <p className="muted small">Ordered by fit for your request. Scores are shown separately on purpose —
             see <a href="/methodology">how we score</a>.</p>
           <Filters base={reply?.search_params ?? {}} onResults={setResults} />

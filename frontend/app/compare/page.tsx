@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { api, getCompare, toggleCompare } from "@/lib/api";
+import { Gavel, Scales } from "@/components/Icons";
 
 export default function Compare() {
   const [ids, setIds] = useState<string[]>([]);
@@ -13,7 +14,7 @@ export default function Compare() {
   }, [ids]);
 
   if (ids.length < 2) return (
-    <section><h1>Compare attorneys</h1>
+    <section><h1 className="page-title"><Scales size={36} /> Compare attorneys</h1>
       <p className="muted">Add at least two attorneys with “+ Compare” on the search results.</p></section>
   );
   if (!data) return <p className="muted">Loading…</p>;
@@ -21,7 +22,7 @@ export default function Compare() {
   const fields = Object.keys(data.rows[0]).filter((k) => k !== "id" && data.rows.some((r) => r[k] !== null));
   return (
     <section>
-      <h1>Compare attorneys</h1>
+      <h1 className="page-title"><Scales size={36} /> Compare attorneys</h1>
       <div className="table-wrap">
         <table className="compare">
           <tbody>
@@ -40,7 +41,7 @@ export default function Compare() {
       </div>
       {data.differences.length > 0 && (
         <>
-          <h2>What differs, and why it may matter</h2>
+          <h2 className="page-title"><Gavel size={28} /> What differs, and why it may matter</h2>
           <ul>{data.differences.map((d) => <li key={d}>{d}</li>)}</ul>
           <p className="muted small">These notes describe the data; they are not a recommendation. Ask each attorney about
             their experience with cases like yours, fees, and who will handle your matter.</p>

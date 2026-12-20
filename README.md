@@ -2,6 +2,8 @@
 
 AI-платформа для поиска, проверки и сравнения адвокатов в США. MVP — штат **Washington**.
 
+<p align="center"><img src="docs/design-mobile.png" width="320" alt="Lawyer Navigator AI — design"></p>
+
 > ⚠️ Все адвокаты в репозитории **вымышленные** (помечены DEMO). Сервис не даёт юридических консультаций.
 
 📄 **[Выводы и риски по ТЗ → docs/REVIEW.md](docs/REVIEW.md)** · [Источники данных](docs/DATA_SOURCES.md) · [Схема БД](db/schema.sql)
