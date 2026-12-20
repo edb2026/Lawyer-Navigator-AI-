@@ -14,7 +14,7 @@ window.LANG_LIST = [
 
 window.I18N = {
   en: {
-    nav_compare: "Compare", nav_method: "Method", lang_label: "Language",
+    nav_home: "Home", nav_compare: "Compare", nav_method: "Method", lang_label: "Language",
     demo_strip: "Demo · all attorneys and records on this page are fictional · not legal advice",
     footer: "Lawyer Navigator AI is an independent information service. It is not a law firm or a lawyer referral service, does not give legal advice and does not recommend any attorney. Paid placements are labelled and never change rankings.",
     hero_title: "What legal issue can we help you with?",
@@ -131,7 +131,7 @@ window.I18N = {
   },
 
   es: {
-    nav_compare: "Comparar", nav_method: "Método", lang_label: "Idioma",
+    nav_home: "Inicio", nav_compare: "Comparar", nav_method: "Método", lang_label: "Idioma",
     demo_strip: "Demo · todos los abogados y registros de esta página son ficticios · no es asesoría legal",
     footer: "Lawyer Navigator AI es un servicio de información independiente. No es un bufete ni un servicio de referencia de abogados, no da asesoría legal y no recomienda a ningún abogado. Los anuncios pagados están identificados y nunca cambian el orden de los resultados.",
     hero_title: "¿Con qué asunto legal podemos ayudarle?",
@@ -242,7 +242,7 @@ window.I18N = {
   },
 
   ru: {
-    nav_compare: "Сравнить", nav_method: "Методика", lang_label: "Язык",
+    nav_home: "Главная", nav_compare: "Сравнить", nav_method: "Методика", lang_label: "Язык",
     demo_strip: "Демо · все адвокаты и данные на этой странице вымышлены · это не юридическая консультация",
     footer: "Lawyer Navigator AI — независимый информационный сервис. Это не юридическая фирма и не служба направления к адвокатам. Мы не даём юридических консультаций и не рекомендуем конкретных адвокатов. Платные размещения помечены и никогда не влияют на порядок результатов.",
     hero_title: "С каким юридическим вопросом вам помочь?",

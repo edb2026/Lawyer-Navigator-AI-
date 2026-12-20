@@ -26,6 +26,7 @@ const I = {
   scales: (s = 28) => svg('<path d="M32 8v46M22 56h20M26 54h12M12 16h40M32 12l-20 4M32 12l20 4M12 16 5 32M12 16l7 16M52 16l-7 16M52 16l7 16M4 32h16a8 6 0 0 1-16 0ZM44 32h16a8 6 0 0 1-16 0Z"/><circle cx="32" cy="8" r="2.4" fill="currentColor"/>', s),
   gavel: (s = 28) => svg('<g transform="rotate(45 38 20)"><rect x="24" y="14" width="28" height="12" rx="2"/><path d="M28 14v12M48 14v12"/></g><path d="M33.8 24.2 12 46" stroke-width="4"/><path d="M38 50h18v5H38zM33 58h28"/>', s),
   column: (s = 28) => svg('<path d="M8 22 32 8l24 14H8ZM10 26h44M14 30v20M24 30v20M34 30v20M44 30v20M50 30v20M10 52h44M6 57h52"/>', s),
+  home: (s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>`,
   shield: (s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>`,
 };
 const courthouse = () => `<svg class="ct" viewBox="0 0 600 300" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M30 90 300 18l270 72H30ZM30 98h540M40 108h520M20 272h560M10 282h580M0 292h600"/>${[60,120,180,240,300,360,420,480,540].map(x => `<path d="M${x-14} 116h28M${x-10} 116v150M${x+10} 116v150M${x-14} 266h28"/>`).join("")}</svg>`;
@@ -198,7 +199,7 @@ const saveCmp = () => { try { localStorage.setItem("ln-cmp", JSON.stringify(CMP)
 function chrome() {
   document.documentElement.lang = LANG;
   document.title = "Lawyer Navigator AI";
-  $("#navlinks").innerHTML = `<a href="#compare">${t("nav_compare")}${CMP.length ? ` (${CMP.length})` : ""}</a><a href="#method">${t("nav_method")}</a>
+  $("#navlinks").innerHTML = `<a href="#home" class="homebtn">${I.home(18)}<span>${t("nav_home")}</span></a><a href="#compare">${t("nav_compare")}${CMP.length ? ` (${CMP.length})` : ""}</a><a href="#method">${t("nav_method")}</a>
     <div class="langs" role="group" aria-label="${t("lang_label")}">${LANG_LIST.map(l => `<button class="lg ${l.code === LANG ? "on" : ""}" data-lang="${l.code}" title="${l.label}" aria-pressed="${l.code === LANG}">${l.short}</button>`).join("")}</div>`;
   $("#strip").textContent = t("demo_strip");
   $("#foottext").textContent = t("footer");
@@ -320,9 +321,12 @@ function method() {
 function route() {
   chrome();
   const h = location.hash.slice(1);
-  if (h.startsWith("a-")) { profile(h.slice(2)); scrollTo(0, 0); } else if (h === "compare") compare(); else if (h === "method") method(); else home();
+  if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else home();
+  scrollTo(0, 0);
 }
 document.addEventListener("click", e => {
+  const hm = e.target.closest('a[href="#home"]');
+  if (hm && (location.hash === "" || location.hash === "#home")) { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); return; }
   const lg = e.target.closest("[data-lang]");
   if (lg) { LANG = lg.dataset.lang; try { localStorage.setItem("ln-lang", LANG); } catch {} route(); return; }
   const c = e.target.closest("[data-cmp]");
