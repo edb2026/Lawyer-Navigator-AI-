@@ -237,6 +237,11 @@ function home() {
   ${choices.length ? `<div class="chips">${choices.map(([id, label]) => `<button class="chip" data-choice="${esc(id)}" data-say="${esc(label)}">${esc(label)}</button>`).join("")}</div>` : ""}</section>
   <form class="comp" id="cf"><textarea id="msg" rows="${started ? 1 : 2}" aria-label="${t("input_label")}" placeholder="${esc(started ? t("ph_next") : t("ph_first"))}"></textarea><button class="btn">${t("send")}</button>${started ? `<button type="button" class="btn gh" id="restart" title="${t("restart")}" aria-label="${t("restart")}">↺</button>` : ""}</form>
   <p class="disc">${t("disclaimer")}</p>
+  ${started ? "" : `${divider()}<section class="why"><h2 class="ptitle">${I.scales(30)} ${t("why_title")}</h2>
+    <div class="whygrid">${t("why_rows").map(([q, ai, us]) => `<div class="wy"><h3>${esc(q)}</h3><p class="wa"><span>${t("why_ai")}</span>${esc(ai)}</p><p class="wu"><span>${t("why_us")}</span>${I.shield(16)} ${esc(us)}</p></div>`).join("")}</div></section>
+    <section class="check"><h2 class="ptitle">${I.shield(28)} ${t("check_title")}</h2>
+    <form id="chk" class="chkf"><input type="text" id="chkq" placeholder="${t("check_ph")}" aria-label="${t("check_ph")}" autocomplete="off"><button class="btn">${t("check_btn")}</button></form>
+    <p class="muted small" id="chkr">${t("check_hint")}</p></section>`}
   ${S.results.length ? `${divider()}<h2 class="ptitle">${I.gavel(30)} ${t("results_title")}</h2>
   <p class="muted small">${t("results_sub", { link: `<a href="#method">${t("nav_method").toLowerCase()}</a>` })}</p>
   <form class="filters" id="ff"><input type="text" id="fcity" placeholder="${t("f_city")}" value="${esc(filt.city)}" aria-label="${t("f_city")}"><select id="flang" aria-label="${t("languages")}"><option value="">${t("f_any_lang")}</option>${["Spanish","Russian","Ukrainian","Vietnamese","Korean","Polish","Portuguese"].map(l => `<option value="${l}" ${filt.lang === l ? "selected" : ""}>${langName(l)}</option>`).join("")}</select>
@@ -245,6 +250,11 @@ function home() {
   const ta = $("#msg");
   $("#cf").onsubmit = e => { e.preventDefault(); say(ta.value); };
   ta.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); say(ta.value); } };
+  if ($("#chk")) $("#chk").onsubmit = e => {
+    e.preventDefault(); const q = $("#chkq").value.trim().toLowerCase(); if (!q) return;
+    const found = D.att.filter(a => full(a).toLowerCase().includes(q) || (a.firm || "").toLowerCase().includes(q));
+    $("#chkr").innerHTML = found.length ? found.map(a => `<a class="btn gh" href="#a-${a.id}">${esc(full(a))} · ${statusLabel(a.license_status)}</a>`).join(" ") : esc(t("check_none"));
+  };
   if ($("#restart")) $("#restart").onclick = () => { S = fresh(); filt = { city: "", lang: "", minYears: "", strictCity: false, inel: false }; home(); };
   if ($("#ff")) $("#ff").onsubmit = e => { e.preventDefault(); filt = { city: $("#fcity").value.trim(), lang: $("#flang").value, minYears: $("#fyrs").value, strictCity: $("#fsc").checked, inel: $("#fin").checked }; runSearch(); home(); };
 }
