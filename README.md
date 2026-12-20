@@ -1,4 +1,4 @@
-# Lawyer Navigator
+# Lawyer Navigator AI
 
 AI-платформа для поиска, проверки и сравнения адвокатов в США. MVP — штат **Washington**.
 

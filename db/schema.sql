@@ -1,4 +1,4 @@
--- Lawyer Navigator — PostgreSQL schema (target for production; MVP runs in-memory).
+-- Lawyer Navigator AI — PostgreSQL schema (target for production; MVP runs in-memory).
 -- Principle: every fact row points to a source row with retrieved_at / last_verified_at (ТЗ 13).
 -- User data lives in its own schema, separate from public attorney data (ТЗ 15).
 

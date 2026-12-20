@@ -97,7 +97,7 @@ export default function Home() {
         <button type="button" className={`btn ghost ${listening ? "on" : ""}`} onClick={voice} aria-label="Voice input">🎤</button>
         <button className="btn" disabled={busy || !input.trim()}>{busy ? "…" : "Send"}</button>
       </form>
-      <p className="disclaimer">{reply?.disclaimer ?? "Not legal advice. Lawyer Navigator is not a law firm."}</p>
+      <p className="disclaimer">{reply?.disclaimer ?? "Not legal advice. Lawyer Navigator AI is not a law firm."}</p>
 
       {results.length > 0 && (
         <section>

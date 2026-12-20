@@ -17,7 +17,7 @@ from typing import Optional
 from . import llm
 from .specializations import SPECIALIZATIONS
 
-DISCLAIMER = ("Lawyer Navigator provides general information to help you find an attorney. "
+DISCLAIMER = ("Lawyer Navigator AI provides general information to help you find an attorney. "
               "It is not a law firm, does not give legal advice, and using it does not create "
               "an attorney-client relationship.")
 
@@ -265,7 +265,7 @@ def process(s: TriageSession, text: str) -> TriageReply:
         parts.append("Your safety comes first. Please see the resources below — "
                      "you can keep using the navigator at any time.")
     if s.state and s.state not in SUPPORTED_STATES:
-        parts.append(f"Right now Lawyer Navigator only covers Washington State, and you mentioned {s.state}. "
+        parts.append(f"Right now Lawyer Navigator AI only covers Washington State, and you mentioned {s.state}. "
                      f"You can look up licensed attorneys with the {s.state} state bar's official directory.")
     if s.specialization is None:
         q = Question("describe", "Could you tell me a bit more — what happened, and what outcome do you want?")

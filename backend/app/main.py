@@ -1,4 +1,4 @@
-"""Lawyer Navigator API (FastAPI).
+"""Lawyer Navigator AI API (FastAPI).
 
 Run:  uvicorn app.main:app --reload   (from backend/)
 Docs: http://localhost:8000/docs
@@ -16,7 +16,7 @@ from .core import matching, reports, scoring, triage
 from .core.specializations import SPECIALIZATIONS
 from .data.repository import Repository
 
-app = FastAPI(title="Lawyer Navigator API", version="0.1.0",
+app = FastAPI(title="Lawyer Navigator AI API", version="0.1.0",
               description="AI-assisted search, verification and comparison of attorneys. MVP: Washington State.")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 repo = Repository()
