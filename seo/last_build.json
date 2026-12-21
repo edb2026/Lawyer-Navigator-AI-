@@ -1,37 +1,76 @@
 {
  "built": "2026-12-21",
- "pages": 92,
- "hubs": 4,
- "lawyers_per_page": {
-  "bronx/car-accident-lawyer": 2,
-  "bronx/criminal-defense-lawyer": 0,
-  "bronx/family-lawyer": 2,
-  "bronx/ice-detention-lawyer": 0,
-  "bronx/immigration-lawyer": 0,
-  "bronx/landlord-tenant-lawyer": 1,
-  "brooklyn/car-accident-lawyer": 1,
-  "brooklyn/criminal-defense-lawyer": 1,
-  "brooklyn/family-lawyer": 1,
-  "brooklyn/ice-detention-lawyer": 8,
-  "brooklyn/immigration-lawyer": 8,
-  "brooklyn/landlord-tenant-lawyer": 3,
-  "manhattan/car-accident-lawyer": 16,
-  "manhattan/criminal-defense-lawyer": 3,
-  "manhattan/family-lawyer": 15,
-  "manhattan/ice-detention-lawyer": 40,
-  "manhattan/immigration-lawyer": 40,
-  "manhattan/landlord-tenant-lawyer": 1,
-  "queens/car-accident-lawyer": 5,
-  "queens/criminal-defense-lawyer": 0,
-  "queens/family-lawyer": 2,
-  "queens/ice-detention-lawyer": 5,
-  "queens/immigration-lawyer": 5,
-  "queens/landlord-tenant-lawyer": 0,
-  "staten-island/car-accident-lawyer": 1,
-  "staten-island/criminal-defense-lawyer": 0,
-  "staten-island/family-lawyer": 2,
-  "staten-island/ice-detention-lawyer": 1,
-  "staten-island/immigration-lawyer": 1,
-  "staten-island/landlord-tenant-lawyer": 0
+ "pages": 428,
+ "urls_in_sitemap": 452,
+ "metros": {
+  "new-york": {
+   "pages": 92,
+   "lawyer_data": true,
+   "lawyers_per_page": {
+    "bronx/car-accident-lawyer": 2,
+    "bronx/criminal-defense-lawyer": 0,
+    "bronx/family-lawyer": 2,
+    "bronx/ice-detention-lawyer": 0,
+    "bronx/immigration-lawyer": 0,
+    "bronx/landlord-tenant-lawyer": 1,
+    "brooklyn/car-accident-lawyer": 1,
+    "brooklyn/criminal-defense-lawyer": 1,
+    "brooklyn/family-lawyer": 1,
+    "brooklyn/ice-detention-lawyer": 8,
+    "brooklyn/immigration-lawyer": 8,
+    "brooklyn/landlord-tenant-lawyer": 3,
+    "manhattan/car-accident-lawyer": 16,
+    "manhattan/criminal-defense-lawyer": 3,
+    "manhattan/family-lawyer": 15,
+    "manhattan/ice-detention-lawyer": 40,
+    "manhattan/immigration-lawyer": 40,
+    "manhattan/landlord-tenant-lawyer": 1,
+    "queens/car-accident-lawyer": 5,
+    "queens/criminal-defense-lawyer": 0,
+    "queens/family-lawyer": 2,
+    "queens/ice-detention-lawyer": 5,
+    "queens/immigration-lawyer": 5,
+    "queens/landlord-tenant-lawyer": 0,
+    "staten-island/car-accident-lawyer": 1,
+    "staten-island/criminal-defense-lawyer": 0,
+    "staten-island/family-lawyer": 2,
+    "staten-island/ice-detention-lawyer": 1,
+    "staten-island/immigration-lawyer": 1,
+    "staten-island/landlord-tenant-lawyer": 0
+   }
+  },
+  "long-island": {
+   "pages": 24,
+   "lawyer_data": true,
+   "lawyers_per_page": {
+    "nassau-county/car-accident-lawyer": 9,
+    "nassau-county/criminal-defense-lawyer": 0,
+    "nassau-county/family-lawyer": 13,
+    "nassau-county/ice-detention-lawyer": 0,
+    "nassau-county/immigration-lawyer": 0,
+    "nassau-county/landlord-tenant-lawyer": 0,
+    "suffolk-county/car-accident-lawyer": 3,
+    "suffolk-county/criminal-defense-lawyer": 0,
+    "suffolk-county/family-lawyer": 1,
+    "suffolk-county/ice-detention-lawyer": 1,
+    "suffolk-county/immigration-lawyer": 1,
+    "suffolk-county/landlord-tenant-lawyer": 0
+   }
+  },
+  "miami": {
+   "pages": 72,
+   "lawyer_data": false,
+   "lawyers_per_page": null
+  },
+  "los-angeles": {
+   "pages": 120,
+   "lawyer_data": false,
+   "lawyers_per_page": null
+  },
+  "seattle": {
+   "pages": 120,
+   "lawyer_data": false,
+   "lawyers_per_page": null
+  }
  }
 }
