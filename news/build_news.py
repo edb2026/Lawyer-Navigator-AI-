@@ -29,14 +29,14 @@ from email.utils import parsedate_to_datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NEWS = os.path.join(ROOT, "news")
-BASE = "https://edb2026.github.io/Lawyer-Navigator-AI-/"
+BASE = "https://smartlawyernavigator.com/"
 UI = json.load(open(os.path.join(NEWS, "ui.json"), encoding="utf-8"))
 LANGS = list(UI)                       # en first, then the other 13 site languages
 SEO_LANGS = {"en", "es", "ru", "zh"}   # languages that have city pages
 ITEMS = os.path.join(NEWS, "items.json")
 KEEP = 300                             # items kept in items.json
 SHOW = 60                              # items shown on the page
-UA = {"User-Agent": "LawyerNavigatorAI-news/1.0 (+https://edb2026.github.io/Lawyer-Navigator-AI-/)"}
+UA = {"User-Agent": "LawyerNavigatorAI-news/1.0 (+https://smartlawyernavigator.com/)"}
 
 USCIS_FEEDS = ["https://www.uscis.gov/news/rss-feed/59144",        # All News
                "https://feeds.feedburner.com/uscis/nBZe"]          # News Releases (mirror)

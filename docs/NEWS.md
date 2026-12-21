@@ -1,6 +1,6 @@
 # Immigration news section
 
-Pages: `/<lang>/immigration-news/` for all 14 site languages (e.g. https://edb2026.github.io/Lawyer-Navigator-AI-/ru/immigration-news/).
+Pages: `/<lang>/immigration-news/` for all 14 site languages (e.g. https://smartlawyernavigator.com/ru/immigration-news/).
 Built by `news/build_news.py`, run every 3 hours by `.github/workflows/news.yml`.
 
 ## Sources (official, free, no key)

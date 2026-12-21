@@ -1,11 +1,11 @@
 name: Domain check
 
-# Checks that smartlawyernavigator.com points to GitHub Pages (DNS) and what it serves.
+# Checks that smartlawyernavigator.com points to GitHub Pages (DNS) and serves the site.
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/domain-check.yml"]
+    paths: [".github/workflows/domain-check.yml", "CNAME"]
 
 jobs:
   check:
@@ -19,11 +19,15 @@ jobs:
         run: |
           got=$(dig +short www.smartlawyernavigator.com CNAME); echo "CNAME: $got"
           echo "$got" | grep -qi '^edb2026.github.io' || exit 1
-      - name: No extra apex records (AAAA or other A)
+      - name: Wait for the Pages deploy
+        run: sleep 150
+      - name: Site answers on the domain (http)
         run: |
-          dig +short smartlawyernavigator.com AAAA
-          extra=$(dig +short smartlawyernavigator.com A | grep -v '^185\.199\.1\(08\|09\|10\|11\)\.153$' || true); echo "extra A: $extra"
-          [ -z "$extra" ]
-      - name: What the domain serves now
+          curl -sI -m 20 http://smartlawyernavigator.com/demo/ | head -5
+          curl -s -o /dev/null -w "%{http_code}\n" -m 20 -L http://smartlawyernavigator.com/demo/ | grep -q 200
+      - name: Old github.io address redirects to the domain
         if: always()
-        run: curl -sI -m 20 http://smartlawyernavigator.com/ | head -5 || true
+        run: curl -sI -m 20 https://edb2026.github.io/Lawyer-Navigator-AI-/ru/immigration-news/ | grep -iE "^HTTP|^location"
+      - name: HTTPS certificate
+        if: always()
+        run: curl -s -o /dev/null -w "https status %{http_code}\n" -m 20 https://smartlawyernavigator.com/demo/ || echo "https not ready yet"

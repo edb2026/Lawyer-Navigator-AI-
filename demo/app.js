@@ -260,7 +260,7 @@ function chrome() {
   $("#strip").textContent = t("demo_strip") + (LANG !== "en" && t("auto_tr") ? " · " + t("auto_tr") : "");
   $("#foottext").textContent = t("footer");
   const nyc = ["es", "ru", "zh"].includes(LANG) ? LANG : "en";
-  const fl = $("#footlinks"); if (fl) fl.innerHTML = `<a href="#states">${t("nav_states")}</a> · <a href="#method">${t("nav_method")}</a> · <a href="https://edb2026.github.io/Lawyer-Navigator-AI-/${nyc}/">${t("nav_nyc")}</a> · <a href="#news">${t("nav_news")}</a>`;
+  const fl = $("#footlinks"); if (fl) fl.innerHTML = `<a href="#states">${t("nav_states")}</a> · <a href="#method">${t("nav_method")}</a> · <a href="https://smartlawyernavigator.com/${nyc}/">${t("nav_nyc")}</a> · <a href="#news">${t("nav_news")}</a>`;
 }
 
 /* ---------- views ---------- */
@@ -446,7 +446,7 @@ const IMM_LINKS = [
   ["imm_fee_uscis", "https://my.uscis.gov/accounts/annual-asylum-fee/start/overview"],
   ["imm_fee_court", "https://epay.eoir.justice.gov/index"],
 ];
-const NEWS_URL = () => `https://edb2026.github.io/Lawyer-Navigator-AI-/${LANG_LIST.some(l => l.code === LANG) ? LANG : "en"}/immigration-news/`;
+const NEWS_URL = () => `https://smartlawyernavigator.com/${LANG_LIST.some(l => l.code === LANG) ? LANG : "en"}/immigration-news/`;
 function immList() {
   return `<div class="immgrid">${IMM_LINKS.map(([k, u], i) => ext(u, i ? "gh big" : "big", esc(t(k)))).join("")}<a class="btn gh big" href="#news">${esc(t("nav_news"))}</a></div>
     <p class="small muted">${esc(t("imm_fee_note"))}</p><p class="small muted">${esc(t("imm_note"))}</p>`;
@@ -458,7 +458,7 @@ function immPage() {
   $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle">${I.column(30)} ${esc(t("imm_title"))}</h1>${immList()}</section>`;
 }
 /* ---------- immigration news (official sources; built every 3 hours by news/build_news.py) ---------- */
-const NEWS_LIVE = "https://edb2026.github.io/Lawyer-Navigator-AI-/news/items.json";
+const NEWS_LIVE = "https://smartlawyernavigator.com/news/items.json";
 const NEWS = { items: window.NEWS_ITEMS || [], updated: window.NEWS_UPDATED || "", live: false, shown: 12, tr: {}, busy: false, none: false };
 const NEWS_LANGNAME = { en: "English", es: "Spanish", ru: "Russian", zh: "Simplified Chinese", ar: "Arabic", hi: "Hindi", pl: "Polish", tl: "Tagalog", vi: "Vietnamese", ko: "Korean", ht: "Haitian Creole", uk: "Ukrainian", pt: "Portuguese", bn: "Bengali" };
 async function newsLoad() {          // fresher list from the site, if this page may reach it; else the copy bundled with the page
@@ -586,7 +586,7 @@ function statePage(code) {
 let CHK = "WA";
 const NY_API = "https://data.ny.gov/resource/eqw2-r5nb.json";
 const NY_OFFICIAL = "https://iapps.courts.state.ny.us/attorneyservices/search";
-const PUBLIC_SITE = "https://edb2026.github.io/Lawyer-Navigator-AI-/demo/";
+const PUBLIC_SITE = "https://smartlawyernavigator.com/demo/";
 const NY_STATUS = { "Currently registered": "active", "Due to reregister within 30 days of birthday": "active", "Due to Register": "active", "Delinquent": "registration_overdue", "Disbarred": "disbarred", "Resigned from bar - disciplinary reason": "resigned_in_lieu_of_discipline", "Resigned": "inactive", "Incapacitated": "inactive" };
 const nyStatus = raw => raw && raw.startsWith("Suspended") ? "suspended" : (NY_STATUS[raw] || "unverified");
 const titleCase = s => (s || "").toLowerCase().replace(/(^|[\s'-])\p{L}/gu, c => c.toUpperCase())

@@ -31,7 +31,7 @@ from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEO = os.path.join(ROOT, "seo")
-BASE = "https://edb2026.github.io/Lawyer-Navigator-AI-/"
+BASE = "https://smartlawyernavigator.com/"
 NY_API = "https://data.ny.gov/resource/eqw2-r5nb.json"
 DATASET_PAGE = "https://data.ny.gov/d/eqw2-r5nb"
 ACTIVE = ["Currently registered", "Due to reregister within 30 days of birthday"]
