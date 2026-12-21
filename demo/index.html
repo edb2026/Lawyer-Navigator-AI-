@@ -41,7 +41,7 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:10px;paddi
 .trust span{display:flex;align-items:center;gap:8px}.trust svg{color:var(--gold);flex:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.hero .chips{justify-content:center}
 .chip{border:1px solid var(--lg);background:rgba(201,162,74,.06);color:var(--fg);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
-.chip:hover{background:rgba(201,162,74,.16);border-color:var(--gold)}
+.chip:hover{background:rgba(201,162,74,.16);border-color:var(--gold)}.chips.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;max-width:720px;margin:18px auto 8px;position:relative}.chips.big .chip{border-radius:14px;min-height:60px;font-size:1.06rem;font-weight:600;padding:12px 14px;border-color:var(--gold);background:rgba(201,162,74,.1)}.pickhero h1,.pickhero p,.pickhero .emblem{position:relative}.pick{position:relative;font-size:clamp(1.4rem,4.5vw,1.9rem);margin:22px auto 0;color:var(--hi)}.orw{position:relative;margin-top:10px!important}.intro{margin-top:18px}.nytop{margin-top:14px}@media (max-width:600px){.chips.big{grid-template-columns:1fr 1fr}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:var(--grad);color:#1a1408;font-weight:600;padding:10px 16px;min-height:44px;border-radius:10px;cursor:pointer;text-decoration:none}
 .btn:disabled{opacity:.45}.btn.gh{background:transparent;color:var(--hi);border:1px solid var(--lg);font-weight:500}.btn.gh.on{background:rgba(201,162,74,.16);border-color:var(--gold);color:#fff}
 .chat{display:flex;flex-direction:column;gap:12px;margin:18px 0}
@@ -86,7 +86,7 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:10px;paddi
 .scroll{overflow-x:auto;border:1px solid var(--lg);border-radius:12px}
 table{border-collapse:collapse;width:100%;min-width:620px}th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;font-size:.9rem}
 th{background:var(--panel2);color:var(--gold);font-weight:500;white-space:nowrap}td{background:var(--panel)}
-.why{margin-top:8px}.whygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}.wy{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.wy h3{margin:.2em 0 .5em;font-size:1.2rem}.wy p{margin:.35em 0;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.wy span{font-size:.75rem;color:var(--muted);min-width:9.5em}.wa{color:var(--muted)}.wu svg{color:var(--ok);flex:none;align-self:center}.check{margin-top:26px}.chkf{display:flex;gap:8px;max-width:520px}.chkf input{flex:1;padding:10px 12px;border:1px solid var(--lg);border-radius:10px;background:var(--panel);color:var(--fg);font-size:16px;min-height:44px}#chkr{display:block}#chkr .btn{margin:4px 6px 4px 0}.seg{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:6px 0 10px}.seg label{display:flex;gap:6px;align-items:center;min-height:40px;cursor:pointer}input[type=radio]{accent-color:var(--gold);width:18px;height:18px}.nylist{display:grid;gap:8px;margin:8px 0}.nyr{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--fg)}.nyr b{font-family:var(--serif);font-size:1.15rem}.nyr>div{flex:1;min-width:0}.nyr .badge{flex:none;max-width:42%;white-space:normal;text-align:center;line-height:1.3}.b-bad{background:rgba(224,112,95,.12);color:var(--bad)}.badge svg{vertical-align:-2px}
+.why{margin-top:8px}.whygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}.wy{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.wy h3{margin:.2em 0 .5em;font-size:1.2rem}.wy p{margin:.35em 0;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.wy span{font-size:.75rem;color:var(--muted);min-width:9.5em}.wa{color:var(--muted)}.wu svg{color:var(--ok);flex:none;align-self:center}.check{margin-top:26px}.chkf{display:flex;gap:8px;max-width:520px}.chkf input{flex:1;padding:10px 12px;border:1px solid var(--lg);border-radius:10px;background:var(--panel);color:var(--fg);font-size:16px;min-height:44px}#chkr{display:block}#chkr .btn{margin:4px 6px 4px 0}.seg{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:6px 0 10px}.seg label{display:flex;gap:6px;align-items:center;min-height:40px;cursor:pointer}.seg select{min-height:44px;max-width:100%}.cft .btn{margin:4px 6px 4px 0}input[type=radio]{accent-color:var(--gold);width:18px;height:18px}.nylist{display:grid;gap:8px;margin:8px 0}.nyr{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--fg)}.nyr b{font-family:var(--serif);font-size:1.15rem}.nyr>div{flex:1;min-width:0}.nyr .badge{flex:none;max-width:42%;white-space:normal;text-align:center;line-height:1.3}.b-bad{background:rgba(224,112,95,.12);color:var(--bad)}.badge svg{vertical-align:-2px}
 .nytop{position:relative;margin:0 0 18px}.nycta{white-space:normal;text-align:left}.check{scroll-margin-top:110px}
 .tag{display:inline-block;border:1px solid var(--lg);border-radius:999px;padding:1px 9px;margin:2px 2px 2px 0;font-size:.78rem;color:var(--hi)}.card.free::before{background:linear-gradient(90deg,#5fbf8a,#c9a24a)}.st{display:inline-flex;margin-top:6px}.st .lg{min-height:44px;padding:0 14px;font-size:.9rem}.nytop .nycta{margin:4px}
 .fab{position:fixed;right:16px;bottom:92px;z-index:6;box-shadow:0 6px 20px rgba(0,0,0,.4)}
@@ -95,9 +95,10 @@ footer{max-width:1000px;margin:0 auto;padding:26px 16px 40px;color:var(--muted);
 </style>
 <footer><svg width="26" height="26" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M32 8v46M22 56h20M12 16h40M12 16 5 32M12 16l7 16M52 16l-7 16M52 16l7 16M4 32h16a8 6 0 0 1-16 0ZM44 32h16a8 6 0 0 1-16 0Z"/></svg><br><span id="foottext"></span></footer>
 
-<script src="data.js?v=11"></script>
-<script src="i18n.js?v=11"></script>
-<script src="free.js?v=11"></script>
-<script src="app.js?v=11"></script>
+<script src="data.js?v=12"></script>
+<script src="i18n.js?v=12"></script>
+<script src="free.js?v=12"></script>
+<script src="states.js?v=12"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>

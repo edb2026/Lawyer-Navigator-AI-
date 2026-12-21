@@ -28,6 +28,20 @@ Not legal advice — confirm terms with each body (and a lawyer) before importin
 | 15 | Massachusetts | Boston, Worcester, Springfield, Cambridge, Lowell | Board of Bar Overseers attorney lookup | No bulk route found — ask BBO | ? |
 | 16 | Tennessee | Nashville, Memphis, Knoxville, Chattanooga | tbpr.org/find-a-lawyer (public discipline only; browsable A–Z directory) | No bulk route documented — ask BPR | ? |
 
+## In the demo now (2026-12-21)
+All 16 states and their big cities are in the demo (`demo/states.js`; page `#states`, "16 states" in the menu).
+- **New York:** official open data, live (unchanged). **Washington:** fictional demo records (unchanged).
+- **Other 14 states:** the chat recognises the state and its big cities (English and Russian names) and, instead of a
+  lawyer list, shows the state's **official attorney registry** link. The "Check a lawyer" box has a state picker;
+  for California the name is passed into the State Bar's own search (`QuickSearch?FreeText=`).
+- Nothing is copied from any bar directory. Bulk data still needs the routes in the table above.
+
+### Texas daily ineligible list
+Linked, not imported. The list (PDF by county/name, Excel by name) is updated daily for judges' docket review.
+texasbar.com Terms of Use: "Except for a single copy made for personal use only, you may not copy, reproduce,
+modify, republish … without prior written permission" and no "commercial purposes". So importing it into our
+database needs the State Bar of Texas's written permission (or the data via a Public Information Act request).
+
 ## Recommended order
 1. **Now:** New York (done), Florida (send request).
 2. **Next requests (B tier, biggest markets):** Texas, California, North Carolina, New Jersey, Ohio. Same letter template as Florida: ask for fields, format, fee, **reuse terms for a public verification directory**, and update frequency.
