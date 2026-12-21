@@ -321,17 +321,29 @@ async function nyCheck(q) {
    Official NY data has no practice areas. We look for firms whose NAME contains words for the
    practice area, and say so plainly: this is a hint, not a verified specialization. */
 const NY_FIRM_WORDS = { "car-accident": ["INJURY", "ACCIDENT"], "personal-injury": ["INJURY", "ACCIDENT"], "medical-malpractice": ["MALPRACTICE", "INJURY"], immigration: ["IMMIGRATION"], family: ["FAMILY", "DIVORCE", "MATRIMONIAL"], "criminal-defense": ["CRIMINAL", "DEFENSE"], employment: ["EMPLOYMENT", "LABOR"], bankruptcy: ["BANKRUPTCY"], "estate-planning": ["ESTATE", "ELDER", "TRUSTS"], "real-estate": ["REAL ESTATE", "LANDLORD", "TENANT"], business: ["BUSINESS", "CORPORATE"], "civil-litigation": ["LITIGATION", "TRIAL"], "consumer-protection": ["CONSUMER"] };
+const NYC = ["New York", "Kings", "Queens", "Bronx", "Richmond"], NY_METRO = [...NYC, "Nassau", "Westchester", "Suffolk"];
+async function nyQuery(counties, words) {
+  const where = ["status in('Currently registered','Due to reregister within 30 days of birthday')", "state = 'NY'"];
+  if (counties) where.push(`county in(${counties.map(c => `'${c}'`).join(",")})`);
+  if (words.length) where.push("(" + words.map(w => `upper(company_name) like '%${w}%'`).join(" OR ") + ")");
+  const url = `${NY_API}?$select=registration_number,first_name,middle_name,last_name,suffix,company_name,city,county,year_admitted,status&$where=${encodeURIComponent(where.join(" AND "))}&$order=year_admitted,last_name&$limit=12`;
+  const r = await fetch(url, { headers: { Accept: "application/json" } });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
 async function nyMatch() {
   const words = NY_FIRM_WORDS[S.spec] || [];
   const county = nyCounty(S.city);
-  const where = ["status in('Currently registered','Due to reregister within 30 days of birthday')", "state = 'NY'"];
-  if (county) where.push(`county = '${county}'`);
-  if (words.length) where.push("(" + words.map(w => `upper(company_name) like '%${w}%'`).join(" OR ") + ")");
-  const url = `${NY_API}?$select=registration_number,first_name,middle_name,last_name,suffix,company_name,city,year_admitted,status&$where=${encodeURIComponent(where.join(" AND "))}&$order=year_admitted,last_name&$limit=12`;
   try {
-    const r = await fetch(url, { headers: { Accept: "application/json" } });
-    if (!r.ok) throw new Error(r.status);
-    S.ny = { rows: await r.json(), words, county };
+    let rows = county ? await nyQuery([county], words) : [], wider = false;
+    if (rows.length < 5) {   // too few in the city: widen to the metro area, then the whole state
+      const area = county && NY_METRO.includes(county) ? NY_METRO : null;
+      const more = await nyQuery(area, words);
+      const seen = new Set(rows.map(r => r.registration_number));
+      rows = rows.concat(more.filter(r => !seen.has(r.registration_number))).slice(0, 12);
+      wider = more.length > 0;
+    }
+    S.ny = { rows, words, county, wider };
   } catch { S.ny = { error: true }; }
   if (!location.hash || location.hash === "#home") { home(); document.querySelector(".nyres")?.scrollIntoView({ behavior: "smooth", block: "start" }); }
 }
@@ -339,7 +351,7 @@ function nyBlock() {
   const n = S.ny, title = `${divider()}<h2 class="ptitle nyres">${I.gavel(30)} ${esc(t("nym_title", { city: S.city || "New York" }))}</h2>`;
   if (n.loading) return title + `<p class="muted">${esc(t("ny_searching"))}</p>`;
   if (n.error) return title + `<div class="rs"><p>${esc(t("ny_unavailable"))}</p><p class="cft"><a class="btn" href="${PUBLIC_SITE}#ny" target="_blank" rel="noopener">${esc(t("ny_site"))}</a><a class="btn gh" href="${NY_OFFICIAL}" target="_blank" rel="noopener">${esc(t("ny_official"))}</a></p></div>`;
-  const note = `<div class="rs"><p class="small">${esc(t("nym_note"))}</p></div>`;
+  const note = `<div class="rs"><p class="small">${esc(t("nym_note"))}</p>${n.wider ? `<p class="small" style="color:var(--hi)">${esc(t("nym_wider", { city: S.city || "New York" }))}</p>` : ""}</div>`;
   if (!n.rows.length) return title + note + `<p>${esc(t("nym_none"))}</p><p><a class="btn gh" href="#ny">${esc(t("nav_ny"))}</a></p>`;
   const cards = n.rows.map(r => {
     const name = titleCase([r.first_name, r.middle_name, r.last_name].filter(Boolean).join(" ")) + (r.suffix ? " " + titleCase(r.suffix) : "");
