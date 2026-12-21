@@ -240,8 +240,11 @@ function home() {
   ${started ? "" : `${divider()}<section class="why"><h2 class="ptitle">${I.scales(30)} ${t("why_title")}</h2>
     <div class="whygrid">${t("why_rows").map(([q, ai, us]) => `<div class="wy"><h3>${esc(q)}</h3><p class="wa"><span>${t("why_ai")}</span>${esc(ai)}</p><p class="wu"><span>${t("why_us")}</span>${I.shield(16)} ${esc(us)}</p></div>`).join("")}</div></section>
     <section class="check"><h2 class="ptitle">${I.shield(28)} ${t("check_title")}</h2>
-    <form id="chk" class="chkf"><input type="text" id="chkq" placeholder="${t("check_ph")}" aria-label="${t("check_ph")}" autocomplete="off"><button class="btn">${t("check_btn")}</button></form>
-    <p class="muted small" id="chkr">${t("check_hint")}</p></section>`}
+    <div class="seg" role="radiogroup" aria-label="${t("check_where")}"><span class="muted small">${t("check_where")}</span>
+      <label><input type="radio" name="chkst" value="WA" ${CHK === "WA" ? "checked" : ""}> ${t("check_wa")}</label>
+      <label><input type="radio" name="chkst" value="NY" ${CHK === "NY" ? "checked" : ""}> ${t("check_ny")}</label></div>
+    <form id="chk" class="chkf"><input type="text" id="chkq" placeholder="${CHK === "NY" ? t("ny_ph") : t("check_ph")}" aria-label="${t("check_ph")}" autocomplete="off"><button class="btn">${t("check_btn")}</button></form>
+    <div class="muted small" id="chkr">${CHK === "NY" ? t("ny_hint") : t("check_hint")}</div></section>`}
   ${S.results.length ? `${divider()}<h2 class="ptitle">${I.gavel(30)} ${t("results_title")}</h2>
   <p class="muted small">${t("results_sub", { link: `<a href="#method">${t("nav_method").toLowerCase()}</a>` })}</p>
   <form class="filters" id="ff"><input type="text" id="fcity" placeholder="${t("f_city")}" value="${esc(filt.city)}" aria-label="${t("f_city")}"><select id="flang" aria-label="${t("languages")}"><option value="">${t("f_any_lang")}</option>${["Spanish","Russian","Ukrainian","Vietnamese","Korean","Polish","Portuguese"].map(l => `<option value="${l}" ${filt.lang === l ? "selected" : ""}>${langName(l)}</option>`).join("")}</select>
@@ -250,14 +253,60 @@ function home() {
   const ta = $("#msg");
   $("#cf").onsubmit = e => { e.preventDefault(); say(ta.value); };
   ta.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); say(ta.value); } };
+  document.querySelectorAll('input[name="chkst"]').forEach(r => r.onchange = () => {
+    CHK = r.value; $("#chkq").placeholder = CHK === "NY" ? t("ny_ph") : t("check_ph");
+    $("#chkr").textContent = CHK === "NY" ? t("ny_hint") : t("check_hint");
+  });
   if ($("#chk")) $("#chk").onsubmit = e => {
     e.preventDefault(); const q = $("#chkq").value.trim().toLowerCase(); if (!q) return;
+    if (CHK === "NY") return nyCheck(q);
     const found = D.att.filter(a => full(a).toLowerCase().includes(q) || (a.firm || "").toLowerCase().includes(q));
     $("#chkr").innerHTML = found.length ? found.map(a => `<a class="btn gh" href="#a-${a.id}">${esc(full(a))} · ${statusLabel(a.license_status)}</a>`).join(" ") : esc(t("check_none"));
   };
   if ($("#restart")) $("#restart").onclick = () => { S = fresh(); filt = { city: "", lang: "", minYears: "", strictCity: false, inel: false }; home(); };
   if ($("#ff")) $("#ff").onsubmit = e => { e.preventDefault(); filt = { city: $("#fcity").value.trim(), lang: $("#flang").value, minYears: $("#fyrs").value, strictCity: $("#fsc").checked, inel: $("#fin").checked }; runSearch(); home(); };
 }
+/* ---------- live New York check (official open data, NYS Unified Court System) ---------- */
+let CHK = "WA";
+const NY_API = "https://data.ny.gov/resource/eqw2-r5nb.json";
+const NY_OFFICIAL = "https://iapps.courts.state.ny.us/attorneyservices/search";
+const PUBLIC_SITE = "https://edb2026.github.io/Lawyer-Navigator-AI-/demo/";
+const NY_STATUS = { "Currently registered": "active", "Due to reregister within 30 days of birthday": "active", "Due to Register": "active", "Delinquent": "registration_overdue", "Disbarred": "disbarred", "Resigned from bar - disciplinary reason": "resigned_in_lieu_of_discipline", "Resigned": "inactive", "Incapacitated": "inactive" };
+const nyStatus = raw => raw && raw.startsWith("Suspended") ? "suspended" : (NY_STATUS[raw] || "unverified");
+const titleCase = s => (s || "").toLowerCase().replace(/(^|[\s'-])\p{L}/gu, c => c.toUpperCase());
+async function nyCheck(q) {
+  const out = $("#chkr");
+  const words = q.normalize("NFKD").replace(/[^a-z\s'-]/gi, " ").trim().toUpperCase().split(/\s+/).filter(Boolean);
+  if (!words.length) { out.textContent = t("ny_ph"); return; }
+  const sq = v => v.replace(/'/g, "''");
+  const where = [`upper(last_name) = '${sq(words[words.length - 1])}'`, "status != 'Deceased'"];
+  if (words.length > 1) where.push(`upper(first_name) like '${sq(words[0])}%'`);
+  const N = 15;
+  const url = `${NY_API}?$select=registration_number,first_name,middle_name,last_name,suffix,company_name,city,state,year_admitted,status&$where=${encodeURIComponent(where.join(" AND "))}&$order=last_name,first_name&$limit=${N + 1}`;
+  out.textContent = t("ny_searching");
+  let rows;
+  try {
+    const r = await fetch(url, { headers: { Accept: "application/json" } });
+    if (!r.ok) throw new Error(r.status);
+    rows = await r.json();
+  } catch {
+    out.innerHTML = `<p>${esc(t("ny_unavailable"))}</p><p class="cft"><a class="btn" href="${PUBLIC_SITE}" target="_blank" rel="noopener">${esc(t("ny_site"))}</a><a class="btn gh" href="${NY_OFFICIAL}" target="_blank" rel="noopener">${esc(t("ny_official"))}</a></p>`;
+    return;
+  }
+  if (!rows.length) { out.innerHTML = `<p>${esc(t("ny_none"))}</p><p><a class="btn gh" href="${NY_OFFICIAL}" target="_blank" rel="noopener">${esc(t("ny_official"))}</a></p>`; return; }
+  const today = new Date().toLocaleDateString(LANG);
+  const list = rows.slice(0, N).map(r => {
+    const st = nyStatus(r.status), ok = st === "active" || st === "registration_overdue";
+    const name = titleCase([r.first_name, r.middle_name, r.last_name].filter(Boolean).join(" ")) + (r.suffix ? " " + titleCase(r.suffix) : "");
+    const place = [titleCase(r.company_name), titleCase(r.city), r.state].filter(Boolean).join(" · ");
+    return `<div class="nyr"><div><b>${esc(name)}</b><div class="muted small">${esc([place, r.year_admitted && t("ny_admitted", { y: r.year_admitted }), "NY #" + r.registration_number].filter(Boolean).join(" · "))}</div>
+      ${st === "suspended" ? `<div class="small" style="color:var(--warn)">⚠ ${esc(t("ny_reason"))}</div>` : ""}</div>
+      <span class="badge ${ok ? "b-ok" : "b-bad"}">${ok ? I.shield(12) : "⚠"} ${esc(statusLabel(st))}</span></div>`;
+  }).join("");
+  out.innerHTML = `<div class="nylist">${list}</div>${rows.length > N ? `<p class="small">${esc(t("ny_more", { n: N }))}</p>` : ""}
+    <p class="small muted">${esc(t("ny_source", { date: today }))}</p><p><a class="btn gh" href="${NY_OFFICIAL}" target="_blank" rel="noopener">${esc(t("ny_official"))}</a></p>`;
+}
+
 function runSearch() {
   S.params = { spec: S.spec, city: filt.city || S.city, lang: filt.lang || (S.lang !== "English" ? S.lang : null), minYears: +filt.minYears || 0, strictCity: filt.strictCity, inel: filt.inel };
   S.results = search(S.params);
