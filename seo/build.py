@@ -82,11 +82,26 @@ def fetch():
     return rows
 
 
+# Employers whose lawyers don't take private clients: courts, prosecutors, government agencies
+# (e.g. ICE's own attorneys, immigration judges) and public defender offices.
+NOT_FOR_HIRE = ["COURT", "JUDICIARY", "DISTRICT ATTORNEY", "ATTORNEY GENERAL", "PROSECUT", "CORPORATION COUNSEL",
+                "DEPARTMENT", "DEPT ", "DEPT.", "OFFICE OF THE", "UNITED STATES", "U.S. ", "U S ", "USA ", "FEDERAL",
+                "CUSTOMS ENFORCEMENT", "EXECUTIVE OFFICE FOR IMMIGRATION", "CITIZENSHIP AND IMMIGRATION SERVICES",
+                "HOMELAND SECURITY", "STATE OF NEW YORK", "NEW YORK STATE", "NYS ", "CITY OF NEW YORK", "NYC ",
+                "COUNTY OF", "POLICE", "BOARD OF", "COMMISSION", "AUTHORITY", "ADMINISTRATION", "AGENCY",
+                "LEGAL AID", "DEFENDER", "ASSIGNED COUNSEL", "UNIVERSITY", "SCHOOL OF LAW", "LAW SCHOOL", "BAR ASSOCIATION"]
+
+
+def for_hire(firm):
+    f = (firm or "").upper()
+    return not any(x in f for x in NOT_FOR_HIRE)
+
+
 def matches(rows, area, cat):
     words = CATS[cat]["firm_words"]
     out = {r["registration_number"]: r for r in rows
            if r.get("county") == AREAS[area]["county"] and r.get("status") in ACTIVE
-           and any(w in (r.get("company_name") or "").upper() for w in words)}
+           and any(w in (r.get("company_name") or "").upper() for w in words) and for_hire(r.get("company_name"))}
     return sorted(out.values(), key=lambda r: ((r.get("last_name") or ""), (r.get("first_name") or "")))
 
 
