@@ -35,6 +35,7 @@ All 16 states and their big cities are in the demo (`demo/states.js`; page `#sta
   lawyer list, shows the state's **official attorney registry** link. The "Check a lawyer" box has a state picker;
   for California the name is passed into the State Bar's own search (`QuickSearch?FreeText=`).
 - Nothing is copied from any bar directory. Bulk data still needs the routes in the table above.
+- Location step (2026-12-21): the visitor picks any of the 50 states + DC (search box + full alphabetical list), then types a city or ZIP (popular cities are only hints). States outside the 16 get an honest "no data yet" note and free legal aid links (LSC, LawHelp.org).
 
 ### Texas daily ineligible list
 Linked, not imported. The list (PDF by county/name, Excel by name) is updated daily for judges' docket review.

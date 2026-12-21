@@ -21,7 +21,8 @@ const langName = l => t("lang_names." + l) || l;
 const statusLabel = s => t("status." + s);
 /* ---------- the 16 states (states.js; research in docs/STATES.md) ---------- */
 const STATES = window.STATES, ST = Object.fromEntries(STATES.map(s => [s.code, s]));
-const stName = c => ST[c] ? (ST[c].name[LANG] || ST[c].name.en) : c;
+const ALLS = Object.fromEntries(window.ALL_STATES.map(s => [s.code, s]));
+const stName = c => { const s = ST[c] || ALLS[c]; return s ? (s.name[LANG] || s.name.en) : c; };
 
 /* ---------- icons ---------- */
 const svg = (p, s) => `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -60,7 +61,7 @@ for (const s of STATES) {
   for (const [k, c] of Object.entries(s.alias || {})) ST_CITY[k] = [s.code, c];
   for (const w of s.words) ST_WORD[w] = s.code;
 }
-for (const w of OTHER) ST_WORD[w] = null;
+for (const s of window.ALL_STATES) if (!ST[s.code]) for (const w of s.words) ST_WORD[w] = s.code;
 const byLen = o => Object.keys(o).sort((a, b) => b.length - a.length);   // "west virginia" wins over "virginia"
 const ST_CITY_KEYS = byLen(ST_CITY), ST_WORD_KEYS = byLen(ST_WORD);
 function findLocation(text) {
@@ -69,11 +70,12 @@ function findLocation(text) {
   if (ny) return ["NY", NY_CITIES[ny][0]];
   if (/\bnew york\b|\bny\b|nueva york/.test(tx)) return ["NY", null];
   const ck = ST_CITY_KEYS.find(c => hit(tx, c)); if (ck) return ST_CITY[ck];
+  if (/washington,? d\.?c\b|округ[е]? колумби|distrito de columbia|district of columbia/.test(tx)) return ["DC", null];
   let city = Object.keys(D.cities).sort((a, b) => b.length - a.length).find(c => hit(tx, c));
   city = city ? city.replace(/\b\w/g, c => c.toUpperCase()) : (Object.entries(RU_CITIES).find(([k]) => hit(tx, k)) || [])[1];
   if (city) return ["WA", city];
   const wk = ST_WORD_KEYS.find(w => hit(tx, w));
-  if (wk) return ST_WORD[wk] ? [ST_WORD[wk], null] : [wk.replace(/(^|\s)\S/g, c => c.toUpperCase()), null];
+  if (wk) return [ST_WORD[wk], null];
   if (/\bwashington\b|\bwa\b|вашингтон/.test(tx)) return ["WA", null];
   return [null, null];
 }
@@ -106,8 +108,9 @@ const URGENT_CHOICES = { urgency: ["today", "week"], court_date: ["soon"], deadl
 const fresh = () => ({ ny: null, hist: [], spec: null, conf: 0, state: null, city: null, lang: null, ans: {}, pending: null, urgent: false, emg: [], results: [], last: null });
 let S = fresh();
 function nextQ() {
-  for (const k of ["location", ...(FLOW[S.spec] || FLOW.default), "language"]) {
-    if (k === "location" && S.state && (S.city || !["WA", "NY"].includes(S.state))) continue;
+  for (const k of ["location", "city", ...(FLOW[S.spec] || FLOW.default), "language"]) {
+    if (k === "location" && S.state) continue;
+    if (k === "city" && (!S.state || S.city)) continue;
     if (k === "language" && (S.lang || (S.state && S.state !== "WA"))) continue;  // language data only in the WA demo so far
     if (!(k in S.ans)) return k;
   }
@@ -124,19 +127,26 @@ function processMsg(text, opt = {}) {
     if (URGENT_CHOICES[k]?.includes(opt.choice)) S.urgent = true;
     if (k === "language" && opt.choice) S.lang = opt.choice === "en" ? "English" : opt.choice;
     if (k === "location" && opt.choice) { [S.state, S.city] = opt.choice.split("|"); }
+    if (k === "city" && opt.choice && opt.choice !== "skip") S.city = opt.choice;
+    if (k === "city" && !opt.choice) {   // typed: a city name or a ZIP code
+      const [st2, c2] = findLocation(text);
+      if (!st2 && /^\d{5}$/.test(text.trim())) { S.zip = text.trim(); const z = D.att.find(a => a.zip_code === S.zip); if (z && S.state === "WA") S.city = z.city; }
+      else if (!st2 && !c2) S.city = text.trim().replace(/(^|[\s-])\p{L}/gu, c => c.toUpperCase());
+    }
     S.pending = null;
   }
   const [st, city] = findLocation(text); if (st) { S.state = st; S.ans.location ??= text; } if (city) S.city = city;
+  if (!S.state) delete S.ans.location;   // keep asking for the state until we have one
   const lg = findLanguage(text); if (lg && !opt.choice) { S.lang = lg; S.ans.language ??= lg; }
   if (S.conf < 0.8) { const [s, c] = classify(S.hist.filter(m => m.r === "u").map(m => m.t).join(" ")); if (s && c >= S.conf) { S.spec = s; S.conf = c; } }
   const parts = []; let q = null;
   if (res.length) parts.push(["b_safety"]);
-  if (S.state && !["WA", "NY"].includes(S.state) && S.noted !== S.state) { S.noted = S.state; parts.push(ST[S.state] ? ["b_cov_state", { code: S.state }] : ["b_other_state", { state: S.state }]); }
+  if (S.state && !["WA", "NY"].includes(S.state) && S.noted !== S.state) { S.noted = S.state; parts.push([ST[S.state] ? "b_cov_state" : "b_other_state", { code: S.state }]); }
   if (!S.spec) { q = "describe"; parts.push(["b_unclear"]); }
   else { q = nextQ(); if (S.hist.length <= 2) parts.push(["b_matter", { spec: S.spec }]); }
   if (S.urgent && !S.ans.urgent_note) { S.ans.urgent_note = 1; parts.push(["b_urgent"]); }
   const ready = !!S.spec && !q;
-  if (ready) parts.push(ST[S.state] && !["WA", "NY"].includes(S.state) ? ["b_ready_reg", { code: S.state }] : ["b_ready"]);
+  if (ready) parts.push(S.state && !["WA", "NY"].includes(S.state) ? [ST[S.state] ? "b_ready_reg" : "b_ready_none", { code: S.state }] : ["b_ready"]);
   if (q) { S.pending = q; parts.push(["q." + q + ".0"]); }
   S.hist.push({ r: "a", parts });
   return { q, res, ready };
@@ -144,7 +154,8 @@ function processMsg(text, opt = {}) {
 const renderPart = ([key, vars]) => key === "b_matter" ? t(key, { label: specLabel(vars.spec) }) : vars && vars.code ? t(key, { ...vars, state: stName(vars.code) }) : t(key, vars);
 function choicesFor(q) {
   if (!q) return [];
-  if (q === "location") return CITY_CHOICES;
+  if (q === "location") return [];   // drawn by statePicker()
+  if (q === "city") return [...((ST[S.state] || {}).cities || []).map(c => [c, c]), ["skip", t("skip_city")]];
   const m = t("q." + q + ".1"); return m && typeof m === "object" ? Object.entries(m) : [];
 }
 
@@ -222,29 +233,31 @@ const saveCmp = () => { try { localStorage.setItem("ln-cmp", JSON.stringify(CMP)
 function chrome() {
   document.documentElement.lang = LANG;
   document.title = "Lawyer Navigator AI";
-  $("#navlinks").innerHTML = `<a href="#home" class="homebtn">${I.home(18)}<span>${t("nav_home")}</span></a><a href="#ny">${t("nav_ny")}</a><a href="#states">${t("nav_states")}</a><a href="#free">${t("nav_free")}</a><a href="#compare">${t("nav_compare")}${CMP.length ? ` (${CMP.length})` : ""}</a><a href="#method">${t("nav_method")}</a>
+  $("#navlinks").innerHTML = `<a href="#home" class="homebtn">${I.home(18)}<span>${t("nav_home")}</span></a><a href="#ny">${t("nav_check")}</a><a href="#free">${t("nav_free")}</a>${CMP.length ? `<a href="#compare">${t("nav_compare")} (${CMP.length})</a>` : ""}
     <div class="langs" role="group" aria-label="${t("lang_label")}">${LANG_LIST.map(l => `<button class="lg ${l.code === LANG ? "on" : ""}" data-lang="${l.code}" title="${l.label}" aria-pressed="${l.code === LANG}">${l.short}</button>`).join("")}</div>`;
   $("#strip").textContent = t("demo_strip");
   $("#foottext").textContent = t("footer");
+  const fl = $("#footlinks"); if (fl) fl.innerHTML = `<a href="#states">${t("nav_states")}</a> · <a href="#method">${t("nav_method")}</a>`;
 }
 
 /* ---------- views ---------- */
+const big = (href, label, cls = "") => `<a class="btn big ${cls}" href="${esc(href)}">${label}</a>`;
+const backLink = (href, label) => `<p class="back"><a href="${href}">${label}</a></p>`;
+function trustLine(a) {
+  const ok = eligible(a), s = src(a, a.license_source_id), d = disc(a);
+  return `<p class="trustline ${ok ? "ok" : "bad"}">${ok ? I.shield(16) : "⚠"} <b>${t("s_license")}:</b> ${esc(statusLabel(a.license_status))} · <b>${t("discipline")}:</b> ${esc(discLabel(a))}${d.conf ? " ⚠" : ""}<span class="muted"> · ${esc(s ? s.name.replace(" (DEMO)", "") : "")} ${esc(t("checked_on", { date: s ? s.last_verified_at : "—" }))}</span></p>`;
+}
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 let filt = { city: "", lang: "", minYears: "", strictCity: false, inel: false };
 
 function card(id) {
-  const m = matchView(id), a = m.a, r = rating(a), ok = eligible(a), s = src(a, a.license_source_id), inC = CMP.includes(a.id);
+  const m = matchView(id), a = m.a, r = rating(a), inC = CMP.includes(a.id), y = years(a), lang = S.params && S.params.lang;
+  const facts = [r ? `${r.avg}★ · ${t("reviews_n", { n: r.n })}` : t("no_reviews"), y != null && t("r_years", { n: y }), lang && a.languages.includes(lang) && t("r_lang", { lang: langName(lang) })].filter(Boolean);
   return `<article class="card"><div class="chd"><div class="cid"><div class="mono">${a.first_name[0] + a.last_name[0]}</div><div><a class="name" href="#a-${a.id}">${esc(full(a))}</a><div class="muted small">${esc(a.firm || t("solo"))} · ${esc(a.city)}, WA</div></div></div>
   <div><span class="badge b-demo">${t("demo")}</span> ${a.sponsored ? `<span class="badge b-ad">${t("sponsored")}</span>` : ""}</div></div>
-  <div class="scores"><div class="sc"><span class="l">${I.scales(14)} ${t("s_fit")}</span><span class="v">${m.rel.total}/100</span></div>
-  <div class="sc"><span class="l">${I.column(14)} ${t("s_rating")}</span><span class="v">${r ? r.avg + "★" : "—"}</span><span class="s">${r ? t("reviews_n", { n: r.n }) + (r.low ? " · " + t("few") : "") : t("no_reviews")}</span></div>
-  <div class="sc ${ok ? "ok" : "bad"}"><span class="l">${I.shield(14)} ${t("s_license")}</span><span class="v">${statusLabel(a.license_status)}</span><span class="s">${t("checked_on", { date: s ? s.last_verified_at : "—" })}</span></div>
-  <div class="sc"><span class="l">${I.gavel(14)} ${t("s_complete")}</span><span class="v">${m.comp.pct}%</span></div></div>
-  <p class="small"><b>${t("discipline")}:</b> ${esc(discLabel(a))}</p>
-  <p class="small"><b>${t("practice_areas")}:</b> ${a.practice_areas.map(specLabel).join(", ")} · <b>${t("languages")}:</b> ${a.languages.map(langName).join(", ")}</p>
-  <details><summary>${t("why")}</summary><ul>${m.reasons.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>
+  ${trustLine(a)}<p class="small muted">${esc(facts.join(" · "))}</p>
   ${m.flags.length ? `<ul class="flags">${m.flags.map(f => `<li>⚠ ${esc(f)}</li>`).join("")}</ul>` : ""}
-  <div class="cft"><a class="btn" href="#a-${a.id}">${t("profile_btn")}</a><button class="btn gh ${inC ? "on" : ""}" data-cmp="${a.id}">${inC ? t("compare_in") : t("compare_add")}</button>${a.phone ? `<span class="btn gh" title="${t("fictional_phone")}">☎ ${a.phone}</span>` : ""}</div></article>`;
+  <div class="cft">${big("#a-" + a.id, t("more_btn"))}<button class="linkbtn ${inC ? "on" : ""}" data-cmp="${a.id}">${inC ? t("compare_in") : t("compare_add")}</button></div></article>`;
 }
 
 function home() {
@@ -254,32 +267,30 @@ function home() {
   const pick = started ? "" : `<section class="hero pickhero">${courthouse()}<div class="emblem">${I.scales(64)}</div><h1>${t("hero_title")}</h1><p class="muted">${t("hero_sub")}</p>
     <h2 class="pick">${t("pick_title")}</h2><p class="muted small pickhint">${t("pick_hint")}</p>
     <div class="chips big">${Object.entries(cats).map(([slug, label]) => `<button class="chip" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}">${esc(label)}</button>`).join("")}</div></section>`;
-  const checkSec = `<section class="check"><h2 class="ptitle">${I.shield(28)} ${t("check_title")}</h2>
-    <div class="seg"><label class="muted small" for="chkst">${t("check_where")}</label>
-      <select id="chkst">${chkOptions()}</select></div>
-    <form id="chk" class="chkf"><input type="text" id="chkq" placeholder="${CHK === "WA" ? t("check_ph") : t("ny_ph")}" aria-label="${t("check_ph")}" autocomplete="off"><button class="btn">${t("check_btn")}</button></form>
-    <div class="muted small" id="chkr">${chkHint()}</div></section>`;
-  // first screen: only the lawyer-type cards; chat, name check and the rest come after the choice
-  const more = `${divider()}<section class="hero intro"><div class="trust"><span>${I.shield()} ${t("trust_license")}</span><span>${I.gavel(18)} ${t("trust_disc")}</span><span>${I.column(18)} ${t("trust_src")}</span></div>
-    <p class="nytop"><a class="btn nycta" href="#ny">${I.shield(18)} ${t("ny_cta")}</a> <a class="btn gh nycta" href="#states">${I.column(18)} ${t("states_cta")}</a> <a class="btn gh nycta" href="#free">${I.scales(18)} ${t("free_cta")}</a></p></section>
-    ${divider()}<section class="why"><h2 class="ptitle">${I.scales(30)} ${t("why_title")}</h2>
-    <div class="whygrid">${t("why_rows").map(([q, ai, us]) => `<div class="wy"><h3>${esc(q)}</h3><p class="wa"><span>${t("why_ai")}</span>${esc(ai)}</p><p class="wu"><span>${t("why_us")}</span>${I.shield(16)} ${esc(us)}</p></div>`).join("")}</div></section>
-    ${checkSec}`;
   $("#app").innerHTML = `${pick}${started ? `<section class="chat" aria-live="polite">${S.hist.map(m => m.r === "u" ? `<div class="bub u"><p>${esc(m.t)}</p></div>` : `<div class="bub a">${I.scales(20)}<div>${m.parts.map(p => `<p>${md(renderPart(p))}</p>`).join("")}</div></div>`).join("")}
   ${last && last.res.length ? `<div class="emg">${last.res.map(k => { const [n, c, x] = t("em." + k); return `<div><b>${esc(n)}:</b> ${c.startsWith("http") ? `<a href="${c}" target="_blank" rel="noopener">${c}</a>` : esc(c)} — ${esc(x)}</div>`; }).join("")}</div>` : ""}
-  ${choices.length ? `<div class="chips">${choices.map(([id, label]) => `<button class="chip" data-choice="${esc(id)}" data-say="${esc(label)}">${esc(label)}</button>`).join("")}</div>` : ""}</section>
-  <form class="comp" id="cf"><textarea id="msg" rows="${started ? 1 : 2}" aria-label="${t("input_label")}" placeholder="${esc(started ? t("ph_next") : t("ph_first"))}"></textarea><button class="btn">${t("send")}</button>${started ? `<button type="button" class="btn gh" id="restart" title="${t("restart")}" aria-label="${t("restart")}">↺</button>` : ""}</form>` : ""}
-  <p class="disc">${t("disclaimer")}</p>${!started && CHECK_FIRST ? checkSec : ""}
+  ${last && !last.ready && last.q === "location" ? statePicker() : ""}${choices.length ? `<div class="chips big">${choices.map(([id, label]) => `<button class="chip" data-choice="${esc(id)}" data-say="${esc(label)}">${esc(label)}</button>`).join("")}</div>` : ""}</section>
+  <form class="comp" id="cf"><textarea id="msg" rows="${started ? 1 : 2}" aria-label="${t("input_label")}" placeholder="${esc(last && last.q === "city" ? t("ph_city") : started ? t("ph_next") : t("ph_first"))}"></textarea><button class="btn">${t("send")}</button>${started ? `<button type="button" class="btn gh" id="restart" title="${t("restart")}" aria-label="${t("restart")}">↺</button>` : ""}</form>` : ""}
+  <p class="disc">${t("disclaimer")}</p>
   ${S.ny ? nyBlock() : ""}${S.last && S.last.ready && S.state && !["WA", "NY"].includes(S.state) ? regBlock() : ""}
   ${S.last && S.last.ready && FREE_HELP[S.state] && !S.results.length ? freeChat() : ""}
   ${S.results.length ? `${divider()}<h2 class="ptitle">${I.gavel(30)} ${t("results_title")}</h2>
-  <p class="muted small">${t("results_sub", { link: `<a href="#method">${t("nav_method").toLowerCase()}</a>` })}</p>
-  <form class="filters" id="ff"><input type="text" id="fcity" placeholder="${t("f_city")}" value="${esc(filt.city)}" aria-label="${t("f_city")}"><select id="flang" aria-label="${t("languages")}"><option value="">${t("f_any_lang")}</option>${["Spanish","Russian","Ukrainian","Vietnamese","Korean","Polish","Portuguese"].map(l => `<option value="${l}" ${filt.lang === l ? "selected" : ""}>${langName(l)}</option>`).join("")}</select>
-  <input type="text" inputmode="numeric" id="fyrs" placeholder="${t("f_min_years")}" value="${esc(filt.minYears)}" aria-label="${t("f_min_years")}"><label><input type="checkbox" id="fsc" ${filt.strictCity ? "checked" : ""}> ${t("f_this_city")}</label><label><input type="checkbox" id="fin" ${filt.inel ? "checked" : ""}> ${t("f_suspended")}</label><button class="btn">${t("f_update")}</button></form>
-  <div class="grid">${S.results.map(card).join("")}</div>${freeChat()}${CMP.length >= 2 ? `<a class="btn fab" href="#compare">${t("compare_n", { n: CMP.length })}</a>` : ""}` : ""}${started ? more : ""}`;
+  <details class="fold"><summary>${t("filters")}</summary><form class="filters" id="ff"><input type="text" id="fcity" placeholder="${t("f_city")}" value="${esc(filt.city)}" aria-label="${t("f_city")}"><select id="flang" aria-label="${t("languages")}"><option value="">${t("f_any_lang")}</option>${["Spanish","Russian","Ukrainian","Vietnamese","Korean","Polish","Portuguese"].map(l => `<option value="${l}" ${filt.lang === l ? "selected" : ""}>${langName(l)}</option>`).join("")}</select>
+  <input type="text" inputmode="numeric" id="fyrs" placeholder="${t("f_min_years")}" value="${esc(filt.minYears)}" aria-label="${t("f_min_years")}"><label><input type="checkbox" id="fsc" ${filt.strictCity ? "checked" : ""}> ${t("f_this_city")}</label><label><input type="checkbox" id="fin" ${filt.inel ? "checked" : ""}> ${t("f_suspended")}</label><button class="btn">${t("f_update")}</button></form></details>
+  <div class="grid">${S.results.map(card).join("")}</div>${freeChat()}${CMP.length >= 2 ? `<a class="btn fab" href="#compare">${t("compare_n", { n: CMP.length })}</a>` : ""}` : ""}`;
+  const sq = $("#stq");
+  if (sq) sq.oninput = () => { const v = sq.value.trim().toLowerCase(); document.querySelectorAll("#stgrid .chip").forEach(b => b.hidden = v && !b.dataset.find.includes(v)); };
   const ta = $("#msg");
   if (ta) $("#cf").onsubmit = e => { e.preventDefault(); say(ta.value); };
   if (ta) ta.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); say(ta.value); } };
+  if ($("#restart")) $("#restart").onclick = () => { S = fresh(); filt = { city: "", lang: "", minYears: "", strictCity: false, inel: false }; home(); };
+  if ($("#ff")) $("#ff").onsubmit = e => { e.preventDefault(); filt = { city: $("#fcity").value.trim(), lang: $("#flang").value, minYears: $("#fyrs").value, strictCity: $("#fsc").checked, inel: $("#fin").checked }; runSearch(); home(); };
+}
+function checkPage() {
+  $("#app").innerHTML = `<section class="check onepage"><h1 class="ptitle">${I.shield(32)} ${t("check_title")}</h1>
+    <div class="seg"><label class="small" for="chkst">${t("check_where")}</label><select id="chkst">${chkOptions()}</select></div>
+    <form id="chk" class="chkf"><input type="text" id="chkq" placeholder="${CHK === "WA" ? t("check_ph") : t("ny_ph")}" aria-label="${t("check_ph")}" autocomplete="off"><button class="btn big">${t("check_btn")}</button></form>
+    <div class="muted small" id="chkr">${chkHint()}</div></section>`;
   if ($("#chkst")) $("#chkst").onchange = e => {
     CHK = e.target.value; $("#chkq").placeholder = CHK === "WA" ? t("check_ph") : t("ny_ph");
     $("#chkr").innerHTML = chkHint();
@@ -291,14 +302,17 @@ function home() {
     const found = D.att.filter(a => full(a).toLowerCase().includes(q) || (a.firm || "").toLowerCase().includes(q));
     $("#chkr").innerHTML = found.length ? found.map(a => `<a class="btn gh" href="#a-${a.id}">${esc(full(a))} · ${statusLabel(a.license_status)}</a>`).join(" ") : esc(t("check_none"));
   };
-  if ($("#restart")) $("#restart").onclick = () => { S = fresh(); filt = { city: "", lang: "", minYears: "", strictCity: false, inel: false }; home(); };
-  if ($("#ff")) $("#ff").onsubmit = e => { e.preventDefault(); filt = { city: $("#fcity").value.trim(), lang: $("#flang").value, minYears: $("#fyrs").value, strictCity: $("#fsc").checked, inel: $("#fin").checked }; runSearch(); home(); };
+}
+function statePicker() {
+  const list = window.ALL_STATES.map(s => s.code).sort((a, b) => stName(a).localeCompare(stName(b), LANG));
+  return `<p class="small muted">${esc(t("st_note"))}</p><input id="stq" class="stq" type="search" placeholder="${esc(t("st_search"))}" aria-label="${esc(t("st_search"))}" autocomplete="off">
+    <div class="chips big" id="stgrid">${list.map(c => `<button class="chip" data-choice="${c}|" data-say="${esc(stName(c))}" data-find="${esc((stName(c) + " " + ALLS[c].name.en + " " + c).toLowerCase())}">${esc(stName(c))}</button>`).join("")}</div>`;
 }
 /* ---------- official registries for the other states (link-out only, no copying) ---------- */
 const ext = (href, cls, label) => `<a class="btn ${cls}" href="${esc(href)}" target="_blank" rel="noopener">${label}</a>`;
 function regLinks(s, q) {
   const main = q && s.lookupQuery ? s.lookupQuery + encodeURIComponent(q) : s.lookup;
-  return ext(main, "", `${I.shield(16)} ${esc(t("reg_open"))}`) + (s.extra || []).map(x => ext(x.url, "gh", esc(t(x.key)))).join("");
+  return ext(main, "big", `${I.shield(16)} ${esc(t("reg_open"))}`) + (s.extra || []).map(x => ext(x.url, "gh", esc(t(x.key)))).join("");
 }
 const regNote = s => s.code === "TX" ? `<p class="small">${esc(t("tx_inel_note"))}</p>` : "";
 function chkOptions() {
@@ -317,29 +331,33 @@ function regCheck(name) {
   $("#chkr").innerHTML = `<p>${esc(t(s.lookupQuery ? "reg_check_q" : "reg_check", { state, name }))}</p><p class="cft">${regLinks(s, name)}</p>${regNote(s)}`;
 }
 function regBlock() {
-  const s = ST[S.state]; if (!s) return "";   // a state we don't cover: the chat already says so
-  const place = S.city ? `${S.city}, ${stName(s.code)}` : stName(s.code);
+  const s = ST[S.state], place = S.city ? `${S.city}, ${stName(S.state)}` : stName(S.state);
+  if (!s) return `${divider()}<h2 class="ptitle">${I.column(28)} ${esc(t("reg_title", { place }))}</h2>
+    <div class="rs"><p>${esc(t("reg_none", { state: stName(S.state) }))}</p><p class="cft">${window.FREE_AID_US.map(([n, u], i) => ext(u, i ? "gh" : "big", esc(n))).join("")}</p></div>
+    <p class="small"><a href="#states">${esc(t("states_all"))}</a></p>`;
   return `${divider()}<h2 class="ptitle">${I.column(28)} ${esc(t("reg_title", { place }))}</h2>
     <div class="rs"><p>${esc(t(s.code === "FL" ? "fl_soon" : "reg_soon", { state: stName(s.code) }))}</p><p class="small muted">${esc(s.lookupName)}</p>
-    <p class="cft">${regLinks(s)}</p>${regNote(s)}</div><p><a class="btn gh" href="#states">${esc(t("states_all"))}</a></p>`;
+    <p class="cft">${regLinks(s)}</p>${regNote(s)}</div><p class="small"><a href="#states">${esc(t("states_all"))}</a></p>`;
 }
 const TIER_KEY = { A: "A", B: "B", "B/C": "BC", C: "C", Q: "Q" };
 function statesPage() {
-  const card = s => {
-    const [cls, label] = s.data === "live" ? ["b-ok", t("st_live")] : s.data === "demo" ? ["b-demo", t("st_demo")] : ["b-ad", t("st_link")];
-    return `<article class="card"><div class="chd"><div><span class="name">${esc(stName(s.code))}</span><div class="muted small">${esc(s.cities.join(" · "))}</div></div>
-      <div><span class="badge ${cls}">${esc(label)}</span></div></div>
-      <p class="small">${esc(t("tier." + TIER_KEY[s.tier]))}</p><p class="small muted">${esc(s.lookupName)}</p>
-      <div class="cft">${s.code === "NY" ? `<a class="btn" href="#ny">${I.shield(16)} ${esc(t("nav_ny"))}</a>` : ""}${regLinks(s)}</div>${regNote(s)}</article>`;
-  };
-  $("#app").innerHTML = `<h1 class="ptitle">${I.column(36)} ${t("states_title")}</h1><p class="muted">${esc(t("states_sub", { n: STATES.length }))}</p>
-    <div class="rs"><p class="small">${esc(t("states_legal"))}</p></div>
-    <div class="grid" style="margin-top:14px">${STATES.map(card).join("")}</div>
-    <p class="small muted">${esc(t("states_checked", { date: window.STATES_CHECKED }))}</p>`;
+  const list = [...STATES].sort((a, b) => stName(a.code).localeCompare(stName(b.code), LANG));
+  $("#app").innerHTML = `<h1 class="ptitle">${I.column(32)} ${t("states_pick")}</h1>
+    <div class="chips big">${list.map(s => `<a class="chip" href="#st-${s.code}">${esc(stName(s.code))}</a>`).join("")}</div>
+    <p class="small muted">${esc(t("states_legal"))} ${esc(t("states_checked", { date: window.STATES_CHECKED }))}</p>`;
+}
+function statePage(code) {
+  const s = ST[code]; if (!s) return statesPage();
+  const [cls, label] = s.data === "live" ? ["b-ok", t("st_live")] : s.data === "demo" ? ["b-demo", t("st_demo")] : ["b-ad", t("st_link")];
+  const main = s.code === "NY" ? big("#ny", `${I.shield(16)} ${esc(t("nav_check"))}`) + ext(s.lookup, "gh", esc(t("reg_open"))) : regLinks(s);
+  $("#app").innerHTML = `${backLink("#states", t("states_back"))}<h1 class="ptitle">${I.column(32)} ${esc(stName(s.code))} <span class="badge ${cls}">${esc(label)}</span></h1>
+    <p class="muted">${esc(s.cities.join(" · "))}</p><p class="cft">${main}</p>${regNote(s)}
+    <p class="small muted">${esc(s.lookupName)} · ${esc(t("tier." + TIER_KEY[s.tier]))}</p>`;
+  if (code === "NY") document.querySelector('a[href="#ny"].big')?.addEventListener("click", () => { CHK = "NY"; });
 }
 
 /* ---------- live New York check (official open data, NYS Unified Court System) ---------- */
-let CHK = "WA", CHECK_FIRST = false;
+let CHK = "WA";
 const NY_API = "https://data.ny.gov/resource/eqw2-r5nb.json";
 const NY_OFFICIAL = "https://iapps.courts.state.ny.us/attorneyservices/search";
 const PUBLIC_SITE = "https://edb2026.github.io/Lawyer-Navigator-AI-/demo/";
@@ -422,18 +440,18 @@ function nyBlock() {
     const yrs = r.year_admitted ? YEAR - +r.year_admitted : null;
     return `<article class="card"><div class="chd"><div class="cid"><div class="mono">${esc((r.first_name || " ")[0] + (r.last_name || " ")[0])}</div><div><span class="name">${esc(name)}</span><div class="muted small">${esc([firm, titleCase(r.city)].filter(Boolean).join(" · "))}</div></div></div>
       <div><span class="badge b-ok">${I.shield(12)} ${esc(t("nym_official"))}</span></div></div>
-      <div class="scores"><div class="sc ok"><span class="l">${I.shield(14)} ${t("s_license")}</span><span class="v">${esc(statusLabel(nyStatus(r.status)))}</span><span class="s">${esc(t("checked_on", { date: new Date().toLocaleDateString(LANG) }))}</span></div>
-      <div class="sc"><span class="l">${I.column(14)} ${esc(t("nym_exp"))}</span><span class="v">${yrs != null ? yrs : "—"}</span><span class="s">${r.year_admitted ? esc(t("ny_admitted", { y: r.year_admitted })) : ""}</span></div></div>
+      <p class="trustline ok">${I.shield(16)} <b>${t("s_license")}:</b> ${esc(statusLabel(nyStatus(r.status)))}<span class="muted"> · NY Courts ${esc(t("checked_on", { date: new Date().toLocaleDateString(LANG) }))}</span></p>
+      ${yrs != null ? `<p class="small muted">${esc(t("r_years", { n: yrs }))}</p>` : ""}
       ${hitw ? `<p class="small" style="color:var(--warn)">⚠ ${esc(t("nym_hint", { w: hitw.toLowerCase() }))}</p>` : ""}
       <p class="small muted">NY #${esc(r.registration_number)} · ${esc(t("nym_lang"))}</p>
-      <div class="cft"><a class="btn gh" href="${NY_OFFICIAL}" target="_blank" rel="noopener">${esc(t("ny_official"))}</a></div></article>`;
+      <div class="cft"><a class="btn big" href="${NY_OFFICIAL}" target="_blank" rel="noopener">${esc(t("ny_official"))}</a></div></article>`;
   }).join("");
   return title + note + `<div class="grid">${cards}</div><p class="small muted">${esc(t("ny_source", { date: new Date().toLocaleDateString(LANG) }))}</p>`;
 }
 
 /* ---------- free legal help ---------- */
 const FREE_HELP = window.FREE_HELP, FREE_TAGS_FOR = window.FREE_TAGS_FOR;
-let FREE_ST = "WA";
+let FREE_ST = null;
 const telHref = p => "tel:" + p.replace(/ext\..*$/i, "").replace(/[^0-9+]/g, "");
 function freeCard(o) {
   return `<article class="card free"><div class="chd"><div><span class="name">${esc(o.name)}</span><div class="muted small">${esc(o.area)}</div></div>
@@ -445,11 +463,11 @@ function freeCard(o) {
     <p class="small muted">${esc(t("free_verified", { date: FREE_HELP.verified, src: "" }))}${o.src.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}</p></article>`;
 }
 function freePage() {
-  const list = FREE_HELP[FREE_ST] || [];
-  $("#app").innerHTML = `<h1 class="ptitle">${I.scales(36)} ${t("free_title")}</h1><p class="muted">${esc(t("free_sub", { date: FREE_HELP.verified }))}</p>
-    <div class="langs st" role="tablist">${["WA", "NY", "FL"].map(k => `<button class="lg ${k === FREE_ST ? "on" : ""}" data-freest="${k}" role="tab" aria-selected="${k === FREE_ST}">${esc(t("free_states." + k))}</button>`).join("")}</div>
-    <div class="grid" style="margin-top:14px">${list.map(freeCard).join("")}</div>
-    <div class="rs"><p class="small">${esc(t("free_criminal"))}</p><p class="small">${esc(t("free_note"))}</p></div>`;
+  const list = FREE_ST ? FREE_HELP[FREE_ST] || [] : [];
+  $("#app").innerHTML = `<h1 class="ptitle">${I.scales(32)} ${t("free_title")}</h1><h2 class="pick">${t("free_pick")}</h2>
+    <div class="chips big three">${["WA", "NY", "FL"].map(k => `<button class="chip ${k === FREE_ST ? "on" : ""}" data-freest="${k}" aria-pressed="${k === FREE_ST}">${esc(t("free_states." + k))}</button>`).join("")}</div>
+    ${FREE_ST ? `<div class="grid" style="margin-top:14px">${list.map(freeCard).join("")}</div>
+    <details class="fold"><summary>${t("free_more")}</summary><p class="small">${esc(t("free_sub", { date: FREE_HELP.verified }))}</p><p class="small">${esc(t("free_criminal"))}</p><p class="small">${esc(t("free_note"))}</p></details>` : ""}`;
 }
 function freeChat() {
   const st = S.state; if (!FREE_HELP[st]) return "";
@@ -504,18 +522,20 @@ function report(a) {
 const SICON = { license: I.shield(18), discipline: I.gavel(18), public: I.column(18), experience: I.column(18) };
 function profile(id) {
   const a = D.att.find(x => x.id === id); if (!a) return home();
-  const r = rating(a), ok = eligible(a), s = src(a, a.license_source_id), sec = report(a), cp = completeness(a), inC = CMP.includes(a.id);
+  const r = rating(a), sec = report(a), inC = CMP.includes(a.id), y = years(a);
   const cite = sid => { const x = src(a, sid); return x ? ` <span class="cite" title="${esc(t("retrieved", { r: x.retrieved_at, v: x.last_verified_at }))}">[${esc(x.name)}]</span>` : ""; };
-  $("#app").innerHTML = `<p><a href="#home">${t("back")}</a></p><div class="banner">${t("demo_profile")}</div>
-  <div class="phd"><div class="av">${a.first_name[0] + a.last_name[0]}</div><div><h1 style="margin:.1em 0;font-size:2.3rem">${esc(full(a))}</h1><div class="muted">${esc(a.firm || t("solo"))} · ${esc(a.city)}, WA</div><div class="small">${esc(a.address)}</div>
-  <div class="cft">${a.phone ? `<span class="btn" title="${t("fictional_phone")}">☎ ${a.phone}</span>` : ""}<button class="btn gh ${inC ? "on" : ""}" data-cmp="${a.id}">${inC ? t("compare_in") : t("compare_add")}</button></div></div></div>
-  <div class="scores"><div class="sc ${ok ? "ok" : "bad"}"><span class="l">${I.shield(14)} ${t("s_license")}</span><span class="v">${statusLabel(a.license_status)}</span><span class="s">WSBA · ${t("checked_on", { date: s.last_verified_at })}</span></div>
-  <div class="sc"><span class="l">${I.column(14)} ${t("s_rating")}</span><span class="v">${r ? r.avg + "★" : "—"}</span><span class="s">${r ? t("reviews_n", { n: r.n }) + " · " + t("adjusted") + " " + r.adj + "★" : t("no_reviews")}</span></div>
-  <div class="sc"><span class="l">${I.gavel(14)} ${t("s_complete")}</span><span class="v">${cp.pct}%</span></div></div>
-  ${divider()}<h2 class="ptitle">${I.scales(30)} ${t("report_title")}</h2><p class="muted small">${t("report_note")} ${LANG !== "en" ? t("data_lang_note") : ""}</p>
-  ${Object.entries(sec).map(([k, v]) => `<section class="rs"><h3>${SICON[k] || I.scales(18)}${t("sections." + k)}</h3>${v.length ? `<ul>${v.map(x => `<li>${esc(x.x)}${cite(x.s)}</li>`).join("")}</ul>` : `<p class="muted small">${t("nothing")}</p>`}</section>`).join("")}
-  <h2 class="ptitle">${I.column(28)} ${t("sources")}</h2><ul class="small">${a.sources.map(x => `<li>${esc(x.name)} ${x.official ? `<span class="badge b-ok">${t("official")}</span>` : ""} — ${t("retrieved", { r: x.retrieved_at, v: x.last_verified_at })}</li>`).join("")}</ul>
-  <div id="efw"><button class="btn gh" id="efo">${t("err_open")}</button></div>`;
+  const list = v => v.length ? `<ul>${v.map(x => `<li>${esc(x.x)}${cite(x.s)}</li>`).join("")}</ul>` : `<p class="muted small">${t("nothing")}</p>`;
+  const facts = [r ? `${r.avg}★ · ${t("reviews_n", { n: r.n })}` : t("no_reviews"), y != null && t("r_years", { n: y }), a.languages.map(langName).join(", ")].filter(Boolean);
+  $("#app").innerHTML = `${backLink(S.results.length ? "#home" : "#home", t("back"))}<div class="banner">${t("demo_profile")}</div>
+  <div class="phd"><div class="av">${a.first_name[0] + a.last_name[0]}</div><div><h1 style="margin:.1em 0;font-size:2.1rem">${esc(full(a))}</h1><div class="muted">${esc(a.firm || t("solo"))} · ${esc(a.city)}, WA</div></div></div>
+  ${trustLine(a)}<p class="small muted">${esc(facts.join(" · "))}</p>
+  <div class="cft">${a.phone ? `<span class="btn big" title="${t("fictional_phone")}">☎ ${a.phone}</span>` : ""}<button class="linkbtn ${inC ? "on" : ""}" data-cmp="${a.id}">${inC ? t("compare_in") : t("compare_add")}</button></div>
+  <section class="rs"><h3>${I.shield(18)}${t("sections.positive")}</h3>${list(sec.positive)}</section>
+  <section class="rs"><h3>${I.gavel(18)}${t("sections.concerns")}</h3>${list(sec.concerns)}</section>
+  <details class="fold"><summary>${t("full_report")}</summary><p class="muted small">${t("report_note")} ${LANG !== "en" ? t("data_lang_note") : ""}</p>
+  ${Object.entries(sec).filter(([k]) => k !== "positive" && k !== "concerns").map(([k, v]) => `<section class="rs"><h3>${SICON[k] || I.scales(18)}${t("sections." + k)}</h3>${list(v)}</section>`).join("")}
+  <h3>${t("sources")}</h3><ul class="small">${a.sources.map(x => `<li>${esc(x.name)} ${x.official ? `<span class="badge b-ok">${t("official")}</span>` : ""} — ${t("retrieved", { r: x.retrieved_at, v: x.last_verified_at })}</li>`).join("")}</ul>
+  <div id="efw"><button class="btn gh" id="efo">${t("err_open")}</button></div></details>`;
   $("#efo").onclick = () => {
     $("#efw").innerHTML = `<form class="ef" id="ef"><h3>${t("err_title")}</h3><select id="erole" aria-label="${t("err_title")}">${t("err_roles").map(x => `<option>${x}</option>`).join("")}</select><input id="efield" required placeholder="${t("err_field")}" aria-label="${t("err_field")}"><textarea id="edesc" required minlength="5" rows="3" placeholder="${t("err_desc")}" aria-label="${t("err_desc")}"></textarea><button class="btn">${t("err_send")}</button></form>`;
     $("#ef").onsubmit = e => { e.preventDefault(); $("#efw").innerHTML = `<p class="okb">${t("err_done")}</p>`; };
@@ -534,23 +554,21 @@ function compare() {
   const dc = as.filter(a => disc(a).conf); if (dc.length) notes.push(t("d_disc", { names: names(dc) }));
   const ne = as.filter(a => !eligible(a)); if (ne.length) notes.push(t("d_inel", { names: names(ne) }));
   notes.push(t("d_langs", { list: as.map(a => `${full(a)}: ${a.languages.filter(l => l !== "English").map(langName).join(", ") || t("none_listed")}`).join("; ") }));
-  $("#app").innerHTML = `<h1 class="ptitle">${I.scales(36)} ${t("cmp_title")}</h1><div class="scroll"><table><thead><tr><th>${R.attorney}</th>${as.map(a => `<td><a href="#a-${a.id}" style="font-family:var(--serif);font-size:1.15rem">${esc(full(a))}</a></td>`).join("")}</tr></thead><tbody>
-  ${rows.map(([k, f]) => `<tr><th>${k}</th>${as.map(a => `<td>${esc(f(a))}</td>`).join("")}</tr>`).join("")}<tr><th></th>${as.map(a => `<td><button class="btn gh" data-cmp="${a.id}">${t("remove")}</button></td>`).join("")}</tr></tbody></table></div>
-  <h2 class="ptitle">${I.gavel(28)} ${t("cmp_diff")}</h2><ul>${notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul><p class="muted small">${t("cmp_note")}</p>`;
+  $("#app").innerHTML = `${backLink("#home", t("back"))}<h1 class="ptitle">${I.scales(36)} ${t("cmp_title")}</h1><h2 class="pick">${t("cmp_diff")}</h2><ul>${notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul><div class="scroll"><table><thead><tr><th>${R.attorney}</th>${as.map(a => `<td><a href="#a-${a.id}" style="font-family:var(--serif);font-size:1.15rem">${esc(full(a))}</a></td>`).join("")}</tr></thead><tbody>
+  ${rows.map(([k, f]) => `<tr><th>${k}</th>${as.map(a => `<td>${esc(f(a))}</td>`).join("")}</tr>`).join("")}<tr><th></th>${as.map(a => `<td><button class="linkbtn" data-cmp="${a.id}">${t("remove")}</button></td>`).join("")}</tr></tbody></table></div><p class="muted small">${t("cmp_note")}</p>`;
 }
 function method() {
-  $("#app").innerHTML = `<h1 class="ptitle">${I.scales(36)} ${t("m_title")}</h1><p class="muted">${t("m_sub")}</p>${t("method").map(([h, d]) => `<section class="rs"><h3>${h}</h3><p>${d}</p></section>`).join("")}`;
+  $("#app").innerHTML = `<h1 class="ptitle">${I.scales(36)} ${t("m_title")}</h1><p class="muted">${t("m_sub")}</p>
+    <div class="trust"><span>${I.shield()} ${t("trust_license")}</span><span>${I.gavel(18)} ${t("trust_disc")}</span><span>${I.column(18)} ${t("trust_src")}</span></div>
+    ${t("method").map(([h, d]) => `<section class="rs"><h3>${h}</h3><p>${d}</p></section>`).join("")}
+    <section class="why"><h2 class="ptitle">${I.scales(30)} ${t("why_title")}</h2>
+    <div class="whygrid">${t("why_rows").map(([q, ai, us]) => `<div class="wy"><h3>${esc(q)}</h3><p class="wa"><span>${t("why_ai")}</span>${esc(ai)}</p><p class="wu"><span>${t("why_us")}</span>${I.shield(16)} ${esc(us)}</p></div>`).join("")}</div></section>`;
 }
 function route() {
   chrome();
   const h = location.hash.slice(1);
-  CHECK_FIRST = h === "ny";
-  if (h === "ny") {
-    CHK = "NY"; if (S.hist.length) S = fresh(); home();
-    const sec = document.querySelector(".check"); if (sec) { sec.scrollIntoView({ block: "start" }); $("#chkq").focus({ preventScroll: true }); }
-    return;
-  }
-  if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else if (h === "free") freePage(); else if (h === "states") statesPage(); else home();
+  if (h === "ny") { checkPage(); scrollTo(0, 0); return; }
+  if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else if (h === "free") freePage(); else if (h === "states") statesPage(); else if (h.startsWith("st-")) statePage(h.slice(3)); else home();
   scrollTo(0, 0);
 }
 document.addEventListener("click", e => {
