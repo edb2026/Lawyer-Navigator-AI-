@@ -55,6 +55,8 @@ function findLocation(text) {
   const ny = Object.keys(NY_CITIES).sort((a, b) => b.length - a.length).find(c => hit(tx, c));
   if (ny) return ["NY", NY_CITIES[ny][0]];
   if (/\bnew york\b|\bny\b|nueva york/.test(tx)) return ["NY", null];
+  const flc = { miami: "Miami", "майами": "Miami", orlando: "Orlando", "орландо": "Orlando", tampa: "Tampa", jacksonville: "Jacksonville", "fort lauderdale": "Fort Lauderdale" };
+  const fk = Object.keys(flc).find(w => hit(tx, w)); if (fk) return ["FL", flc[fk]];
   if (FL_WORDS.some(w => hit(tx, w))) return ["FL", null];
   let city = Object.keys(D.cities).sort((a, b) => b.length - a.length).find(c => hit(tx, c));
   city = city ? city.replace(/\b\w/g, c => c.toUpperCase()) : (Object.entries(RU_CITIES).find(([k]) => hit(tx, k)) || [])[1];
@@ -207,7 +209,7 @@ const saveCmp = () => { try { localStorage.setItem("ln-cmp", JSON.stringify(CMP)
 function chrome() {
   document.documentElement.lang = LANG;
   document.title = "Lawyer Navigator AI";
-  $("#navlinks").innerHTML = `<a href="#home" class="homebtn">${I.home(18)}<span>${t("nav_home")}</span></a><a href="#ny">${t("nav_ny")}</a><a href="#compare">${t("nav_compare")}${CMP.length ? ` (${CMP.length})` : ""}</a><a href="#method">${t("nav_method")}</a>
+  $("#navlinks").innerHTML = `<a href="#home" class="homebtn">${I.home(18)}<span>${t("nav_home")}</span></a><a href="#ny">${t("nav_ny")}</a><a href="#free">${t("nav_free")}</a><a href="#compare">${t("nav_compare")}${CMP.length ? ` (${CMP.length})` : ""}</a><a href="#method">${t("nav_method")}</a>
     <div class="langs" role="group" aria-label="${t("lang_label")}">${LANG_LIST.map(l => `<button class="lg ${l.code === LANG ? "on" : ""}" data-lang="${l.code}" title="${l.label}" aria-pressed="${l.code === LANG}">${l.short}</button>`).join("")}</div>`;
   $("#strip").textContent = t("demo_strip");
   $("#foottext").textContent = t("footer");
@@ -236,7 +238,7 @@ function home() {
   const started = S.hist.length > 0, last = S.last;
   const cats = t("cats");
   const choices = last && !last.ready ? choicesFor(last.q) : [];
-  $("#app").innerHTML = `${started ? "" : `<section class="hero">${courthouse()}<p class="nytop"><a class="btn nycta" href="#ny">${I.shield(18)} ${t("ny_cta")}</a></p><div class="emblem">${I.scales(72)}</div>
+  $("#app").innerHTML = `${started ? "" : `<section class="hero">${courthouse()}<p class="nytop"><a class="btn nycta" href="#ny">${I.shield(18)} ${t("ny_cta")}</a> <a class="btn gh nycta" href="#free">${I.scales(18)} ${t("free_cta")}</a></p><div class="emblem">${I.scales(72)}</div>
     <h1>${t("hero_title")}</h1><p class="muted">${t("hero_sub")}</p>
     <div class="trust"><span>${I.shield()} ${t("trust_license")}</span><span>${I.gavel(18)} ${t("trust_disc")}</span><span>${I.column(18)} ${t("trust_src")}</span></div>
     <div class="chips">${Object.entries(cats).map(([slug, label]) => `<button class="chip" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}">${esc(label)}</button>`).join("")}</div></section>`}
@@ -254,11 +256,12 @@ function home() {
     <form id="chk" class="chkf"><input type="text" id="chkq" placeholder="${CHK === "NY" ? t("ny_ph") : t("check_ph")}" aria-label="${t("check_ph")}" autocomplete="off"><button class="btn">${t("check_btn")}</button></form>
     <div class="muted small" id="chkr">${CHK === "NY" ? t("ny_hint") : t("check_hint")}</div></section>`}
   ${S.ny ? nyBlock() : ""}${S.last && S.last.ready && S.state === "FL" ? `<div class="rs"><p>${esc(t("fl_soon"))}</p><p><a class="btn gh" href="https://www.floridabar.org/directories/find-mbr/" target="_blank" rel="noopener">The Florida Bar — Find a Lawyer</a></p></div>` : ""}
+  ${S.last && S.last.ready && FREE_HELP[S.state] && !S.results.length ? freeChat() : ""}
   ${S.results.length ? `${divider()}<h2 class="ptitle">${I.gavel(30)} ${t("results_title")}</h2>
   <p class="muted small">${t("results_sub", { link: `<a href="#method">${t("nav_method").toLowerCase()}</a>` })}</p>
   <form class="filters" id="ff"><input type="text" id="fcity" placeholder="${t("f_city")}" value="${esc(filt.city)}" aria-label="${t("f_city")}"><select id="flang" aria-label="${t("languages")}"><option value="">${t("f_any_lang")}</option>${["Spanish","Russian","Ukrainian","Vietnamese","Korean","Polish","Portuguese"].map(l => `<option value="${l}" ${filt.lang === l ? "selected" : ""}>${langName(l)}</option>`).join("")}</select>
   <input type="text" inputmode="numeric" id="fyrs" placeholder="${t("f_min_years")}" value="${esc(filt.minYears)}" aria-label="${t("f_min_years")}"><label><input type="checkbox" id="fsc" ${filt.strictCity ? "checked" : ""}> ${t("f_this_city")}</label><label><input type="checkbox" id="fin" ${filt.inel ? "checked" : ""}> ${t("f_suspended")}</label><button class="btn">${t("f_update")}</button></form>
-  <div class="grid">${S.results.map(card).join("")}</div>${CMP.length >= 2 ? `<a class="btn fab" href="#compare">${t("compare_n", { n: CMP.length })}</a>` : ""}` : ""}`;
+  <div class="grid">${S.results.map(card).join("")}</div>${freeChat()}${CMP.length >= 2 ? `<a class="btn fab" href="#compare">${t("compare_n", { n: CMP.length })}</a>` : ""}` : ""}`;
   const ta = $("#msg");
   $("#cf").onsubmit = e => { e.preventDefault(); say(ta.value); };
   ta.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); say(ta.value); } };
@@ -368,6 +371,42 @@ function nyBlock() {
   return title + note + `<div class="grid">${cards}</div><p class="small muted">${esc(t("ny_source", { date: new Date().toLocaleDateString(LANG) }))}</p>`;
 }
 
+/* ---------- free legal help ---------- */
+const FREE_HELP = window.FREE_HELP, FREE_TAGS_FOR = window.FREE_TAGS_FOR;
+let FREE_ST = "WA";
+const telHref = p => "tel:" + p.replace(/ext\..*$/i, "").replace(/[^0-9+]/g, "");
+function freeCard(o) {
+  return `<article class="card free"><div class="chd"><div><span class="name">${esc(o.name)}</span><div class="muted small">${esc(o.area)}</div></div>
+    <div><span class="badge b-ok">${I.shield(12)} ${esc(t("nav_free"))}</span></div></div>
+    <p class="small"><b>${esc(t("free_who." + o.who))}</b>${o.note === "125" ? " " + esc(t("free_125")) : ""}</p>
+    <p class="small">${o.tags.map(g => `<span class="tag">${esc(t("free_tag." + g))}</span>`).join(" ")}</p>
+    ${o.hours ? `<p class="small muted">${esc(t("free_hours", { h: o.hours }))}</p>` : ""}
+    <div class="cft">${o.phone ? `<a class="btn" href="${telHref(o.phone)}">☎ ${esc(o.phone)}</a>` : ""}${o.phone2 ? `<span class="btn gh">☎ ${esc(o.phone2)}</span>` : ""}<a class="btn gh" href="${esc(o.url)}" target="_blank" rel="noopener">${esc(t("free_site"))}</a></div>
+    <p class="small muted">${esc(t("free_verified", { date: FREE_HELP.verified, src: "" }))}${o.src.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}</p></article>`;
+}
+function freePage() {
+  const list = FREE_HELP[FREE_ST] || [];
+  $("#app").innerHTML = `<h1 class="ptitle">${I.scales(36)} ${t("free_title")}</h1><p class="muted">${esc(t("free_sub", { date: FREE_HELP.verified }))}</p>
+    <div class="langs st" role="tablist">${["WA", "NY", "FL"].map(k => `<button class="lg ${k === FREE_ST ? "on" : ""}" data-freest="${k}" role="tab" aria-selected="${k === FREE_ST}">${esc(t("free_states." + k))}</button>`).join("")}</div>
+    <div class="grid" style="margin-top:14px">${list.map(freeCard).join("")}</div>
+    <div class="rs"><p class="small">${esc(t("free_criminal"))}</p><p class="small">${esc(t("free_note"))}</p></div>`;
+}
+function freeChat() {
+  const st = S.state; if (!FREE_HELP[st]) return "";
+  // local offices for the user's city first; organizations without "near" serve the whole state
+  const local = FREE_HELP[st].filter(o => o.near && S.city && o.near.includes(S.city));
+  const list = [...local, ...FREE_HELP[st].filter(o => !o.near)];
+  const want = FREE_TAGS_FOR[S.spec];
+  let note = "", picks;
+  if (want === null) { note = t("free_injury"); picks = list.filter(o => o.tags.includes("all")).slice(0, 2); }
+  else if (want === "public-defender") { note = t("free_criminal"); picks = []; }
+  else { const w = want || ["all"]; picks = list.filter(o => o.tags.some(g => w.includes(g))).slice(0, 3); if (!picks.length) picks = list.slice(0, 2); }
+  return `${divider()}<h2 class="ptitle">${I.scales(28)} ${esc(t("free_chat_title", { state: t("free_states." + st) }))}</h2>
+    ${note ? `<div class="rs"><p class="small">${esc(note)}</p></div>` : ""}
+    <div class="grid">${picks.map(freeCard).join("")}</div>
+    <p><a class="btn gh" href="#free" data-freest-go="${st}">${esc(t("free_all", { state: t("free_states." + st) }))}</a></p>`;
+}
+
 function runSearch() {
   S.params = { spec: S.spec, city: filt.city || S.city, lang: filt.lang || (S.lang !== "English" ? S.lang : null), minYears: +filt.minYears || 0, strictCity: filt.strictCity, inel: filt.inel };
   S.results = search(S.params);
@@ -450,7 +489,7 @@ function route() {
     const sec = document.querySelector(".check"); if (sec) { sec.scrollIntoView({ block: "start" }); $("#chkq").focus({ preventScroll: true }); }
     return;
   }
-  if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else home();
+  if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else if (h === "free") freePage(); else home();
   scrollTo(0, 0);
 }
 document.addEventListener("click", e => {
@@ -458,6 +497,10 @@ document.addEventListener("click", e => {
   if (ny && location.hash === "#ny") { e.preventDefault(); route(); return; }
   const hm = e.target.closest('a[href="#home"]');
   if (hm && (location.hash === "" || location.hash === "#home")) { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); return; }
+  const fs = e.target.closest("[data-freest]");
+  if (fs) { FREE_ST = fs.dataset.freest; freePage(); return; }
+  const fg = e.target.closest("[data-freest-go]");
+  if (fg) FREE_ST = fg.dataset.freestGo;
   const lg = e.target.closest("[data-lang]");
   if (lg) { LANG = lg.dataset.lang; try { localStorage.setItem("ln-lang", LANG); } catch {} route(); return; }
   const c = e.target.closest("[data-cmp]");

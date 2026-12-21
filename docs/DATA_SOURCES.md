@@ -34,3 +34,10 @@ Legal review is required before turning any of them on.
 ## FL specifics
 - Ask for "members in good standing" → status shown as active with the date the file was received.
 - Per-person official profile (shows practice areas, languages, discipline): https://www.floridabar.org/directories/find-mbr/profile/?num=BAR_NUMBER
+
+## Free legal help (legal aid) — demo/free.js
+Verified 2026-12-20 against official or authoritative listings, recorded per entry (`src`):
+- WA: Washington State Office of Civil Legal Aid "Find Legal Help" page and Washington Courts self-help page.
+- NY: organizations' own websites (intake numbers), NYC Office of Civil Justice provider list (Oct 2024), LawHelpNY directory.
+- FL: The Florida Bar Foundation legal aid programs list (statewide hotlines + programs). FFLA notes it does not rate programs.
+Re-verify phone numbers at least quarterly. Entries without a phone link to an official directory instead.
