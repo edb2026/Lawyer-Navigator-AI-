@@ -54,7 +54,8 @@ for (const n of NEW_SPECS) if (!D.spec.some(s => s.slug === n.slug)) D.spec.push
 const SPEC = Object.fromEntries(D.spec.map(s => [s.slug, s]));
 for (const lang in window.EXTRA_KEYWORDS) for (const slug in window.EXTRA_KEYWORDS[lang]) SPEC[slug].kw.push(...window.EXTRA_KEYWORDS[lang][slug]);
 const rxCache = {};
-const hit = (t, kw) => (rxCache[kw] ||= new RegExp("(?<![\\p{L}\\p{N}_])" + kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "iu")).test(t);
+const CJK = /[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]/;
+const hit = (t, kw) => CJK.test(kw) ? t.includes(kw) : (rxCache[kw] ||= new RegExp("(?<![\\p{L}\\p{N}_])" + kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "iu")).test(t);
 function classify(text) {
   const tx = text.toLowerCase(), sc = {};
   for (const s of Object.values(SPEC)) { const h = s.kw.filter(k => hit(tx, k)).length; if (h) sc[s.slug] = h; }
@@ -251,10 +252,12 @@ const saveCmp = () => { try { localStorage.setItem("ln-cmp", JSON.stringify(CMP)
 /* ---------- chrome (nav, footer) ---------- */
 function chrome() {
   document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
   document.title = "Lawyer Navigator AI";
   $("#navlinks").innerHTML = `<a href="#home" class="homebtn">${I.home(18)}<span>${t("nav_home")}</span></a><a href="#ny">${t("nav_check")}</a><a href="#free">${t("nav_free")}</a>${CMP.length ? `<a href="#compare">${t("nav_compare")} (${CMP.length})</a>` : ""}
-    <div class="langs" role="group" aria-label="${t("lang_label")}">${LANG_LIST.map(l => `<button class="lg ${l.code === LANG ? "on" : ""}" data-lang="${l.code}" title="${l.label}" aria-pressed="${l.code === LANG}">${l.short}</button>`).join("")}</div>`;
-  $("#strip").textContent = t("demo_strip");
+    <select id="langsel" class="langsel" aria-label="${t("lang_label")}">${LANG_LIST.map(l => `<option value="${l.code}" ${l.code === LANG ? "selected" : ""}>${esc(l.label)}</option>`).join("")}</select>`;
+  $("#langsel").onchange = e => { LANG = e.target.value; try { localStorage.setItem("ln-lang", LANG); } catch {} route(CUR); };
+  $("#strip").textContent = t("demo_strip") + (LANG !== "en" && t("auto_tr") ? " · " + t("auto_tr") : "");
   $("#foottext").textContent = t("footer");
   const fl = $("#footlinks"); if (fl) fl.innerHTML = `<a href="#states">${t("nav_states")}</a> · <a href="#method">${t("nav_method")}</a>`;
 }
@@ -387,7 +390,7 @@ async function letterRead(cv) {
     if (!sample || !(await sample.limits()).images) { LT.result = letterExample(); LT.demo = true; }
     else {
       const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", 0.85));   // black boxes are part of the pixels sent
-      const lang = { en: "English", es: "Spanish", ru: "Russian" }[LANG] || "English";
+      const lang = { en: "English", es: "Spanish", ru: "Russian", zh: "Simplified Chinese", ar: "Arabic", hi: "Hindi", pl: "Polish", tl: "Tagalog", vi: "Vietnamese", ko: "Korean", ht: "Haitian Creole", uk: "Ukrainian", pt: "Portuguese", bn: "Bengali" }[LANG] || "English";
       const prompt = `You explain a photographed letter or legal document to a person with no legal training, in ${lang}, in plain words a child could follow.
 This is general information, not legal advice: describe what the document is and what it asks, never tell the person what they should decide.
 Never repeat personal identifiers (Social Security, account, card or case numbers, birth dates, addresses) in your answer. Today is ${new Date().toISOString().slice(0, 10)}.

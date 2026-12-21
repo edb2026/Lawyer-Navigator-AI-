@@ -8,6 +8,8 @@ AI-платформа для поиска, проверки и сравнени�
 
 🖥 **Демо без сервера:** `demo/` — открывается в браузере, работает на вымышленных данных. Языки: English (основной), Español, Русский.
 
+🌍 **14 языков интерфейса:** English, Español, Русский (`demo/i18n.js`) и 中文, العربية (справа налево), हिन्दी, Polski, Tagalog, Tiếng Việt, 한국어, Kreyòl ayisyen, Українська, Português, বাংলা (`demo/i18n-more.js`, машинный перевод, на сайте помечен как автоматический).
+
 🌐 **Добавить язык:** скопируйте блок `en` в `demo/i18n.js`, переведите значения и добавьте язык в `LANG_LIST`. Ключевые слова для распознавания проблем на новом языке — в `EXTRA_KEYWORDS` там же.
 
 🗽 **Реальные данные:** Нью-Йорк — официальные открытые данные, импорт: `python -m app.sources.ny_open_data --in-state --out data/ny.json`. Флорида — запрос в коллегию адвокатов ([готовое письмо](docs/requests/florida_bar_request.md)), импорт: `python -m app.sources.fl_bar --file FloridaBar.xlsx --out data/fl.json`. Запуск: `LN_DATA_FILE=data/ny.json,data/fl.json uvicorn app.main:app`. Реальные записи в репозиторий не коммитятся.
