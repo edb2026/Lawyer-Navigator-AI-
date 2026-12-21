@@ -1,0 +1,42 @@
+{
+  "checked": "2026-12-21",
+  "ny_lookup": "https://iapps.courts.state.ny.us/attorneyservices/search",
+  "cities": {
+    "new-york": {
+      "name": {"en": "New York City", "es": "Nueva York", "ru": "Нью-Йорк", "zh": "纽约市"},
+      "areas": {
+        "manhattan": {"name": {"en": "Manhattan", "es": "Manhattan", "ru": "Манхэттен", "zh": "曼哈顿"}, "county": "New York"},
+        "brooklyn": {"name": {"en": "Brooklyn", "es": "Brooklyn", "ru": "Бруклин", "zh": "布鲁克林"}, "county": "Kings"},
+        "queens": {"name": {"en": "Queens", "es": "Queens", "ru": "Квинс", "zh": "皇后区"}, "county": "Queens"},
+        "bronx": {"name": {"en": "the Bronx", "es": "el Bronx", "ru": "Бронкс", "zh": "布朗克斯"}, "county": "Bronx"},
+        "staten-island": {"name": {"en": "Staten Island", "es": "Staten Island", "ru": "Статен-Айленд", "zh": "史泰登岛"}, "county": "Richmond"}
+      }
+    }
+  },
+  "categories": {
+    "immigration-lawyer": {
+      "name": {"en": "immigration lawyer", "es": "abogado de inmigración", "ru": "иммиграционный адвокат", "zh": "移民律师"},
+      "firm_words": ["IMMIGRATION"],
+      "courts": [
+        {"name": "New York - Broadway Immigration Court (Ted Weiss Federal Building)", "address": "290 Broadway, 15th Floor, New York, NY 10007", "source": "https://www.justice.gov/eoir/immigration-court-administrative-control-list"},
+        {"name": "New York - Federal Plaza Immigration Court", "address": "26 Federal Plaza, 12th Floor, Room 1237, New York, NY 10278", "source": "https://www.justice.gov/eoir/new-york-federal-plaza"},
+        {"name": "New York - Varick Immigration Court", "address": "201 Varick Street, 5th Floor, Room 507, New York, NY 10014", "source": "https://www.justice.gov/eoir/new-york-varick"}
+      ],
+      "offices": [
+        {"name": "ICE New York Field Office (check-in office for all five boroughs)", "address": "26 Federal Plaza, 9th Floor, Suite 9-110, New York, NY 10278", "phone": "(212) 436-9315", "source": "https://www.ice.gov/node/62092"}
+      ],
+      "tools": [["uscis", "https://egov.uscis.gov/"], ["acis", "https://acis.eoir.justice.gov/en/"], ["locator", "https://locator.ice.gov/"], ["probono", "https://www.justice.gov/eoir/list-pro-bono-legal-service-providers"]]
+    }
+  },
+  "free_help": {
+    "new-york": [
+      {"name": "Legal Services NYC", "phone": "917-661-4500", "url": "https://www.legalservicesnyc.org/", "cats": ["immigration-lawyer", "landlord-tenant-lawyer", "family-lawyer"]},
+      {"name": "The Legal Aid Society", "phone": "212-577-3300", "url": "https://www.legalaidnyc.org/", "cats": ["immigration-lawyer", "landlord-tenant-lawyer", "criminal-defense-lawyer"]},
+      {"name": "NYLAG — New York Legal Assistance Group", "phone": "212-613-5000", "url": "https://www.nylag.org/gethelp/", "cats": ["immigration-lawyer", "family-lawyer"]}
+    ]
+  },
+  "sample": [
+    {"city": "new-york", "area": "brooklyn", "cat": "immigration-lawyer", "langs": ["en", "ru"]}
+  ],
+  "full": []
+}

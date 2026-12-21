@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://edb2026.github.io/Lawyer-Navigator-AI-/sitemap.xml
