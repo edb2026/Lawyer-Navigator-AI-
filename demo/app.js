@@ -199,7 +199,7 @@ const saveCmp = () => { try { localStorage.setItem("ln-cmp", JSON.stringify(CMP)
 function chrome() {
   document.documentElement.lang = LANG;
   document.title = "Lawyer Navigator AI";
-  $("#navlinks").innerHTML = `<a href="#home" class="homebtn">${I.home(18)}<span>${t("nav_home")}</span></a><a href="#compare">${t("nav_compare")}${CMP.length ? ` (${CMP.length})` : ""}</a><a href="#method">${t("nav_method")}</a>
+  $("#navlinks").innerHTML = `<a href="#home" class="homebtn">${I.home(18)}<span>${t("nav_home")}</span></a><a href="#ny">${t("nav_ny")}</a><a href="#compare">${t("nav_compare")}${CMP.length ? ` (${CMP.length})` : ""}</a><a href="#method">${t("nav_method")}</a>
     <div class="langs" role="group" aria-label="${t("lang_label")}">${LANG_LIST.map(l => `<button class="lg ${l.code === LANG ? "on" : ""}" data-lang="${l.code}" title="${l.label}" aria-pressed="${l.code === LANG}">${l.short}</button>`).join("")}</div>`;
   $("#strip").textContent = t("demo_strip");
   $("#foottext").textContent = t("footer");
@@ -228,7 +228,7 @@ function home() {
   const started = S.hist.length > 0, last = S.last;
   const cats = t("cats");
   const choices = last && !last.ready ? choicesFor(last.q) : [];
-  $("#app").innerHTML = `${started ? "" : `<section class="hero">${courthouse()}<div class="emblem">${I.scales(72)}</div>
+  $("#app").innerHTML = `${started ? "" : `<section class="hero">${courthouse()}<p class="nytop"><a class="btn nycta" href="#ny">${I.shield(18)} ${t("ny_cta")}</a></p><div class="emblem">${I.scales(72)}</div>
     <h1>${t("hero_title")}</h1><p class="muted">${t("hero_sub")}</p>
     <div class="trust"><span>${I.shield()} ${t("trust_license")}</span><span>${I.gavel(18)} ${t("trust_disc")}</span><span>${I.column(18)} ${t("trust_src")}</span></div>
     <div class="chips">${Object.entries(cats).map(([slug, label]) => `<button class="chip" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}">${esc(label)}</button>`).join("")}</div></section>`}
@@ -381,10 +381,17 @@ function method() {
 function route() {
   chrome();
   const h = location.hash.slice(1);
+  if (h === "ny") {
+    CHK = "NY"; if (S.hist.length) S = fresh(); home();
+    const sec = document.querySelector(".check"); if (sec) { sec.scrollIntoView({ block: "start" }); $("#chkq").focus({ preventScroll: true }); }
+    return;
+  }
   if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else home();
   scrollTo(0, 0);
 }
 document.addEventListener("click", e => {
+  const ny = e.target.closest('a[href="#ny"]');
+  if (ny && location.hash === "#ny") { e.preventDefault(); route(); return; }
   const hm = e.target.closest('a[href="#home"]');
   if (hm && (location.hash === "" || location.hash === "#home")) { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); return; }
   const lg = e.target.closest("[data-lang]");

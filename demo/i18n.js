@@ -27,6 +27,7 @@ window.I18N = {
     disclaimer: "Not legal advice. Lawyer Navigator AI is not a law firm and does not recommend attorneys.",
     // dialogue
     check_title: "Already have a lawyer in mind? Check them", check_ph: "Attorney name", check_btn: "Check", check_none: "No attorney with that name in this demo.", check_hint: "Try: Holloway, Raman, Sokolov",
+    ny_cta: "New York: check any lawyer — official data, live", nav_ny: "NY check",
     check_where: "Where is the lawyer licensed?", check_wa: "Washington (demo data)", check_ny: "New York (official data, live)",
     ny_ph: "First and last name, e.g. John Smith", ny_hint: "Searches the official New York attorney registry in real time.", ny_searching: "Checking the official New York registry…",
     ny_none: "No New York attorney found with that name. Check the spelling, or search the official NY Courts site.", ny_more: "Showing the first {n} matches — add a first name to narrow it down.",
@@ -151,6 +152,7 @@ window.I18N = {
     send: "Enviar", restart: "Empezar de nuevo", input_label: "Describa su asunto legal",
     disclaimer: "No es asesoría legal. Lawyer Navigator AI no es un bufete y no recomienda abogados.",
     check_title: "¿Ya tiene un abogado en mente? Verifíquelo", check_ph: "Nombre del abogado", check_btn: "Verificar", check_none: "No hay ningún abogado con ese nombre en esta demo.", check_hint: "Pruebe: Holloway, Raman, Sokolov",
+    ny_cta: "Nueva York: verifique a cualquier abogado — datos oficiales, en vivo", nav_ny: "Verificar NY",
     check_where: "¿Dónde tiene licencia el abogado?", check_wa: "Washington (datos de demostración)", check_ny: "Nueva York (datos oficiales, en vivo)",
     ny_ph: "Nombre y apellido, p. ej. John Smith", ny_hint: "Busca en el registro oficial de abogados de Nueva York en tiempo real.", ny_searching: "Consultando el registro oficial de Nueva York…",
     ny_none: "No se encontró ningún abogado de Nueva York con ese nombre. Revise la ortografía o busque en el sitio oficial de los tribunales de NY.", ny_more: "Se muestran los primeros {n} resultados; añada el nombre para afinar la búsqueda.",
@@ -270,6 +272,7 @@ window.I18N = {
     send: "Отправить", restart: "Начать заново", input_label: "Опишите вашу юридическую проблему",
     disclaimer: "Это не юридическая консультация. Lawyer Navigator AI — не юридическая фирма и не рекомендует адвокатов.",
     check_title: "Уже нашли адвоката? Проверьте его", check_ph: "Имя адвоката", check_btn: "Проверить", check_none: "В демо нет адвоката с таким именем.", check_hint: "Попробуйте: Holloway, Raman, Sokolov",
+    ny_cta: "Нью-Йорк: проверьте любого адвоката — официальные данные, онлайн", nav_ny: "Проверка NY",
     check_where: "Где у адвоката лицензия?", check_wa: "Вашингтон (демо-данные)", check_ny: "Нью-Йорк (официальные данные, онлайн)",
     ny_ph: "Имя и фамилия латиницей, например John Smith", ny_hint: "Поиск в официальном реестре адвокатов Нью-Йорка в реальном времени.", ny_searching: "Проверяю официальный реестр Нью-Йорка…",
     ny_none: "Адвокат с таким именем в Нью-Йорке не найден. Проверьте написание или поищите на официальном сайте судов NY.", ny_more: "Показаны первые {n} совпадений — добавьте имя, чтобы сузить поиск.",
