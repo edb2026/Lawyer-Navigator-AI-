@@ -20,7 +20,7 @@ jobs:
           got=$(dig +short www.smartlawyernavigator.com CNAME); echo "CNAME: $got"
           echo "$got" | grep -qi '^edb2026.github.io' || exit 1
       - name: Wait for the Pages deploy
-        run: sleep 150
+        run: sleep 20
       - name: Site answers on the domain (http)
         run: |
           curl -sI -m 20 http://smartlawyernavigator.com/demo/ | head -5
@@ -31,3 +31,9 @@ jobs:
       - name: HTTPS certificate
         if: always()
         run: curl -s -o /dev/null -w "https status %{http_code}\n" -m 20 https://smartlawyernavigator.com/demo/ || echo "https not ready yet"
+      - name: Root address opens the site (https)
+        if: always()
+        run: |
+          curl -s -m 20 https://smartlawyernavigator.com/ | head -3
+          curl -s -o /dev/null -w "root %{http_code}\n" -m 20 https://smartlawyernavigator.com/
+          curl -s -o /dev/null -w "www %{http_code} -> %{redirect_url}\n" -m 20 https://www.smartlawyernavigator.com/ || echo "www https not ready"
