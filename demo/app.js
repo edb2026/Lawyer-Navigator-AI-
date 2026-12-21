@@ -45,16 +45,24 @@ function classify(text) {
   const tot = keys.reduce((n, k) => n + sc[k], 0);
   return [keys[0], Math.min(0.95, 0.5 + 0.45 * sc[keys[0]] / tot)];
 }
-const OTHER = ["alabama","alaska","arizona","arkansas","california","colorado","connecticut","delaware","florida","georgia","hawaii","idaho","illinois","indiana","iowa","kansas","kentucky","louisiana","maine","maryland","massachusetts","michigan","minnesota","mississippi","missouri","montana","nebraska","nevada","ohio","oklahoma","oregon","pennsylvania","tennessee","texas","utah","vermont","virginia","wisconsin","wyoming","new york","new jersey","north carolina","south carolina","new mexico","new hampshire","north dakota","south dakota","rhode island","west virginia","калифорни","техас","флорид","нью-йорк","орегон"];
+const OTHER = ["alabama","alaska","arizona","arkansas","california","colorado","connecticut","delaware","georgia","hawaii","idaho","illinois","indiana","iowa","kansas","kentucky","louisiana","maine","maryland","massachusetts","michigan","minnesota","mississippi","missouri","montana","nebraska","nevada","ohio","oklahoma","oregon","pennsylvania","tennessee","texas","utah","vermont","virginia","wisconsin","wyoming","new jersey","north carolina","south carolina","new mexico","new hampshire","north dakota","south dakota","rhode island","west virginia","калифорни","техас","орегон"];
 const RU_CITIES = { "сиэтл": "Seattle", "такома": "Tacoma", "спокан": "Spokane", "белвью": "Bellevue", "беллевью": "Bellevue", "эверетт": "Everett", "ванкувер": "Vancouver", "кент": "Kent", "рентон": "Renton", "редмонд": "Redmond", "олимпи": "Olympia" };
+/* New York: city -> [display name, county in official data] */
+const NY_CITIES = { "manhattan": ["Manhattan", "New York"], "new york city": ["Manhattan", "New York"], "nyc": ["Manhattan", "New York"], "brooklyn": ["Brooklyn", "Kings"], "queens": ["Queens", "Queens"], "bronx": ["Bronx", "Bronx"], "staten island": ["Staten Island", "Richmond"], "buffalo": ["Buffalo", "Erie"], "rochester": ["Rochester", "Monroe"], "albany": ["Albany", "Albany"], "syracuse": ["Syracuse", "Onondaga"], "white plains": ["White Plains", "Westchester"], "yonkers": ["Yonkers", "Westchester"], "long island": ["Long Island", "Nassau"], "манхэттен": ["Manhattan", "New York"], "бруклин": ["Brooklyn", "Kings"], "квинс": ["Queens", "Queens"], "бронкс": ["Bronx", "Bronx"], "нью-йорк": ["Manhattan", "New York"] };
+const FL_WORDS = ["florida", "miami", "orlando", "tampa", "jacksonville", "fort lauderdale", "флорид", "майами", "орландо"];
 function findLocation(text) {
   const tx = text.toLowerCase();
+  const ny = Object.keys(NY_CITIES).sort((a, b) => b.length - a.length).find(c => hit(tx, c));
+  if (ny) return ["NY", NY_CITIES[ny][0]];
+  if (/\bnew york\b|\bny\b|nueva york/.test(tx)) return ["NY", null];
+  if (FL_WORDS.some(w => hit(tx, w))) return ["FL", null];
   let city = Object.keys(D.cities).sort((a, b) => b.length - a.length).find(c => hit(tx, c));
   city = city ? city.replace(/\b\w/g, c => c.toUpperCase()) : (Object.entries(RU_CITIES).find(([k]) => hit(tx, k)) || [])[1];
   if (city || /\bwashington\b|\bwa\b|вашингтон/.test(tx)) return ["WA", city || null];
   const o = OTHER.find(s => hit(tx, s));
   return o ? [o.replace(/(^|\s)\S/g, c => c.toUpperCase()), null] : [null, null];
 }
+const nyCounty = city => (Object.values(NY_CITIES).find(([d]) => d === city) || [])[1];
 const LANG_WORDS = { spanish: "Spanish", "español": "Spanish", "espanol": "Spanish", "испанск": "Spanish", russian: "Russian", "ruso": "Russian", "русск": "Russian", "по-русски": "Russian", ukrainian: "Ukrainian", "ucraniano": "Ukrainian", "украин": "Ukrainian", vietnamese: "Vietnamese", "vietnamita": "Vietnamese", korean: "Korean", "coreano": "Korean", polish: "Polish", portuguese: "Portuguese" };
 function findLanguage(text) {
   const tx = text.toLowerCase();
@@ -76,16 +84,16 @@ const FLOW = {
   "criminal-defense": ["stage", "court_date", "urgency"],
   default: ["more", "urgency"],
 };
-const CITY_CHOICES = ["Seattle", "Tacoma", "Spokane", "Bellevue", "Everett", "Vancouver"];
+const CITY_CHOICES = [["WA|Seattle", "Seattle, WA"], ["WA|Tacoma", "Tacoma, WA"], ["WA|Spokane", "Spokane, WA"], ["NY|Manhattan", "Manhattan, NY"], ["NY|Brooklyn", "Brooklyn, NY"], ["NY|Queens", "Queens, NY"], ["NY|Buffalo", "Buffalo, NY"], ["FL|Miami", "Miami, FL"]];
 const URGENT_CHOICES = { urgency: ["today", "week"], court_date: ["soon"], deadline: ["yes"] };
 
 /* ---------- conversation state (messages stored as keys so they re-translate) ---------- */
-const fresh = () => ({ hist: [], spec: null, conf: 0, state: null, city: null, lang: null, ans: {}, pending: null, urgent: false, emg: [], results: [], last: null });
+const fresh = () => ({ ny: null, hist: [], spec: null, conf: 0, state: null, city: null, lang: null, ans: {}, pending: null, urgent: false, emg: [], results: [], last: null });
 let S = fresh();
 function nextQ() {
   for (const k of ["location", ...(FLOW[S.spec] || FLOW.default), "language"]) {
-    if (k === "location" && S.state && (S.city || S.state !== "WA")) continue;
-    if (k === "language" && S.lang) continue;
+    if (k === "location" && S.state && (S.city || !["WA", "NY"].includes(S.state))) continue;
+    if (k === "language" && (S.lang || S.state === "NY" || S.state === "FL")) continue;  // no language data for NY/FL yet
     if (!(k in S.ans)) return k;
   }
   return null;
@@ -100,7 +108,7 @@ function processMsg(text, opt = {}) {
     const k = S.pending; S.ans[k] = opt.choice || text;
     if (URGENT_CHOICES[k]?.includes(opt.choice)) S.urgent = true;
     if (k === "language" && opt.choice) S.lang = opt.choice === "en" ? "English" : opt.choice;
-    if (k === "location" && opt.choice) { S.state = "WA"; S.city = opt.choice; }
+    if (k === "location" && opt.choice) { [S.state, S.city] = opt.choice.split("|"); }
     S.pending = null;
   }
   const [st, city] = findLocation(text); if (st) { S.state = st; S.ans.location ??= text; } if (city) S.city = city;
@@ -108,7 +116,7 @@ function processMsg(text, opt = {}) {
   if (S.conf < 0.8) { const [s, c] = classify(S.hist.filter(m => m.r === "u").map(m => m.t).join(" ")); if (s && c >= S.conf) { S.spec = s; S.conf = c; } }
   const parts = []; let q = null;
   if (res.length) parts.push(["b_safety"]);
-  if (S.state && S.state !== "WA") parts.push(["b_other_state", { state: S.state }]);
+  if (S.state === "FL") parts.push(["b_fl"]); else if (S.state && !["WA", "NY"].includes(S.state)) parts.push(["b_other_state", { state: S.state }]);
   if (!S.spec) { q = "describe"; parts.push(["b_unclear"]); }
   else { q = nextQ(); if (S.hist.length <= 2) parts.push(["b_matter", { spec: S.spec }]); }
   if (S.urgent && !S.ans.urgent_note) { S.ans.urgent_note = 1; parts.push(["b_urgent"]); }
@@ -121,7 +129,7 @@ function processMsg(text, opt = {}) {
 const renderPart = ([key, vars]) => key === "b_matter" ? t(key, { label: specLabel(vars.spec) }) : t(key, vars);
 function choicesFor(q) {
   if (!q) return [];
-  if (q === "location") return CITY_CHOICES.map(c => [c, c]);
+  if (q === "location") return CITY_CHOICES;
   const m = t("q." + q + ".1"); return m && typeof m === "object" ? Object.entries(m) : [];
 }
 
@@ -245,6 +253,7 @@ function home() {
       <label><input type="radio" name="chkst" value="NY" ${CHK === "NY" ? "checked" : ""}> ${t("check_ny")}</label></div>
     <form id="chk" class="chkf"><input type="text" id="chkq" placeholder="${CHK === "NY" ? t("ny_ph") : t("check_ph")}" aria-label="${t("check_ph")}" autocomplete="off"><button class="btn">${t("check_btn")}</button></form>
     <div class="muted small" id="chkr">${CHK === "NY" ? t("ny_hint") : t("check_hint")}</div></section>`}
+  ${S.ny ? nyBlock() : ""}${S.last && S.last.ready && S.state === "FL" ? `<div class="rs"><p>${esc(t("fl_soon"))}</p><p><a class="btn gh" href="https://www.floridabar.org/directories/find-mbr/" target="_blank" rel="noopener">The Florida Bar — Find a Lawyer</a></p></div>` : ""}
   ${S.results.length ? `${divider()}<h2 class="ptitle">${I.gavel(30)} ${t("results_title")}</h2>
   <p class="muted small">${t("results_sub", { link: `<a href="#method">${t("nav_method").toLowerCase()}</a>` })}</p>
   <form class="filters" id="ff"><input type="text" id="fcity" placeholder="${t("f_city")}" value="${esc(filt.city)}" aria-label="${t("f_city")}"><select id="flang" aria-label="${t("languages")}"><option value="">${t("f_any_lang")}</option>${["Spanish","Russian","Ukrainian","Vietnamese","Korean","Polish","Portuguese"].map(l => `<option value="${l}" ${filt.lang === l ? "selected" : ""}>${langName(l)}</option>`).join("")}</select>
@@ -308,6 +317,45 @@ async function nyCheck(q) {
     <p class="small muted">${esc(t("ny_source", { date: today }))}</p><p><a class="btn gh" href="${NY_OFFICIAL}" target="_blank" rel="noopener">${esc(t("ny_official"))}</a></p>`;
 }
 
+/* ---------- New York matching from official data ----------
+   Official NY data has no practice areas. We look for firms whose NAME contains words for the
+   practice area, and say so plainly: this is a hint, not a verified specialization. */
+const NY_FIRM_WORDS = { "car-accident": ["INJURY", "ACCIDENT"], "personal-injury": ["INJURY", "ACCIDENT"], "medical-malpractice": ["MALPRACTICE", "INJURY"], immigration: ["IMMIGRATION"], family: ["FAMILY", "DIVORCE", "MATRIMONIAL"], "criminal-defense": ["CRIMINAL", "DEFENSE"], employment: ["EMPLOYMENT", "LABOR"], bankruptcy: ["BANKRUPTCY"], "estate-planning": ["ESTATE", "ELDER", "TRUSTS"], "real-estate": ["REAL ESTATE", "LANDLORD", "TENANT"], business: ["BUSINESS", "CORPORATE"], "civil-litigation": ["LITIGATION", "TRIAL"], "consumer-protection": ["CONSUMER"] };
+async function nyMatch() {
+  const words = NY_FIRM_WORDS[S.spec] || [];
+  const county = nyCounty(S.city);
+  const where = ["status in('Currently registered','Due to reregister within 30 days of birthday')", "state = 'NY'"];
+  if (county) where.push(`county = '${county}'`);
+  if (words.length) where.push("(" + words.map(w => `upper(company_name) like '%${w}%'`).join(" OR ") + ")");
+  const url = `${NY_API}?$select=registration_number,first_name,middle_name,last_name,suffix,company_name,city,year_admitted,status&$where=${encodeURIComponent(where.join(" AND "))}&$order=year_admitted,last_name&$limit=12`;
+  try {
+    const r = await fetch(url, { headers: { Accept: "application/json" } });
+    if (!r.ok) throw new Error(r.status);
+    S.ny = { rows: await r.json(), words, county };
+  } catch { S.ny = { error: true }; }
+  if (!location.hash || location.hash === "#home") { home(); document.querySelector(".nyres")?.scrollIntoView({ behavior: "smooth", block: "start" }); }
+}
+function nyBlock() {
+  const n = S.ny, title = `${divider()}<h2 class="ptitle nyres">${I.gavel(30)} ${esc(t("nym_title", { city: S.city || "New York" }))}</h2>`;
+  if (n.loading) return title + `<p class="muted">${esc(t("ny_searching"))}</p>`;
+  if (n.error) return title + `<div class="rs"><p>${esc(t("ny_unavailable"))}</p><p class="cft"><a class="btn" href="${PUBLIC_SITE}#ny" target="_blank" rel="noopener">${esc(t("ny_site"))}</a><a class="btn gh" href="${NY_OFFICIAL}" target="_blank" rel="noopener">${esc(t("ny_official"))}</a></p></div>`;
+  const note = `<div class="rs"><p class="small">${esc(t("nym_note"))}</p></div>`;
+  if (!n.rows.length) return title + note + `<p>${esc(t("nym_none"))}</p><p><a class="btn gh" href="#ny">${esc(t("nav_ny"))}</a></p>`;
+  const cards = n.rows.map(r => {
+    const name = titleCase([r.first_name, r.middle_name, r.last_name].filter(Boolean).join(" ")) + (r.suffix ? " " + titleCase(r.suffix) : "");
+    const firm = titleCase(r.company_name), hitw = (n.words || []).find(w => (r.company_name || "").toUpperCase().includes(w));
+    const yrs = r.year_admitted ? YEAR - +r.year_admitted : null;
+    return `<article class="card"><div class="chd"><div class="cid"><div class="mono">${esc((r.first_name || " ")[0] + (r.last_name || " ")[0])}</div><div><span class="name">${esc(name)}</span><div class="muted small">${esc([firm, titleCase(r.city)].filter(Boolean).join(" · "))}</div></div></div>
+      <div><span class="badge b-ok">${I.shield(12)} ${esc(t("nym_official"))}</span></div></div>
+      <div class="scores"><div class="sc ok"><span class="l">${I.shield(14)} ${t("s_license")}</span><span class="v">${esc(statusLabel(nyStatus(r.status)))}</span><span class="s">${esc(t("checked_on", { date: new Date().toLocaleDateString(LANG) }))}</span></div>
+      <div class="sc"><span class="l">${I.column(14)} ${esc(t("nym_exp"))}</span><span class="v">${yrs != null ? yrs : "—"}</span><span class="s">${r.year_admitted ? esc(t("ny_admitted", { y: r.year_admitted })) : ""}</span></div></div>
+      ${hitw ? `<p class="small" style="color:var(--warn)">⚠ ${esc(t("nym_hint", { w: hitw.toLowerCase() }))}</p>` : ""}
+      <p class="small muted">NY #${esc(r.registration_number)} · ${esc(t("nym_lang"))}</p>
+      <div class="cft"><a class="btn gh" href="${NY_OFFICIAL}" target="_blank" rel="noopener">${esc(t("ny_official"))}</a></div></article>`;
+  }).join("");
+  return title + note + `<div class="grid">${cards}</div><p class="small muted">${esc(t("ny_source", { date: new Date().toLocaleDateString(LANG) }))}</p>`;
+}
+
 function runSearch() {
   S.params = { spec: S.spec, city: filt.city || S.city, lang: filt.lang || (S.lang !== "English" ? S.lang : null), minYears: +filt.minYears || 0, strictCity: filt.strictCity, inel: filt.inel };
   S.results = search(S.params);
@@ -315,7 +363,11 @@ function runSearch() {
 function say(text, opt) {
   text = (text || "").trim(); if (!text) return;
   S.last = processMsg(text, opt);
-  if (S.last.ready) { filt.city = S.city || ""; filt.lang = S.lang && S.lang !== "English" ? S.lang : ""; runSearch(); }
+  if (S.last.ready) {
+    if (S.state === "NY") { S.results = []; S.ny = { loading: true }; nyMatch(); }
+    else if (S.state === "FL") { S.results = []; S.ny = null; }
+    else { S.ny = null; filt.city = S.city || ""; filt.lang = S.lang && S.lang !== "English" ? S.lang : ""; runSearch(); }
+  }
   if (location.hash && location.hash !== "#home") location.hash = "home"; else home();
   const el = S.last.ready ? document.querySelector(".ptitle") : document.querySelector(".chat").lastElementChild;
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
