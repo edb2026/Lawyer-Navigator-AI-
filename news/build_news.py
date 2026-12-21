@@ -47,8 +47,8 @@ FR_TYPES = {"Rule": "fr_rule", "Proposed Rule": "fr_prorule", "Notice": "fr_noti
 
 # Routine items that say nothing new to people with an immigration case
 SKIP_TITLE = re.compile(r"information collection|paperwork reduction|privacy act of 1974|system of records|"
-                        r"sunshine act|meeting|indict|pleads? guilty|sentenced|convicted|charged with|"
-                        r"arrested|extradit", re.I)
+                        r"sunshine act|meeting|indict|guilty|sentenc|convict|\bcharged\b|"
+                        r"arrest|extradit|fraud ring|\bvot(er|ing)\b", re.I)
 
 e = lambda s: html.escape(str(s), quote=True)
 
