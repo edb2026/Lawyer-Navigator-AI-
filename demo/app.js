@@ -526,7 +526,7 @@ async function nyMatch() {
     }
     S.ny = { rows, words, county, wider };
   } catch { S.ny = { error: true }; }
-  if (!location.hash || location.hash === "#home") { home(); document.querySelector(".nyres")?.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  if (!CUR || CUR === "home") { home(); document.querySelector(".nyres")?.scrollIntoView({ behavior: "smooth", block: "start" }); }
 }
 function nyBlock() {
   const n = S.ny, title = `${divider()}<h2 class="ptitle nyres">${I.gavel(30)} ${esc(t("nym_title", { city: S.city || "New York" }))}</h2>`;
@@ -597,7 +597,7 @@ function say(text, opt) {
     else if (S.state && S.state !== "WA") { S.results = []; S.ny = null; }   // other states: official registry link-out
     else { S.ny = null; filt.city = S.city || ""; filt.lang = S.lang && S.lang !== "English" ? S.lang : ""; runSearch(); }
   }
-  if (location.hash && location.hash !== "#home") location.hash = "home"; else home();
+  if (CUR && CUR !== "home") go("home"); else home();
   const el = S.last.ready ? document.querySelector(".ptitle") : document.querySelector(".chat")?.lastElementChild;
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   $("#msg")?.focus({ preventScroll: true });
@@ -664,19 +664,29 @@ function method() {
     <section class="why"><h2 class="ptitle">${I.scales(30)} ${t("why_title")}</h2>
     <div class="whygrid">${t("why_rows").map(([q, ai, us]) => `<div class="wy"><h3>${esc(q)}</h3><p class="wa"><span>${t("why_ai")}</span>${esc(ai)}</p><p class="wu"><span>${t("why_us")}</span>${I.shield(16)} ${esc(us)}</p></div>`).join("")}</div></section>`;
 }
-function route() {
+/* In-page navigation does not rely on "hashchange": inside some app viewers (e.g. on iPhone) it may not fire.
+ * go() records the screen and draws it directly; the hash is kept in step for the Back button when allowed. */
+let CUR = location.hash.slice(1);
+function go(h) { CUR = h; try { history.pushState(null, "", "#" + h); } catch {} route(h); }
+function route(h) {
+  if (h == null) h = CUR = location.hash.slice(1);
   chrome();
-  if (location.hash !== "#letter") wipePhoto();
-  const h = location.hash.slice(1);
+  if (h !== "letter") wipePhoto();
   if (h === "ny") { checkPage(); scrollTo(0, 0); return; }
   if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else if (h === "free") freePage(); else if (h === "states") statesPage(); else if (h.startsWith("st-")) statePage(h.slice(3)); else if (h === "letter") letterPage(); else home();
   scrollTo(0, 0);
 }
 document.addEventListener("click", e => {
-  const ny = e.target.closest('a[href="#ny"]');
-  if (ny && location.hash === "#ny") { e.preventDefault(); route(); return; }
-  const hm = e.target.closest('a[href="#home"]');
-  if (hm && (location.hash === "" || location.hash === "#home")) { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); return; }
+  const a = e.target.closest('a[href^="#"]');
+  if (a) {
+    e.preventDefault();
+    const h = a.getAttribute("href").slice(1) || "home";
+    // the Home button and the logo always go back to the start screen
+    if (a.matches(".homebtn, .logo")) { S = fresh(); filt = { city: "", lang: "", minYears: "", strictCity: false, inel: false }; LT.result = null; }
+    const fg = a.closest("[data-freest-go]"); if (fg) FREE_ST = fg.dataset.freestGo;
+    if (h === CUR || (h === "home" && !CUR)) route(h); else go(h);
+    return;
+  }
   const fs = e.target.closest("[data-freest]");
   if (fs) { FREE_ST = fs.dataset.freest; freePage(); return; }
   const fg = e.target.closest("[data-freest-go]");
@@ -688,6 +698,7 @@ document.addEventListener("click", e => {
   const s = e.target.closest("[data-say]");
   if (s) say(s.dataset.say, { choice: s.dataset.choice, spec: s.dataset.spec });
 });
-addEventListener("hashchange", route);
+addEventListener("hashchange", () => route());
+addEventListener("popstate", () => route());
 route();
 }
