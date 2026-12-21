@@ -1,0 +1,29 @@
+name: Domain check
+
+# Checks that smartlawyernavigator.com points to GitHub Pages (DNS) and what it serves.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/domain-check.yml"]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: DNS apex A records point to GitHub Pages
+        run: |
+          got=$(dig +short smartlawyernavigator.com A | sort | tr '\n' ' '); echo "A: $got"
+          for ip in 185.199.108.153 185.199.109.153 185.199.110.153 185.199.111.153; do echo "$got" | grep -q "$ip" || { echo "missing $ip"; exit 1; }; done
+      - name: DNS www CNAME points to edb2026.github.io
+        run: |
+          got=$(dig +short www.smartlawyernavigator.com CNAME); echo "CNAME: $got"
+          echo "$got" | grep -qi '^edb2026.github.io' || exit 1
+      - name: No extra apex records (AAAA or other A)
+        run: |
+          dig +short smartlawyernavigator.com AAAA
+          extra=$(dig +short smartlawyernavigator.com A | grep -v '^185\.199\.1\(08\|09\|10\|11\)\.153$' || true); echo "extra A: $extra"
+          [ -z "$extra" ]
+      - name: What the domain serves now
+        if: always()
+        run: curl -sI -m 20 http://smartlawyernavigator.com/ | head -5 || true
