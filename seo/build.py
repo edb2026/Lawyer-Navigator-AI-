@@ -19,6 +19,7 @@ import argparse
 import html
 import json
 import os
+import re
 import shutil
 import time
 import urllib.parse
@@ -89,7 +90,7 @@ NOT_FOR_HIRE = ["COURT", "JUDICIARY", "DISTRICT ATTORNEY", "ATTORNEY GENERAL", "
                 "CUSTOMS ENFORCEMENT", "EXECUTIVE OFFICE FOR IMMIGRATION", "CITIZENSHIP AND IMMIGRATION SERVICES",
                 "HOMELAND SECURITY", "STATE OF NEW YORK", "NEW YORK STATE", "NYS ", "CITY OF NEW YORK", "NYC ",
                 "COUNTY OF", "POLICE", "BOARD OF", "COMMISSION", "AUTHORITY", "ADMINISTRATION", "AGENCY",
-                "LEGAL AID", "DEFENDER", "ASSIGNED COUNSEL", "UNIVERSITY", "SCHOOL OF LAW", "LAW SCHOOL", "BAR ASSOCIATION"]
+                "LEGAL AID", "PUBLIC DEFENDER", "DEFENDER SERVICE", "DEFENDERS SERVICE", "BRONX DEFENDERS", "NEIGHBORHOOD DEFENDER", "DEFENDERS ASSOCIATION", "DOJ", "IMMIGRATION REVIEW", "HCR", "PROTECTION UNIT", "HOMES AND COMMUNITY RENEWAL", "ASSIGNED COUNSEL", "UNIVERSITY", "SCHOOL OF LAW", "LAW SCHOOL", "BAR ASSOCIATION"]
 
 
 def for_hire(firm):
@@ -97,11 +98,16 @@ def for_hire(firm):
     return not any(x in f for x in NOT_FOR_HIRE)
 
 
+def has_word(firm, words):   # whole words only: "DWI" must not match "GOODWIN" or "WORLDWIDE"
+    f = (firm or "").upper()
+    return any(re.search(r"(?<![A-Z])" + re.escape(w) + r"(?![A-Z])", f) for w in words)
+
+
 def matches(rows, area, cat):
     words = CATS[cat]["firm_words"]
     out = {r["registration_number"]: r for r in rows
            if r.get("county") == AREAS[area]["county"] and r.get("status") in ACTIVE
-           and any(w in (r.get("company_name") or "").upper() for w in words) and for_hire(r.get("company_name"))}
+           and has_word(r.get("company_name"), words) and for_hire(r.get("company_name"))}
     return sorted(out.values(), key=lambda r: ((r.get("last_name") or ""), (r.get("first_name") or "")))
 
 
