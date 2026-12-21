@@ -33,6 +33,7 @@ const I = {
   home: (s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>`,
   shield: (s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>`,
 };
+I.doc = (s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7l-4-4Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>`;
 const courthouse = () => `<svg class="ct" viewBox="0 0 600 300" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M30 90 300 18l270 72H30ZM30 98h540M40 108h520M20 272h560M10 282h580M0 292h600"/>${[60,120,180,240,300,360,420,480,540].map(x => `<path d="M${x-14} 116h28M${x-10} 116v150M${x+10} 116v150M${x-14} 266h28"/>`).join("")}</svg>`;
 const divider = () => `<div class="divider"><span></span>${I.scales(22)}<span></span></div>`;
 
@@ -266,7 +267,8 @@ function home() {
   const choices = last && !last.ready ? choicesFor(last.q) : [];
   const pick = started ? "" : `<section class="hero pickhero">${courthouse()}<div class="emblem">${I.scales(64)}</div><h1>${t("hero_title")}</h1><p class="muted">${t("hero_sub")}</p>
     <h2 class="pick">${t("pick_title")}</h2><p class="muted small pickhint">${t("pick_hint")}</p>
-    <div class="chips big">${Object.entries(cats).map(([slug, label]) => `<button class="chip" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}">${esc(label)}</button>`).join("")}</div></section>`;
+    <div class="chips big">${Object.entries(cats).map(([slug, label]) => `<button class="chip" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}">${esc(label)}</button>`).join("")}</div>
+    <p class="letterbtn"><a class="btn gh big" href="#letter">${I.doc(20)} ${t("letter_btn")}</a></p></section>`;
   $("#app").innerHTML = `${pick}${started ? `<section class="chat" aria-live="polite">${S.hist.map(m => m.r === "u" ? `<div class="bub u"><p>${esc(m.t)}</p></div>` : `<div class="bub a">${I.scales(20)}<div>${m.parts.map(p => `<p>${md(renderPart(p))}</p>`).join("")}</div></div>`).join("")}
   ${last && last.res.length ? `<div class="emg">${last.res.map(k => { const [n, c, x] = t("em." + k); return `<div><b>${esc(n)}:</b> ${c.startsWith("http") ? `<a href="${c}" target="_blank" rel="noopener">${c}</a>` : esc(c)} — ${esc(x)}</div>`; }).join("")}</div>` : ""}
   ${last && !last.ready && last.q === "location" ? statePicker() : ""}${choices.length ? `<div class="chips big">${choices.map(([id, label]) => `<button class="chip" data-choice="${esc(id)}" data-say="${esc(label)}">${esc(label)}</button>`).join("")}</div>` : ""}</section>
@@ -308,6 +310,104 @@ function statePicker() {
   return `<p class="small muted">${esc(t("st_note"))}</p><input id="stq" class="stq" type="search" placeholder="${esc(t("st_search"))}" aria-label="${esc(t("st_search"))}" autocomplete="off">
     <div class="chips big" id="stgrid">${list.map(c => `<button class="chip" data-choice="${c}|" data-say="${esc(stName(c))}" data-find="${esc((stName(c) + " " + ALLS[c].name.en + " " + c).toLowerCase())}">${esc(stName(c))}</button>`).join("")}</div>`;
 }
+/* ---------- understand a legal letter ----------
+ * Inside the Claude app the page asks Claude (the `sample` capability) to read the photo.
+ * Elsewhere (e.g. the public GitHub Pages copy) there is no reader, so we show a labelled example.
+ * The page keeps the photo only in memory while this screen is open: it is never saved. */
+let SAMPLE;   // undefined = still checking, null = no reader here
+const sampleReady = (async () => { try { SAMPLE = window.claude && window.claude.use ? await window.claude.use("sample") : null; } catch { SAMPLE = null; } return SAMPLE; })();
+const LT = { img: null, url: null, boxes: [], result: null, busy: false };
+function wipePhoto() {   // erase every copy this page holds: object URL, image, canvas pixels, file input
+  if (LT.url) URL.revokeObjectURL(LT.url);
+  if (LT.img) { LT.img.onload = null; LT.img.src = ""; }
+  const cv = $("#lcv"); if (cv) { cv.getContext("2d").clearRect(0, 0, cv.width, cv.height); cv.width = cv.height = 0; }
+  const f = $("#lfile"); if (f) f.value = "";
+  LT.img = null; LT.url = null; LT.boxes = [];
+}
+const CAT_SLUGS = ["car-accident", "immigration", "family", "criminal-defense", "employment", "real-estate", "bankruptcy", "estate-planning"];
+function letterPage() {
+  if (LT.result) return letterResult();
+  if (LT.img) return letterEdit();
+  const del = LT.deleted ? `<p class="okb">${esc(t("letter_deleted"))}</p>` : ""; LT.deleted = false;
+  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle">${I.doc(30)} ${t("letter_title")}</h1>${del}
+    <p class="warnbox">${I.shield(18)} ${esc(t("letter_privacy"))}</p>
+    <label class="btn big filebtn">${t("letter_take")}<input type="file" id="lfile" accept="image/*" capture="environment" hidden></label>
+    <p class="small muted">${esc(t(SAMPLE ? "letter_where_ai" : SAMPLE === null ? "letter_where_demo" : "letter_where_ai"))}</p>
+    <p class="small"><button class="linkbtn" id="lex">${t("letter_example")}</button></p></section>`;
+  $("#lfile").onchange = e => { const f = e.target.files[0]; if (!f) return; wipePhoto(); const im = new Image(); LT.url = URL.createObjectURL(f); e.target.value = ""; im.onload = () => { LT.img = im; LT.boxes = []; letterEdit(); }; im.src = LT.url; };
+  $("#lex").onclick = () => { LT.result = letterExample(); LT.demo = true; letterResult(); };
+}
+function drawLetter(cv, preview) {
+  const im = LT.img, k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight));
+  cv.width = Math.round(im.naturalWidth * k); cv.height = Math.round(im.naturalHeight * k);
+  const g = cv.getContext("2d"); g.drawImage(im, 0, 0, cv.width, cv.height); g.fillStyle = "#000";
+  for (const b of [...LT.boxes, preview].filter(Boolean)) g.fillRect(Math.min(b.x0, b.x1), Math.min(b.y0, b.y1), Math.abs(b.x1 - b.x0), Math.abs(b.y1 - b.y0));
+}
+function letterEdit() {
+  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle">${I.doc(30)} ${t("letter_mark_title")}</h1>
+    <p class="warnbox">${esc(t("letter_mark"))}</p><canvas id="lcv" class="lcv" aria-label="${esc(t("letter_mark"))}"></canvas>
+    <p class="cft"><button class="btn big" id="lgo">${t("letter_go")}</button><button class="linkbtn" id="lundo">${t("letter_undo")}</button><button class="linkbtn" id="lnew">${t("letter_other")}</button><button class="linkbtn" id="ldel">${t("letter_delete")}</button></p>
+    <div id="lmsg" class="small" aria-live="polite"></div></section>`;
+  const cv = $("#lcv"); drawLetter(cv);
+  let cur = null;
+  const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+  cv.onpointerdown = e => { cv.setPointerCapture?.(e.pointerId); const [x, y] = pt(e); cur = { x0: x, y0: y, x1: x, y1: y }; };
+  cv.onpointermove = e => { if (!cur) return; [cur.x1, cur.y1] = pt(e); drawLetter(cv, cur); };
+  cv.onpointerup = () => { if (cur && Math.abs(cur.x1 - cur.x0) > 4 && Math.abs(cur.y1 - cur.y0) > 4) LT.boxes.push(cur); cur = null; drawLetter(cv); };
+  $("#lundo").onclick = () => { LT.boxes.pop(); drawLetter(cv); };
+  $("#lnew").onclick = () => { wipePhoto(); letterPage(); };
+  $("#ldel").onclick = () => { wipePhoto(); LT.deleted = true; letterPage(); };
+  $("#lgo").onclick = () => letterRead(cv);
+}
+async function letterRead(cv) {
+  if (LT.busy) return; LT.busy = true; $("#lgo").disabled = true;
+  $("#lmsg").textContent = t("letter_reading");
+  const sample = await sampleReady;
+  try {
+    if (!sample || !(await sample.limits()).images) { LT.result = letterExample(); LT.demo = true; }
+    else {
+      const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", 0.85));   // black boxes are part of the pixels sent
+      const lang = { en: "English", es: "Spanish", ru: "Russian" }[LANG] || "English";
+      const prompt = `You explain a photographed letter or legal document to a person with no legal training, in ${lang}, in plain words a child could follow.
+This is general information, not legal advice: describe what the document is and what it asks, never tell the person what they should decide.
+Never repeat personal identifiers (Social Security, account, card or case numbers, birth dates, addresses) in your answer. Today is ${new Date().toISOString().slice(0, 10)}.
+Return JSON only: {"readable": true|false, "kind": "short name of the document type", "from": "who sent it (organisation or court), or empty",
+"summary": "2-3 short sentences: what it is and what it asks for", "deadline": "YYYY-MM-DD or null (the main date to respond or appear by)",
+"deadline_what": "what must happen by that date, one sentence, or empty", "category": one of ${JSON.stringify(CAT_SLUGS)} or null (the kind of lawyer it relates to)}.
+If the image is not a letter or document, or is unreadable, set readable to false.`;
+      const r = await sample.json(prompt, { images: [blob], modelTier: "default" });
+      LT.result = r && typeof r === "object" ? r : { readable: false }; LT.demo = false;
+    }
+    wipePhoto(); LT.deleted = true;   // erase the photo as soon as it has been read
+    letterResult();
+  } catch (e) {
+    $("#lmsg").textContent = e && e.code === "not_granted" ? t("letter_not_granted") : t("letter_err");
+    $("#lgo").disabled = false;
+  } finally { LT.busy = false; }
+}
+function letterExample() {
+  const d = new Date(Date.now() + 10 * 864e5).toISOString().slice(0, 10);
+  return { ...t("letter_ex"), deadline: d, category: "real-estate", readable: true };
+}
+function letterResult() {
+  const r = LT.result || {}, again = `<p class="small"><button class="linkbtn" id="lagain">${t("letter_again")}</button></p>`;
+  const done = () => { $("#lagain").onclick = () => { LT.result = null; LT.img = null; LT.demo = false; letterPage(); }; };
+  if (!r.readable) { $("#app").innerHTML = `<section class="onepage"><h1 class="ptitle">${I.doc(30)} ${t("letter_title")}</h1><p class="warnbox">${esc(t("letter_unread"))}</p>${again}</section>`; return done(); }
+  const dl = /^\d{4}-\d{2}-\d{2}$/.test(r.deadline || "") ? new Date(r.deadline + "T12:00:00") : null;
+  const days = dl ? Math.ceil((dl - new Date()) / 864e5) : null;
+  const cat = CAT_SLUGS.includes(r.category) ? r.category : null, catLabel = cat ? t("cats")[cat] : "";
+  $("#app").innerHTML = `<section class="onepage">${LT.demo ? `<p class="banner">${esc(t("letter_demo"))}</p>` : ""}
+    <p class="small muted">${esc(t("letter_kind"))}</p><h1 class="ptitle">${I.doc(30)} ${esc(r.kind || t("letter_title"))}</h1>
+    ${r.from ? `<p class="muted">${esc(r.from)}</p>` : ""}<p>${esc(r.summary || "")}</p>
+    <div class="rs deadline ${days != null && days <= 7 ? "soon" : ""}"><p class="small muted">${esc(t("letter_deadline"))}</p>
+      ${dl ? `<p class="dl">${esc(dl.toLocaleDateString(LANG, { day: "numeric", month: "long", year: "numeric" }))}</p><p>${esc(days < 0 ? t("letter_past") : t("letter_days", { n: days }))}${r.deadline_what ? " · " + esc(r.deadline_what) : ""}</p>${days >= 0 && days <= 7 ? `<p><b>${esc(t("letter_urgent"))}</b></p>` : ""}` : `<p>${esc(t("letter_no_deadline"))}</p>`}</div>
+    <p class="cft">${cat ? `<button class="btn big" data-spec="${cat}" data-say="${esc(t("cat_msg", { cat: catLabel }))}">${esc(t("letter_find", { cat: catLabel }))}</button>` : big("#home", esc(t("letter_find_any")))}<a class="linkbtn" href="#free">${t("nav_free")}</a></p>
+    <p class="small muted">${esc(t("letter_disc"))}</p>${LT.deleted ? `<p class="small okb">${esc(t("letter_deleted"))}</p>` : ""}${again}</section>`;
+  LT.deleted = false;
+  done();
+  document.querySelector("[data-spec]")?.addEventListener("click", () => { LT.result = null; LT.demo = false; });
+}
+
 /* ---------- official registries for the other states (link-out only, no copying) ---------- */
 const ext = (href, cls, label) => `<a class="btn ${cls}" href="${esc(href)}" target="_blank" rel="noopener">${label}</a>`;
 function regLinks(s, q) {
@@ -498,7 +598,7 @@ function say(text, opt) {
     else { S.ny = null; filt.city = S.city || ""; filt.lang = S.lang && S.lang !== "English" ? S.lang : ""; runSearch(); }
   }
   if (location.hash && location.hash !== "#home") location.hash = "home"; else home();
-  const el = S.last.ready ? document.querySelector(".ptitle") : document.querySelector(".chat").lastElementChild;
+  const el = S.last.ready ? document.querySelector(".ptitle") : document.querySelector(".chat")?.lastElementChild;
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   $("#msg")?.focus({ preventScroll: true });
 }
@@ -566,9 +666,10 @@ function method() {
 }
 function route() {
   chrome();
+  if (location.hash !== "#letter") wipePhoto();
   const h = location.hash.slice(1);
   if (h === "ny") { checkPage(); scrollTo(0, 0); return; }
-  if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else if (h === "free") freePage(); else if (h === "states") statesPage(); else if (h.startsWith("st-")) statePage(h.slice(3)); else home();
+  if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else if (h === "free") freePage(); else if (h === "states") statesPage(); else if (h.startsWith("st-")) statePage(h.slice(3)); else if (h === "letter") letterPage(); else home();
   scrollTo(0, 0);
 }
 document.addEventListener("click", e => {
