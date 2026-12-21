@@ -1,0 +1,209 @@
+{
+ "common": {
+  "cta": "Encuentre un abogado paso a paso",
+  "registered": "registro activo",
+  "none": "No se encontraron abogados en los datos oficiales.",
+  "lookup": "Verifique a cualquier abogado en la búsqueda oficial de abogados de NY Courts (tribunales de Nueva York)",
+  "source": "Fuente oficial",
+  "h_tools": "Herramientas oficiales",
+  "tools": {
+   "uscis": "Verificar el estatus de su caso en USCIS",
+   "acis": "Verificar un caso en la corte de inmigración (EOIR)",
+   "locator": "Encontrar a una persona detenida por ICE",
+   "probono": "Abogados de inmigración gratis (lista del Departamento de Justicia)",
+   "bond": "Cómo pagar una fianza de ICE (página oficial de ICE)",
+   "courthelp": "Guía de NY Courts sobre desalojos fuera de NYC (CourtHelp)"
+  },
+  "h_faq": "Preguntas frecuentes",
+  "h_related": "También en {area}",
+  "h_other_areas": "{Cat} en otros condados de Long Island",
+  "data_note": "Lista de abogados de NYS Attorney Registrations (registro de abogados, NYS Unified Court System, datos abiertos), actualizada el {date}.",
+  "disclaimer": "Información general, no asesoría legal. Lawyer Navigator AI no es un bufete de abogados y no recomienda abogados. Siempre verifique la licencia de un abogado antes de contratarlo.",
+  "checked": "Direcciones verificadas el {date}.",
+  "hub_title": "Abogados en Long Island por condado y tipo de caso",
+  "hub_intro": "Elija el condado de Nassau o de Suffolk y el tipo de ayuda que necesita. Cada página muestra abogados de los datos oficiales de registro del estado de Nueva York, las cortes cercanas y ayuda legal gratis.",
+  "count": "{n} abogados"
+ },
+ "cats": {
+  "immigration-lawyer": {
+   "name": "abogado de inmigración",
+   "title": "Abogado de inmigración en {area}, NY: licencia, cortes y ayuda",
+   "desc": "Abogados de inmigración en {area}, Nueva York, según los datos oficiales de registro de NY, direcciones de la corte de inmigración y de ICE para Long Island, ayuda legal de inmigración gratis y respuestas a preguntas frecuentes.",
+   "h1": "Abogado de inmigración en {area}, Nueva York",
+   "intro": "¿Necesita un abogado de inmigración en {area}? Aquí están los abogados registrados en {area} según los datos oficiales del estado de Nueva York, las cortes de inmigración y la oficina de ICE que atienden Long Island, ayuda legal de inmigración gratis y herramientas oficiales para verificar su caso.",
+   "h_lawyers": "Abogados de inmigración registrados en {area}",
+   "lawyers_note": "Los datos oficiales de NY no indican las áreas de práctica. Mostramos abogados en {area} con registro activo cuyo nombre de bufete menciona inmigración. Verifique la licencia usted mismo antes de contratar. No incluimos cortes, fiscalías, agencias del gobierno ni defensores públicos.",
+   "h_courts": "Cortes de inmigración para {area}",
+   "h_offices": "Oficina de ICE para {area}",
+   "h_free": "Ayuda legal de inmigración gratis en {area}",
+   "faq": [
+    [
+     "¿Cómo verifico que un abogado de inmigración en {area} tiene licencia?",
+     "Busque el nombre del abogado en la búsqueda oficial de abogados de NY Courts. Ahí se ve si el registro está activo. Los abogados con licencia en otro estado también pueden llevar casos de inmigración, así que verifique también en el colegio de abogados (bar) de su estado."
+    ],
+    [
+     "¿Dónde está la corte de inmigración para {area}?",
+     "No hay corte de inmigración en Long Island. Los casos de las personas que viven en {area} por lo general se ven en las cortes de inmigración de la ciudad de Nueva York en Manhattan: 290 Broadway, 26 Federal Plaza y 201 Varick Street. El aviso de la corte dice cuál y cuándo."
+    ],
+    [
+     "¿Dónde puedo obtener ayuda legal de inmigración gratis en {area}?",
+     "CARECEN NY (Central American Refugee Center, Centro de Refugiados Centroamericanos), con oficinas en Hempstead y Brentwood, da ayuda legal de inmigración gratis o a bajo costo en Long Island. El Departamento de Justicia también tiene una lista de proveedores de servicios legales de inmigración gratis."
+    ],
+    [
+     "¿Cómo reviso mi caso de inmigración en línea?",
+     "Para solicitudes de USCIS, use USCIS Case Status Online (estatus del caso en línea) con su número de recibo (receipt number). Para la corte de inmigración, use el sitio EOIR Automated Case Information con su número A (A-number)."
+    ]
+   ]
+  },
+  "ice-detention-lawyer": {
+   "name": "abogado de detención de ICE",
+   "title": "Abogado de detención de ICE y fianza en {area}, NY: ayuda gratis",
+   "desc": "¿ICE detuvo a alguien que vive en {area}? Encuentre a la persona, la oficina de ICE en Nueva York que cubre Long Island, dónde se paga la fianza, abogados de inmigración registrados en {area} y ayuda legal gratis.",
+   "h1": "Abogado de detención de ICE y fianza en {area}, Nueva York",
+   "intro": "Si ICE detuvo a alguien que vive en {area}, actúe rápido. Primero averigüe dónde está detenida la persona. Luego hable con un abogado de inmigración sobre la fianza (bond) o la liberación. Abajo: las herramientas oficiales de ICE, la oficina de ICE en Nueva York que cubre Long Island, abogados de inmigración registrados en {area} y ayuda legal gratis.",
+   "h_lawyers": "Abogados de inmigración registrados en {area}",
+   "lawyers_note": "Los datos oficiales de NY no indican las áreas de práctica ni quién toma casos de detención, fianza o habeas corpus. Mostramos abogados en {area} con registro activo cuyo nombre de bufete menciona inmigración. Pregunte por casos de detención cuando llame. No incluimos cortes, fiscalías, agencias del gobierno ni defensores públicos.",
+   "h_courts": "Cortes de inmigración para {area}",
+   "h_offices": "Oficinas de ICE para personas que viven en {area}",
+   "h_free": "Ayuda legal de inmigración gratis en {area}",
+   "faq": [
+    [
+     "¿Cómo encuentro a alguien que vive en {area} y fue detenido por ICE?",
+     "Use el ICE Online Detainee Locator (localizador oficial de detenidos). Necesita el nombre completo de la persona y su país de nacimiento, o su número A (A-number)."
+    ],
+    [
+     "¿Qué es una fianza de inmigración?",
+     "Una fianza (bond) es dinero que se paga a ICE para que una persona detenida sea liberada mientras sigue su caso. Un juez de inmigración o ICE fija la cantidad. Un abogado de inmigración puede pedir una audiencia de fianza (bond hearing)."
+    ],
+    [
+     "¿Qué oficina de ICE atiende a las personas que viven en {area}?",
+     "La ICE New York Field Office (oficina de ICE en Nueva York), en 26 Federal Plaza en Manhattan, cubre los condados de Nassau y Suffolk, incluido {area}."
+    ],
+    [
+     "¿Hay ayuda gratis para personas detenidas?",
+     "CARECEN NY ayuda a inmigrantes en Long Island con servicios legales gratis o a bajo costo, y LawHelpNY muestra otros programas gratis. El Departamento de Justicia tiene una lista de proveedores de servicios legales de inmigración gratis por corte."
+    ]
+   ]
+  },
+  "criminal-defense-lawyer": {
+   "name": "abogado penal",
+   "title": "Abogado penal y de DWI en {area}, NY: licencia, corte, ayuda gratis",
+   "desc": "Abogados penales y de DWI (manejar en estado de embriaguez) en {area}, Nueva York, según los datos oficiales de registro de NY, la dirección de la corte penal para {area} y cómo obtener un defensor público gratis.",
+   "h1": "Abogado penal y de DWI en {area}, Nueva York",
+   "intro": "¿Lo arrestaron o lo acusaron en {area}, incluso por DWI? Aquí están los abogados registrados en {area} según los datos oficiales del estado de Nueva York, la corte penal para {area} y cómo obtener un abogado gratis si no puede pagar.",
+   "h_lawyers": "Abogados penales registrados en {area}",
+   "lawyers_note": "Los datos oficiales de NY no indican las áreas de práctica. Mostramos abogados en {area} con registro activo cuyo nombre de bufete menciona defensa penal o DWI. Verifique la licencia usted mismo antes de contratar. No incluimos cortes, fiscalías, agencias del gobierno ni defensores públicos.",
+   "h_courts": "Corte penal para {area}",
+   "h_offices": "",
+   "h_free": "Abogado gratis si no puede pagar en {area}",
+   "faq": [
+    [
+     "¿Cómo verifico que un abogado penal en {area} tiene licencia?",
+     "Busque el nombre del abogado en la búsqueda oficial de abogados de NY Courts. Ahí se ve si el registro está activo."
+    ],
+    [
+     "¿Dónde está la corte penal para {area}?",
+     "Los casos de delitos graves (felonies) se ven en la County Court (corte del condado) que aparece arriba. Muchos casos de delitos menores (misdemeanors) y de DWI, y la primera comparecencia después de un arresto, se ven en la District Court (corte de distrito) o en una corte local de la ciudad, del pueblo o de la villa. Su citación o sus papeles de la corte indican dónde y cuándo ir."
+    ],
+    [
+     "¿Puedo obtener un abogado gratis para un caso penal en {area}?",
+     "Sí. Si no puede pagar un abogado en un caso penal, la corte le asigna uno gratis. Pídaselo al juez en su primera comparecencia. The Legal Aid Society of Nassau County y Legal Aid Society of Suffolk County dan abogados gratis en muchos casos penales en Long Island."
+    ],
+    [
+     "¿Es un delito el DWI en Nueva York?",
+     "Manejar en estado de embriaguez (DWI) es un delito en Nueva York. Un abogado puede explicarle lo que significa para su licencia de manejar y sus antecedentes."
+    ]
+   ]
+  },
+  "car-accident-lawyer": {
+   "name": "abogado de accidentes de auto",
+   "title": "Abogado de accidentes de auto en {area}, NY: licencia y corte",
+   "desc": "Abogados de accidentes de auto y lesiones personales en {area}, Nueva York, según los datos oficiales de registro de NY, la Supreme Court para casos civiles en {area} y respuestas a preguntas frecuentes.",
+   "h1": "Abogado de accidentes de auto en {area}, Nueva York",
+   "intro": "¿Se lastimó en un accidente de auto en {area}? Aquí están los abogados registrados en {area} según los datos oficiales del estado de Nueva York, la corte para casos civiles en {area} y respuestas a preguntas frecuentes sobre reclamos por lesiones.",
+   "h_lawyers": "Abogados de accidentes y lesiones registrados en {area}",
+   "lawyers_note": "Los datos oficiales de NY no indican las áreas de práctica. Mostramos abogados en {area} con registro activo cuyo nombre de bufete menciona lesiones o accidentes. Verifique la licencia usted mismo antes de contratar. No incluimos cortes, fiscalías, agencias del gobierno ni defensores públicos.",
+   "h_courts": "Corte civil para {area}",
+   "h_offices": "",
+   "h_free": "Ayuda legal gratis en {area}",
+   "faq": [
+    [
+     "¿Cómo verifico que un abogado de accidentes en {area} tiene licencia?",
+     "Busque el nombre del abogado en la búsqueda oficial de abogados de NY Courts. Ahí se ve si el registro está activo."
+    ],
+    [
+     "¿Cuánto cuesta un abogado de accidentes de auto?",
+     "Muchos abogados de lesiones cobran por contingencia (contingency fee): reciben una parte del dinero que usted recibe, y nada si usted no recibe nada. Pida el acuerdo de honorarios por escrito antes de firmar."
+    ],
+    [
+     "¿Hay un plazo para presentar un reclamo?",
+     "Sí, los reclamos por lesiones tienen plazos legales, y algunos son cortos. Hable con un abogado poco después del accidente."
+    ],
+    [
+     "¿Los grupos de ayuda legal gratis toman casos de accidentes?",
+     "Por lo general no, porque los abogados de lesiones trabajan por una parte del pago. Los grupos de ayuda legal ayudan sobre todo con vivienda, familia, beneficios e inmigración."
+    ]
+   ]
+  },
+  "family-lawyer": {
+   "name": "abogado de familia",
+   "title": "Abogado de familia y divorcio en {area}, NY: licencia, corte, ayuda",
+   "desc": "Abogados de familia y de divorcio en {area}, Nueva York, según los datos oficiales de registro de NY, la dirección de la Supreme Court que ve los divorcios en {area} y ayuda legal gratis.",
+   "h1": "Abogado de familia y divorcio en {area}, Nueva York",
+   "intro": "¿Divorcio, custodia, manutención de hijos o una orden de protección en {area}? Aquí están los abogados registrados en {area} según los datos oficiales del estado de Nueva York, la corte que ve los divorcios en {area} y ayuda legal gratis.",
+   "h_lawyers": "Abogados de familia y divorcio registrados en {area}",
+   "lawyers_note": "Los datos oficiales de NY no indican las áreas de práctica. Mostramos abogados en {area} con registro activo cuyo nombre de bufete menciona derecho de familia, divorcio o derecho matrimonial. Verifique la licencia usted mismo antes de contratar. No incluimos cortes, fiscalías, agencias del gobierno ni defensores públicos.",
+   "h_courts": "Corte de divorcios (Supreme Court) para {area}",
+   "h_offices": "",
+   "h_free": "Ayuda legal de familia gratis en {area}",
+   "faq": [
+    [
+     "¿Cómo verifico que un abogado de familia en {area} tiene licencia?",
+     "Busque el nombre del abogado en la búsqueda oficial de abogados de NY Courts. Ahí se ve si el registro está activo."
+    ],
+    [
+     "¿Dónde está la corte de divorcios para {area}?",
+     "Los divorcios en {area} van a la Supreme Court (Corte Suprema del estado de Nueva York). Vea la dirección arriba. La custodia, la manutención de hijos y las órdenes de protección fuera de un divorcio por lo general se ven en la Family Court (corte de familia) del condado."
+    ],
+    [
+     "¿Puedo obtener un abogado gratis en la corte de familia?",
+     "En algunos casos de la corte de familia, como custodia u órdenes de protección, la corte puede asignarle un abogado gratis si no puede pagar uno. Pregunte al secretario de la corte o al juez."
+    ],
+    [
+     "¿Dónde puedo obtener ayuda legal de familia gratis en {area}?",
+     "Legal Services of Long Island (antes Nassau Suffolk Law Services) ayuda gratis a personas de bajos ingresos con muchos asuntos de familia. The Legal Aid Society of Nassau County y Legal Aid Society of Suffolk County ayudan en algunos casos de la Family Court."
+    ]
+   ]
+  },
+  "landlord-tenant-lawyer": {
+   "name": "abogado de desalojo",
+   "title": "Abogado de desalojo en {area}, NY: corte, ayuda gratis, licencia",
+   "desc": "Abogados de desalojo y de propietarios e inquilinos en {area}, Nueva York, según los datos oficiales de registro de NY, dónde se ven los desalojos en {area} y ayuda legal gratis para inquilinos.",
+   "h1": "Abogado de desalojo e inquilinos en {area}, Nueva York",
+   "intro": "¿Enfrenta un desalojo o un problema con su casero en {area}? Aquí están los abogados registrados en {area} según los datos oficiales del estado de Nueva York, dónde se ven los casos de desalojo, ayuda legal gratis para inquilinos y la guía oficial de NY Courts sobre desalojos.",
+   "h_lawyers": "Abogados de propietarios e inquilinos registrados en {area}",
+   "lawyers_note": "Los datos oficiales de NY no indican las áreas de práctica. Mostramos abogados en {area} con registro activo cuyo nombre de bufete menciona vivienda, propietarios o inquilinos. Verifique la licencia usted mismo antes de contratar. No incluimos cortes, fiscalías, agencias del gobierno ni defensores públicos.",
+   "h_courts": "Corte de desalojos para {area}",
+   "h_offices": "",
+   "h_free": "Ayuda legal gratis para inquilinos en {area}",
+   "faq": [
+    [
+     "¿Puedo obtener un abogado gratis si me están desalojando en {area}?",
+     "Legal Services of Long Island (antes Nassau Suffolk Law Services) da ayuda legal gratis a muchos inquilinos de bajos ingresos con problemas de vivienda, incluidos los desalojos. LawHelpNY muestra otros programas gratis. Llame en cuanto reciba los papeles de la corte."
+    ],
+    [
+     "¿Dónde se ven los casos de desalojo en {area}?",
+     "En el condado de Nassau, los desalojos por lo general se ven en la District Court (corte de distrito) en Hempstead (dirección arriba). En el condado de Suffolk, van a la District Court de su pueblo (Babylon, Brookhaven, Huntington, Islip o Smithtown) o, en otros pueblos, a una corte local del pueblo o de la villa. Sus papeles de la corte indican dónde y cuándo."
+    ],
+    [
+     "¿Cómo verifico que un abogado de inquilinos en {area} tiene licencia?",
+     "Busque el nombre del abogado en la búsqueda oficial de abogados de NY Courts. Ahí se ve si el registro está activo."
+    ],
+    [
+     "¿Puede mi casero dejarme fuera sin ir a la corte?",
+     "En Nueva York, un casero necesita un caso en la corte para desalojar a un inquilino. Si lo dejaron fuera de su vivienda, busque ayuda legal de inmediato."
+    ]
+   ]
+  }
+ }
+}

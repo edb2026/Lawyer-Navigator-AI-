@@ -1,0 +1,210 @@
+{
+ "common": {
+  "cta": "Find a lawyer step by step",
+  "registered": "license active",
+  "none": "No lawyers matched in the official data.",
+  "lookup": "Check any lawyer in the WSBA Legal Directory (Washington State Bar Association)",
+  "source": "Official source",
+  "h_tools": "Official tools",
+  "tools": {
+   "uscis": "Check USCIS case status",
+   "acis": "Check an immigration court case (EOIR)",
+   "locator": "Find a person detained by ICE",
+   "probono": "Free immigration lawyers (Department of Justice list)",
+   "bond": "How to pay an ICE bond (official ICE page)",
+   "rtc": "Free lawyers for low-income tenants facing eviction (Washington Office of Civil Legal Aid)",
+   "selfhelp": "Washington Courts self-help: forms and courthouse facilitators"
+  },
+  "h_faq": "Common questions",
+  "h_related": "Also in {area}",
+  "h_other_areas": "{Cat} in other cities",
+  "data_note": "Lawyer list from official Washington State data, updated {date}.",
+  "disclaimer": "General information, not legal advice. Lawyer Navigator AI is not a law firm and doesn't recommend lawyers. Always check a lawyer's license before you hire.",
+  "checked": "Addresses checked on {date}.",
+  "hub_title": "Lawyers in Seattle and the Puget Sound area by city and type of case",
+  "hub_intro": "Choose your city and the kind of help you need. Every page shows how to check a lawyer's license in the official WSBA Legal Directory, the nearby courts and free legal help.",
+  "count": "{n} lawyers"
+ },
+ "cats": {
+  "immigration-lawyer": {
+   "name": "immigration lawyer",
+   "title": "Immigration Lawyer in {area}, WA: check the license, courts, free help",
+   "desc": "How to check an immigration lawyer in {area}, Washington, the Seattle and Tacoma immigration court and ICE addresses, free immigration legal help and answers to common questions.",
+   "h1": "Immigration lawyer in {area}, Washington",
+   "intro": "Need an immigration lawyer in {area}? Here is how to check a lawyer's license in the official WSBA Legal Directory, the immigration courts and ICE office that serve {area}, free immigration legal help and official tools to check your case.",
+   "h_lawyers": "How to check an immigration lawyer in {area}",
+   "lawyers_note": "Search the lawyer's name in the WSBA Legal Directory (Washington State Bar Association) to see if the license is active and any public discipline. Ask how many immigration cases like yours they have handled. Get the fee in writing. A list of local lawyers isn't shown here yet because Washington does not publish its lawyer data as open data.",
+   "h_courts": "Immigration courts for {area}",
+   "h_offices": "ICE office for {area}",
+   "h_free": "Free immigration legal help in {area}",
+   "faq": [
+    [
+     "How do I check that an immigration lawyer in {area} is licensed?",
+     "Search the lawyer's name in the WSBA Legal Directory. It shows whether the license is active and any public discipline. Lawyers licensed in another state can also handle immigration cases, so check their own state's bar too."
+    ],
+    [
+     "Where is the immigration court for {area}?",
+     "Immigration cases for {area} are heard at the Seattle Immigration Court, 915 2nd Ave. in downtown Seattle. People held at the Northwest ICE Processing Center have hearings at the Tacoma Immigration Court inside that facility. Your notice from the court says which one and when."
+    ],
+    [
+     "Where can I get free immigration legal help in {area}?",
+     "The Northwest Immigrant Rights Project (NWIRP) helps immigrants with low incomes in Washington. The Department of Justice also keeps a list of free immigration legal service providers."
+    ],
+    [
+     "How do I check my immigration case online?",
+     "Use USCIS Case Status Online with your receipt number for USCIS applications. For immigration court, use the EOIR Automated Case Information site with your A-number."
+    ]
+   ]
+  },
+  "ice-detention-lawyer": {
+   "name": "ICE detention lawyer",
+   "title": "ICE Detention & Bond Lawyer in {area}, WA: find the person, bond, free help",
+   "desc": "Someone from {area} detained by ICE? Find the person, the ICE Seattle office and the Tacoma detention center, how bond is paid, how to check a lawyer and free legal help.",
+   "h1": "ICE detention and bond lawyer in {area}, Washington",
+   "intro": "If someone from {area} was detained by ICE, act fast. First find where the person is held. Then talk to an immigration lawyer about bond or release. Below: the official ICE tools, the ICE Seattle office, the Northwest ICE Processing Center in Tacoma, how to check a lawyer's license and free legal help.",
+   "h_lawyers": "How to check an ICE detention lawyer in {area}",
+   "lawyers_note": "Search the lawyer's name in the WSBA Legal Directory (Washington State Bar Association) to see if the license is active and any public discipline. Ask whether they handle detention, bond and habeas corpus cases. Get the fee in writing. A list of local lawyers isn't shown here yet because Washington does not publish its lawyer data as open data.",
+   "h_courts": "Immigration courts for {area}",
+   "h_offices": "ICE offices for people from {area}",
+   "h_free": "Free immigration legal help in {area}",
+   "faq": [
+    [
+     "How do I find someone from {area} detained by ICE?",
+     "Use the official ICE Online Detainee Locator. You need the person's full name and country of birth, or their A-number."
+    ],
+    [
+     "What is an immigration bond?",
+     "A bond is money paid to ICE so a detained person can be released while the case goes on. An immigration judge or ICE sets the amount. An immigration lawyer can ask for a bond hearing."
+    ],
+    [
+     "Which ICE office handles {area}?",
+     "The ICE Seattle Field Office, at 12500 Tukwila International Boulevard, covers Washington, Oregon and Alaska, including {area}. The Northwest ICE Processing Center in Tacoma is the ICE detention center under that office."
+    ],
+    [
+     "Is there free help for detained people?",
+     "The Northwest Immigrant Rights Project (NWIRP) has a Tacoma office line for people held at the Northwest ICE Processing Center and their families. The Department of Justice keeps a list of free immigration legal service providers by court."
+    ]
+   ]
+  },
+  "criminal-defense-lawyer": {
+   "name": "criminal defense lawyer",
+   "title": "Criminal Defense & DUI Lawyer in {area}, WA: check the license, court, free help",
+   "desc": "How to check a criminal defense or DUI lawyer in {area}, Washington, the Superior Court for felony cases from {area} and how to get a free public defender.",
+   "h1": "Criminal defense and DUI lawyer in {area}, Washington",
+   "intro": "Arrested or charged in {area}, including for DUI? Here is how to check a lawyer's license in the official WSBA Legal Directory, the court for felony cases from {area} and how to get a free lawyer if you can't pay.",
+   "h_lawyers": "How to check a criminal defense lawyer in {area}",
+   "lawyers_note": "Search the lawyer's name in the WSBA Legal Directory (Washington State Bar Association) to see if the license is active and any public discipline. Ask about their experience with criminal or DUI cases like yours. Get the fee in writing. A list of local lawyers isn't shown here yet because Washington does not publish its lawyer data as open data.",
+   "h_courts": "Criminal court for {area} (felonies)",
+   "h_offices": "",
+   "h_free": "Free lawyer if you can't pay in {area}",
+   "faq": [
+    [
+     "How do I check that a criminal defense lawyer in {area} is licensed?",
+     "Search the lawyer's name in the WSBA Legal Directory. It shows whether the license is active and any public discipline."
+    ],
+    [
+     "Where is the criminal court for {area}?",
+     "Felony cases from {area} go to the Superior Court listed above. Misdemeanors, including many DUI cases, are usually heard in a district court or a city's municipal court. Your ticket or court papers say which court and when."
+    ],
+    [
+     "Can I get a free lawyer for a criminal case in {area}?",
+     "Yes. If you can't afford a lawyer in a criminal case, you can ask for a public defender. You will be asked about your income. Ask the judge at your first hearing. In King County, the Department of Public Defense does this screening."
+    ],
+    [
+     "Is DUI a crime in Washington?",
+     "Driving under the influence (DUI) is a crime in Washington. A lawyer can explain what it means for your driver's license and record."
+    ]
+   ]
+  },
+  "car-accident-lawyer": {
+   "name": "car accident lawyer",
+   "title": "Car Accident Lawyer in {area}, WA: check the license, court, what to do",
+   "desc": "How to check a car accident or injury lawyer in {area}, Washington, the Superior Court for civil cases from {area} and answers to common questions.",
+   "h1": "Car accident lawyer in {area}, Washington",
+   "intro": "Hurt in a car accident in {area}? Here is how to check a lawyer's license in the official WSBA Legal Directory, the civil court for {area} and answers to common questions about injury claims.",
+   "h_lawyers": "How to check a car accident lawyer in {area}",
+   "lawyers_note": "Search the lawyer's name in the WSBA Legal Directory (Washington State Bar Association) to see if the license is active and any public discipline. Ask about their experience with car accident and injury cases. Get the fee in writing. A list of local lawyers isn't shown here yet because Washington does not publish its lawyer data as open data.",
+   "h_courts": "Civil court for {area}",
+   "h_offices": "",
+   "h_free": "Free legal help in {area}",
+   "faq": [
+    [
+     "How do I check that an accident lawyer in {area} is licensed?",
+     "Search the lawyer's name in the WSBA Legal Directory. It shows whether the license is active and any public discipline."
+    ],
+    [
+     "How much does a car accident lawyer cost?",
+     "Many injury lawyers work on a contingency fee: they are paid a share of the money you receive, and nothing if you get nothing. Ask for the fee in writing before you sign."
+    ],
+    [
+     "Is there a deadline to file a claim?",
+     "Yes, injury claims have legal deadlines, and some are short. Talk to a lawyer soon after the accident."
+    ],
+    [
+     "Do free legal aid groups take accident cases?",
+     "Usually not, because injury lawyers work for a share of the payout. Legal aid groups mostly help with housing, family, benefits and immigration."
+    ]
+   ]
+  },
+  "family-lawyer": {
+   "name": "family lawyer",
+   "title": "Family & Divorce Lawyer in {area}, WA: check the license, family court, free help",
+   "desc": "How to check a family or divorce lawyer in {area}, Washington, the Superior Court family law address for {area}, court self-help and free legal help.",
+   "h1": "Family and divorce lawyer in {area}, Washington",
+   "intro": "Divorce, a parenting plan, child support or a protection order in {area}? Here is how to check a lawyer's license in the official WSBA Legal Directory, the family court for {area}, court self-help and free legal help.",
+   "h_lawyers": "How to check a family lawyer in {area}",
+   "lawyers_note": "Search the lawyer's name in the WSBA Legal Directory (Washington State Bar Association) to see if the license is active and any public discipline. Ask about their experience with divorce, parenting plan or support cases like yours. Get the fee in writing. A list of local lawyers isn't shown here yet because Washington does not publish its lawyer data as open data.",
+   "h_courts": "Family court for {area}",
+   "h_offices": "",
+   "h_free": "Free family legal help in {area}",
+   "faq": [
+    [
+     "How do I check that a family lawyer in {area} is licensed?",
+     "Search the lawyer's name in the WSBA Legal Directory. It shows whether the license is active and any public discipline."
+    ],
+    [
+     "Where is the family court for {area}?",
+     "In Washington, divorce (called dissolution of marriage), parenting plans and child support are handled by the county Superior Court. See the address for {area} above."
+    ],
+    [
+     "Can I get a free lawyer in family court?",
+     "In most divorce and parenting cases you hire your own lawyer or handle the case yourself. Legal aid groups may help if you have a low income, and courthouse facilitators can help with family law forms. A facilitator is not your lawyer."
+    ],
+    [
+     "Where can I get free family legal help in {area}?",
+     "WashingtonLawHelp.org has free guides and forms. The Northwest Justice Project helps people with low incomes; see the free help list on this page for how to apply."
+    ]
+   ]
+  },
+  "landlord-tenant-lawyer": {
+   "name": "landlord-tenant lawyer",
+   "title": "Eviction & Tenant Lawyer in {area}, WA: eviction court, free lawyer, check the license",
+   "desc": "How to check an eviction or tenant lawyer in {area}, Washington, the Superior Court that hears evictions for {area} and Washington's free lawyers for low-income tenants.",
+   "h1": "Eviction and tenant lawyer in {area}, Washington",
+   "intro": "Facing eviction or a problem with your landlord in {area}? Here is how to check a lawyer's license in the official WSBA Legal Directory, the court that hears evictions for {area} and how low-income tenants can get a free lawyer under Washington law.",
+   "h_lawyers": "How to check a landlord-tenant lawyer in {area}",
+   "lawyers_note": "Search the lawyer's name in the WSBA Legal Directory (Washington State Bar Association) to see if the license is active and any public discipline. Ask about their experience with eviction and tenant cases. Get the fee in writing. A list of local lawyers isn't shown here yet because Washington does not publish its lawyer data as open data.",
+   "h_courts": "Eviction court for {area}",
+   "h_offices": "",
+   "h_free": "Free lawyers for tenants in {area}",
+   "faq": [
+    [
+     "Can I get a free lawyer if I'm being evicted in {area}?",
+     "Washington law gives tenants with low incomes the right to a free appointed lawyer once an eviction case (unlawful detainer) is filed against them. Contact the Eviction Defense Screening Line listed on this page, and see the official page below."
+    ],
+    [
+     "Where are evictions heard for {area}?",
+     "In Washington, eviction cases are filed in the county Superior Court. See the address for {area} above. Some hearings are held by video, so read your court papers for the date, time and how to join."
+    ],
+    [
+     "How do I check that a tenant lawyer in {area} is licensed?",
+     "Search the lawyer's name in the WSBA Legal Directory. It shows whether the license is active and any public discipline."
+    ],
+    [
+     "Can my landlord lock me out without going to court?",
+     "In Washington, a landlord must go to court to evict a tenant. If you were locked out, get legal help right away."
+    ]
+   ]
+  }
+ }
+}

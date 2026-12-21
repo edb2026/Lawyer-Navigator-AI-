@@ -1,0 +1,210 @@
+{
+ "common": {
+  "cta": "一步步找到律师",
+  "registered": "执照有效",
+  "none": "官方数据中没有找到符合条件的律师。",
+  "lookup": "在 WSBA Legal Directory（华盛顿州律师协会官方律师名录）中核查任何律师",
+  "source": "官方来源",
+  "h_tools": "官方工具",
+  "tools": {
+   "uscis": "查询 USCIS 案件状态",
+   "acis": "查询移民法庭案件（EOIR）",
+   "locator": "查找被 ICE 拘留的人",
+   "probono": "免费移民律师（美国司法部名单）",
+   "bond": "如何缴纳 ICE 保释金（ICE 官方页面）",
+   "rtc": "面临驱逐的低收入租客可获免费律师（华盛顿州 Office of Civil Legal Aid）",
+   "selfhelp": "华盛顿州法院自助服务：表格和法院协助员（courthouse facilitators）"
+  },
+  "h_faq": "常见问题",
+  "h_related": "{area}的其他页面",
+  "h_other_areas": "其他城市的{Cat}",
+  "data_note": "律师名单来自华盛顿州官方数据，更新于 {date}。",
+  "disclaimer": "一般信息，不构成法律建议。Lawyer Navigator AI 不是律师事务所，也不推荐律师。聘请律师前，请务必核查其执照。",
+  "checked": "地址核查于 {date}。",
+  "hub_title": "西雅图及普吉特海湾地区律师：按城市和案件类型查找",
+  "hub_intro": "选择您所在的城市和需要的帮助类型。每个页面都说明如何在官方 WSBA Legal Directory 中核查律师执照，并列出附近的法院和免费法律援助。",
+  "count": "{n} 位律师"
+ },
+ "cats": {
+  "immigration-lawyer": {
+   "name": "移民律师",
+   "title": "华盛顿州{area}移民律师：核查执照、移民法庭、免费帮助",
+   "desc": "如何核查华盛顿州{area}的移民律师，西雅图和塔科马移民法庭及 ICE 地址，免费移民法律援助及常见问题解答。",
+   "h1": "华盛顿州{area}移民律师",
+   "intro": "在{area}需要移民律师？这里说明如何在官方 WSBA Legal Directory 中核查律师执照，并列出负责{area}的移民法庭和 ICE 办公室、免费移民法律援助，以及查询您案件的官方工具。",
+   "h_lawyers": "如何核查{area}的移民律师",
+   "lawyers_note": "在 WSBA Legal Directory（华盛顿州律师协会官方律师名录） 中搜索律师的姓名，可以看到执照是否有效以及是否有公开的纪律处分记录。请询问对方办理过多少件与您类似的移民案件。请要求书面写明收费。由于华盛顿州没有以开放数据形式公布律师信息，这里暂时不显示本地律师名单。",
+   "h_courts": "{area}的移民法庭",
+   "h_offices": "{area}的 ICE 办公室",
+   "h_free": "{area}的免费移民法律援助",
+   "faq": [
+    [
+     "如何核查{area}的移民律师是否有执照？",
+     "在 WSBA Legal Directory 中搜索律师的姓名，可以看到执照是否有效以及是否有公开的纪律处分记录。持有其他州执照的律师也可以办理移民案件，所以也请在其所在州的律师协会核查。"
+    ],
+    [
+     "{area}的移民法庭在哪里？",
+     "{area}的移民案件由位于西雅图市中心 915 2nd Ave. 的 Seattle Immigration Court（西雅图移民法庭）审理。被关押在 Northwest ICE Processing Center 的人，在该中心内的 Tacoma Immigration Court（塔科马移民法庭）出庭。法庭的通知上写明是哪一个法庭以及时间。"
+    ],
+    [
+     "在{area}哪里可以获得免费移民法律援助？",
+     "Northwest Immigrant Rights Project（NWIRP，西北移民权益项目）为华盛顿州的低收入移民提供帮助。美国司法部也有一份免费移民法律服务机构名单。"
+    ],
+    [
+     "如何在网上查询我的移民案件？",
+     "USCIS 申请请使用 USCIS Case Status Online（案件状态在线查询），输入您的收据号码（receipt number）。移民法庭案件请使用 EOIR Automated Case Information 网站，输入您的 A 号码（A-number）。"
+    ]
+   ]
+  },
+  "ice-detention-lawyer": {
+   "name": "ICE 拘留律师",
+   "title": "华盛顿州{area} ICE 拘留和保释律师：找人、保释金、免费帮助",
+   "desc": "{area}有人被 ICE 拘留？查找被拘留者、ICE 西雅图办公室和塔科马拘留中心、如何缴纳保释金、如何核查律师以及免费法律援助。",
+   "h1": "华盛顿州{area} ICE 拘留和保释律师",
+   "intro": "如果{area}有人被 ICE 拘留，请尽快行动。先查清此人被关押在哪里，然后与移民律师商谈保释（bond）或释放。下面是：ICE 官方工具、ICE 西雅图办公室、塔科马的 Northwest ICE Processing Center、如何核查律师执照以及免费法律援助。",
+   "h_lawyers": "如何核查{area}的 ICE 拘留律师",
+   "lawyers_note": "在 WSBA Legal Directory（华盛顿州律师协会官方律师名录） 中搜索律师的姓名，可以看到执照是否有效以及是否有公开的纪律处分记录。请询问对方是否办理拘留、保释和人身保护令（habeas corpus）案件。请要求书面写明收费。由于华盛顿州没有以开放数据形式公布律师信息，这里暂时不显示本地律师名单。",
+   "h_courts": "{area}的移民法庭",
+   "h_offices": "{area}居民的 ICE 办公室",
+   "h_free": "{area}的免费移民法律援助",
+   "faq": [
+    [
+     "如何查找被 ICE 拘留的{area}居民？",
+     "使用官方的 ICE Online Detainee Locator（在线被拘留者查询）。您需要此人的全名和出生国家，或其 A 号码（A-number）。"
+    ],
+    [
+     "什么是移民保释金？",
+     "保释金（bond）是交给 ICE 的钱，让被拘留者在案件进行期间获释。金额由移民法官或 ICE 决定。移民律师可以申请保释听证（bond hearing）。"
+    ],
+    [
+     "哪个 ICE 办公室负责{area}？",
+     "位于 12500 Tukwila International Boulevard 的 ICE Seattle Field Office（ICE 西雅图办公室）负责华盛顿州、俄勒冈州和阿拉斯加州，包括{area}。塔科马的 Northwest ICE Processing Center 是该办公室下属的 ICE 拘留中心。"
+    ],
+    [
+     "被拘留者有免费帮助吗？",
+     "Northwest Immigrant Rights Project（NWIRP）塔科马办公室设有专线，为被关押在 Northwest ICE Processing Center 的人及其家属提供帮助。美国司法部有一份按法庭列出的免费移民法律服务机构名单。"
+    ]
+   ]
+  },
+  "criminal-defense-lawyer": {
+   "name": "刑事律师",
+   "title": "华盛顿州{area}刑事律师和 DUI 律师：核查执照、法院、免费帮助",
+   "desc": "如何核查华盛顿州{area}的刑事辩护和 DUI（酒后或药后驾驶）律师，{area}重罪（felony）案件的 Superior Court 地址，以及如何获得免费公设辩护律师。",
+   "h1": "华盛顿州{area}刑事律师和 DUI 律师",
+   "intro": "在{area}被逮捕或被起诉，包括 DUI（酒后或药后驾驶）？这里说明如何在官方 WSBA Legal Directory 中核查律师执照，并列出{area}重罪（felony）案件的法院，以及请不起律师时如何获得免费律师。",
+   "h_lawyers": "如何核查{area}的刑事律师",
+   "lawyers_note": "在 WSBA Legal Directory（华盛顿州律师协会官方律师名录） 中搜索律师的姓名，可以看到执照是否有效以及是否有公开的纪律处分记录。请询问对方办理与您类似的刑事或 DUI 案件的经验。请要求书面写明收费。由于华盛顿州没有以开放数据形式公布律师信息，这里暂时不显示本地律师名单。",
+   "h_courts": "{area}的刑事法院（重罪）",
+   "h_offices": "",
+   "h_free": "{area}请不起律师时的免费律师",
+   "faq": [
+    [
+     "如何核查{area}的刑事律师是否有执照？",
+     "在 WSBA Legal Directory 中搜索律师的姓名，可以看到执照是否有效以及是否有公开的纪律处分记录。"
+    ],
+    [
+     "{area}的刑事法院在哪里？",
+     "{area}的重罪（felony）案件由上方列出的 Superior Court 审理。轻罪（misdemeanor），包括许多 DUI 案件，通常由地区法院（District Court）或所在城市的市法院审理。您的罚单或法庭文件上写明是哪个法院以及时间。"
+    ],
+    [
+     "在{area}刑事案件可以获得免费律师吗？",
+     "可以。刑事案件中如果您请不起律师，可以申请公设辩护律师，届时会询问您的收入情况。请在第一次出庭时向法官提出。在金县（King County），由 Department of Public Defense（公设辩护部）进行这项审查。"
+    ],
+    [
+     "在华盛顿州 DUI 是犯罪吗？",
+     "在华盛顿州，受酒精或药物影响驾驶（DUI）是犯罪。律师可以向您解释这对您的驾照和记录意味着什么。"
+    ]
+   ]
+  },
+  "car-accident-lawyer": {
+   "name": "车祸律师",
+   "title": "华盛顿州{area}车祸律师：核查执照、法院、该怎么做",
+   "desc": "如何核查华盛顿州{area}的车祸和人身伤害律师，{area}民事案件的 Superior Court 地址及常见问题解答。",
+   "h1": "华盛顿州{area}车祸律师",
+   "intro": "在{area}的车祸中受伤？这里说明如何在官方 WSBA Legal Directory 中核查律师执照，并列出{area}的民事法院，以及关于伤害索赔的常见问题解答。",
+   "h_lawyers": "如何核查{area}的车祸律师",
+   "lawyers_note": "在 WSBA Legal Directory（华盛顿州律师协会官方律师名录） 中搜索律师的姓名，可以看到执照是否有效以及是否有公开的纪律处分记录。请询问对方办理车祸和人身伤害案件的经验。请要求书面写明收费。由于华盛顿州没有以开放数据形式公布律师信息，这里暂时不显示本地律师名单。",
+   "h_courts": "{area}的民事法院",
+   "h_offices": "",
+   "h_free": "{area}的免费法律援助",
+   "faq": [
+    [
+     "如何核查{area}的车祸律师是否有执照？",
+     "在 WSBA Legal Directory 中搜索律师的姓名，可以看到执照是否有效以及是否有公开的纪律处分记录。"
+    ],
+    [
+     "车祸律师收费多少？",
+     "许多人身伤害律师采用胜诉收费（contingency fee）：他们从您获得的赔偿中按比例收费，如果您没有拿到钱，他们也不收费。签约前请要求书面写明收费方式。"
+    ],
+    [
+     "提出索赔有期限吗？",
+     "有。人身伤害索赔有法定期限，有些期限很短。请在车祸发生后尽快咨询律师。"
+    ],
+    [
+     "免费法律援助机构接车祸案件吗？",
+     "通常不接，因为人身伤害律师按赔偿金比例收费。法律援助机构主要帮助住房、家庭、福利和移民方面的问题。"
+    ]
+   ]
+  },
+  "family-lawyer": {
+   "name": "家事律师",
+   "title": "华盛顿州{area}家事和离婚律师：核查执照、家事法庭、免费帮助",
+   "desc": "如何核查华盛顿州{area}的家事和离婚律师，{area}的 Superior Court 家事法庭地址、法院自助服务和免费法律援助。",
+   "h1": "华盛顿州{area}家事和离婚律师",
+   "intro": "在{area}涉及离婚、子女抚养计划（parenting plan）、子女抚养费或保护令？这里说明如何在官方 WSBA Legal Directory 中核查律师执照，并列出{area}的家事法庭、法院自助服务和免费法律援助。",
+   "h_lawyers": "如何核查{area}的家事律师",
+   "lawyers_note": "在 WSBA Legal Directory（华盛顿州律师协会官方律师名录） 中搜索律师的姓名，可以看到执照是否有效以及是否有公开的纪律处分记录。请询问对方办理与您类似的离婚、抚养计划或抚养费案件的经验。请要求书面写明收费。由于华盛顿州没有以开放数据形式公布律师信息，这里暂时不显示本地律师名单。",
+   "h_courts": "{area}的家事法庭",
+   "h_offices": "",
+   "h_free": "{area}的免费家事法律援助",
+   "faq": [
+    [
+     "如何核查{area}的家事律师是否有执照？",
+     "在 WSBA Legal Directory 中搜索律师的姓名，可以看到执照是否有效以及是否有公开的纪律处分记录。"
+    ],
+    [
+     "{area}的家事法庭在哪里？",
+     "在华盛顿州，离婚（称为 dissolution of marriage）、子女抚养计划（parenting plan）和子女抚养费案件由县 Superior Court 审理。{area}的地址见上方。"
+    ],
+    [
+     "在家事法庭可以获得免费律师吗？",
+     "在大多数离婚和子女抚养案件中，您需要自己聘请律师或自行处理案件。如果您收入低，法律援助机构可能会提供帮助；法院协助员（courthouse facilitators）可以帮您填写家事法律表格。协助员不是您的律师。"
+    ],
+    [
+     "在{area}哪里可以获得免费家事法律援助？",
+     "WashingtonLawHelp.org 提供免费指南和表格。Northwest Justice Project（西北司法项目）为低收入人士提供帮助，申请方式请看本页的免费帮助列表。"
+    ]
+   ]
+  },
+  "landlord-tenant-lawyer": {
+   "name": "驱逐律师",
+   "title": "华盛顿州{area}驱逐律师和租客律师：驱逐法庭、免费律师、核查执照",
+   "desc": "如何核查华盛顿州{area}的驱逐和房东租客律师，审理{area}驱逐案件的 Superior Court 地址，以及华盛顿州为低收入租客提供的免费律师。",
+   "h1": "华盛顿州{area}驱逐律师和租客律师",
+   "intro": "在{area}面临驱逐或与房东有纠纷？这里说明如何在官方 WSBA Legal Directory 中核查律师执照，并列出审理{area}驱逐案件的法院，以及低收入租客如何依华盛顿州法律获得免费律师。",
+   "h_lawyers": "如何核查{area}的房东租客律师",
+   "lawyers_note": "在 WSBA Legal Directory（华盛顿州律师协会官方律师名录） 中搜索律师的姓名，可以看到执照是否有效以及是否有公开的纪律处分记录。请询问对方办理驱逐和租客案件的经验。请要求书面写明收费。由于华盛顿州没有以开放数据形式公布律师信息，这里暂时不显示本地律师名单。",
+   "h_courts": "{area}的驱逐案件法庭",
+   "h_offices": "",
+   "h_free": "{area}租客的免费律师",
+   "faq": [
+    [
+     "如果我在{area}被驱逐，可以获得免费律师吗？",
+     "华盛顿州法律规定，低收入租客在被提起驱逐诉讼（unlawful detainer）后，有权获得法院指派的免费律师。请联系本页列出的 Eviction Defense Screening Line（驱逐辩护筛查热线），并查看下面的官方页面。"
+    ],
+    [
+     "{area}的驱逐案件在哪里审理？",
+     "在华盛顿州，驱逐案件向县 Superior Court 提起。{area}的地址见上方。有些听证通过视频进行，请查看您的法庭文件，了解日期、时间和参加方式。"
+    ],
+    [
+     "如何核查{area}的租客律师是否有执照？",
+     "在 WSBA Legal Directory 中搜索律师的姓名，可以看到执照是否有效以及是否有公开的纪律处分记录。"
+    ],
+    [
+     "房东可以不经法院就把我锁在门外吗？",
+     "在华盛顿州，房东必须通过法院才能驱逐租客。如果您被锁在门外，请立即寻求法律帮助。"
+    ]
+   ]
+  }
+ }
+}

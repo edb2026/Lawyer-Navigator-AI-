@@ -1,0 +1,299 @@
+{
+ "slug": "long-island",
+ "checked": "2026-12-21",
+ "data": "ny",
+ "lookup": "https://iapps.courts.state.ny.us/attorneyservices/search",
+ "lang_names": {
+  "en": "English",
+  "es": "Español",
+  "ru": "Русский",
+  "zh": "中文"
+ },
+ "areas": {
+  "nassau-county": {
+   "name": {
+    "en": "Nassau County",
+    "es": "el condado de Nassau",
+    "ru": "Нассау",
+    "zh": "拿骚县"
+   },
+   "county": "Nassau"
+  },
+  "suffolk-county": {
+   "name": {
+    "en": "Suffolk County",
+    "es": "el condado de Suffolk",
+    "ru": "Саффолк",
+    "zh": "萨福克县"
+   },
+   "county": "Suffolk"
+  }
+ },
+ "categories": {
+  "immigration-lawyer": {
+   "firm_words": [
+    "IMMIGRATION",
+    "IMMIGRANT"
+   ],
+   "courts_all": [
+    {
+     "name": "New York - Broadway Immigration Court (Ted Weiss Federal Building)",
+     "address": "290 Broadway, 15th Floor, New York, NY 10007",
+     "source": "https://www.justice.gov/eoir/immigration-court-administrative-control-list"
+    },
+    {
+     "name": "New York - Federal Plaza Immigration Court",
+     "address": "26 Federal Plaza, 12th Floor, Room 1237, New York, NY 10278",
+     "source": "https://www.justice.gov/eoir/new-york-federal-plaza"
+    },
+    {
+     "name": "New York - Varick Immigration Court",
+     "address": "201 Varick Street, 5th Floor, Room 507, New York, NY 10014",
+     "source": "https://www.justice.gov/eoir/new-york-varick"
+    }
+   ],
+   "offices": [
+    {
+     "name": "ICE New York Field Office (check-in office for Nassau and Suffolk counties)",
+     "address": "26 Federal Plaza, 9th Floor, Suite 9-110, New York, NY 10278",
+     "phone": "(212) 436-9315",
+     "source": "https://www.ice.gov/node/62092"
+    }
+   ],
+   "tools": [
+    [
+     "uscis",
+     "https://egov.uscis.gov/"
+    ],
+    [
+     "acis",
+     "https://acis.eoir.justice.gov/en/"
+    ],
+    [
+     "locator",
+     "https://locator.ice.gov/"
+    ],
+    [
+     "probono",
+     "https://www.justice.gov/eoir/list-pro-bono-legal-service-providers"
+    ]
+   ]
+  },
+  "ice-detention-lawyer": {
+   "firm_words": [
+    "IMMIGRATION",
+    "IMMIGRANT",
+    "DEPORTATION"
+   ],
+   "courts_all": [
+    {
+     "name": "New York - Broadway Immigration Court (Ted Weiss Federal Building)",
+     "address": "290 Broadway, 15th Floor, New York, NY 10007",
+     "source": "https://www.justice.gov/eoir/immigration-court-administrative-control-list"
+    },
+    {
+     "name": "New York - Federal Plaza Immigration Court",
+     "address": "26 Federal Plaza, 12th Floor, Room 1237, New York, NY 10278",
+     "source": "https://www.justice.gov/eoir/new-york-federal-plaza"
+    },
+    {
+     "name": "New York - Varick Immigration Court",
+     "address": "201 Varick Street, 5th Floor, Room 507, New York, NY 10014",
+     "source": "https://www.justice.gov/eoir/new-york-varick"
+    }
+   ],
+   "offices": [
+    {
+     "name": "ICE New York Field Office (check-in office for Nassau and Suffolk counties)",
+     "address": "26 Federal Plaza, 9th Floor, Suite 9-110, New York, NY 10278",
+     "phone": "(212) 436-9315",
+     "source": "https://www.ice.gov/node/62092"
+    }
+   ],
+   "tools": [
+    [
+     "locator",
+     "https://locator.ice.gov/"
+    ],
+    [
+     "bond",
+     "https://ice.gov/bonds"
+    ],
+    [
+     "acis",
+     "https://acis.eoir.justice.gov/en/"
+    ],
+    [
+     "probono",
+     "https://www.justice.gov/eoir/list-pro-bono-legal-service-providers"
+    ]
+   ]
+  },
+  "criminal-defense-lawyer": {
+   "firm_words": [
+    "CRIMINAL",
+    "DWI",
+    "DUI"
+   ],
+   "court": "criminal"
+  },
+  "car-accident-lawyer": {
+   "firm_words": [
+    "INJURY",
+    "ACCIDENT"
+   ],
+   "court": "civil"
+  },
+  "family-lawyer": {
+   "firm_words": [
+    "FAMILY LAW",
+    "DIVORCE",
+    "MATRIMONIAL"
+   ],
+   "court": "family"
+  },
+  "landlord-tenant-lawyer": {
+   "firm_words": [
+    "LANDLORD",
+    "TENANT"
+   ],
+   "court": "housing",
+   "tools": [
+    [
+     "courthelp",
+     "https://nycourts.gov/COURTHELP/Homes/evictions.shtml"
+    ]
+   ]
+  }
+ },
+ "courts": {
+  "criminal": {
+   "nassau-county": {
+    "name": "Nassau County Court (criminal cases, including felonies)",
+    "address": "262 Old Country Road, Mineola, NY 11501",
+    "source": "https://courts.state.ny.us/COURTS/10JD/nassau/county.shtml"
+   },
+   "suffolk-county": {
+    "name": "Suffolk County Court (criminal cases, including felonies), Cromarty Court Complex, Criminal Courts Building",
+    "address": "210 Center Drive, Riverhead, NY 11901",
+    "source": "https://nycourts.gov/courts/10jd/suffolk/county.shtml"
+   }
+  },
+  "civil": {
+   "nassau-county": {
+    "name": "Nassau County Supreme Court",
+    "address": "100 Supreme Court Drive, Mineola, NY 11501",
+    "source": "https://courts.state.ny.us/courts/10jd/nassau/supreme.shtml"
+   },
+   "suffolk-county": {
+    "name": "Suffolk County Supreme Court (civil cases), Hon. Alan D. Oshrin Supreme Court Building",
+    "address": "1 Court Street, Riverhead, NY 11901",
+    "source": "https://nycourts.gov/courts/10jd/suffolk/supreme.shtml"
+   }
+  },
+  "family": {
+   "nassau-county": {
+    "name": "Nassau County Supreme Court, Matrimonial Center (divorce cases)",
+    "address": "101 County Seat Drive, Mineola, NY 11501",
+    "source": "https://ww2.nycourts.gov/COURTS/10JD/nassau/matrimonial_directory.shtml"
+   },
+   "suffolk-county": {
+    "name": "Suffolk County Supreme Court (divorce cases), Hon. Marquette L. Floyd Supreme Court Building",
+    "address": "400 Carleton Avenue, Central Islip, NY 11722",
+    "source": "https://nycourts.gov/courts/10jd/suffolk/supreme.shtml"
+   }
+  },
+  "housing": {
+   "nassau-county": {
+    "name": "Nassau County District Court (landlord-tenant cases)",
+    "address": "99 Main Street, Second Floor, Hempstead, NY 11550",
+    "source": "https://courts.state.ny.us/COURTS/10JD/nassau/district-lt.shtml"
+   }
+  }
+ },
+ "free_help": [
+  {
+   "name": "Legal Services of Long Island (formerly Nassau Suffolk Law Services) — Hempstead office",
+   "phone": "516-292-8100",
+   "url": "https://legalservicesli.org/",
+   "cats": [
+    "family-lawyer",
+    "landlord-tenant-lawyer"
+   ],
+   "areas": [
+    "nassau-county"
+   ]
+  },
+  {
+   "name": "Legal Services of Long Island (formerly Nassau Suffolk Law Services) — Islandia office",
+   "phone": "631-232-2400",
+   "url": "https://legalservicesli.org/",
+   "cats": [
+    "family-lawyer",
+    "landlord-tenant-lawyer"
+   ],
+   "areas": [
+    "suffolk-county"
+   ]
+  },
+  {
+   "name": "The Legal Aid Society of Nassau County",
+   "phone": "516-560-6400",
+   "url": "https://nclas.org/",
+   "cats": [
+    "criminal-defense-lawyer",
+    "family-lawyer"
+   ],
+   "areas": [
+    "nassau-county"
+   ]
+  },
+  {
+   "name": "Legal Aid Society of Suffolk County",
+   "url": "https://ww2.nycourts.gov/courts/10jd/suffolk/dist/lawyers.shtml",
+   "cats": [
+    "criminal-defense-lawyer",
+    "family-lawyer"
+   ],
+   "areas": [
+    "suffolk-county"
+   ]
+  },
+  {
+   "name": "CARECEN NY (Central American Refugee Center) — Hempstead office",
+   "phone": "516-489-8330",
+   "url": "https://www.carecenny.org/legal-services",
+   "cats": [
+    "immigration-lawyer",
+    "ice-detention-lawyer"
+   ],
+   "areas": [
+    "nassau-county"
+   ]
+  },
+  {
+   "name": "CARECEN NY (Central American Refugee Center) — Brentwood office",
+   "phone": "631-273-8721",
+   "url": "https://www.carecenny.org/legal-services",
+   "cats": [
+    "immigration-lawyer",
+    "ice-detention-lawyer"
+   ],
+   "areas": [
+    "suffolk-county"
+   ]
+  },
+  {
+   "name": "LawHelpNY — find free legal help in New York",
+   "url": "https://www.lawhelpny.org/",
+   "cats": [
+    "immigration-lawyer",
+    "ice-detention-lawyer",
+    "criminal-defense-lawyer",
+    "car-accident-lawyer",
+    "family-lawyer",
+    "landlord-tenant-lawyer"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "common": {
+  "cta": "一步步找到律师",
+  "registered": "执照有效",
+  "none": "官方数据中没有找到符合条件的律师。",
+  "lookup": "在 The State Bar of California（加州律师协会）官方律师查询中核查任何律师",
+  "source": "官方来源",
+  "h_tools": "官方工具",
+  "tools": {
+   "uscis": "查询 USCIS 案件状态",
+   "acis": "查询移民法庭案件（EOIR）",
+   "locator": "查找被 ICE 拘留的人",
+   "probono": "免费移民律师（美国司法部名单）",
+   "bond": "如何缴纳 ICE 保释金（ICE 官方页面）",
+   "stayhoused": "Stay Housed L.A.：为面临驱逐的租客提供免费法律帮助",
+   "selfhelp": "加州法院自助指南（离婚、监护权、驱逐）"
+  },
+  "h_faq": "常见问题",
+  "h_related": "{area}的其他页面",
+  "h_other_areas": "洛杉矶县其他地区的{Cat}",
+  "data_note": "加州尚未以开放数据形式公布律师数据（核查于 {date}）。",
+  "disclaimer": "一般信息，不构成法律建议。Lawyer Navigator AI 不是律师事务所，也不推荐律师。聘请律师前，请务必核查其执照。",
+  "checked": "地址核查于 {date}。",
+  "hub_title": "洛杉矶县律师：按城市和案件类型查找",
+  "hub_intro": "选择您所在的城市和需要的帮助类型。每个页面都说明如何在 The State Bar of California 核查律师执照，并列出附近的法院、免费法律援助和常见问题解答。",
+  "count": "{n} 位律师"
+ },
+ "cats": {
+  "immigration-lawyer": {
+   "name": "移民律师",
+   "title": "加州{area}移民律师：核查执照、移民法庭、免费帮助",
+   "desc": "如何通过 The State Bar 核查加州{area}的移民律师，洛杉矶移民法庭和 ICE 地址，免费移民法律援助及常见问题解答。",
+   "h1": "加州{area}移民律师",
+   "intro": "在{area}需要移民律师？这里说明如何在 The State Bar of California 核查律师执照，并列出负责{area}的移民法庭和 ICE 办公室、免费移民法律援助，以及查询您案件的官方工具。",
+   "h_lawyers": "如何核查{area}的移民律师",
+   "lawyers_note": "在 The State Bar of California（加州律师协会）官方律师查询中搜索律师的姓名，可以看到执照是否有效以及是否有公开的纪律处分记录。问清楚律师办过多少类似的移民案件，并要求书面写明收费。这里暂时没有列出本地律师名单，因为加州没有以开放数据的形式公布律师数据。",
+   "h_courts": "{area}的移民法庭",
+   "h_offices": "{area}的 ICE 办公室",
+   "h_free": "{area}的免费移民法律援助",
+   "faq": [
+    [
+     "如何核查{area}的移民律师是否有执照？",
+     "在 The State Bar of California 官方律师查询中搜索律师的姓名，可以看到执照状态以及任何公开的纪律处分。“公证人”（notario）和移民顾问不是律师，不能提供法律建议。持有其他州执照的律师也可以办理移民案件，所以也请在其所在州的律师协会核查。"
+    ],
+    [
+     "{area}的移民法庭在哪里？",
+     "洛杉矶地区的移民案件由 West Los Angeles、North Los Angeles Street 和 Van Nuys Boulevard 移民法庭审理。Adelanto 移民法庭位于 Adelanto ICE Processing Center（拘留中心）内。法庭的通知上写明是哪一个法庭以及时间。"
+    ],
+    [
+     "在{area}哪里可以获得免费移民法律援助？",
+     "Legal Aid Foundation of Los Angeles（LAFLA）、Neighborhood Legal Services of Los Angeles County（NLSLA）、Public Counsel 和 Esperanza Immigrant Rights Project 为符合条件的人提供免费帮助。美国司法部也有一份免费移民法律服务机构名单。"
+    ],
+    [
+     "如何在网上查询我的移民案件？",
+     "USCIS 申请请使用 USCIS Case Status Online（案件状态在线查询），输入您的收据号码（receipt number）。移民法庭案件请使用 EOIR Automated Case Information 网站，输入您的 A 号码（A-number）。"
+    ]
+   ]
+  },
+  "ice-detention-lawyer": {
+   "name": "ICE 拘留律师",
+   "title": "加州{area} ICE 拘留和保释律师：找人、保释金、免费帮助",
+   "desc": "{area}有人被 ICE 拘留？如何找到被拘留的人、ICE 洛杉矶办公室、洛杉矶和 Adelanto 移民法庭、保释金如何运作、如何核查律师及免费法律援助。",
+   "h1": "加州{area} ICE 拘留和保释律师",
+   "intro": "如果{area}有人被 ICE 拘留，请尽快行动。先查明此人被关押在哪里，再向移民律师咨询保释或释放。下面列出 ICE 官方工具、ICE 洛杉矶办公室、移民法庭、如何核查律师执照以及免费法律援助。",
+   "h_lawyers": "如何核查{area}的 ICE 拘留律师",
+   "lawyers_note": "在 The State Bar of California（加州律师协会）官方律师查询中搜索律师的姓名，可以看到执照是否有效以及是否有公开的纪律处分记录。问清楚律师是否办理拘留、保释和人身保护令（habeas corpus）案件，并要求书面写明收费。这里暂时没有列出本地律师名单，因为加州没有以开放数据的形式公布律师数据。",
+   "h_courts": "{area}的移民法庭",
+   "h_offices": "{area}居民的 ICE 办公室",
+   "h_free": "{area}的免费移民法律援助",
+   "faq": [
+    [
+     "如何查找{area}被 ICE 拘留的人？",
+     "使用 ICE 官方的在线被拘留者查询系统（ICE Online Detainee Locator）。您需要此人的全名和出生国家，或者其 A 号码（A-number）。"
+    ],
+    [
+     "什么是移民保释金？",
+     "保释金（bond）是交给 ICE 的钱，让被拘留的人在案件进行期间获释。金额由移民法官或 ICE 决定。移民律师可以申请保释听证。"
+    ],
+    [
+     "哪个 ICE 办公室负责{area}？",
+     "位于 300 North Los Angeles Street 的 ICE Los Angeles Field Office（洛杉矶外勤办公室）负责整个洛杉矶县，包括{area}。ICE 表示其外勤办公室不是报到（check-in）地点，请按照您的 ICE 文件或 ICE 官方报到页面确认去哪里报到。"
+    ],
+    [
+     "被拘留的人有免费帮助吗？",
+     "Esperanza Immigrant Rights Project 为关押在 Adelanto 拘留中心的人提供帮助。LAFLA、NLSLA 和 Public Counsel 也为符合条件的人提供免费移民帮助。美国司法部有一份按法庭列出的免费移民法律服务机构名单。"
+    ]
+   ]
+  },
+  "criminal-defense-lawyer": {
+   "name": "刑事律师",
+   "title": "加州{area}刑事律师和 DUI 律师：核查执照、法院、免费帮助",
+   "desc": "如何通过 The State Bar 核查加州{area}的刑事辩护律师或 DUI 律师，{area}的刑事法院，以及如何获得免费公设辩护人。",
+   "h1": "加州{area}刑事律师和 DUI 律师",
+   "intro": "在{area}被逮捕或被起诉，包括酒后或药后驾驶（DUI）？这里说明如何在 The State Bar of California 核查律师执照，并列出{area}的刑事法院，以及请不起律师时如何获得免费律师。",
+   "h_lawyers": "如何核查{area}的刑事律师",
+   "lawyers_note": "在 The State Bar of California（加州律师协会）官方律师查询中搜索律师的姓名，可以看到执照是否有效以及是否有公开的纪律处分记录。问清楚律师办过多少类似案件（例如 DUI），并要求书面写明收费。这里暂时没有列出本地律师名单，因为加州没有以开放数据的形式公布律师数据。",
+   "h_courts": "{area}的刑事法院",
+   "h_offices": "",
+   "h_free": "{area}请不起律师时的免费律师",
+   "faq": [
+    [
+     "如何核查{area}的刑事律师是否有执照？",
+     "在 The State Bar of California 官方律师查询中搜索律师的姓名，可以看到执照状态以及任何公开的纪律处分。"
+    ],
+    [
+     "{area}的刑事法院在哪里？",
+     "刑事案件由 Superior Court of California, County of Los Angeles（加州洛杉矶县高等法院）审理。如果上面列出了{area}的法院，那就是当地主要的刑事法院。您的传票或法院文件上写明法院、日期和审判庭（department）。"
+    ],
+    [
+     "在{area}的刑事案件中可以获得免费律师吗？",
+     "可以。如果您在刑事案件中请不起律师，可以在第一次出庭时申请公设辩护人（public defender）。Los Angeles County Public Defender（洛杉矶县公设辩护人办公室）为请不起私人律师的人辩护。"
+    ],
+    [
+     "在加州 DUI 是犯罪吗？",
+     "是的。在加州，酒后或药后驾驶（DUI）是犯罪。律师可以解释这对您的驾照和记录意味着什么。"
+    ]
+   ]
+  },
+  "car-accident-lawyer": {
+   "name": "车祸律师",
+   "title": "加州{area}车祸律师：核查执照、法院、该怎么做",
+   "desc": "如何通过 The State Bar 核查加州{area}的车祸和人身伤害律师，{area}的民事法院及常见问题解答。",
+   "h1": "加州{area}车祸律师",
+   "intro": "在{area}的车祸中受伤？这里说明如何在 The State Bar of California 核查律师执照，并列出{area}的民事法院以及有关伤害索赔的常见问题解答。",
+   "h_lawyers": "如何核查{area}的车祸和人身伤害律师",
+   "lawyers_note": "在 The State Bar of California（加州律师协会）官方律师查询中搜索律师的姓名，可以看到执照是否有效以及是否有公开的纪律处分记录。问清楚律师办过多少车祸案件，并要求书面收费协议。这里暂时没有列出本地律师名单，因为加州没有以开放数据的形式公布律师数据。",
+   "h_courts": "{area}的民事法院",
+   "h_offices": "",
+   "h_free": "{area}的免费法律援助",
+   "faq": [
+    [
+     "如何核查{area}的车祸律师是否有执照？",
+     "在 The State Bar of California 官方律师查询中搜索律师的姓名，可以看到执照状态以及任何公开的纪律处分。"
+    ],
+    [
+     "车祸律师收费多少？",
+     "许多人身伤害律师按风险代理收费：从您获得的赔偿中抽取一部分，如果您没有获得赔偿，就不收费。签约前请要求书面写明收费。"
+    ],
+    [
+     "提出索赔有期限吗？",
+     "有。人身伤害索赔有法定期限，有些期限很短，特别是向市政府或其他政府机构提出的索赔。车祸后请尽快咨询律师。"
+    ],
+    [
+     "免费法律援助机构接车祸案件吗？",
+     "通常不接。例如，LAFLA 表示不办理车祸案件，因为人身伤害律师通常从赔偿中抽成。LawHelpCA 可以为您指出其他帮助途径。"
+    ]
+   ]
+  },
+  "family-lawyer": {
+   "name": "家庭律师",
+   "title": "加州{area}家庭律师和离婚律师：核查执照、家事法院、免费帮助",
+   "desc": "如何通过 The State Bar 核查加州{area}的家庭律师或离婚律师，{area}的家事法院地址及免费法律援助。",
+   "h1": "加州{area}家庭律师和离婚律师",
+   "intro": "在{area}遇到离婚、子女监护、子女抚养费或家庭暴力限制令问题？这里说明如何在 The State Bar of California 核查律师执照，并列出{area}的家事法院和免费法律援助。",
+   "h_lawyers": "如何核查{area}的家庭律师",
+   "lawyers_note": "在 The State Bar of California（加州律师协会）官方律师查询中搜索律师的姓名，可以看到执照是否有效以及是否有公开的纪律处分记录。问清楚律师办过多少离婚或监护权案件，并要求书面写明收费。这里暂时没有列出本地律师名单，因为加州没有以开放数据的形式公布律师数据。",
+   "h_courts": "{area}的家事法院",
+   "h_offices": "",
+   "h_free": "{area}的免费家庭法律援助",
+   "faq": [
+    [
+     "如何核查{area}的家庭律师是否有执照？",
+     "在 The State Bar of California 官方律师查询中搜索律师的姓名，可以看到执照状态以及任何公开的纪律处分。"
+    ],
+    [
+     "{area}的家事法院在哪里？",
+     "在加州，离婚、子女监护、子女抚养费和家庭暴力限制令由高等法院（Superior Court）的家事法庭处理。{area}的家事法院地址见上方。您的法院文件上写明法院和审判庭。"
+    ],
+    [
+     "在家事法院可以获得免费帮助吗？",
+     "法院的自助中心为没有律师的人免费提供信息并帮助填写表格。加州法院官方自助指南一步步说明离婚和监护权程序。"
+    ],
+    [
+     "在{area}哪里可以获得免费家庭法律援助？",
+     "LAFLA、NLSLA 和 Public Counsel 为低收入人士免费处理许多家庭事务，包括家庭暴力问题。"
+    ]
+   ]
+  },
+  "landlord-tenant-lawyer": {
+   "name": "驱逐律师",
+   "title": "加州{area}驱逐律师和房东租客律师：驱逐法庭、免费律师",
+   "desc": "如何通过 The State Bar 核查加州{area}的驱逐律师或房东租客律师，审理{area}驱逐案件的法院，以及通过 Stay Housed L.A. 获得的租客免费法律帮助。",
+   "h1": "加州{area}驱逐律师和租客律师",
+   "intro": "在{area}面临驱逐或与房东有纠纷？这里说明如何在 The State Bar of California 核查律师执照，并列出审理{area}驱逐案件（unlawful detainer）的法院，以及租客如何获得免费法律帮助。",
+   "h_lawyers": "如何核查{area}的房东租客律师",
+   "lawyers_note": "在 The State Bar of California（加州律师协会）官方律师查询中搜索律师的姓名，可以看到执照是否有效以及是否有公开的纪律处分记录。问清楚律师办过多少驱逐案件，并要求书面写明收费。这里暂时没有列出本地律师名单，因为加州没有以开放数据的形式公布律师数据。",
+   "h_courts": "{area}的驱逐案件法院",
+   "h_offices": "",
+   "h_free": "{area}租客的免费律师",
+   "faq": [
+    [
+     "在{area}被驱逐时可以获得免费律师吗？",
+     "Stay Housed L.A. 是洛杉矶县和洛杉矶市与法律援助机构合作的项目，为面临驱逐且符合条件的租客提供免费法律帮助。LAFLA 和 NLSLA 也帮助租客。请看下方的官方链接。"
+    ],
+    [
+     "{area}的驱逐案件法院在哪里？",
+     "在加州，驱逐案件称为 unlawful detainer。{area}的法院地址见上方。您的法院文件上写明法院和日期。答辩期限很短，请立即寻求帮助。"
+    ],
+    [
+     "如何核查{area}的租客律师是否有执照？",
+     "在 The State Bar of California 官方律师查询中搜索律师的姓名，可以看到执照状态以及任何公开的纪律处分。"
+    ],
+    [
+     "房东可以不经法院把我锁在门外吗？",
+     "不可以。在加州，房东不能换锁、切断水电等公用服务或扔掉您的东西来逼您搬走，必须通过法院程序。如果您被锁在门外，请立即寻求法律帮助。"
+    ]
+   ]
+  }
+ }
+}

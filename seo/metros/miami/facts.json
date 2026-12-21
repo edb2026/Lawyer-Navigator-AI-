@@ -1,0 +1,315 @@
+{
+ "slug": "miami",
+ "checked": "2026-12-21",
+ "data": null,
+ "lookup": "https://www.floridabar.org/directories/find-mbr/",
+ "lang_names": {
+  "en": "English",
+  "es": "Español",
+  "ru": "Русский",
+  "zh": "中文"
+ },
+ "areas": {
+  "miami": {
+   "name": {
+    "en": "Miami",
+    "es": "Miami",
+    "ru": "Майами",
+    "zh": "迈阿密"
+   },
+   "county": "Miami-Dade"
+  },
+  "fort-lauderdale": {
+   "name": {
+    "en": "Fort Lauderdale",
+    "es": "Fort Lauderdale",
+    "ru": "Форт-Лодердейл",
+    "zh": "劳德代尔堡"
+   },
+   "county": "Broward"
+  },
+  "west-palm-beach": {
+   "name": {
+    "en": "West Palm Beach",
+    "es": "West Palm Beach",
+    "ru": "Уэст-Палм-Бич",
+    "zh": "西棕榈滩"
+   },
+   "county": "Palm Beach"
+  }
+ },
+ "categories": {
+  "immigration-lawyer": {
+   "courts_all": [
+    {
+     "name": "Miami Immigration Court",
+     "address": "One Riverview Square, 333 S. Miami Avenue, Suite 700, Miami, FL 33130",
+     "phone": "(305) 789-4221",
+     "source": "https://www.justice.gov/eoir/miami-immigration-court"
+    },
+    {
+     "name": "Miami Krome (Detained) Immigration Court (Krome North Processing Center; some hearings at Broward Transitional Center, Pompano Beach)",
+     "address": "18201 SW 12th Street, Miami, FL 33194",
+     "phone": "(786) 422-8700",
+     "source": "https://www.justice.gov/eoir/miami-krome-immigration-court"
+    }
+   ],
+   "offices": [
+    {
+     "name": "ICE Miami Field Office, Miramar (check-in office for Miami-Dade, Broward and Palm Beach counties)",
+     "address": "2805 SW 145th Avenue, Miramar, FL 33027",
+     "phone": "(954) 843-5800",
+     "source": "https://ice.gov/node/62080"
+    }
+   ],
+   "tools": [
+    [
+     "uscis",
+     "https://egov.uscis.gov/"
+    ],
+    [
+     "acis",
+     "https://acis.eoir.justice.gov/en/"
+    ],
+    [
+     "locator",
+     "https://locator.ice.gov/"
+    ],
+    [
+     "probono",
+     "https://www.justice.gov/eoir/list-pro-bono-legal-service-providers"
+    ]
+   ]
+  },
+  "ice-detention-lawyer": {
+   "courts_all": [
+    {
+     "name": "Miami Immigration Court",
+     "address": "One Riverview Square, 333 S. Miami Avenue, Suite 700, Miami, FL 33130",
+     "phone": "(305) 789-4221",
+     "source": "https://www.justice.gov/eoir/miami-immigration-court"
+    },
+    {
+     "name": "Miami Krome (Detained) Immigration Court (Krome North Processing Center; some hearings at Broward Transitional Center, Pompano Beach)",
+     "address": "18201 SW 12th Street, Miami, FL 33194",
+     "phone": "(786) 422-8700",
+     "source": "https://www.justice.gov/eoir/miami-krome-immigration-court"
+    }
+   ],
+   "offices": [
+    {
+     "name": "ICE Miami Field Office, Miramar (check-in office for Miami-Dade, Broward and Palm Beach counties)",
+     "address": "2805 SW 145th Avenue, Miramar, FL 33027",
+     "phone": "(954) 843-5800",
+     "source": "https://ice.gov/node/62080"
+    }
+   ],
+   "tools": [
+    [
+     "locator",
+     "https://locator.ice.gov/"
+    ],
+    [
+     "bond",
+     "https://ice.gov/bonds"
+    ],
+    [
+     "acis",
+     "https://acis.eoir.justice.gov/en/"
+    ],
+    [
+     "probono",
+     "https://www.justice.gov/eoir/list-pro-bono-legal-service-providers"
+    ]
+   ]
+  },
+  "criminal-defense-lawyer": {
+   "court": "criminal"
+  },
+  "car-accident-lawyer": {
+   "court": "civil"
+  },
+  "family-lawyer": {
+   "court": "family"
+  },
+  "landlord-tenant-lawyer": {
+   "court": "housing"
+  }
+ },
+ "courts": {
+  "criminal": {
+   "miami": {
+    "name": "Richard E. Gerstein Justice Building (Miami-Dade criminal court: felonies and misdemeanors)",
+    "address": "1351 NW 12th Street, Miami, FL 33125",
+    "source": "https://www.miamidadeclerk.gov/clerk/location-richard-gerstein.page"
+   },
+   "fort-lauderdale": {
+    "name": "Broward County Central Courthouse (Broward County Judicial Complex), Felony and Misdemeanor divisions",
+    "address": "201 S.E. 6th Street, Fort Lauderdale, FL 33301",
+    "phone": "(954) 831-6565",
+    "source": "https://browardclerk.org/AboutUs/HoursAndLocations"
+   },
+   "west-palm-beach": {
+    "name": "Palm Beach County Main Courthouse (15th Judicial Circuit), Criminal division",
+    "address": "205 N. Dixie Hwy., West Palm Beach, FL 33401",
+    "source": "https://www.mypalmbeachclerk.com/about-us/locations"
+   }
+  },
+  "civil": {
+   "miami": {
+    "name": "Osvaldo N. Soto Miami-Dade Justice Center (Circuit and County Civil Court)",
+    "address": "20 NW 1st Avenue, Miami, FL 33128",
+    "phone": "(786) 292-4845",
+    "source": "https://www.miamidadeclerk.gov/clerk/location-Osvaldo-Soto.page"
+   },
+   "fort-lauderdale": {
+    "name": "Broward County Central Courthouse (Broward County Judicial Complex), Circuit Civil division",
+    "address": "201 S.E. 6th Street, Fort Lauderdale, FL 33301",
+    "phone": "(954) 831-6565",
+    "source": "https://browardclerk.org/AboutUs/HoursAndLocations"
+   },
+   "west-palm-beach": {
+    "name": "Palm Beach County Main Courthouse (15th Judicial Circuit), Circuit Civil division",
+    "address": "205 N. Dixie Hwy., West Palm Beach, FL 33401",
+    "source": "https://www.mypalmbeachclerk.com/about-us/locations"
+   }
+  },
+  "family": {
+   "miami": {
+    "name": "Lawson E. Thomas Courthouse Center (Miami-Dade Family Court Division)",
+    "address": "175 NW First Avenue, Miami, FL 33128",
+    "source": "https://www.miamidadeclerk.gov/clerk/location-lawson-thomas-courthouse.page"
+   },
+   "fort-lauderdale": {
+    "name": "Broward County Central Courthouse (Broward County Judicial Complex), Family division",
+    "address": "201 S.E. 6th Street, Fort Lauderdale, FL 33301",
+    "phone": "(954) 831-6565",
+    "source": "https://browardclerk.org/AboutUs/HoursAndLocations"
+   },
+   "west-palm-beach": {
+    "name": "Palm Beach County Main Courthouse (15th Judicial Circuit), Family division",
+    "address": "205 N. Dixie Hwy., West Palm Beach, FL 33401",
+    "source": "https://www.mypalmbeachclerk.com/about-us/locations"
+   }
+  },
+  "housing": {
+   "miami": {
+    "name": "Miami-Dade County Court, civil (evictions): Osvaldo N. Soto Miami-Dade Justice Center",
+    "address": "20 NW 1st Avenue, Miami, FL 33128",
+    "phone": "(786) 292-4845",
+    "source": "https://www.miamidadeclerk.gov/clerk/location-Osvaldo-Soto.page"
+   },
+   "fort-lauderdale": {
+    "name": "Broward County Court, County Civil division (evictions): Central Courthouse",
+    "address": "201 S.E. 6th Street, Fort Lauderdale, FL 33301",
+    "phone": "(954) 831-5622",
+    "source": "https://browardclerk.org/AboutUs/HoursAndLocations"
+   },
+   "west-palm-beach": {
+    "name": "Palm Beach County Court, County Civil division (evictions): Main Courthouse",
+    "address": "205 N. Dixie Hwy., West Palm Beach, FL 33401",
+    "source": "https://www.mypalmbeachclerk.com/about-us/locations"
+   }
+  }
+ },
+ "free_help": [
+  {
+   "name": "Americans for Immigrant Justice",
+   "phone": "305-573-1106, ext. 1400",
+   "url": "https://aijustice.org/",
+   "cats": [
+    "immigration-lawyer",
+    "ice-detention-lawyer"
+   ]
+  },
+  {
+   "name": "Legal Services of Greater Miami",
+   "phone": "305-576-0080",
+   "url": "https://www.legalservicesmiami.org/",
+   "cats": [
+    "landlord-tenant-lawyer"
+   ],
+   "areas": [
+    "miami"
+   ]
+  },
+  {
+   "name": "Dade Legal Aid (Put Something Back Pro Bono Project)",
+   "phone": "305-579-5733",
+   "url": "https://www.dadelegalaid.org/",
+   "cats": [
+    "family-lawyer"
+   ],
+   "areas": [
+    "miami"
+   ]
+  },
+  {
+   "name": "Miami-Dade Public Defender's Office",
+   "phone": "305-545-1600",
+   "url": "https://www.pdmiami.com/public-defender/client-information/get-representation.page",
+   "cats": [
+    "criminal-defense-lawyer"
+   ],
+   "areas": [
+    "miami"
+   ]
+  },
+  {
+   "name": "Legal Aid Service of Broward County",
+   "phone": "954-765-8950",
+   "url": "https://browardlegalaid.org/",
+   "cats": [
+    "immigration-lawyer",
+    "landlord-tenant-lawyer"
+   ],
+   "areas": [
+    "fort-lauderdale"
+   ]
+  },
+  {
+   "name": "Broward County Public Defender (Law Office of the Public Defender, 17th Judicial Circuit)",
+   "phone": "954-831-8650",
+   "url": "https://browarddefender.org/",
+   "cats": [
+    "criminal-defense-lawyer"
+   ],
+   "areas": [
+    "fort-lauderdale"
+   ]
+  },
+  {
+   "name": "Legal Aid Society of Palm Beach County",
+   "phone": "561-655-8944",
+   "url": "https://legalaidpbc.org/",
+   "cats": [
+    "immigration-lawyer",
+    "family-lawyer",
+    "landlord-tenant-lawyer"
+   ],
+   "areas": [
+    "west-palm-beach"
+   ]
+  },
+  {
+   "name": "Public Defender, 15th Judicial Circuit (Palm Beach County)",
+   "phone": "561-355-7500",
+   "url": "https://pd15.state.fl.us/",
+   "cats": [
+    "criminal-defense-lawyer"
+   ],
+   "areas": [
+    "west-palm-beach"
+   ]
+  },
+  {
+   "name": "Florida Law Help — free legal information and help in Florida",
+   "url": "https://www.floridalawhelp.org/",
+   "cats": [
+    "car-accident-lawyer",
+    "family-lawyer",
+    "landlord-tenant-lawyer"
+   ]
+  }
+ ]
+}

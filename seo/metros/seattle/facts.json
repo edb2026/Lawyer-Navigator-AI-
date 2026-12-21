@@ -1,0 +1,354 @@
+{
+ "slug": "seattle",
+ "checked": "2026-12-21",
+ "data": null,
+ "lookup": "https://www.mywsba.org/PersonifyEbusiness/LegalDirectory.aspx",
+ "lang_names": {
+  "en": "English",
+  "es": "Español",
+  "ru": "Русский",
+  "zh": "中文"
+ },
+ "areas": {
+  "seattle": {
+   "name": {
+    "en": "Seattle",
+    "es": "Seattle",
+    "ru": "Сиэтл",
+    "zh": "西雅图"
+   },
+   "county": "King"
+  },
+  "kent": {
+   "name": {
+    "en": "Kent",
+    "es": "Kent",
+    "ru": "Кент",
+    "zh": "肯特"
+   },
+   "county": "King"
+  },
+  "bellevue": {
+   "name": {
+    "en": "Bellevue",
+    "es": "Bellevue",
+    "ru": "Белвью",
+    "zh": "贝尔维尤"
+   },
+   "county": "King"
+  },
+  "tacoma": {
+   "name": {
+    "en": "Tacoma",
+    "es": "Tacoma",
+    "ru": "Такома",
+    "zh": "塔科马"
+   },
+   "county": "Pierce"
+  },
+  "everett": {
+   "name": {
+    "en": "Everett",
+    "es": "Everett",
+    "ru": "Эверетт",
+    "zh": "埃弗里特"
+   },
+   "county": "Snohomish"
+  }
+ },
+ "categories": {
+  "immigration-lawyer": {
+   "courts_all": [
+    {
+     "name": "Seattle Immigration Court",
+     "address": "915 2nd Ave., Suite 613, Seattle, WA 98174",
+     "phone": "206-342-7200",
+     "source": "https://www.justice.gov/eoir/seattle-immigration-court"
+    },
+    {
+     "name": "Tacoma Immigration Court (inside the Northwest ICE Processing Center detention facility)",
+     "address": "1623 East J Street, Suite 3, Tacoma, WA 98421",
+     "phone": "253-779-6020",
+     "source": "https://www.justice.gov/eoir/tacoma-immigration-court"
+    }
+   ],
+   "offices": [
+    {
+     "name": "ICE Seattle Field Office (check-in office for King, Pierce and Snohomish counties; located in Tukwila)",
+     "address": "12500 Tukwila International Boulevard, 4th Floor, Seattle, WA 98168",
+     "phone": "(206) 277-2078",
+     "source": "https://www.ice.gov/node/62190"
+    }
+   ],
+   "tools": [
+    [
+     "uscis",
+     "https://egov.uscis.gov/"
+    ],
+    [
+     "acis",
+     "https://acis.eoir.justice.gov/en/"
+    ],
+    [
+     "locator",
+     "https://locator.ice.gov/"
+    ],
+    [
+     "probono",
+     "https://www.justice.gov/eoir/list-pro-bono-legal-service-providers"
+    ]
+   ]
+  },
+  "ice-detention-lawyer": {
+   "courts_all": [
+    {
+     "name": "Seattle Immigration Court",
+     "address": "915 2nd Ave., Suite 613, Seattle, WA 98174",
+     "phone": "206-342-7200",
+     "source": "https://www.justice.gov/eoir/seattle-immigration-court"
+    },
+    {
+     "name": "Tacoma Immigration Court (inside the Northwest ICE Processing Center detention facility)",
+     "address": "1623 East J Street, Suite 3, Tacoma, WA 98421",
+     "phone": "253-779-6020",
+     "source": "https://www.justice.gov/eoir/tacoma-immigration-court"
+    }
+   ],
+   "offices": [
+    {
+     "name": "ICE Seattle Field Office (check-in office for King, Pierce and Snohomish counties; located in Tukwila)",
+     "address": "12500 Tukwila International Boulevard, 4th Floor, Seattle, WA 98168",
+     "phone": "(206) 277-2078",
+     "source": "https://www.ice.gov/node/62190"
+    },
+    {
+     "name": "Northwest ICE Processing Center (NWIPC), ICE detention center in Tacoma (Seattle Field Office)",
+     "address": "1623 E J Street, Suite 2, Tacoma, WA 98421-1615",
+     "phone": "(253) 779-6000",
+     "source": "https://www.ice.gov/detention-facilities/facilities/cscnwwa.htm"
+    }
+   ],
+   "tools": [
+    [
+     "locator",
+     "https://locator.ice.gov/"
+    ],
+    [
+     "bond",
+     "https://ice.gov/bonds"
+    ],
+    [
+     "acis",
+     "https://acis.eoir.justice.gov/en/"
+    ],
+    [
+     "probono",
+     "https://www.justice.gov/eoir/list-pro-bono-legal-service-providers"
+    ]
+   ]
+  },
+  "criminal-defense-lawyer": {
+   "court": "criminal"
+  },
+  "car-accident-lawyer": {
+   "court": "civil"
+  },
+  "family-lawyer": {
+   "court": "family",
+   "tools": [
+    [
+     "selfhelp",
+     "https://www.courts.wa.gov/self-help/"
+    ]
+   ]
+  },
+  "landlord-tenant-lawyer": {
+   "court": "housing",
+   "tools": [
+    [
+     "rtc",
+     "https://ocla.wa.gov/programs/eviction-defense"
+    ]
+   ]
+  }
+ },
+ "courts": {
+  "criminal": {
+   "seattle": {
+    "name": "King County Superior Court (felony cases), King County Courthouse",
+    "address": "516 Third Avenue, Seattle, WA 98104",
+    "source": "https://kingcounty.gov/en/court/superior-court/courts-jails-legal-system/court-calendars-locations-operations/superior-court-locations/king-county-courthouse"
+   },
+   "kent": {
+    "name": "King County Superior Court (felony cases), Maleng Regional Justice Center",
+    "address": "401 Fourth Avenue North, Kent, WA 98032",
+    "source": "https://kingcounty.gov/en/court/superior-court/courts-jails-legal-system/court-calendars-locations-operations/superior-court-locations/maleng-regional-justice-center"
+   },
+   "bellevue": {
+    "name": "King County Superior Court (felony cases), King County Courthouse",
+    "address": "516 Third Avenue, Seattle, WA 98104",
+    "source": "https://kingcounty.gov/en/court/superior-court/courts-jails-legal-system/court-calendars-locations-operations/superior-court-locations/king-county-courthouse"
+   },
+   "tacoma": {
+    "name": "Pierce County Superior Court (felony cases), County-City Building",
+    "address": "930 Tacoma Ave. South, Tacoma, WA 98402",
+    "source": "https://www.piercecountywa.gov/7816/FAQS"
+   },
+   "everett": {
+    "name": "Snohomish County Superior Court (felony cases), Snohomish County Courthouse",
+    "address": "3000 Rockefeller Ave., Everett, WA 98201",
+    "source": "https://www.snohomishcountywa.gov/197/Superior-Court"
+   }
+  },
+  "civil": {
+   "seattle": {
+    "name": "King County Superior Court (civil cases), King County Courthouse",
+    "address": "516 Third Avenue, Seattle, WA 98104",
+    "source": "https://kingcounty.gov/en/court/superior-court/courts-jails-legal-system/court-calendars-locations-operations/superior-court-locations/king-county-courthouse"
+   },
+   "kent": {
+    "name": "King County Superior Court (civil cases), Maleng Regional Justice Center",
+    "address": "401 Fourth Avenue North, Kent, WA 98032",
+    "source": "https://kingcounty.gov/en/court/superior-court/courts-jails-legal-system/court-calendars-locations-operations/superior-court-locations/maleng-regional-justice-center"
+   },
+   "bellevue": {
+    "name": "King County Superior Court (civil cases), King County Courthouse",
+    "address": "516 Third Avenue, Seattle, WA 98104",
+    "source": "https://kingcounty.gov/en/court/superior-court/courts-jails-legal-system/court-calendars-locations-operations/superior-court-locations/king-county-courthouse"
+   },
+   "tacoma": {
+    "name": "Pierce County Superior Court (civil cases), County-City Building",
+    "address": "930 Tacoma Ave. South, Tacoma, WA 98402",
+    "source": "https://www.piercecountywa.gov/7816/FAQS"
+   },
+   "everett": {
+    "name": "Snohomish County Superior Court (civil cases), Snohomish County Courthouse",
+    "address": "3000 Rockefeller Ave., Everett, WA 98201",
+    "source": "https://www.snohomishcountywa.gov/197/Superior-Court"
+   }
+  },
+  "family": {
+   "seattle": {
+    "name": "King County Superior Court (family law), King County Courthouse",
+    "address": "516 Third Avenue, Seattle, WA 98104",
+    "source": "https://kingcounty.gov/en/court/superior-court/courts-jails-legal-system/court-calendars-locations-operations/superior-court-locations/king-county-courthouse"
+   },
+   "kent": {
+    "name": "King County Superior Court (family law), Maleng Regional Justice Center",
+    "address": "401 Fourth Avenue North, Kent, WA 98032",
+    "source": "https://kingcounty.gov/en/court/superior-court/courts-jails-legal-system/court-calendars-locations-operations/superior-court-locations/maleng-regional-justice-center"
+   },
+   "bellevue": {
+    "name": "King County Superior Court (family law), King County Courthouse",
+    "address": "516 Third Avenue, Seattle, WA 98104",
+    "source": "https://kingcounty.gov/en/court/superior-court/courts-jails-legal-system/court-calendars-locations-operations/superior-court-locations/king-county-courthouse"
+   },
+   "tacoma": {
+    "name": "Pierce County Superior Court, Family Court (family law courtrooms, 7th floor, County-City Building)",
+    "address": "930 Tacoma Ave. South, Tacoma, WA 98402",
+    "source": "https://www.piercecountywa.gov/1016/Family-Court"
+   },
+   "everett": {
+    "name": "Snohomish County Superior Court (family law), Snohomish County Courthouse",
+    "address": "3000 Rockefeller Ave., Everett, WA 98201",
+    "source": "https://www.snohomishcountywa.gov/197/Superior-Court"
+   }
+  },
+  "housing": {
+   "seattle": {
+    "name": "King County Superior Court (eviction / unlawful detainer cases), King County Courthouse",
+    "address": "516 Third Avenue, Seattle, WA 98104",
+    "source": "https://kingcounty.gov/en/court/superior-court/courts-jails-legal-system/ex-parte-probate-unlawful-detainer/unlawful-detainers"
+   },
+   "kent": {
+    "name": "King County Superior Court (eviction / unlawful detainer cases), Maleng Regional Justice Center",
+    "address": "401 Fourth Avenue North, Kent, WA 98032",
+    "source": "https://kingcounty.gov/en/court/superior-court/courts-jails-legal-system/ex-parte-probate-unlawful-detainer/unlawful-detainers"
+   },
+   "bellevue": {
+    "name": "King County Superior Court (eviction / unlawful detainer cases), King County Courthouse",
+    "address": "516 Third Avenue, Seattle, WA 98104",
+    "source": "https://kingcounty.gov/en/court/superior-court/courts-jails-legal-system/ex-parte-probate-unlawful-detainer/unlawful-detainers"
+   },
+   "tacoma": {
+    "name": "Pierce County Superior Court (eviction / unlawful detainer cases), County-City Building",
+    "address": "930 Tacoma Ave. South, Tacoma, WA 98402",
+    "source": "https://www.piercecountywa.gov/7816/FAQS"
+   },
+   "everett": {
+    "name": "Snohomish County Superior Court (eviction / unlawful detainer cases), Snohomish County Courthouse",
+    "address": "3000 Rockefeller Ave., Everett, WA 98201",
+    "source": "https://www.snohomishcountywa.gov/197/Superior-Court"
+   }
+  }
+ },
+ "free_help": [
+  {
+   "name": "Northwest Immigrant Rights Project (NWIRP)",
+   "url": "https://www.nwirp.org/get-help/",
+   "cats": [
+    "immigration-lawyer",
+    "ice-detention-lawyer"
+   ]
+  },
+  {
+   "name": "King County Department of Public Defense (screening for a free public defender)",
+   "phone": "206-477-9727",
+   "url": "https://kingcounty.gov/en/dept/dpd/courts-jails-legal-system/adult-defendant-resources/eligibility",
+   "cats": [
+    "criminal-defense-lawyer"
+   ],
+   "areas": [
+    "seattle",
+    "kent",
+    "bellevue"
+   ]
+  },
+  {
+   "name": "Eviction Defense Screening Line — free appointed lawyer for low-income tenants (Washington right to counsel)",
+   "phone": "1-855-657-8387",
+   "url": "https://www.washingtonlawhelp.org/resource/free-lawyers-for-renters-washington-state",
+   "cats": [
+    "landlord-tenant-lawyer"
+   ]
+  },
+  {
+   "name": "Housing Justice Project — King County Bar Association (free help for renters facing eviction in King County)",
+   "phone": "(206) 267-7100",
+   "url": "https://www.kcba.org/?pg=Housing-Justice-Project",
+   "cats": [
+    "landlord-tenant-lawyer"
+   ],
+   "areas": [
+    "seattle",
+    "kent",
+    "bellevue"
+   ]
+  },
+  {
+   "name": "Northwest Justice Project — CLEAR legal aid hotline (for legal problems outside King County)",
+   "phone": "1-888-201-1014",
+   "url": "https://nwjustice.org/get-legal-help",
+   "cats": [
+    "family-lawyer",
+    "landlord-tenant-lawyer"
+   ],
+   "areas": [
+    "tacoma",
+    "everett"
+   ]
+  },
+  {
+   "name": "WashingtonLawHelp.org — free legal information and forms for Washington",
+   "url": "https://www.washingtonlawhelp.org/",
+   "cats": [
+    "immigration-lawyer",
+    "ice-detention-lawyer",
+    "criminal-defense-lawyer",
+    "car-accident-lawyer",
+    "family-lawyer",
+    "landlord-tenant-lawyer"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "common": {
+  "cta": "Find a lawyer step by step",
+  "registered": "eligible to practice",
+  "none": "No lawyers matched in the official data.",
+  "lookup": "Check any lawyer in The Florida Bar's official Lawyer Directory",
+  "source": "Official source",
+  "h_tools": "Official tools",
+  "tools": {
+   "uscis": "Check USCIS case status",
+   "acis": "Check an immigration court case (EOIR)",
+   "locator": "Find a person detained by ICE",
+   "probono": "Free immigration lawyers (Department of Justice list)",
+   "bond": "How to pay an ICE bond (official ICE page)"
+  },
+  "h_faq": "Common questions",
+  "h_related": "Also in {area}",
+  "h_other_areas": "{Cat} in other South Florida cities",
+  "data_note": "Florida lawyer data is not available as open data yet. Updated {date}.",
+  "disclaimer": "General information, not legal advice. Lawyer Navigator AI is not a law firm and doesn't recommend lawyers. Always check a lawyer's license before you hire.",
+  "checked": "Addresses checked on {date}.",
+  "hub_title": "Lawyers in Miami and South Florida by city and type of case",
+  "hub_intro": "Choose your city and the kind of help you need. Each city page covers its county: Miami for Miami-Dade, Fort Lauderdale for Broward and West Palm Beach for Palm Beach County. You'll find how to check a lawyer's license with The Florida Bar, the courts for your county, free legal help and answers to common questions.",
+  "count": "{n} lawyers"
+ },
+ "cats": {
+  "immigration-lawyer": {
+   "name": "immigration lawyer",
+   "title": "Immigration Lawyer in {area}, FL: check the license, courts, free help",
+   "desc": "Looking for an immigration lawyer in {area}, Florida? How to check a lawyer's license with The Florida Bar, the Miami immigration courts and ICE office, free immigration legal help and answers to common questions.",
+   "h1": "Immigration lawyer in {area}, Florida",
+   "intro": "Need an immigration lawyer in {area}? Here's how to check any lawyer's license in The Florida Bar's official directory, the immigration courts and ICE office that serve {area}, free immigration legal help and official tools to check your case.",
+   "h_lawyers": "How to check an immigration lawyer in {area}",
+   "lawyers_note": "Search the lawyer's name in The Florida Bar's official Lawyer Directory (Find a Lawyer) to see if the license is active (member in good standing, eligible to practice) and any public discipline. Ask how many immigration cases like yours they have handled, and get the fee in writing before you sign. A list of local lawyers isn't shown here yet because Florida does not publish its lawyer data as open data.",
+   "h_courts": "Immigration courts for {area}",
+   "h_offices": "ICE office for {area}",
+   "h_free": "Free immigration legal help in {area}",
+   "faq": [
+    [
+     "How do I check that an immigration lawyer in {area} is licensed?",
+     "Search the lawyer's name in The Florida Bar's official Lawyer Directory. The profile shows whether the lawyer is a member in good standing and eligible to practice in Florida, and any public discipline from the past 10 years. Lawyers licensed in another state can also handle immigration cases, so check their own state's bar too."
+    ],
+    [
+     "Where is the immigration court for {area}?",
+     "The immigration courts in South Florida are the Miami Immigration Court at 333 S. Miami Avenue in downtown Miami and the Miami Krome (Detained) Immigration Court for people in detention. Your hearing notice says which court and when."
+    ],
+    [
+     "Where can I get free immigration legal help in {area}?",
+     "Americans for Immigrant Justice helps immigrants in South Florida for free. Legal Aid Service of Broward County and the Legal Aid Society of Palm Beach County also have immigration programs. The Department of Justice keeps a list of free immigration legal service providers."
+    ],
+    [
+     "How do I check my immigration case online?",
+     "Use USCIS Case Status Online with your receipt number for USCIS applications. For immigration court, use the EOIR Automated Case Information site with your A-number."
+    ]
+   ]
+  },
+  "ice-detention-lawyer": {
+   "name": "ICE detention lawyer",
+   "title": "ICE Detention & Bond Lawyer in {area}, FL: find the person, bond, free help",
+   "desc": "Someone from {area} detained by ICE? Find the person, the ICE Miami office, where bond is paid, how to check an immigration lawyer's license and free legal help.",
+   "h1": "ICE detention and bond lawyer in {area}, Florida",
+   "intro": "If someone from {area} was detained by ICE, act fast. First find where the person is held. Then talk to an immigration lawyer about bond or release. Below: the official ICE tools, the ICE Miami Field Office, the immigration courts, how to check a lawyer's license and free legal help.",
+   "h_lawyers": "How to check an ICE detention lawyer in {area}",
+   "lawyers_note": "Search the lawyer's name in The Florida Bar's official Lawyer Directory (Find a Lawyer) to see if the license is active (member in good standing, eligible to practice) and any public discipline. Ask whether they handle detention, bond and habeas corpus cases, and get the fee in writing before you sign. A list of local lawyers isn't shown here yet because Florida does not publish its lawyer data as open data.",
+   "h_courts": "Immigration courts for {area}",
+   "h_offices": "ICE office for people from {area}",
+   "h_free": "Free immigration legal help in {area}",
+   "faq": [
+    [
+     "How do I find someone from {area} detained by ICE?",
+     "Use the official ICE Online Detainee Locator. You need the person's full name and country of birth, or their A-number."
+    ],
+    [
+     "What is an immigration bond?",
+     "A bond is money paid to ICE so a detained person can be released while the case goes on. An immigration judge or ICE sets the amount. An immigration lawyer can ask for a bond hearing."
+    ],
+    [
+     "Which ICE office handles {area}?",
+     "The ICE Miami Field Office in Miramar (2805 SW 145th Avenue) covers Miami-Dade, Broward and Palm Beach counties, including {area}. Detained cases are heard at the Miami Krome (Detained) Immigration Court, and some hearings take place at the Broward Transitional Center in Pompano Beach."
+    ],
+    [
+     "Is there free help for detained people?",
+     "Americans for Immigrant Justice helps people detained in South Florida and their families. The Department of Justice keeps a list of free immigration legal service providers by court."
+    ]
+   ]
+  },
+  "criminal-defense-lawyer": {
+   "name": "criminal defense lawyer",
+   "title": "Criminal Defense & DUI Lawyer in {area}, FL: check the license, court, free help",
+   "desc": "Arrested or charged in {area}, Florida, including for DUI? How to check a criminal defense lawyer's license with The Florida Bar, the criminal court for {area} and how to get a free public defender.",
+   "h1": "Criminal defense and DUI lawyer in {area}, Florida",
+   "intro": "Arrested or charged in {area}, including for DUI? Here's how to check any lawyer's license in The Florida Bar's official directory, the criminal court for {area} and how to get a free lawyer if you can't pay.",
+   "h_lawyers": "How to check a criminal defense lawyer in {area}",
+   "lawyers_note": "Search the lawyer's name in The Florida Bar's official Lawyer Directory (Find a Lawyer) to see if the license is active (member in good standing, eligible to practice) and any public discipline. Ask how many cases like yours (including DUI) they have handled in this county, and get the fee in writing before you sign. A list of local lawyers isn't shown here yet because Florida does not publish its lawyer data as open data.",
+   "h_courts": "Criminal court for {area}",
+   "h_offices": "",
+   "h_free": "Free lawyer if you can't pay in {area}",
+   "faq": [
+    [
+     "How do I check that a criminal defense lawyer in {area} is licensed?",
+     "Search the lawyer's name in The Florida Bar's official Lawyer Directory. The profile shows whether the lawyer is a member in good standing and eligible to practice in Florida, and any public discipline from the past 10 years."
+    ],
+    [
+     "Where is the criminal court for {area}?",
+     "See the address of the criminal courthouse for {area} above. Your court papers or notice to appear say the date, time and courtroom."
+    ],
+    [
+     "Can I get a free lawyer for a criminal case in {area}?",
+     "Yes. If you can't afford a lawyer in a criminal case, the judge can appoint the public defender. You fill out a form about your income (an affidavit of indigent status). Ask about it at your first court appearance."
+    ],
+    [
+     "Is DUI a crime in Florida?",
+     "Yes. Driving under the influence (DUI) is a crime in Florida, and a conviction can mean losing your driver's license for a time. A lawyer can explain what it means for your license and record."
+    ]
+   ]
+  },
+  "car-accident-lawyer": {
+   "name": "car accident lawyer",
+   "title": "Car Accident Lawyer in {area}, FL: check the license, court, what to do",
+   "desc": "Hurt in a car accident in {area}, Florida? How to check an injury lawyer's license with The Florida Bar, the civil court for {area} and answers to common questions.",
+   "h1": "Car accident lawyer in {area}, Florida",
+   "intro": "Hurt in a car accident in {area}? Here's how to check any lawyer's license in The Florida Bar's official directory, the civil court for {area} and answers to common questions about injury claims.",
+   "h_lawyers": "How to check a car accident lawyer in {area}",
+   "lawyers_note": "Search the lawyer's name in The Florida Bar's official Lawyer Directory (Find a Lawyer) to see if the license is active (member in good standing, eligible to practice) and any public discipline. Ask how many car accident and injury cases they have handled and who will work on yours, and get the fee in writing before you sign. A list of local lawyers isn't shown here yet because Florida does not publish its lawyer data as open data.",
+   "h_courts": "Civil court for {area}",
+   "h_offices": "",
+   "h_free": "Free legal help in {area}",
+   "faq": [
+    [
+     "How do I check that an accident lawyer in {area} is licensed?",
+     "Search the lawyer's name in The Florida Bar's official Lawyer Directory. The profile shows whether the lawyer is a member in good standing and eligible to practice in Florida, and any public discipline from the past 10 years."
+    ],
+    [
+     "How much does a car accident lawyer cost?",
+     "Many injury lawyers work on a contingency fee: they are paid a share of the money you receive, and nothing if you get nothing. Ask for the fee in writing before you sign."
+    ],
+    [
+     "Is there a deadline to file a claim?",
+     "Yes, injury claims have legal deadlines, and some are short. Talk to a lawyer soon after the accident."
+    ],
+    [
+     "Do free legal aid groups take accident cases?",
+     "Usually not, because injury lawyers work for a share of the payout. Legal aid groups mostly help with housing, family, benefits and immigration."
+    ]
+   ]
+  },
+  "family-lawyer": {
+   "name": "family lawyer",
+   "title": "Family & Divorce Lawyer in {area}, FL: check the license, family court, free help",
+   "desc": "Divorce, custody or child support in {area}, Florida? How to check a family lawyer's license with The Florida Bar, the family court for {area} and free legal help.",
+   "h1": "Family and divorce lawyer in {area}, Florida",
+   "intro": "Divorce, custody, child support or domestic violence in {area}? Here's how to check any lawyer's license in The Florida Bar's official directory, the family court for {area} and free legal help.",
+   "h_lawyers": "How to check a family lawyer in {area}",
+   "lawyers_note": "Search the lawyer's name in The Florida Bar's official Lawyer Directory (Find a Lawyer) to see if the license is active (member in good standing, eligible to practice) and any public discipline. Ask how many divorce, custody or child support cases they have handled in this county, and get the fee in writing before you sign. A list of local lawyers isn't shown here yet because Florida does not publish its lawyer data as open data.",
+   "h_courts": "Family court for {area}",
+   "h_offices": "",
+   "h_free": "Free family legal help in {area}",
+   "faq": [
+    [
+     "How do I check that a family lawyer in {area} is licensed?",
+     "Search the lawyer's name in The Florida Bar's official Lawyer Directory. The profile shows whether the lawyer is a member in good standing and eligible to practice in Florida, and any public discipline from the past 10 years."
+    ],
+    [
+     "Where is the family court for {area}?",
+     "See the address of the family court for {area} above. Divorce (called dissolution of marriage in Florida), custody, child support and domestic violence cases are handled by the family division of the circuit court."
+    ],
+    [
+     "Can I get a free lawyer in family court?",
+     "In most divorce and custody cases, each person hires their own lawyer or represents themselves. If your income is low, a legal aid group may help for free. The court clerk has family law forms for people without a lawyer."
+    ],
+    [
+     "Where can I get free family legal help in {area}?",
+     "Dade Legal Aid (Miami-Dade) and the Legal Aid Society of Palm Beach County help people with low incomes with family matters. Florida Law Help has free guides on family and children's issues."
+    ]
+   ]
+  },
+  "landlord-tenant-lawyer": {
+   "name": "landlord-tenant lawyer",
+   "title": "Eviction & Tenant Lawyer in {area}, FL: eviction court, free help, check the license",
+   "desc": "Facing eviction in {area}, Florida? The county court where evictions are filed, free legal help for tenants and how to check a lawyer's license with The Florida Bar.",
+   "h1": "Eviction and tenant lawyer in {area}, Florida",
+   "intro": "Facing eviction or a problem with your landlord in {area}? Here's the county court where evictions for {area} are filed, free legal help for tenants and how to check any lawyer's license in The Florida Bar's official directory.",
+   "h_lawyers": "How to check a landlord-tenant lawyer in {area}",
+   "lawyers_note": "Search the lawyer's name in The Florida Bar's official Lawyer Directory (Find a Lawyer) to see if the license is active (member in good standing, eligible to practice) and any public discipline. Ask how many eviction or tenant cases they have handled, and get the fee in writing before you sign. A list of local lawyers isn't shown here yet because Florida does not publish its lawyer data as open data.",
+   "h_courts": "Eviction court for {area}",
+   "h_offices": "",
+   "h_free": "Free legal help for tenants in {area}",
+   "faq": [
+    [
+     "Can I get free help if I'm being evicted in {area}?",
+     "Legal Services of Greater Miami, Legal Aid Service of Broward County and the Legal Aid Society of Palm Beach County help many low-income tenants for free. Contact them as soon as you get court papers, because eviction cases move fast."
+    ],
+    [
+     "Where are evictions filed for {area}?",
+     "In Florida, evictions are filed in County Court, civil division. See the courthouse for {area} above. Your court papers say what to do and by when."
+    ],
+    [
+     "How do I check that a tenant lawyer in {area} is licensed?",
+     "Search the lawyer's name in The Florida Bar's official Lawyer Directory. The profile shows whether the lawyer is a member in good standing and eligible to practice in Florida, and any public discipline from the past 10 years."
+    ],
+    [
+     "Can my landlord lock me out without going to court?",
+     "No. In Florida, a landlord may not change the locks, cut off utilities like water or electricity, or remove your belongings to force you out. An eviction has to go through the court. If this happened, get legal help right away."
+    ]
+   ]
+  }
+ }
+}

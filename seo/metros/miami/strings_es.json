@@ -1,0 +1,208 @@
+{
+ "common": {
+  "cta": "Encuentre un abogado paso a paso",
+  "registered": "habilitado para ejercer",
+  "none": "No se encontraron abogados en los datos oficiales.",
+  "lookup": "Verifique a cualquier abogado en el directorio oficial de abogados de The Florida Bar (colegio de abogados de Florida)",
+  "source": "Fuente oficial",
+  "h_tools": "Herramientas oficiales",
+  "tools": {
+   "uscis": "Verificar el estatus de su caso en USCIS",
+   "acis": "Verificar un caso en la corte de inmigración (EOIR)",
+   "locator": "Encontrar a una persona detenida por ICE",
+   "probono": "Abogados de inmigración gratis (lista del Departamento de Justicia)",
+   "bond": "Cómo pagar una fianza de ICE (página oficial de ICE)"
+  },
+  "h_faq": "Preguntas frecuentes",
+  "h_related": "También en {area}",
+  "h_other_areas": "{Cat} en otras ciudades del sur de Florida",
+  "data_note": "Los datos de abogados de Florida todavía no están disponibles como datos abiertos. Actualizado el {date}.",
+  "disclaimer": "Información general, no asesoría legal. Lawyer Navigator AI no es un bufete de abogados y no recomienda abogados. Siempre verifique la licencia de un abogado antes de contratarlo.",
+  "checked": "Direcciones verificadas el {date}.",
+  "hub_title": "Abogados en Miami y el sur de Florida por ciudad y tipo de caso",
+  "hub_intro": "Elija su ciudad y el tipo de ayuda que necesita. Cada página de ciudad cubre su condado: Miami para Miami-Dade, Fort Lauderdale para Broward y West Palm Beach para el condado de Palm Beach. Encontrará cómo verificar la licencia de un abogado en The Florida Bar, las cortes de su condado, ayuda legal gratis y respuestas a preguntas frecuentes.",
+  "count": "{n} abogados"
+ },
+ "cats": {
+  "immigration-lawyer": {
+   "name": "abogado de inmigración",
+   "title": "Abogado de inmigración en {area}, FL: licencia, cortes y ayuda gratis",
+   "desc": "¿Busca un abogado de inmigración en {area}, Florida? Cómo verificar la licencia de un abogado en The Florida Bar, las cortes de inmigración de Miami y la oficina de ICE, ayuda legal de inmigración gratis y respuestas a preguntas frecuentes.",
+   "h1": "Abogado de inmigración en {area}, Florida",
+   "intro": "¿Necesita un abogado de inmigración en {area}? Aquí verá cómo verificar la licencia de cualquier abogado en el directorio oficial de The Florida Bar, las cortes de inmigración y la oficina de ICE que atienden {area}, ayuda legal de inmigración gratis y herramientas oficiales para revisar su caso.",
+   "h_lawyers": "Cómo verificar a un abogado de inmigración en {area}",
+   "lawyers_note": "Busque el nombre del abogado en el directorio oficial de abogados de The Florida Bar (colegio de abogados de Florida), en la sección Find a Lawyer, para ver si su licencia está activa (member in good standing, habilitado para ejercer) y si tiene sanciones disciplinarias públicas. Pregunte cuántos casos de inmigración como el suyo ha llevado y pida los honorarios por escrito antes de firmar. Aquí todavía no mostramos una lista de abogados locales porque Florida no publica sus datos de abogados como datos abiertos.",
+   "h_courts": "Cortes de inmigración para {area}",
+   "h_offices": "Oficina de ICE para {area}",
+   "h_free": "Ayuda legal de inmigración gratis en {area}",
+   "faq": [
+    [
+     "¿Cómo verifico que un abogado de inmigración en {area} tiene licencia?",
+     "Busque el nombre del abogado en el directorio oficial de abogados de The Florida Bar (Lawyer Directory). El perfil muestra si el abogado está en regla (member in good standing) y habilitado para ejercer en Florida, y cualquier sanción disciplinaria pública de los últimos 10 años. Los abogados con licencia en otro estado también pueden llevar casos de inmigración, así que verifique también en el colegio de abogados (bar) de su estado."
+    ],
+    [
+     "¿Dónde está la corte de inmigración para {area}?",
+     "Las cortes de inmigración del sur de Florida son la Miami Immigration Court, en 333 S. Miami Avenue en el centro de Miami, y la Miami Krome (Detained) Immigration Court para personas detenidas. Su aviso de audiencia dice qué corte y cuándo."
+    ],
+    [
+     "¿Dónde puedo obtener ayuda legal de inmigración gratis en {area}?",
+     "Americans for Immigrant Justice ayuda gratis a inmigrantes en el sur de Florida. Legal Aid Service of Broward County y Legal Aid Society of Palm Beach County también tienen programas de inmigración. El Departamento de Justicia tiene una lista de proveedores de servicios legales de inmigración gratis."
+    ],
+    [
+     "¿Cómo reviso mi caso de inmigración en línea?",
+     "Para solicitudes de USCIS, use USCIS Case Status Online (estatus del caso en línea) con su número de recibo (receipt number). Para la corte de inmigración, use el sitio EOIR Automated Case Information con su número A (A-number)."
+    ]
+   ]
+  },
+  "ice-detention-lawyer": {
+   "name": "abogado de detención de ICE",
+   "title": "Abogado de detención y fianza de ICE en {area}, FL: ubicar, fianza, ayuda",
+   "desc": "¿Alguien de {area} fue detenido por ICE? Cómo encontrar a la persona, la oficina de ICE en Miami, dónde se paga la fianza, cómo verificar la licencia de un abogado de inmigración y ayuda legal gratis.",
+   "h1": "Abogado de detención y fianza de ICE en {area}, Florida",
+   "intro": "Si alguien de {area} fue detenido por ICE, actúe rápido. Primero averigüe dónde está detenida la persona. Luego hable con un abogado de inmigración sobre la fianza o la liberación. Abajo: las herramientas oficiales de ICE, la oficina de campo de ICE en Miami, las cortes de inmigración, cómo verificar la licencia de un abogado y ayuda legal gratis.",
+   "h_lawyers": "Cómo verificar a un abogado de detención de ICE en {area}",
+   "lawyers_note": "Busque el nombre del abogado en el directorio oficial de abogados de The Florida Bar (colegio de abogados de Florida), en la sección Find a Lawyer, para ver si su licencia está activa (member in good standing, habilitado para ejercer) y si tiene sanciones disciplinarias públicas. Pregunte si lleva casos de detención, fianza y habeas corpus y pida los honorarios por escrito antes de firmar. Aquí todavía no mostramos una lista de abogados locales porque Florida no publica sus datos de abogados como datos abiertos.",
+   "h_courts": "Cortes de inmigración para {area}",
+   "h_offices": "Oficina de ICE para personas de {area}",
+   "h_free": "Ayuda legal de inmigración gratis en {area}",
+   "faq": [
+    [
+     "¿Cómo encuentro a alguien de {area} detenido por ICE?",
+     "Use el localizador oficial de detenidos de ICE (Online Detainee Locator). Necesita el nombre completo de la persona y su país de nacimiento, o su número A (A-number)."
+    ],
+    [
+     "¿Qué es una fianza de inmigración?",
+     "La fianza (bond) es dinero que se paga a ICE para que una persona detenida salga libre mientras sigue su caso. Un juez de inmigración o ICE fija el monto. Un abogado de inmigración puede pedir una audiencia de fianza."
+    ],
+    [
+     "¿Qué oficina de ICE atiende {area}?",
+     "La oficina de campo de ICE en Miami (ICE Miami Field Office), en Miramar (2805 SW 145th Avenue), cubre los condados de Miami-Dade, Broward y Palm Beach, incluido {area}. Los casos de personas detenidas se ven en la Miami Krome (Detained) Immigration Court, y algunas audiencias se hacen en el Broward Transitional Center en Pompano Beach."
+    ],
+    [
+     "¿Hay ayuda gratis para personas detenidas?",
+     "Americans for Immigrant Justice ayuda a personas detenidas en el sur de Florida y a sus familias. El Departamento de Justicia tiene una lista de proveedores de servicios legales de inmigración gratis por corte."
+    ]
+   ]
+  },
+  "criminal-defense-lawyer": {
+   "name": "abogado de defensa penal",
+   "title": "Abogado de defensa penal y DUI en {area}, FL: licencia, corte y ayuda gratis",
+   "desc": "¿Lo arrestaron o lo acusan en {area}, Florida, incluso por DUI? Cómo verificar la licencia de un abogado de defensa penal en The Florida Bar, la corte penal de {area} y cómo obtener un defensor público gratis.",
+   "h1": "Abogado de defensa penal y DUI en {area}, Florida",
+   "intro": "¿Lo arrestaron o lo acusan en {area}, incluso por DUI? Aquí verá cómo verificar la licencia de cualquier abogado en el directorio oficial de The Florida Bar, la corte penal de {area} y cómo obtener un abogado gratis si no puede pagar.",
+   "h_lawyers": "Cómo verificar a un abogado de defensa penal en {area}",
+   "lawyers_note": "Busque el nombre del abogado en el directorio oficial de abogados de The Florida Bar (colegio de abogados de Florida), en la sección Find a Lawyer, para ver si su licencia está activa (member in good standing, habilitado para ejercer) y si tiene sanciones disciplinarias públicas. Pregunte cuántos casos como el suyo (incluido DUI) ha llevado en este condado y pida los honorarios por escrito antes de firmar. Aquí todavía no mostramos una lista de abogados locales porque Florida no publica sus datos de abogados como datos abiertos.",
+   "h_courts": "Corte penal de {area}",
+   "h_offices": "",
+   "h_free": "Abogado gratis si no puede pagar en {area}",
+   "faq": [
+    [
+     "¿Cómo verifico que un abogado de defensa penal en {area} tiene licencia?",
+     "Busque el nombre del abogado en el directorio oficial de abogados de The Florida Bar (Lawyer Directory). El perfil muestra si el abogado está en regla (member in good standing) y habilitado para ejercer en Florida, y cualquier sanción disciplinaria pública de los últimos 10 años."
+    ],
+    [
+     "¿Dónde está la corte penal de {area}?",
+     "Vea arriba la dirección de la corte penal de {area}. Sus papeles de la corte o su citación (notice to appear) indican la fecha, la hora y la sala."
+    ],
+    [
+     "¿Puedo obtener un abogado gratis en un caso penal en {area}?",
+     "Sí. Si no puede pagar un abogado en un caso penal, el juez puede asignarle al defensor público (public defender). Usted llena un formulario sobre sus ingresos (affidavit of indigent status, declaración de insolvencia). Pregunte en su primera comparecencia ante la corte."
+    ],
+    [
+     "¿El DUI es un delito en Florida?",
+     "Sí. Manejar bajo la influencia (DUI) es un delito en Florida, y una condena puede significar perder su licencia de manejar por un tiempo. Un abogado puede explicarle qué significa para su licencia y sus antecedentes."
+    ]
+   ]
+  },
+  "car-accident-lawyer": {
+   "name": "abogado de accidentes de auto",
+   "title": "Abogado de accidentes de auto en {area}, FL: licencia, corte, qué hacer",
+   "desc": "¿Se lesionó en un accidente de auto en {area}, Florida? Cómo verificar la licencia de un abogado de lesiones en The Florida Bar, la corte civil de {area} y respuestas a preguntas frecuentes.",
+   "h1": "Abogado de accidentes de auto en {area}, Florida",
+   "intro": "¿Se lesionó en un accidente de auto en {area}? Aquí verá cómo verificar la licencia de cualquier abogado en el directorio oficial de The Florida Bar, la corte civil de {area} y respuestas a preguntas frecuentes sobre reclamos por lesiones.",
+   "h_lawyers": "Cómo verificar a un abogado de accidentes de auto en {area}",
+   "lawyers_note": "Busque el nombre del abogado en el directorio oficial de abogados de The Florida Bar (colegio de abogados de Florida), en la sección Find a Lawyer, para ver si su licencia está activa (member in good standing, habilitado para ejercer) y si tiene sanciones disciplinarias públicas. Pregunte cuántos casos de accidentes y lesiones ha llevado y quién trabajará en el suyo y pida los honorarios por escrito antes de firmar. Aquí todavía no mostramos una lista de abogados locales porque Florida no publica sus datos de abogados como datos abiertos.",
+   "h_courts": "Corte civil de {area}",
+   "h_offices": "",
+   "h_free": "Ayuda legal gratis en {area}",
+   "faq": [
+    [
+     "¿Cómo verifico que un abogado de accidentes en {area} tiene licencia?",
+     "Busque el nombre del abogado en el directorio oficial de abogados de The Florida Bar (Lawyer Directory). El perfil muestra si el abogado está en regla (member in good standing) y habilitado para ejercer en Florida, y cualquier sanción disciplinaria pública de los últimos 10 años."
+    ],
+    [
+     "¿Cuánto cuesta un abogado de accidentes de auto?",
+     "Muchos abogados de lesiones cobran por contingencia: reciben una parte del dinero que usted obtiene, y nada si usted no recibe nada. Pida los honorarios por escrito antes de firmar."
+    ],
+    [
+     "¿Hay un plazo para presentar un reclamo?",
+     "Sí, los reclamos por lesiones tienen plazos legales, y algunos son cortos. Hable con un abogado pronto después del accidente."
+    ],
+    [
+     "¿Los grupos de ayuda legal gratis llevan casos de accidentes?",
+     "Por lo general no, porque los abogados de lesiones cobran una parte de la compensación. Los grupos de ayuda legal ayudan sobre todo con vivienda, familia, beneficios e inmigración."
+    ]
+   ]
+  },
+  "family-lawyer": {
+   "name": "abogado de familia",
+   "title": "Abogado de familia y divorcio en {area}, FL: licencia, corte familiar, ayuda",
+   "desc": "¿Divorcio, custodia o manutención de hijos en {area}, Florida? Cómo verificar la licencia de un abogado de familia en The Florida Bar, la corte familiar de {area} y ayuda legal gratis.",
+   "h1": "Abogado de familia y divorcio en {area}, Florida",
+   "intro": "¿Divorcio, custodia, manutención de hijos o violencia doméstica en {area}? Aquí verá cómo verificar la licencia de cualquier abogado en el directorio oficial de The Florida Bar, la corte familiar de {area} y ayuda legal gratis.",
+   "h_lawyers": "Cómo verificar a un abogado de familia en {area}",
+   "lawyers_note": "Busque el nombre del abogado en el directorio oficial de abogados de The Florida Bar (colegio de abogados de Florida), en la sección Find a Lawyer, para ver si su licencia está activa (member in good standing, habilitado para ejercer) y si tiene sanciones disciplinarias públicas. Pregunte cuántos casos de divorcio, custodia o manutención ha llevado en este condado y pida los honorarios por escrito antes de firmar. Aquí todavía no mostramos una lista de abogados locales porque Florida no publica sus datos de abogados como datos abiertos.",
+   "h_courts": "Corte familiar de {area}",
+   "h_offices": "",
+   "h_free": "Ayuda legal familiar gratis en {area}",
+   "faq": [
+    [
+     "¿Cómo verifico que un abogado de familia en {area} tiene licencia?",
+     "Busque el nombre del abogado en el directorio oficial de abogados de The Florida Bar (Lawyer Directory). El perfil muestra si el abogado está en regla (member in good standing) y habilitado para ejercer en Florida, y cualquier sanción disciplinaria pública de los últimos 10 años."
+    ],
+    [
+     "¿Dónde está la corte familiar de {area}?",
+     "Vea arriba la dirección de la corte familiar de {area}. El divorcio (en Florida se llama dissolution of marriage), la custodia, la manutención de hijos y los casos de violencia doméstica los ve la división de familia de la corte de circuito."
+    ],
+    [
+     "¿Puedo obtener un abogado gratis en la corte familiar?",
+     "En la mayoría de los casos de divorcio y custodia, cada persona contrata su propio abogado o se representa a sí misma. Si sus ingresos son bajos, un grupo de ayuda legal puede ayudarle gratis. La secretaría de la corte (clerk) tiene formularios de derecho familiar para personas sin abogado."
+    ],
+    [
+     "¿Dónde puedo obtener ayuda legal familiar gratis en {area}?",
+     "Dade Legal Aid (Miami-Dade) y Legal Aid Society of Palm Beach County ayudan a personas de bajos ingresos con asuntos de familia. Florida Law Help tiene guías gratis sobre temas de familia e hijos."
+    ]
+   ]
+  },
+  "landlord-tenant-lawyer": {
+   "name": "abogado de inquilinos y desalojos",
+   "title": "Abogado de desalojo e inquilinos en {area}, FL: corte, ayuda gratis, licencia",
+   "desc": "¿Lo quieren desalojar en {area}, Florida? La corte del condado donde se presentan los desalojos, ayuda legal gratis para inquilinos y cómo verificar la licencia de un abogado en The Florida Bar.",
+   "h1": "Abogado de desalojo e inquilinos en {area}, Florida",
+   "intro": "¿Enfrenta un desalojo o un problema con su arrendador en {area}? Aquí está la corte del condado donde se presentan los desalojos de {area}, ayuda legal gratis para inquilinos y cómo verificar la licencia de cualquier abogado en el directorio oficial de The Florida Bar.",
+   "h_lawyers": "Cómo verificar a un abogado de inquilinos en {area}",
+   "lawyers_note": "Busque el nombre del abogado en el directorio oficial de abogados de The Florida Bar (colegio de abogados de Florida), en la sección Find a Lawyer, para ver si su licencia está activa (member in good standing, habilitado para ejercer) y si tiene sanciones disciplinarias públicas. Pregunte cuántos casos de desalojo o de inquilinos ha llevado y pida los honorarios por escrito antes de firmar. Aquí todavía no mostramos una lista de abogados locales porque Florida no publica sus datos de abogados como datos abiertos.",
+   "h_courts": "Corte de desalojos para {area}",
+   "h_offices": "",
+   "h_free": "Ayuda legal gratis para inquilinos en {area}",
+   "faq": [
+    [
+     "¿Puedo obtener ayuda gratis si me quieren desalojar en {area}?",
+     "Legal Services of Greater Miami, Legal Aid Service of Broward County y Legal Aid Society of Palm Beach County ayudan gratis a muchos inquilinos de bajos ingresos. Contáctelos en cuanto reciba los papeles de la corte, porque los casos de desalojo avanzan rápido."
+    ],
+    [
+     "¿Dónde se presentan los desalojos para {area}?",
+     "En Florida, los desalojos se presentan en la corte del condado (County Court), división civil. Vea arriba la corte para {area}. Sus papeles de la corte dicen qué hacer y para cuándo."
+    ],
+    [
+     "¿Cómo verifico que un abogado de inquilinos en {area} tiene licencia?",
+     "Busque el nombre del abogado en el directorio oficial de abogados de The Florida Bar (Lawyer Directory). El perfil muestra si el abogado está en regla (member in good standing) y habilitado para ejercer en Florida, y cualquier sanción disciplinaria pública de los últimos 10 años."
+    ],
+    [
+     "¿Puede mi arrendador dejarme fuera sin ir a la corte?",
+     "No. En Florida, el arrendador no puede cambiar las cerraduras, cortar servicios como el agua o la electricidad, ni sacar sus pertenencias para obligarlo a irse. Un desalojo tiene que pasar por la corte. Si esto le pasó, busque ayuda legal de inmediato."
+    ]
+   ]
+  }
+ }
+}

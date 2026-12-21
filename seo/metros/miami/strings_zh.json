@@ -1,0 +1,208 @@
+{
+ "common": {
+  "cta": "一步步找到律师",
+  "registered": "有资格执业",
+  "none": "官方数据中没有找到符合条件的律师。",
+  "lookup": "在 The Florida Bar（佛罗里达州律师协会）官方律师名录中核查任何律师",
+  "source": "官方来源",
+  "h_tools": "官方工具",
+  "tools": {
+   "uscis": "查询 USCIS 案件状态",
+   "acis": "查询移民法庭案件（EOIR）",
+   "locator": "查找被 ICE 拘留的人",
+   "probono": "免费移民律师（美国司法部名单）",
+   "bond": "如何缴纳 ICE 保释金（ICE 官方页面）"
+  },
+  "h_faq": "常见问题",
+  "h_related": "{area}的其他页面",
+  "h_other_areas": "南佛罗里达其他城市的{Cat}",
+  "data_note": "佛罗里达州律师数据尚未以开放数据形式提供。更新于 {date}。",
+  "disclaimer": "一般信息，不构成法律建议。Lawyer Navigator AI 不是律师事务所，也不推荐律师。聘请律师前，请务必核查其执照。",
+  "checked": "地址核查于 {date}。",
+  "hub_title": "迈阿密及南佛罗里达律师：按城市和案件类型查找",
+  "hub_intro": "选择您所在的城市和需要的帮助类型。每个城市页面涵盖所在的县：迈阿密对应 Miami-Dade 县，劳德代尔堡对应 Broward 县，西棕榈滩对应 Palm Beach 县。您可以了解如何在 The Florida Bar 核查律师执照，并找到您所在县的法院、免费法律援助和常见问题解答。",
+  "count": "{n} 位律师"
+ },
+ "cats": {
+  "immigration-lawyer": {
+   "name": "移民律师",
+   "title": "佛罗里达州{area}移民律师：核查执照、移民法庭、免费帮助",
+   "desc": "在佛罗里达州{area}找移民律师？了解如何在 The Florida Bar 核查律师执照，迈阿密移民法庭和 ICE 办公室地址、免费移民法律援助及常见问题解答。",
+   "h1": "佛罗里达州{area}移民律师",
+   "intro": "在{area}需要移民律师？这里介绍如何在 The Florida Bar 官方名录中核查任何律师的执照，列出负责{area}的移民法庭和 ICE 办公室、免费移民法律援助，以及查询您案件的官方工具。",
+   "h_lawyers": "如何核查{area}的移民律师",
+   "lawyers_note": "在 The Florida Bar（佛罗里达州律师协会）官方律师名录（Find a Lawyer）中搜索律师姓名，查看执照是否有效（member in good standing，有资格执业）以及是否有公开的纪律处分。询问律师处理过多少与您类似的移民案件，并在签约前要求书面写明收费。由于佛罗里达州尚未以开放数据形式公布律师数据，本页暂不显示当地律师名单。",
+   "h_courts": "{area}的移民法庭",
+   "h_offices": "{area}的 ICE 办公室",
+   "h_free": "{area}的免费移民法律援助",
+   "faq": [
+    [
+     "如何核查{area}的移民律师是否有执照？",
+     "在 The Florida Bar 官方律师名录（Lawyer Directory）中搜索律师姓名。律师资料页会显示其是否为信誉良好的会员（member in good standing）、是否有资格在佛罗里达州执业，以及过去 10 年内的公开纪律处分。持有其他州执照的律师也可以办理移民案件，所以也请在其所在州的律师协会核查。"
+    ],
+    [
+     "{area}的移民法庭在哪里？",
+     "南佛罗里达的移民法庭是位于迈阿密市中心 333 S. Miami Avenue 的 Miami Immigration Court，以及审理被拘留者案件的 Miami Krome (Detained) Immigration Court。您的听证通知上写明是哪一个法庭以及时间。"
+    ],
+    [
+     "在{area}哪里可以获得免费移民法律援助？",
+     "Americans for Immigrant Justice 为南佛罗里达的移民提供免费帮助。Legal Aid Service of Broward County 和 Legal Aid Society of Palm Beach County 也有移民项目。美国司法部有一份免费移民法律服务机构名单。"
+    ],
+    [
+     "如何在网上查询我的移民案件？",
+     "USCIS 申请请使用 USCIS Case Status Online（案件状态在线查询），输入您的收据号码（receipt number）。移民法庭案件请使用 EOIR Automated Case Information 网站，输入您的 A 号码（A-number）。"
+    ]
+   ]
+  },
+  "ice-detention-lawyer": {
+   "name": "ICE 拘留律师",
+   "title": "佛罗里达州{area} ICE 拘留和保释律师：查找被拘留者、保释、免费帮助",
+   "desc": "{area}有人被 ICE 拘留？查找被拘留者、ICE 迈阿密办公室、在哪里缴纳保释金、如何核查移民律师执照以及免费法律援助。",
+   "h1": "佛罗里达州{area} ICE 拘留和保释律师",
+   "intro": "如果{area}有人被 ICE 拘留，请尽快行动。先查明此人被关押在哪里，再与移民律师商量保释或释放。下面列出 ICE 官方工具、ICE 迈阿密外勤办公室（ICE Miami Field Office）、移民法庭、如何核查律师执照以及免费法律援助。",
+   "h_lawyers": "如何核查{area}的 ICE 拘留律师",
+   "lawyers_note": "在 The Florida Bar（佛罗里达州律师协会）官方律师名录（Find a Lawyer）中搜索律师姓名，查看执照是否有效（member in good standing，有资格执业）以及是否有公开的纪律处分。询问律师是否办理拘留、保释和人身保护令（habeas corpus）案件，并在签约前要求书面写明收费。由于佛罗里达州尚未以开放数据形式公布律师数据，本页暂不显示当地律师名单。",
+   "h_courts": "{area}的移民法庭",
+   "h_offices": "负责{area}居民的 ICE 办公室",
+   "h_free": "{area}的免费移民法律援助",
+   "faq": [
+    [
+     "如何查找{area}被 ICE 拘留的人？",
+     "使用 ICE 官方的在线被拘留者查询系统（Online Detainee Locator）。您需要此人的全名和出生国家，或其 A 号码（A-number）。"
+    ],
+    [
+     "什么是移民保释金？",
+     "保释金（bond）是交给 ICE 的钱，让被拘留者在案件审理期间获释。金额由移民法官或 ICE 决定。移民律师可以申请保释听证。"
+    ],
+    [
+     "哪个 ICE 办公室负责{area}？",
+     "位于 Miramar（2805 SW 145th Avenue）的 ICE 迈阿密外勤办公室负责 Miami-Dade、Broward 和 Palm Beach 三个县，包括{area}。被拘留者的案件由 Miami Krome (Detained) Immigration Court 审理，部分听证在 Pompano Beach 的 Broward Transitional Center 举行。"
+    ],
+    [
+     "被拘留的人有免费帮助吗？",
+     "Americans for Immigrant Justice 为在南佛罗里达被拘留的人及其家人提供帮助。美国司法部按法庭列出了免费移民法律服务机构名单。"
+    ]
+   ]
+  },
+  "criminal-defense-lawyer": {
+   "name": "刑事辩护律师",
+   "title": "佛罗里达州{area}刑事辩护和 DUI 律师：核查执照、法院、免费帮助",
+   "desc": "在佛罗里达州{area}被捕或被起诉，包括 DUI？了解如何在 The Florida Bar 核查刑事辩护律师执照、{area}的刑事法院以及如何获得免费公设辩护人。",
+   "h1": "佛罗里达州{area}刑事辩护和 DUI 律师",
+   "intro": "在{area}被捕或被起诉，包括酒后驾驶（DUI）？这里介绍如何在 The Florida Bar 官方名录中核查任何律师的执照，列出{area}的刑事法院，以及请不起律师时如何获得免费律师。",
+   "h_lawyers": "如何核查{area}的刑事辩护律师",
+   "lawyers_note": "在 The Florida Bar（佛罗里达州律师协会）官方律师名录（Find a Lawyer）中搜索律师姓名，查看执照是否有效（member in good standing，有资格执业）以及是否有公开的纪律处分。询问律师在本县处理过多少与您类似的案件（包括 DUI），并在签约前要求书面写明收费。由于佛罗里达州尚未以开放数据形式公布律师数据，本页暂不显示当地律师名单。",
+   "h_courts": "{area}的刑事法院",
+   "h_offices": "",
+   "h_free": "在{area}请不起律师时的免费律师",
+   "faq": [
+    [
+     "如何核查{area}的刑事辩护律师是否有执照？",
+     "在 The Florida Bar 官方律师名录（Lawyer Directory）中搜索律师姓名。律师资料页会显示其是否为信誉良好的会员（member in good standing）、是否有资格在佛罗里达州执业，以及过去 10 年内的公开纪律处分。"
+    ],
+    [
+     "{area}的刑事法院在哪里？",
+     "{area}刑事法院的地址见上方。您的法庭文件或出庭通知（notice to appear）上写明日期、时间和法庭。"
+    ],
+    [
+     "在{area}的刑事案件中能获得免费律师吗？",
+     "可以。如果您在刑事案件中请不起律师，法官可以指派公设辩护人（public defender）。您需要填写一份收入表格（affidavit of indigent status，贫困状况宣誓书）。请在第一次出庭时询问。"
+    ],
+    [
+     "在佛罗里达州 DUI 是犯罪吗？",
+     "是的。在佛罗里达州，酒后或受药物影响驾驶（DUI）是犯罪，定罪可能导致一段时间内失去驾照。律师可以解释这对您的驾照和记录意味着什么。"
+    ]
+   ]
+  },
+  "car-accident-lawyer": {
+   "name": "车祸律师",
+   "title": "佛罗里达州{area}车祸律师：核查执照、法院、怎么办",
+   "desc": "在佛罗里达州{area}的车祸中受伤？了解如何在 The Florida Bar 核查人身伤害律师执照、{area}的民事法院及常见问题解答。",
+   "h1": "佛罗里达州{area}车祸律师",
+   "intro": "在{area}的车祸中受伤？这里介绍如何在 The Florida Bar 官方名录中核查任何律师的执照，列出{area}的民事法院，并解答有关人身伤害索赔的常见问题。",
+   "h_lawyers": "如何核查{area}的车祸律师",
+   "lawyers_note": "在 The Florida Bar（佛罗里达州律师协会）官方律师名录（Find a Lawyer）中搜索律师姓名，查看执照是否有效（member in good standing，有资格执业）以及是否有公开的纪律处分。询问律师处理过多少车祸和人身伤害案件，以及由谁负责您的案件，并在签约前要求书面写明收费。由于佛罗里达州尚未以开放数据形式公布律师数据，本页暂不显示当地律师名单。",
+   "h_courts": "{area}的民事法院",
+   "h_offices": "",
+   "h_free": "{area}的免费法律援助",
+   "faq": [
+    [
+     "如何核查{area}的车祸律师是否有执照？",
+     "在 The Florida Bar 官方律师名录（Lawyer Directory）中搜索律师姓名。律师资料页会显示其是否为信誉良好的会员（member in good standing）、是否有资格在佛罗里达州执业，以及过去 10 年内的公开纪律处分。"
+    ],
+    [
+     "车祸律师收费多少？",
+     "许多人身伤害律师采用风险代理收费（contingency fee）：从您获得的赔偿中抽取一部分，如果您没有获得赔偿就不收费。签约前请要求书面写明收费。"
+    ],
+    [
+     "提出索赔有期限吗？",
+     "有。人身伤害索赔有法定期限，有些期限很短。车祸后请尽快咨询律师。"
+    ],
+    [
+     "免费法律援助机构接车祸案件吗？",
+     "通常不接，因为人身伤害律师按赔偿金比例收费。法律援助机构主要帮助住房、家庭、福利和移民问题。"
+    ]
+   ]
+  },
+  "family-lawyer": {
+   "name": "家事律师",
+   "title": "佛罗里达州{area}家事和离婚律师：核查执照、家事法庭、免费帮助",
+   "desc": "在佛罗里达州{area}办理离婚、监护权或子女抚养费？了解如何在 The Florida Bar 核查家事律师执照、{area}的家事法庭以及免费法律援助。",
+   "h1": "佛罗里达州{area}家事和离婚律师",
+   "intro": "在{area}遇到离婚、子女监护、抚养费或家庭暴力问题？这里介绍如何在 The Florida Bar 官方名录中核查任何律师的执照，列出{area}的家事法庭和免费法律援助。",
+   "h_lawyers": "如何核查{area}的家事律师",
+   "lawyers_note": "在 The Florida Bar（佛罗里达州律师协会）官方律师名录（Find a Lawyer）中搜索律师姓名，查看执照是否有效（member in good standing，有资格执业）以及是否有公开的纪律处分。询问律师在本县处理过多少离婚、监护权或抚养费案件，并在签约前要求书面写明收费。由于佛罗里达州尚未以开放数据形式公布律师数据，本页暂不显示当地律师名单。",
+   "h_courts": "{area}的家事法庭",
+   "h_offices": "",
+   "h_free": "{area}的免费家事法律援助",
+   "faq": [
+    [
+     "如何核查{area}的家事律师是否有执照？",
+     "在 The Florida Bar 官方律师名录（Lawyer Directory）中搜索律师姓名。律师资料页会显示其是否为信誉良好的会员（member in good standing）、是否有资格在佛罗里达州执业，以及过去 10 年内的公开纪律处分。"
+    ],
+    [
+     "{area}的家事法庭在哪里？",
+     "{area}家事法庭的地址见上方。离婚（在佛罗里达州称为 dissolution of marriage）、监护权、子女抚养费和家庭暴力案件由巡回法院（circuit court）的家事庭审理。"
+    ],
+    [
+     "在家事法庭能获得免费律师吗？",
+     "在大多数离婚和监护权案件中，双方各自聘请律师或自己代理。如果您收入较低，法律援助机构可能免费帮助您。法院书记官办公室（clerk）为没有律师的人提供家事法律表格。"
+    ],
+    [
+     "在{area}哪里可以获得免费家事法律援助？",
+     "Dade Legal Aid（Miami-Dade）和 Legal Aid Society of Palm Beach County 为低收入人士提供家事方面的帮助。Florida Law Help 有关于家庭和子女问题的免费指南。"
+    ]
+   ]
+  },
+  "landlord-tenant-lawyer": {
+   "name": "房东租客律师",
+   "title": "佛罗里达州{area}驱逐和租客律师：驱逐法院、免费帮助、核查执照",
+   "desc": "在佛罗里达州{area}面临驱逐？受理驱逐案件的县法院、租客免费法律援助，以及如何在 The Florida Bar 核查律师执照。",
+   "h1": "佛罗里达州{area}驱逐和租客律师",
+   "intro": "在{area}面临驱逐或与房东有纠纷？这里列出受理{area}驱逐案件的县法院、租客免费法律援助，以及如何在 The Florida Bar 官方名录中核查任何律师的执照。",
+   "h_lawyers": "如何核查{area}的房东租客律师",
+   "lawyers_note": "在 The Florida Bar（佛罗里达州律师协会）官方律师名录（Find a Lawyer）中搜索律师姓名，查看执照是否有效（member in good standing，有资格执业）以及是否有公开的纪律处分。询问律师处理过多少驱逐或租赁案件，并在签约前要求书面写明收费。由于佛罗里达州尚未以开放数据形式公布律师数据，本页暂不显示当地律师名单。",
+   "h_courts": "{area}的驱逐案件法院",
+   "h_offices": "",
+   "h_free": "{area}的租客免费法律援助",
+   "faq": [
+    [
+     "在{area}被驱逐时能获得免费帮助吗？",
+     "Legal Services of Greater Miami、Legal Aid Service of Broward County 和 Legal Aid Society of Palm Beach County 为许多低收入租客提供免费帮助。收到法院文件后请立即联系他们，因为驱逐案件进展很快。"
+    ],
+    [
+     "{area}的驱逐案件在哪里提交？",
+     "在佛罗里达州，驱逐案件向县法院（County Court）民事庭提交。{area}的法院见上方。您的法院文件上写明需要做什么以及截止时间。"
+    ],
+    [
+     "如何核查{area}的租客律师是否有执照？",
+     "在 The Florida Bar 官方律师名录（Lawyer Directory）中搜索律师姓名。律师资料页会显示其是否为信誉良好的会员（member in good standing）、是否有资格在佛罗里达州执业，以及过去 10 年内的公开纪律处分。"
+    ],
+    [
+     "房东可以不经法院就把我锁在门外吗？",
+     "不可以。在佛罗里达州，房东不得通过换锁、切断水电等公用设施或搬走您的物品来逼您搬走。驱逐必须经过法院。如果发生这种情况，请立即寻求法律帮助。"
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,210 @@
+{
+ "common": {
+  "cta": "Find a lawyer step by step",
+  "registered": "license active",
+  "none": "No lawyers matched in the official data.",
+  "lookup": "Check any lawyer in the State Bar of California Attorney Search",
+  "source": "Official source",
+  "h_tools": "Official tools",
+  "tools": {
+   "uscis": "Check USCIS case status",
+   "acis": "Check an immigration court case (EOIR)",
+   "locator": "Find a person detained by ICE",
+   "probono": "Free immigration lawyers (Department of Justice list)",
+   "bond": "How to pay an ICE bond (official ICE page)",
+   "stayhoused": "Stay Housed L.A.: free legal help for tenants facing eviction",
+   "selfhelp": "California Courts Self-Help Guide (divorce, custody, eviction)"
+  },
+  "h_faq": "Common questions",
+  "h_related": "Also in {area}",
+  "h_other_areas": "{Cat} in other parts of Los Angeles County",
+  "data_note": "California does not publish its lawyer data as open data yet (checked {date}).",
+  "disclaimer": "General information, not legal advice. Lawyer Navigator AI is not a law firm and doesn't recommend lawyers. Always check a lawyer's license before you hire.",
+  "checked": "Addresses checked on {date}.",
+  "hub_title": "Lawyers in Los Angeles County by city and type of case",
+  "hub_intro": "Choose your city and the kind of help you need. Every page shows how to check a lawyer's license with the State Bar of California, nearby courts, free legal help and answers to common questions.",
+  "count": "{n} lawyers"
+ },
+ "cats": {
+  "immigration-lawyer": {
+   "name": "immigration lawyer",
+   "title": "Immigration Lawyer in {area}, CA: check the license, courts, free help",
+   "desc": "How to check an immigration lawyer in {area}, California with the State Bar, Los Angeles immigration court and ICE addresses, free immigration legal help and answers to common questions.",
+   "h1": "Immigration lawyer in {area}, California",
+   "intro": "Need an immigration lawyer in {area}? Here is how to check a lawyer's license with the State Bar of California, the immigration courts and ICE office that serve {area}, free immigration legal help and official tools to check your case.",
+   "h_lawyers": "How to check an immigration lawyer in {area}",
+   "lawyers_note": "Search the lawyer's name in the State Bar of California Attorney Search to see if the license is active and any public discipline. Ask how many immigration cases like yours they have handled, and get the fee in writing. We don't show a list of local lawyers here yet because California does not publish its lawyer data as open data.",
+   "h_courts": "Immigration courts for {area}",
+   "h_offices": "ICE office for {area}",
+   "h_free": "Free immigration legal help in {area}",
+   "faq": [
+    [
+     "How do I check that an immigration lawyer in {area} is licensed?",
+     "Search the lawyer's name in the State Bar of California Attorney Search. It shows the license status and any public discipline. Notarios and immigration consultants are not lawyers and cannot give legal advice. Lawyers licensed in another state can also handle immigration cases, so check their own state's bar too."
+    ],
+    [
+     "Where is the immigration court for {area}?",
+     "Immigration cases in the Los Angeles area are heard at the West Los Angeles, North Los Angeles Street and Van Nuys Boulevard immigration courts. The Adelanto Immigration Court is inside the Adelanto ICE Processing Center. Your notice from the court says which one and when."
+    ],
+    [
+     "Where can I get free immigration legal help in {area}?",
+     "The Legal Aid Foundation of Los Angeles (LAFLA), Neighborhood Legal Services of Los Angeles County (NLSLA), Public Counsel and Esperanza Immigrant Rights Project help people who qualify for free. The Department of Justice also keeps a list of free immigration legal service providers."
+    ],
+    [
+     "How do I check my immigration case online?",
+     "Use USCIS Case Status Online with your receipt number for USCIS applications. For immigration court, use the EOIR Automated Case Information site with your A-number."
+    ]
+   ]
+  },
+  "ice-detention-lawyer": {
+   "name": "ICE detention lawyer",
+   "title": "ICE Detention & Bond Lawyer in {area}, CA: find the person, bond, free help",
+   "desc": "Someone from {area} detained by ICE? Find the person, the ICE Los Angeles office, the Los Angeles and Adelanto immigration courts, how bond works, how to check a lawyer and free legal help.",
+   "h1": "ICE detention and bond lawyer in {area}, California",
+   "intro": "If someone from {area} was detained by ICE, act fast. First find where the person is held. Then talk to an immigration lawyer about bond or release. Below: the official ICE tools, the ICE Los Angeles office, the immigration courts, how to check a lawyer's license and free legal help.",
+   "h_lawyers": "How to check an ICE detention lawyer in {area}",
+   "lawyers_note": "Search the lawyer's name in the State Bar of California Attorney Search to see if the license is active and any public discipline. Ask if they handle detention, bond and habeas corpus cases, and get the fee in writing. We don't show a list of local lawyers here yet because California does not publish its lawyer data as open data.",
+   "h_courts": "Immigration courts for {area}",
+   "h_offices": "ICE office for people from {area}",
+   "h_free": "Free immigration legal help in {area}",
+   "faq": [
+    [
+     "How do I find someone from {area} detained by ICE?",
+     "Use the official ICE Online Detainee Locator. You need the person's full name and country of birth, or their A-number."
+    ],
+    [
+     "What is an immigration bond?",
+     "A bond is money paid to ICE so a detained person can be released while the case goes on. An immigration judge or ICE sets the amount. An immigration lawyer can ask for a bond hearing."
+    ],
+    [
+     "Which ICE office handles {area}?",
+     "The ICE Los Angeles Field Office at 300 North Los Angeles Street covers Los Angeles County, including {area}. ICE says its field offices are not check-in locations, so follow your ICE papers or ICE's official check-in page to see where to report."
+    ],
+    [
+     "Is there free help for detained people?",
+     "Esperanza Immigrant Rights Project helps people held at the Adelanto detention center. LAFLA, NLSLA and Public Counsel also give free immigration help to people who qualify. The Department of Justice keeps a list of free immigration legal service providers by court."
+    ]
+   ]
+  },
+  "criminal-defense-lawyer": {
+   "name": "criminal defense lawyer",
+   "title": "Criminal Defense & DUI Lawyer in {area}, CA: check the license, court, free help",
+   "desc": "How to check a criminal defense or DUI lawyer in {area}, California with the State Bar, the criminal courthouse for {area} and how to get a free public defender.",
+   "h1": "Criminal defense and DUI lawyer in {area}, California",
+   "intro": "Arrested or charged in {area}, including for DUI? Here is how to check a lawyer's license with the State Bar of California, the criminal courthouse for {area} and how to get a free lawyer if you can't pay.",
+   "h_lawyers": "How to check a criminal defense lawyer in {area}",
+   "lawyers_note": "Search the lawyer's name in the State Bar of California Attorney Search to see if the license is active and any public discipline. Ask how many cases like yours, such as DUI, they have handled, and get the fee in writing. We don't show a list of local lawyers here yet because California does not publish its lawyer data as open data.",
+   "h_courts": "Criminal court for {area}",
+   "h_offices": "",
+   "h_free": "Free lawyer if you can't pay in {area}",
+   "faq": [
+    [
+     "How do I check that a criminal defense lawyer in {area} is licensed?",
+     "Search the lawyer's name in the State Bar of California Attorney Search. It shows the license status and any public discipline."
+    ],
+    [
+     "Where is the criminal court for {area}?",
+     "Criminal cases are heard by the Superior Court of California, County of Los Angeles. If a courthouse for {area} is shown above, that is the main criminal courthouse there. Your citation or court papers say the courthouse, the date and the department."
+    ],
+    [
+     "Can I get a free lawyer for a criminal case in {area}?",
+     "Yes. If you can't afford a lawyer in a criminal case, ask for a public defender at your first court date. The Los Angeles County Public Defender represents people who cannot afford a private lawyer."
+    ],
+    [
+     "Is DUI a crime in California?",
+     "Yes. Driving under the influence (DUI) is a crime in California. A lawyer can explain what it means for your driver's license and your record."
+    ]
+   ]
+  },
+  "car-accident-lawyer": {
+   "name": "car accident lawyer",
+   "title": "Car Accident Lawyer in {area}, CA: check the license, court, what to do",
+   "desc": "How to check a car accident or personal injury lawyer in {area}, California with the State Bar, the civil courthouse for {area} and answers to common questions.",
+   "h1": "Car accident lawyer in {area}, California",
+   "intro": "Hurt in a car accident in {area}? Here is how to check a lawyer's license with the State Bar of California, the civil courthouse for {area} and answers to common questions about injury claims.",
+   "h_lawyers": "How to check an accident and injury lawyer in {area}",
+   "lawyers_note": "Search the lawyer's name in the State Bar of California Attorney Search to see if the license is active and any public discipline. Ask how many car accident cases they have handled, and get the fee agreement in writing. We don't show a list of local lawyers here yet because California does not publish its lawyer data as open data.",
+   "h_courts": "Civil court for {area}",
+   "h_offices": "",
+   "h_free": "Free legal help in {area}",
+   "faq": [
+    [
+     "How do I check that an accident lawyer in {area} is licensed?",
+     "Search the lawyer's name in the State Bar of California Attorney Search. It shows the license status and any public discipline."
+    ],
+    [
+     "How much does a car accident lawyer cost?",
+     "Many injury lawyers work on a contingency fee: they are paid a share of the money you receive, and nothing if you get nothing. Ask for the fee in writing before you sign."
+    ],
+    [
+     "Is there a deadline to file a claim?",
+     "Yes, injury claims have legal deadlines, and some are short, especially claims against a city or other government agency. Talk to a lawyer soon after the accident."
+    ],
+    [
+     "Do free legal aid groups take accident cases?",
+     "Usually not. For example, LAFLA says it does not take car accident cases, because injury lawyers usually work for a share of the payout. LawHelpCA can point you to other kinds of help."
+    ]
+   ]
+  },
+  "family-lawyer": {
+   "name": "family lawyer",
+   "title": "Family & Divorce Lawyer in {area}, CA: check the license, family court, free help",
+   "desc": "How to check a family or divorce lawyer in {area}, California with the State Bar, the family law courthouse for {area} and free legal help.",
+   "h1": "Family and divorce lawyer in {area}, California",
+   "intro": "Divorce, custody, child support or a domestic violence restraining order in {area}? Here is how to check a lawyer's license with the State Bar of California, the family law courthouse for {area} and free legal help.",
+   "h_lawyers": "How to check a family lawyer in {area}",
+   "lawyers_note": "Search the lawyer's name in the State Bar of California Attorney Search to see if the license is active and any public discipline. Ask how many divorce or custody cases they have handled, and get the fee in writing. We don't show a list of local lawyers here yet because California does not publish its lawyer data as open data.",
+   "h_courts": "Family court for {area}",
+   "h_offices": "",
+   "h_free": "Free family legal help in {area}",
+   "faq": [
+    [
+     "How do I check that a family lawyer in {area} is licensed?",
+     "Search the lawyer's name in the State Bar of California Attorney Search. It shows the license status and any public discipline."
+    ],
+    [
+     "Where is the family court for {area}?",
+     "In California, divorce, custody, child support and domestic violence restraining orders go to the family law division of the Superior Court. See the family law courthouse for {area} above. Your court papers say the courthouse and the department."
+    ],
+    [
+     "Can I get free help in family court?",
+     "The court's self-help centers give free information and help with forms to people who don't have a lawyer. The official California Courts Self-Help Guide explains divorce and custody step by step."
+    ],
+    [
+     "Where can I get free family legal help in {area}?",
+     "LAFLA, NLSLA and Public Counsel help people with low incomes for free with many family matters, including domestic violence."
+    ]
+   ]
+  },
+  "landlord-tenant-lawyer": {
+   "name": "landlord-tenant lawyer",
+   "title": "Eviction & Tenant Lawyer in {area}, CA: eviction court, free lawyer, check the license",
+   "desc": "How to check an eviction or landlord-tenant lawyer in {area}, California with the State Bar, the courthouse that hears evictions for {area} and free legal help for tenants through Stay Housed L.A.",
+   "h1": "Eviction and tenant lawyer in {area}, California",
+   "intro": "Facing eviction or a problem with your landlord in {area}? Here is how to check a lawyer's license with the State Bar of California, the courthouse that hears eviction (unlawful detainer) cases for {area} and how to get free legal help for tenants.",
+   "h_lawyers": "How to check a landlord-tenant lawyer in {area}",
+   "lawyers_note": "Search the lawyer's name in the State Bar of California Attorney Search to see if the license is active and any public discipline. Ask how many eviction cases they have handled, and get the fee in writing. We don't show a list of local lawyers here yet because California does not publish its lawyer data as open data.",
+   "h_courts": "Eviction court for {area}",
+   "h_offices": "",
+   "h_free": "Free lawyers for tenants in {area}",
+   "faq": [
+    [
+     "Can I get a free lawyer if I'm being evicted in {area}?",
+     "Stay Housed L.A., a program of Los Angeles County and the City of Los Angeles with legal aid groups, gives free legal help to eligible tenants facing eviction. LAFLA and NLSLA also help tenants. See the official links below."
+    ],
+    [
+     "Where is the eviction court for {area}?",
+     "In California an eviction case is called an unlawful detainer. See the courthouse for {area} above. Your court papers say the courthouse and the date. The deadline to respond is short, so get help right away."
+    ],
+    [
+     "How do I check that a tenant lawyer in {area} is licensed?",
+     "Search the lawyer's name in the State Bar of California Attorney Search. It shows the license status and any public discipline."
+    ],
+    [
+     "Can my landlord lock me out without going to court?",
+     "No. In California, a landlord cannot lock you out, shut off your utilities or throw out your things to make you leave. The landlord must go through the court. If you were locked out, get legal help right away."
+    ]
+   ]
+  }
+ }
+}

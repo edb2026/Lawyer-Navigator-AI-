@@ -1,0 +1,210 @@
+{
+ "common": {
+  "cta": "Encuentre un abogado paso a paso",
+  "registered": "licencia activa",
+  "none": "No se encontraron abogados en los datos oficiales.",
+  "lookup": "Verifique a cualquier abogado en el WSBA Legal Directory (directorio oficial del colegio de abogados del estado de Washington)",
+  "source": "Fuente oficial",
+  "h_tools": "Herramientas oficiales",
+  "tools": {
+   "uscis": "Verificar el estatus de su caso en USCIS",
+   "acis": "Verificar un caso en la corte de inmigración (EOIR)",
+   "locator": "Encontrar a una persona detenida por ICE",
+   "probono": "Abogados de inmigración gratis (lista del Departamento de Justicia)",
+   "bond": "Cómo pagar una fianza de ICE (página oficial de ICE)",
+   "rtc": "Abogados gratis para inquilinos de bajos ingresos con un desalojo (Office of Civil Legal Aid del estado de Washington)",
+   "selfhelp": "Autoayuda de las cortes de Washington: formularios y facilitadores (courthouse facilitators)"
+  },
+  "h_faq": "Preguntas frecuentes",
+  "h_related": "También en {area}",
+  "h_other_areas": "{Cat} en otras ciudades",
+  "data_note": "Lista de abogados según datos oficiales del estado de Washington, actualizada el {date}.",
+  "disclaimer": "Información general, no asesoría legal. Lawyer Navigator AI no es un bufete de abogados y no recomienda abogados. Siempre verifique la licencia de un abogado antes de contratarlo.",
+  "checked": "Direcciones verificadas el {date}.",
+  "hub_title": "Abogados en Seattle y el área de Puget Sound por ciudad y tipo de caso",
+  "hub_intro": "Elija su ciudad y el tipo de ayuda que necesita. Cada página muestra cómo verificar la licencia de un abogado en el WSBA Legal Directory oficial, las cortes cercanas y ayuda legal gratis.",
+  "count": "{n} abogados"
+ },
+ "cats": {
+  "immigration-lawyer": {
+   "name": "abogado de inmigración",
+   "title": "Abogado de inmigración en {area}, WA: licencia, cortes y ayuda gratis",
+   "desc": "Cómo verificar a un abogado de inmigración en {area}, Washington, direcciones de las cortes de inmigración de Seattle y Tacoma y de ICE, ayuda legal de inmigración gratis y respuestas a preguntas frecuentes.",
+   "h1": "Abogado de inmigración en {area}, Washington",
+   "intro": "¿Necesita un abogado de inmigración en {area}? Aquí verá cómo verificar la licencia de un abogado en el WSBA Legal Directory oficial, las cortes de inmigración y la oficina de ICE que atienden {area}, ayuda legal de inmigración gratis y herramientas oficiales para verificar su caso.",
+   "h_lawyers": "Cómo verificar a un abogado de inmigración en {area}",
+   "lawyers_note": "Busque el nombre del abogado en el WSBA Legal Directory (directorio oficial del colegio de abogados del estado de Washington) para ver si la licencia está activa y si tiene sanciones disciplinarias públicas. Pregunte cuántos casos de inmigración como el suyo ha llevado. Pida los honorarios por escrito. Aquí todavía no mostramos una lista de abogados locales porque el estado de Washington no publica sus datos de abogados como datos abiertos.",
+   "h_courts": "Cortes de inmigración para {area}",
+   "h_offices": "Oficina de ICE para {area}",
+   "h_free": "Ayuda legal de inmigración gratis en {area}",
+   "faq": [
+    [
+     "¿Cómo verifico que un abogado de inmigración en {area} tiene licencia?",
+     "Busque el nombre del abogado en el WSBA Legal Directory. Ahí se ve si la licencia está activa y si tiene sanciones disciplinarias públicas. Los abogados con licencia en otro estado también pueden llevar casos de inmigración, así que verifique también en el colegio de abogados (bar) de su estado."
+    ],
+    [
+     "¿Dónde está la corte de inmigración para {area}?",
+     "Los casos de inmigración de {area} se ven en la Seattle Immigration Court (corte de inmigración de Seattle), en 915 2nd Ave., en el centro de Seattle. Las personas detenidas en el Northwest ICE Processing Center tienen sus audiencias en la Tacoma Immigration Court, dentro de ese centro. El aviso de la corte dice cuál y cuándo."
+    ],
+    [
+     "¿Dónde puedo obtener ayuda legal de inmigración gratis en {area}?",
+     "El Northwest Immigrant Rights Project (NWIRP) ayuda a inmigrantes de bajos ingresos en Washington. El Departamento de Justicia también tiene una lista de proveedores de servicios legales de inmigración gratis."
+    ],
+    [
+     "¿Cómo reviso mi caso de inmigración en línea?",
+     "Para solicitudes de USCIS, use USCIS Case Status Online (estatus del caso en línea) con su número de recibo (receipt number). Para la corte de inmigración, use el sitio EOIR Automated Case Information con su número A (A-number)."
+    ]
+   ]
+  },
+  "ice-detention-lawyer": {
+   "name": "abogado de detención de ICE",
+   "title": "Abogado de detención de ICE y fianza en {area}, WA: ubicar a la persona y ayuda gratis",
+   "desc": "¿Alguien de {area} fue detenido por ICE? Encuentre a la persona, la oficina de ICE en Seattle y el centro de detención de Tacoma, cómo se paga la fianza, cómo verificar a un abogado y ayuda legal gratis.",
+   "h1": "Abogado de detención de ICE y fianza en {area}, Washington",
+   "intro": "Si alguien de {area} fue detenido por ICE, actúe rápido. Primero averigüe dónde está detenida la persona. Luego hable con un abogado de inmigración sobre la fianza (bond) o la liberación. Abajo: las herramientas oficiales de ICE, la oficina de ICE en Seattle, el Northwest ICE Processing Center en Tacoma, cómo verificar la licencia de un abogado y ayuda legal gratis.",
+   "h_lawyers": "Cómo verificar a un abogado de detención de ICE en {area}",
+   "lawyers_note": "Busque el nombre del abogado en el WSBA Legal Directory (directorio oficial del colegio de abogados del estado de Washington) para ver si la licencia está activa y si tiene sanciones disciplinarias públicas. Pregunte si lleva casos de detención, fianza y habeas corpus. Pida los honorarios por escrito. Aquí todavía no mostramos una lista de abogados locales porque el estado de Washington no publica sus datos de abogados como datos abiertos.",
+   "h_courts": "Cortes de inmigración para {area}",
+   "h_offices": "Oficinas de ICE para personas de {area}",
+   "h_free": "Ayuda legal de inmigración gratis en {area}",
+   "faq": [
+    [
+     "¿Cómo encuentro a alguien de {area} detenido por ICE?",
+     "Use el ICE Online Detainee Locator (localizador oficial de detenidos). Necesita el nombre completo de la persona y su país de nacimiento, o su número A (A-number)."
+    ],
+    [
+     "¿Qué es una fianza de inmigración?",
+     "Una fianza (bond) es dinero que se paga a ICE para que una persona detenida sea liberada mientras sigue su caso. Un juez de inmigración o ICE fija la cantidad. Un abogado de inmigración puede pedir una audiencia de fianza (bond hearing)."
+    ],
+    [
+     "¿Qué oficina de ICE atiende {area}?",
+     "La ICE Seattle Field Office (oficina de ICE en Seattle), en 12500 Tukwila International Boulevard, cubre Washington, Oregón y Alaska, incluido {area}. El Northwest ICE Processing Center en Tacoma es el centro de detención de ICE que depende de esa oficina."
+    ],
+    [
+     "¿Hay ayuda gratis para personas detenidas?",
+     "El Northwest Immigrant Rights Project (NWIRP) tiene una línea de su oficina de Tacoma para personas detenidas en el Northwest ICE Processing Center y sus familias. El Departamento de Justicia tiene una lista de proveedores de servicios legales de inmigración gratis por corte."
+    ]
+   ]
+  },
+  "criminal-defense-lawyer": {
+   "name": "abogado penal",
+   "title": "Abogado penal y de DUI en {area}, WA: licencia, corte, ayuda gratis",
+   "desc": "Cómo verificar a un abogado penal o de DUI (manejar bajo la influencia) en {area}, Washington, la Superior Court para casos graves (felonies) de {area} y cómo obtener un defensor público gratis.",
+   "h1": "Abogado penal y de DUI en {area}, Washington",
+   "intro": "¿Lo arrestaron o lo acusaron en {area}, incluso por DUI? Aquí verá cómo verificar la licencia de un abogado en el WSBA Legal Directory oficial, la corte para casos graves (felonies) de {area} y cómo obtener un abogado gratis si no puede pagar.",
+   "h_lawyers": "Cómo verificar a un abogado penal en {area}",
+   "lawyers_note": "Busque el nombre del abogado en el WSBA Legal Directory (directorio oficial del colegio de abogados del estado de Washington) para ver si la licencia está activa y si tiene sanciones disciplinarias públicas. Pregunte por su experiencia con casos penales o de DUI como el suyo. Pida los honorarios por escrito. Aquí todavía no mostramos una lista de abogados locales porque el estado de Washington no publica sus datos de abogados como datos abiertos.",
+   "h_courts": "Corte penal para {area} (delitos graves)",
+   "h_offices": "",
+   "h_free": "Abogado gratis si no puede pagar en {area}",
+   "faq": [
+    [
+     "¿Cómo verifico que un abogado penal en {area} tiene licencia?",
+     "Busque el nombre del abogado en el WSBA Legal Directory. Ahí se ve si la licencia está activa y si tiene sanciones disciplinarias públicas."
+    ],
+    [
+     "¿Dónde está la corte penal para {area}?",
+     "Los casos de delitos graves (felonies) de {area} van a la Superior Court indicada arriba. Los delitos menores (misdemeanors), incluidos muchos casos de DUI, suelen verse en una District Court o en la corte municipal de la ciudad. Su multa o sus papeles de la corte indican qué corte y cuándo."
+    ],
+    [
+     "¿Puedo obtener un abogado gratis para un caso penal en {area}?",
+     "Sí. Si no puede pagar un abogado en un caso penal, puede pedir un defensor público. Le preguntarán por sus ingresos. Pídaselo al juez en su primera audiencia. En el condado de King, el Department of Public Defense (departamento de defensa pública) hace esta evaluación."
+    ],
+    [
+     "¿Es un delito el DUI en Washington?",
+     "Manejar bajo la influencia del alcohol o drogas (DUI) es un delito en Washington. Un abogado puede explicarle lo que significa para su licencia de manejar y sus antecedentes."
+    ]
+   ]
+  },
+  "car-accident-lawyer": {
+   "name": "abogado de accidentes de auto",
+   "title": "Abogado de accidentes de auto en {area}, WA: licencia, corte, qué hacer",
+   "desc": "Cómo verificar a un abogado de accidentes de auto o de lesiones en {area}, Washington, la Superior Court para casos civiles de {area} y respuestas a preguntas frecuentes.",
+   "h1": "Abogado de accidentes de auto en {area}, Washington",
+   "intro": "¿Se lastimó en un accidente de auto en {area}? Aquí verá cómo verificar la licencia de un abogado en el WSBA Legal Directory oficial, la corte civil para {area} y respuestas a preguntas frecuentes sobre reclamos por lesiones.",
+   "h_lawyers": "Cómo verificar a un abogado de accidentes de auto en {area}",
+   "lawyers_note": "Busque el nombre del abogado en el WSBA Legal Directory (directorio oficial del colegio de abogados del estado de Washington) para ver si la licencia está activa y si tiene sanciones disciplinarias públicas. Pregunte por su experiencia con accidentes de auto y lesiones. Pida los honorarios por escrito. Aquí todavía no mostramos una lista de abogados locales porque el estado de Washington no publica sus datos de abogados como datos abiertos.",
+   "h_courts": "Corte civil para {area}",
+   "h_offices": "",
+   "h_free": "Ayuda legal gratis en {area}",
+   "faq": [
+    [
+     "¿Cómo verifico que un abogado de accidentes en {area} tiene licencia?",
+     "Busque el nombre del abogado en el WSBA Legal Directory. Ahí se ve si la licencia está activa y si tiene sanciones disciplinarias públicas."
+    ],
+    [
+     "¿Cuánto cuesta un abogado de accidentes de auto?",
+     "Muchos abogados de lesiones cobran por contingencia (contingency fee): reciben una parte del dinero que usted recibe, y nada si usted no recibe nada. Pida el acuerdo de honorarios por escrito antes de firmar."
+    ],
+    [
+     "¿Hay un plazo para presentar un reclamo?",
+     "Sí, los reclamos por lesiones tienen plazos legales, y algunos son cortos. Hable con un abogado poco después del accidente."
+    ],
+    [
+     "¿Los grupos de ayuda legal gratis toman casos de accidentes?",
+     "Por lo general no, porque los abogados de lesiones trabajan por una parte del pago. Los grupos de ayuda legal ayudan sobre todo con vivienda, familia, beneficios e inmigración."
+    ]
+   ]
+  },
+  "family-lawyer": {
+   "name": "abogado de familia",
+   "title": "Abogado de familia y divorcio en {area}, WA: licencia, corte de familia, ayuda",
+   "desc": "Cómo verificar a un abogado de familia o de divorcio en {area}, Washington, la dirección de la Superior Court para derecho de familia en {area}, autoayuda de la corte y ayuda legal gratis.",
+   "h1": "Abogado de familia y divorcio en {area}, Washington",
+   "intro": "¿Divorcio, plan de crianza (parenting plan), manutención de hijos o una orden de protección en {area}? Aquí verá cómo verificar la licencia de un abogado en el WSBA Legal Directory oficial, la corte de familia para {area}, la autoayuda de la corte y ayuda legal gratis.",
+   "h_lawyers": "Cómo verificar a un abogado de familia en {area}",
+   "lawyers_note": "Busque el nombre del abogado en el WSBA Legal Directory (directorio oficial del colegio de abogados del estado de Washington) para ver si la licencia está activa y si tiene sanciones disciplinarias públicas. Pregunte por su experiencia con casos de divorcio, plan de crianza o manutención como el suyo. Pida los honorarios por escrito. Aquí todavía no mostramos una lista de abogados locales porque el estado de Washington no publica sus datos de abogados como datos abiertos.",
+   "h_courts": "Corte de familia para {area}",
+   "h_offices": "",
+   "h_free": "Ayuda legal de familia gratis en {area}",
+   "faq": [
+    [
+     "¿Cómo verifico que un abogado de familia en {area} tiene licencia?",
+     "Busque el nombre del abogado en el WSBA Legal Directory. Ahí se ve si la licencia está activa y si tiene sanciones disciplinarias públicas."
+    ],
+    [
+     "¿Dónde está la corte de familia para {area}?",
+     "En Washington, el divorcio (llamado dissolution of marriage), los planes de crianza (parenting plans) y la manutención de hijos se ven en la Superior Court del condado. Vea arriba la dirección para {area}."
+    ],
+    [
+     "¿Puedo obtener un abogado gratis en la corte de familia?",
+     "En la mayoría de los casos de divorcio y de crianza, usted contrata a su propio abogado o lleva el caso por su cuenta. Los grupos de ayuda legal pueden ayudar si tiene bajos ingresos, y los facilitadores de la corte (courthouse facilitators) pueden ayudar con los formularios de familia. Un facilitador no es su abogado."
+    ],
+    [
+     "¿Dónde puedo obtener ayuda legal de familia gratis en {area}?",
+     "WashingtonLawHelp.org tiene guías y formularios gratis. El Northwest Justice Project ayuda a personas de bajos ingresos; vea en la lista de ayuda gratis de esta página cómo solicitarla."
+    ]
+   ]
+  },
+  "landlord-tenant-lawyer": {
+   "name": "abogado de desalojo",
+   "title": "Abogado de desalojo e inquilinos en {area}, WA: corte, abogado gratis, licencia",
+   "desc": "Cómo verificar a un abogado de desalojo o de inquilinos en {area}, Washington, la Superior Court que ve los desalojos de {area} y los abogados gratis de Washington para inquilinos de bajos ingresos.",
+   "h1": "Abogado de desalojo e inquilinos en {area}, Washington",
+   "intro": "¿Enfrenta un desalojo o un problema con su casero en {area}? Aquí verá cómo verificar la licencia de un abogado en el WSBA Legal Directory oficial, la corte que ve los desalojos de {area} y cómo los inquilinos de bajos ingresos pueden obtener un abogado gratis según la ley de Washington.",
+   "h_lawyers": "Cómo verificar a un abogado de propietarios e inquilinos en {area}",
+   "lawyers_note": "Busque el nombre del abogado en el WSBA Legal Directory (directorio oficial del colegio de abogados del estado de Washington) para ver si la licencia está activa y si tiene sanciones disciplinarias públicas. Pregunte por su experiencia con casos de desalojo y de inquilinos. Pida los honorarios por escrito. Aquí todavía no mostramos una lista de abogados locales porque el estado de Washington no publica sus datos de abogados como datos abiertos.",
+   "h_courts": "Corte de desalojos para {area}",
+   "h_offices": "",
+   "h_free": "Abogados gratis para inquilinos en {area}",
+   "faq": [
+    [
+     "¿Puedo obtener un abogado gratis si me están desalojando en {area}?",
+     "La ley de Washington da a los inquilinos de bajos ingresos el derecho a un abogado asignado gratis cuando se presenta un caso de desalojo (unlawful detainer) en su contra. Comuníquese con la Eviction Defense Screening Line (línea de evaluación para defensa en desalojos) que aparece en esta página, y vea la página oficial abajo."
+    ],
+    [
+     "¿Dónde se ven los desalojos de {area}?",
+     "En Washington, los casos de desalojo se presentan en la Superior Court del condado. Vea arriba la dirección para {area}. Algunas audiencias son por video, así que lea sus papeles de la corte para ver la fecha, la hora y cómo conectarse."
+    ],
+    [
+     "¿Cómo verifico que un abogado de inquilinos en {area} tiene licencia?",
+     "Busque el nombre del abogado en el WSBA Legal Directory. Ahí se ve si la licencia está activa y si tiene sanciones disciplinarias públicas."
+    ],
+    [
+     "¿Puede mi casero dejarme fuera sin ir a la corte?",
+     "En Washington, un casero tiene que ir a la corte para desalojar a un inquilino. Si lo dejaron fuera de su vivienda, busque ayuda legal de inmediato."
+    ]
+   ]
+  }
+ }
+}

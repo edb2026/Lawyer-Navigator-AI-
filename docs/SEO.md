@@ -22,3 +22,11 @@ Notes
 - robots.txt and sitemap.xml only count at the domain root. On a project site
   (edb2026.github.io/Lawyer-Navigator-AI-/) submit sitemap.xml in Google Search Console, or move to a
   custom domain.
+
+
+## Wave 2 (2026-12-21): more metros
+Pages are now built per metro from `seo/metros/<slug>/` (facts.json + strings_<lang>.json):
+- **new-york**, **long-island** (Nassau, Suffolk): lawyer lists from NY State open data (same rules as above).
+- **miami** (Miami, Fort Lauderdale, West Palm Beach), **los-angeles** (Los Angeles, Long Beach, Van Nuys, Pasadena, Santa Monica), **seattle** (Seattle, Kent, Bellevue, Tacoma, Everett): Florida, California and Washington don't publish lawyer data as open data, so these are guide pages without a lawyer list: how to check a license in the official bar search, courts, ICE office, free help, FAQ. A lawyer list can be added once an official data route exists (see docs/STATES.md).
+- `/<lang>/` is a cities page linking every metro. Add a metro: create its folder and add its slug to `METROS` in build.py.
+- Known gaps (left out rather than guessed): Suffolk eviction courts (five town District Courts, no street addresses on the court pages); Santa Monica criminal court; no ICE check-in address for LA (ice.gov says field offices are not check-in locations).

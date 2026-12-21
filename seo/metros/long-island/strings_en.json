@@ -1,0 +1,209 @@
+{
+ "common": {
+  "cta": "Find a lawyer step by step",
+  "registered": "registration active",
+  "none": "No lawyers matched in the official data.",
+  "lookup": "Check any lawyer in the official NY Courts attorney search",
+  "source": "Official source",
+  "h_tools": "Official tools",
+  "tools": {
+   "uscis": "Check USCIS case status",
+   "acis": "Check an immigration court case (EOIR)",
+   "locator": "Find a person detained by ICE",
+   "probono": "Free immigration lawyers (Department of Justice list)",
+   "bond": "How to pay an ICE bond (official ICE page)",
+   "courthelp": "NY Courts guide to evictions outside NYC (CourtHelp)"
+  },
+  "h_faq": "Common questions",
+  "h_related": "Also in {area}",
+  "h_other_areas": "{Cat} in other Long Island counties",
+  "data_note": "Lawyer list from NYS Attorney Registrations (NYS Unified Court System, open data), updated {date}.",
+  "disclaimer": "General information, not legal advice. Lawyer Navigator AI is not a law firm and doesn't recommend lawyers. Always check a lawyer's license before you hire.",
+  "checked": "Addresses checked on {date}.",
+  "hub_title": "Lawyers on Long Island by county and type of case",
+  "hub_intro": "Choose Nassau or Suffolk County and the kind of help you need. Every page lists lawyers from the official New York State registration data, nearby courts and free legal help.",
+  "count": "{n} lawyers"
+ },
+ "cats": {
+  "immigration-lawyer": {
+   "name": "immigration lawyer",
+   "title": "Immigration Lawyer in {area}, NY: check the license, courts, free help",
+   "desc": "Immigration lawyers in {area}, New York from the official NY registration data, the immigration court and ICE addresses for Long Island, free immigration legal help and answers to common questions.",
+   "h1": "Immigration lawyer in {area}, New York",
+   "intro": "Need an immigration lawyer in {area}? Here are lawyers registered in {area} in the official New York State data, the immigration courts and ICE office that serve Long Island, free immigration legal help and official tools to check your case.",
+   "h_lawyers": "Immigration lawyers registered in {area}",
+   "lawyers_note": "Official NY data doesn't list practice areas. We show lawyers in {area} with an active registration whose firm name mentions immigration. Check the license yourself before you hire. Courts, prosecutors, government agencies and public defender offices are left out.",
+   "h_courts": "Immigration courts for {area}",
+   "h_offices": "ICE office for {area}",
+   "h_free": "Free immigration legal help in {area}",
+   "faq": [
+    [
+     "How do I check that an immigration lawyer in {area} is licensed?",
+     "Search the lawyer's name in the official NY Courts attorney search. It shows whether the registration is active. Lawyers licensed in another state can also handle immigration cases, so check their own state's bar too."
+    ],
+    [
+     "Where is the immigration court for {area}?",
+     "There is no immigration court on Long Island. Cases for people who live in {area} are usually heard at the New York City immigration courts in Manhattan: 290 Broadway, 26 Federal Plaza and 201 Varick Street. Your notice from the court says which one and when."
+    ],
+    [
+     "Where can I get free immigration legal help in {area}?",
+     "CARECEN NY (Central American Refugee Center), with offices in Hempstead and Brentwood, gives free or low-cost immigration legal help on Long Island. The Department of Justice also keeps a list of free immigration legal service providers."
+    ],
+    [
+     "How do I check my immigration case online?",
+     "Use USCIS Case Status Online with your receipt number for USCIS applications. For immigration court, use the EOIR Automated Case Information site with your A-number."
+    ]
+   ]
+  },
+  "ice-detention-lawyer": {
+   "name": "ICE detention lawyer",
+   "title": "ICE Detention & Bond Lawyer in {area}, NY: find the person, bond, free help",
+   "desc": "Someone from {area} detained by ICE? Find the person, the ICE New York office that covers Long Island, where bond is paid, immigration lawyers registered in {area} and free legal help.",
+   "h1": "ICE detention and bond lawyer in {area}, New York",
+   "intro": "If someone from {area} was detained by ICE, act fast. First find where the person is held. Then talk to an immigration lawyer about bond or release. Below: the official ICE tools, the ICE New York office that covers Long Island, immigration lawyers registered in {area} and free legal help.",
+   "h_lawyers": "Immigration lawyers registered in {area}",
+   "lawyers_note": "Official NY data doesn't list practice areas or say who takes detention, bond or habeas corpus cases. We show lawyers in {area} with an active registration whose firm name mentions immigration. Ask about detention cases when you call. Courts, prosecutors, government agencies and public defender offices are left out.",
+   "h_courts": "Immigration courts for {area}",
+   "h_offices": "ICE offices for people from {area}",
+   "h_free": "Free immigration legal help in {area}",
+   "faq": [
+    [
+     "How do I find someone from {area} detained by ICE?",
+     "Use the official ICE Online Detainee Locator. You need the person's full name and country of birth, or their A-number."
+    ],
+    [
+     "What is an immigration bond?",
+     "A bond is money paid to ICE so a detained person can be released while the case goes on. An immigration judge or ICE sets the amount. An immigration lawyer can ask for a bond hearing."
+    ],
+    [
+     "Which ICE office handles {area}?",
+     "The ICE New York Field Office at 26 Federal Plaza in Manhattan covers Nassau and Suffolk counties, including {area}."
+    ],
+    [
+     "Is there free help for detained people?",
+     "CARECEN NY helps immigrants on Long Island with free or low-cost legal services, and LawHelpNY lists other free programs. The Department of Justice keeps a list of free immigration legal service providers by court."
+    ]
+   ]
+  },
+  "criminal-defense-lawyer": {
+   "name": "criminal defense lawyer",
+   "title": "Criminal Defense & DWI Lawyer in {area}, NY: check the license, court, free help",
+   "desc": "Criminal defense and DWI lawyers in {area}, New York from the official NY registration data, the {area} criminal court address and how to get a free public defender.",
+   "h1": "Criminal defense and DWI lawyer in {area}, New York",
+   "intro": "Arrested or charged in {area}, including for DWI? Here are lawyers registered in {area} in the official New York State data, the criminal court for {area} and how to get a free lawyer if you can't pay.",
+   "h_lawyers": "Criminal defense lawyers registered in {area}",
+   "lawyers_note": "Official NY data doesn't list practice areas. We show lawyers in {area} with an active registration whose firm name mentions criminal defense or DWI. Check the license yourself before you hire. Courts, prosecutors, government agencies and public defender offices are left out.",
+   "h_courts": "Criminal court for {area}",
+   "h_offices": "",
+   "h_free": "Free lawyer if you can't pay in {area}",
+   "faq": [
+    [
+     "How do I check that a criminal defense lawyer in {area} is licensed?",
+     "Search the lawyer's name in the official NY Courts attorney search. It shows whether the registration is active."
+    ],
+    [
+     "Where is the criminal court for {area}?",
+     "Felony cases are heard at the County Court shown above. Many misdemeanor and DWI cases, and first appearances after an arrest, are handled by the District Court or a local city, town or village court. Your ticket or court papers say where and when to go."
+    ],
+    [
+     "Can I get a free lawyer for a criminal case in {area}?",
+     "Yes. If you can't afford a lawyer in a criminal case, the court assigns one for free. Ask the judge at your first appearance. The Legal Aid Society of Nassau County and the Legal Aid Society of Suffolk County give free lawyers in many criminal cases on Long Island."
+    ],
+    [
+     "Is DWI a crime in New York?",
+     "Driving while intoxicated (DWI) is a crime in New York. A lawyer can explain what it means for your license and record."
+    ]
+   ]
+  },
+  "car-accident-lawyer": {
+   "name": "car accident lawyer",
+   "title": "Car Accident Lawyer in {area}, NY: check the license, court, what to do",
+   "desc": "Car accident and personal injury lawyers in {area}, New York from the official NY registration data, the Supreme Court for civil cases in {area} and answers to common questions.",
+   "h1": "Car accident lawyer in {area}, New York",
+   "intro": "Hurt in a car accident in {area}? Here are lawyers registered in {area} in the official New York State data, the court for civil cases in {area} and answers to common questions about injury claims.",
+   "h_lawyers": "Accident and injury lawyers registered in {area}",
+   "lawyers_note": "Official NY data doesn't list practice areas. We show lawyers in {area} with an active registration whose firm name mentions injury or accidents. Check the license yourself before you hire. Courts, prosecutors, government agencies and public defender offices are left out.",
+   "h_courts": "Civil court for {area}",
+   "h_offices": "",
+   "h_free": "Free legal help in {area}",
+   "faq": [
+    [
+     "How do I check that an accident lawyer in {area} is licensed?",
+     "Search the lawyer's name in the official NY Courts attorney search. It shows whether the registration is active."
+    ],
+    [
+     "How much does a car accident lawyer cost?",
+     "Many injury lawyers work on a contingency fee: they are paid a share of the money you receive, and nothing if you get nothing. Ask for the fee in writing before you sign."
+    ],
+    [
+     "Is there a deadline to file a claim?",
+     "Yes, injury claims have legal deadlines, and some are short. Talk to a lawyer soon after the accident."
+    ],
+    [
+     "Do free legal aid groups take accident cases?",
+     "Usually not, because injury lawyers work for a share of the payout. Legal aid groups mostly help with housing, family, benefits and immigration."
+    ]
+   ]
+  },
+  "family-lawyer": {
+   "name": "family lawyer",
+   "title": "Family & Divorce Lawyer in {area}, NY: check the license, divorce court, free help",
+   "desc": "Family and divorce lawyers in {area}, New York from the official NY registration data, the {area} Supreme Court address for divorce and free legal help.",
+   "h1": "Family and divorce lawyer in {area}, New York",
+   "intro": "Divorce, custody, child support or an order of protection in {area}? Here are lawyers registered in {area} in the official New York State data, the court that handles divorce in {area} and free legal help.",
+   "h_lawyers": "Family and divorce lawyers registered in {area}",
+   "lawyers_note": "Official NY data doesn't list practice areas. We show lawyers in {area} with an active registration whose firm name mentions family law, divorce or matrimonial law. Check the license yourself before you hire. Courts, prosecutors, government agencies and public defender offices are left out.",
+   "h_courts": "Divorce court (Supreme Court) for {area}",
+   "h_offices": "",
+   "h_free": "Free family legal help in {area}",
+   "faq": [
+    [
+     "How do I check that a family lawyer in {area} is licensed?",
+     "Search the lawyer's name in the official NY Courts attorney search. It shows whether the registration is active."
+    ],
+    [
+     "Where is the divorce court for {area}?",
+     "Divorce cases in {area} go to the New York State Supreme Court. See the address above. Custody, child support and orders of protection outside a divorce are usually handled by the county Family Court."
+    ],
+    [
+     "Can I get a free lawyer in family court?",
+     "In some family court cases, such as custody or orders of protection, the court can assign a free lawyer if you can't afford one. Ask the court clerk or the judge."
+    ],
+    [
+     "Where can I get free family legal help in {area}?",
+     "Legal Services of Long Island (formerly Nassau Suffolk Law Services) helps people with low incomes for free with many family matters. The Legal Aid Society of Nassau County and the Legal Aid Society of Suffolk County help in some Family Court cases."
+    ]
+   ]
+  },
+  "landlord-tenant-lawyer": {
+   "name": "landlord-tenant lawyer",
+   "title": "Eviction & Tenant Lawyer in {area}, NY: eviction court, free help, check the license",
+   "desc": "Eviction and landlord-tenant lawyers in {area}, New York from the official NY registration data, where eviction cases are heard in {area} and free legal help for tenants.",
+   "h1": "Eviction and tenant lawyer in {area}, New York",
+   "intro": "Facing eviction or a problem with your landlord in {area}? Here are lawyers registered in {area} in the official New York State data, where eviction cases are heard, free legal help for tenants and the official NY Courts guide to evictions.",
+   "h_lawyers": "Landlord-tenant lawyers registered in {area}",
+   "lawyers_note": "Official NY data doesn't list practice areas. We show lawyers in {area} with an active registration whose firm name mentions housing, landlords or tenants. Check the license yourself before you hire. Courts, prosecutors, government agencies and public defender offices are left out.",
+   "h_courts": "Eviction court for {area}",
+   "h_offices": "",
+   "h_free": "Free legal help for tenants in {area}",
+   "faq": [
+    [
+     "Can I get a free lawyer if I'm being evicted in {area}?",
+     "Legal Services of Long Island (formerly Nassau Suffolk Law Services) gives free legal help to many low-income tenants with housing problems, including evictions. LawHelpNY lists other free programs. Call as soon as you get court papers."
+    ],
+    [
+     "Where are eviction cases heard in {area}?",
+     "In Nassau County, eviction cases are usually heard at the District Court in Hempstead (address above). In Suffolk County, they go to the District Court for your town (Babylon, Brookhaven, Huntington, Islip or Smithtown) or, in other towns, to a local town or village court. Your court papers say where and when."
+    ],
+    [
+     "How do I check that a tenant lawyer in {area} is licensed?",
+     "Search the lawyer's name in the official NY Courts attorney search. It shows whether the registration is active."
+    ],
+    [
+     "Can my landlord lock me out without going to court?",
+     "In New York, a landlord needs a court case to evict a tenant. If you were locked out, get legal help right away."
+    ]
+   ]
+  }
+ }
+}

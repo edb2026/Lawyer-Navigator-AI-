@@ -1,13 +1,16 @@
 """Static SEO landing pages for Lawyer Navigator AI (GitHub Pages). See docs/SEO.md.
 
-One page per  language x NYC borough x kind of case, e.g. /ru/new-york/brooklyn/immigration-lawyer/
+One page per language x metro area x kind of case, e.g. /ru/new-york/brooklyn/immigration-lawyer/
+Metros live in seo/metros/<slug>/ (facts.json + strings_<lang>.json). A metro with "data": "ny" lists
+lawyers from New York State open data; a metro with "data": null (no open lawyer data in that state yet)
+gets guide pages: how to check a license in the official search, courts, ICE office, free help, FAQ.
 Plain HTML, so search engines read everything without running JavaScript.
 
 - Lawyers come only from the official NYS Attorney Registrations open data (data.ny.gov, eqw2-r5nb).
   That data has no practice areas, so we match on the firm name and say so on every page.
   We publish name, firm, city, registration number and status only (no street, phone or email).
 - Every court / office address comes from an official page, linked on the page (seo/facts.json).
-- A borough + case type with no matching lawyers gets no page.
+- In a "ny" metro, an area + case type with no matching lawyers gets no page.
 
 Usage:
     python seo/build.py --fetch            # download from data.ny.gov, then build (GitHub Action)
@@ -35,11 +38,25 @@ ACTIVE = ["Currently registered", "Due to reregister within 30 days of birthday"
 LANGS = ["en", "es", "ru", "zh"]
 MAX_LIST = 30
 
-FACTS = json.load(open(os.path.join(SEO, "facts.json"), encoding="utf-8"))
-S = {l: json.load(open(os.path.join(SEO, f"strings_{l}.json"), encoding="utf-8")) for l in LANGS}
-CITY = "new-york"
-AREAS = FACTS["areas"]
-CATS = FACTS["categories"]
+METROS = ["new-york", "long-island", "miami", "los-angeles", "seattle"]   # order on the cities page
+MD = os.path.join(SEO, "metros")
+ALL = {m: (json.load(open(os.path.join(MD, m, "facts.json"), encoding="utf-8")),
+           {l: json.load(open(os.path.join(MD, m, f"strings_{l}.json"), encoding="utf-8")) for l in LANGS}) for m in METROS}
+FACTS = S = AREAS = CATS = CITY = None
+
+
+def use(m):          # point the page helpers at one metro
+    global FACTS, S, AREAS, CATS, CITY
+    FACTS, S = ALL[m]
+    AREAS, CATS, CITY = FACTS["areas"], FACTS["categories"], m
+
+# Cities page /<lang>/ that links every metro
+TOP = {
+    "en": {"title": "Lawyers by city and type of case", "intro": "Choose your city. Each page shows how to check a lawyer's license, the courts and offices that serve the area, free legal help and answers to common questions."},
+    "es": {"title": "Abogados por ciudad y tipo de caso", "intro": "Elija su ciudad. Cada página explica cómo verificar la licencia de un abogado y muestra los tribunales y oficinas de la zona, ayuda legal gratuita y respuestas a preguntas frecuentes."},
+    "ru": {"title": "Адвокаты по городам и видам дел", "intro": "Выберите свой город. На каждой странице: как проверить лицензию адвоката, суды и офисы этого района, бесплатная юридическая помощь и ответы на частые вопросы."},
+    "zh": {"title": "按城市和案件类型查找律师", "intro": "请选择您所在的城市。每个页面介绍如何核实律师执照，并列出当地法院和办公室、免费法律援助以及常见问题解答。"},
+}
 
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -60,8 +77,9 @@ def title_case(s):
 
 # ---------- data ----------
 def fetch():
-    words = sorted({w for c in CATS.values() for w in c["firm_words"]})
-    counties = sorted({a["county"] for a in AREAS.values()})
+    ny = [ALL[m][0] for m in METROS if ALL[m][0].get("data") == "ny"]
+    words = sorted({w for f in ny for c in f["categories"].values() for w in c["firm_words"]})
+    counties = sorted({a["county"] for f in ny for a in f["areas"].values()})
     rows = []
     for county in counties:
         where = (f"county = '{county}' AND state = 'NY' AND status in({','.join(repr(s) for s in ACTIVE)}) AND ("
@@ -104,6 +122,8 @@ def has_word(firm, words):   # whole words only: "DWI" must not match "GOODWIN" 
 
 
 def matches(rows, area, cat):
+    if FACTS.get("data") != "ny":
+        return []
     words = CATS[cat]["firm_words"]
     out = {r["registration_number"]: r for r in rows
            if r.get("county") == AREAS[area]["county"] and r.get("status") in ACTIVE
@@ -139,7 +159,7 @@ def page(lang, area, cat, lawyers, built, today):
     li_place = lambda c: f'<li><b>{e(c["name"])}</b><br>{e(c["address"])}{"<br>" + e(c["phone"]) if c.get("phone") else ""}<br><a href="{e(c["source"])}" rel="noopener">{e(L["source"])}</a></li>'
     offices = fc.get("offices", [])
     free = "".join(f'<li><b>{e(f["name"])}</b>{" · ☎ " + e(f["phone"]) if f.get("phone") else ""}<br><a href="{e(f["url"])}" rel="noopener">{e(f["url"])}</a></li>'
-                   for f in FACTS["free_help"] if cat in f["cats"])
+                   for f in FACTS["free_help"] if cat in f["cats"] and area in f.get("areas", AREAS))
     tools = "".join(f'<li><a href="{e(u)}" rel="noopener">{e(L["tools"][k])}</a></li>' for k, u in fc.get("tools", []))
     faq = [(fmt(q, **kw), fmt(a, **kw)) for q, a in C["faq"]]
     related = "".join(f'<li><a href="../{c}/">{e(fmt(S[lang]["cats"][c]["h1"], area=A))}</a></li>' for c in CATS if c != cat and (lang, area, c) in built)
@@ -149,18 +169,18 @@ def page(lang, area, cat, lawyers, built, today):
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Lawyer Navigator AI", "item": BASE + "demo/"},
-            {"@type": "ListItem", "position": 2, "name": L["hub_title"], "item": BASE + f"{lang}/{CITY}/"},
-            {"@type": "ListItem", "position": 3, "name": h1, "item": BASE + p}]}]}
+            {"@type": "ListItem", "position": 2, "name": TOP[lang]["title"], "item": BASE + f"{lang}/"},
+            {"@type": "ListItem", "position": 3, "name": L["hub_title"], "item": BASE + f"{lang}/{CITY}/"},
+            {"@type": "ListItem", "position": 4, "name": h1, "item": BASE + p}]}]}
     return shell(lang, fmt(C["title"], **kw), fmt(C["desc"], **kw), BASE + p, alts, ld, f'''
-<nav class="muted"><a href="../../../../demo/">Lawyer Navigator AI</a> › <a href="../../">{e(L["hub_title"])}</a> › {e(A)}</nav>
+<nav class="muted"><a href="../../../../demo/">Lawyer Navigator AI</a> › <a href="../../../">{e(TOP[lang]["title"])}</a> › <a href="../../">{e(L["hub_title"])}</a> › {e(A)}</nav>
 <h1>{e(h1)}</h1>
 <p>{e(fmt(C["intro"], **kw))}</p>
 <p><a class="cta" href="../../../../demo/">{e(L["cta"])}</a></p>
 <h2>{e(fmt(C["h_lawyers"], **kw))}</h2>
 <p class="note">{e(fmt(C["lawyers_note"], **kw))}</p>
-<ul class="law">{lis}</ul>
-<p class="muted">{e(fmt(L["data_note"], date=today))} <a href="{DATASET_PAGE}" rel="noopener">data.ny.gov</a></p>
-<p><a href="{e(FACTS["ny_lookup"])}" rel="noopener">{e(L["lookup"])}</a></p>
+{f'<ul class="law">{lis}</ul><p class="muted">{e(fmt(L["data_note"], date=today))} <a href="{DATASET_PAGE}" rel="noopener">data.ny.gov</a></p>' if lis else ""}
+<p><a class="{"" if lis else "cta2"}" href="{e(FACTS["lookup"])}" rel="noopener">{e(L["lookup"])}</a></p>
 {f'<h2>{e(fmt(C["h_courts"], **kw))}</h2><ul>{"".join(li_place(c) for c in courts)}</ul>' if courts and C["h_courts"] else ""}
 {f'<h2>{e(fmt(C["h_offices"], **kw))}</h2><ul>{"".join(li_place(o) for o in offices)}</ul>' if offices and C["h_offices"] else ""}
 <h2>{e(fmt(C["h_free"], **kw))}</h2><ul>{free}</ul>
@@ -178,7 +198,7 @@ def hub(lang, built, counts, today):
     blocks = ""
     for a, ad in AREAS.items():
         A = ad["name"].get(lang, ad["name"]["en"])
-        items = "".join(f'<li><a href="{a}/{c}/">{e(fmt(S[lang]["cats"][c]["h1"], area=A))}</a> <span class="muted">({e(fmt(L["count"], n=counts[(a, c)]))})</span></li>'
+        items = "".join(f'<li><a href="{a}/{c}/">{e(fmt(S[lang]["cats"][c]["h1"], area=A))}</a> {f'<span class="muted">({e(fmt(L["count"], n=counts[(a, c)]))})</span>' if FACTS.get("data") == "ny" else ""}</li>'
                         for c in CATS if (lang, a, c) in built)
         if items:
             blocks += f"<h2>{e(A)}</h2><ul>{items}</ul>"
@@ -186,7 +206,7 @@ def hub(lang, built, counts, today):
     alts = "".join(f'<link rel="alternate" hreflang="{x}" href="{BASE}{x}/{CITY}/">\n' for x in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{BASE}en/{CITY}/">'
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": L["hub_title"], "url": BASE + p, "inLanguage": lang, "dateModified": today}
     return shell(lang, L["hub_title"] + " | Lawyer Navigator AI", L["hub_intro"], BASE + p, alts, ld, f'''
-<nav class="muted"><a href="../../demo/">Lawyer Navigator AI</a></nav>
+<nav class="muted"><a href="../../demo/">Lawyer Navigator AI</a> › <a href="../">{e(TOP[lang]["title"])}</a></nav>
 <h1>{e(L["hub_title"])}</h1><p>{e(L["hub_intro"])}</p><p><a class="cta" href="../../demo/">{e(L["cta"])}</a></p>
 {blocks}<p class="muted">{e(L["disclaimer"])}</p>
 <p class="muted">{langs_line(lang, lambda x: f"{BASE}{x}/{CITY}/")}</p>''')
@@ -205,20 +225,21 @@ def shell(lang, title, desc, canonical, alts, ld, body):
 h1{{font-size:1.9rem;line-height:1.2;margin:.4em 0}}h2{{font-size:1.3rem;margin:1.6em 0 .4em}}a{{color:#0b57d0}}
 .cta{{display:inline-block;background:#c9a24a;color:#1a1408;font-weight:700;padding:14px 20px;border-radius:12px;text-decoration:none;margin:8px 0}}
 ul{{padding-left:1.2em}}li{{margin:.5em 0}}.note{{background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:10px 12px;font-size:.92rem}}
+.cta2{{display:inline-block;border:2px solid #0b57d0;font-weight:700;padding:10px 16px;border-radius:12px;text-decoration:none}}
 .muted{{color:#5b6470;font-size:.9rem}}details{{margin:.6em 0}}summary{{font-weight:600;cursor:pointer}}</style>
 </head><body>{body}
 </body></html>
 '''
 
 
-def build(rows):
-    today = date.today().isoformat()
+def build_metro(m, rows, today, written, report):
+    use(m)
     for lang in LANGS:                     # start clean: pages that lost all lawyers disappear
         shutil.rmtree(os.path.join(ROOT, lang, CITY), ignore_errors=True)
     lists = {(a, c): matches(rows, a, c) for a in AREAS for c in CATS}
     counts = {k: len(v) for k, v in lists.items()}
-    built = {(l, a, c) for l in LANGS for (a, c), v in lists.items() if v}
-    written = []
+    guide = FACTS.get("data") != "ny"      # no open lawyer data: every area + case type gets a guide page
+    built = {(l, a, c) for l in LANGS for (a, c), v in lists.items() if v or guide}
     for (lang, a, c) in sorted(built):
         p = path(lang, a, c)
         os.makedirs(os.path.join(ROOT, p), exist_ok=True)
@@ -229,13 +250,43 @@ def build(rows):
         os.makedirs(os.path.join(ROOT, p), exist_ok=True)
         open(os.path.join(ROOT, p, "index.html"), "w", encoding="utf-8").write(hub(lang, built, counts, today))
         written.append(p)
+    report[m] = {"pages": len(built), "lawyer_data": not guide,
+                 "lawyers_per_page": {f"{a}/{c}": n for (a, c), n in sorted(counts.items())} if not guide else None}
+
+
+def top(lang, today):
+    T = TOP[lang]
+    items = ""
+    for m in METROS:
+        f, st = ALL[m]
+        L = st[lang]["common"]
+        areas = ", ".join(a["name"].get(lang, a["name"]["en"]) for a in f["areas"].values())
+        items += f'<li><a href="{m}/"><b>{e(L["hub_title"])}</b></a><br><span class="muted">{e(areas)}</span></li>'
+    alts = "".join(f'<link rel="alternate" hreflang="{x}" href="{BASE}{x}/">\n' for x in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{BASE}en/">'
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": T["title"], "url": BASE + f"{lang}/", "inLanguage": lang, "dateModified": today}
+    L0 = ALL[METROS[0]][1][lang]["common"]
+    return shell(lang, T["title"] + " | Lawyer Navigator AI", T["intro"], BASE + f"{lang}/", alts, ld, f'''
+<nav class="muted"><a href="../demo/">Lawyer Navigator AI</a></nav>
+<h1>{e(T["title"])}</h1><p>{e(T["intro"])}</p><p><a class="cta" href="../demo/">{e(L0["cta"])}</a></p>
+<ul>{items}</ul><p class="muted">{e(L0["disclaimer"])}</p>
+<p class="muted">{" · ".join(f'<a href="{BASE}{x}/" hreflang="{x}">{e(ALL[METROS[0]][0]["lang_names"][x])}</a>' for x in LANGS if x != lang)}</p>''')
+
+
+def build(rows):
+    today = date.today().isoformat()
+    written, report = [], {}
+    for m in METROS:
+        build_metro(m, rows, today, written, report)
+    for lang in LANGS:
+        p = f"{lang}/"
+        open(os.path.join(ROOT, p, "index.html"), "w", encoding="utf-8").write(top(lang, today))
+        written.append(p)
     sm = "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{today}</lastmod></url>" for p in sorted(written))
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
-    report = {"built": today, "pages": len(written) - len(LANGS), "hubs": len(LANGS),
-              "lawyers_per_page": {f"{a}/{c}": n for (a, c), n in sorted(counts.items())}}
-    open(os.path.join(SEO, "last_build.json"), "w").write(json.dumps(report, indent=1) + "\n")
-    print(json.dumps(report, indent=1))
+    out = {"built": today, "pages": sum(r["pages"] for r in report.values()), "urls_in_sitemap": len(written), "metros": report}
+    open(os.path.join(SEO, "last_build.json"), "w").write(json.dumps(out, indent=1) + "\n")
+    print(json.dumps({k: v for k, v in out.items() if k != "metros"} | {m: r["pages"] for m, r in report.items()}, indent=1))
 
 
 def main():

@@ -1,0 +1,354 @@
+{
+ "slug": "los-angeles",
+ "checked": "2026-12-21",
+ "data": null,
+ "lookup": "https://apps.calbar.ca.gov/attorney/LicenseeSearch/QuickSearch",
+ "lang_names": {
+  "en": "English",
+  "es": "Español",
+  "ru": "Русский",
+  "zh": "中文"
+ },
+ "areas": {
+  "los-angeles": {
+   "name": {
+    "en": "Los Angeles",
+    "es": "Los Ángeles",
+    "ru": "Лос-Анджелес",
+    "zh": "洛杉矶"
+   },
+   "county": "Los Angeles"
+  },
+  "long-beach": {
+   "name": {
+    "en": "Long Beach",
+    "es": "Long Beach",
+    "ru": "Лонг-Бич",
+    "zh": "长滩"
+   },
+   "county": "Los Angeles"
+  },
+  "van-nuys": {
+   "name": {
+    "en": "Van Nuys",
+    "es": "Van Nuys",
+    "ru": "Ван-Найс",
+    "zh": "范奈斯"
+   },
+   "county": "Los Angeles"
+  },
+  "pasadena": {
+   "name": {
+    "en": "Pasadena",
+    "es": "Pasadena",
+    "ru": "Пасадина",
+    "zh": "帕萨迪纳"
+   },
+   "county": "Los Angeles"
+  },
+  "santa-monica": {
+   "name": {
+    "en": "Santa Monica",
+    "es": "Santa Mónica",
+    "ru": "Санта-Моника",
+    "zh": "圣莫尼卡"
+   },
+   "county": "Los Angeles"
+  }
+ },
+ "categories": {
+  "immigration-lawyer": {
+   "courts_all": [
+    {
+     "name": "Los Angeles - West Los Angeles Immigration Court",
+     "address": "5245 Pacific Concourse Drive, Los Angeles, CA 90045",
+     "source": "https://www.justice.gov/eoir/los-angeles-west-los-angeles-immigration-court"
+    },
+    {
+     "name": "Los Angeles - N. Los Angeles Street Immigration Court",
+     "address": "300 North Los Angeles Street, Room 4330, Los Angeles, CA 90012",
+     "source": "https://www.justice.gov/eoir/los-angeles-n-los-angeles-st-immigration-court"
+    },
+    {
+     "name": "Los Angeles - Van Nuys Boulevard Immigration Court",
+     "address": "6230 Van Nuys Blvd., 3rd Floor, Suite 300, Van Nuys, CA 91401",
+     "source": "https://www.justice.gov/eoir/los-angeles-van-nuys-boulevard-immigration-court"
+    },
+    {
+     "name": "Adelanto Immigration Court (inside the Adelanto ICE Processing Center, for detained cases)",
+     "address": "10250 Rancho Road, Suite 201A, Adelanto, CA 92301",
+     "source": "https://www.justice.gov/eoir/adelanto-immigration-court"
+    }
+   ],
+   "offices": [
+    {
+     "name": "ICE Los Angeles Field Office (Enforcement and Removal Operations; covers Los Angeles County)",
+     "address": "300 North Los Angeles St., Room 7631, Los Angeles, CA 90012",
+     "phone": "(213) 830-7911",
+     "source": "https://ice.gov/contact/ero"
+    }
+   ],
+   "tools": [
+    [
+     "uscis",
+     "https://egov.uscis.gov/"
+    ],
+    [
+     "acis",
+     "https://acis.eoir.justice.gov/en/"
+    ],
+    [
+     "locator",
+     "https://locator.ice.gov/"
+    ],
+    [
+     "probono",
+     "https://www.justice.gov/eoir/list-pro-bono-legal-service-providers"
+    ]
+   ]
+  },
+  "ice-detention-lawyer": {
+   "courts_all": [
+    {
+     "name": "Los Angeles - West Los Angeles Immigration Court",
+     "address": "5245 Pacific Concourse Drive, Los Angeles, CA 90045",
+     "source": "https://www.justice.gov/eoir/los-angeles-west-los-angeles-immigration-court"
+    },
+    {
+     "name": "Los Angeles - N. Los Angeles Street Immigration Court",
+     "address": "300 North Los Angeles Street, Room 4330, Los Angeles, CA 90012",
+     "source": "https://www.justice.gov/eoir/los-angeles-n-los-angeles-st-immigration-court"
+    },
+    {
+     "name": "Los Angeles - Van Nuys Boulevard Immigration Court",
+     "address": "6230 Van Nuys Blvd., 3rd Floor, Suite 300, Van Nuys, CA 91401",
+     "source": "https://www.justice.gov/eoir/los-angeles-van-nuys-boulevard-immigration-court"
+    },
+    {
+     "name": "Adelanto Immigration Court (inside the Adelanto ICE Processing Center, for detained cases)",
+     "address": "10250 Rancho Road, Suite 201A, Adelanto, CA 92301",
+     "source": "https://www.justice.gov/eoir/adelanto-immigration-court"
+    }
+   ],
+   "offices": [
+    {
+     "name": "ICE Los Angeles Field Office (Enforcement and Removal Operations; covers Los Angeles County)",
+     "address": "300 North Los Angeles St., Room 7631, Los Angeles, CA 90012",
+     "phone": "(213) 830-7911",
+     "source": "https://ice.gov/contact/ero"
+    }
+   ],
+   "tools": [
+    [
+     "locator",
+     "https://locator.ice.gov/"
+    ],
+    [
+     "bond",
+     "https://ice.gov/bonds"
+    ],
+    [
+     "acis",
+     "https://acis.eoir.justice.gov/en/"
+    ],
+    [
+     "probono",
+     "https://www.justice.gov/eoir/list-pro-bono-legal-service-providers"
+    ]
+   ]
+  },
+  "criminal-defense-lawyer": {
+   "court": "criminal"
+  },
+  "car-accident-lawyer": {
+   "court": "civil"
+  },
+  "family-lawyer": {
+   "court": "family",
+   "tools": [
+    [
+     "selfhelp",
+     "https://selfhelp.courts.ca.gov/"
+    ]
+   ]
+  },
+  "landlord-tenant-lawyer": {
+   "court": "housing",
+   "tools": [
+    [
+     "stayhoused",
+     "https://www.stayhousedla.org/"
+    ],
+    [
+     "selfhelp",
+     "https://selfhelp.courts.ca.gov/"
+    ]
+   ]
+  }
+ },
+ "courts": {
+  "criminal": {
+   "los-angeles": {
+    "name": "Clara Shortridge Foltz Criminal Justice Center (Los Angeles Superior Court, Central District)",
+    "address": "210 W. Temple St., Los Angeles, CA 90012",
+    "source": "https://locator.lacounty.gov/lac/Location/3176797/los-angeles-county-superior-court---central-district---clara-shortridge-foltz-criminal-justice-center"
+   },
+   "long-beach": {
+    "name": "Governor George Deukmejian Courthouse (Los Angeles Superior Court, South District)",
+    "address": "275 Magnolia Avenue, Long Beach, CA 90802",
+    "source": "https://locator.lacounty.gov/lac/Location/3176789/los-angeles-county-superior-court---south-district---long-beach-courthouse"
+   },
+   "van-nuys": {
+    "name": "Van Nuys Courthouse West (Los Angeles Superior Court, Northwest District)",
+    "address": "14400 Erwin St. Mall, Van Nuys, CA 91401",
+    "source": "https://locator.lacounty.gov/lac/Location/3069664/van-nuys-west-courthouse"
+   },
+   "pasadena": {
+    "name": "Pasadena Courthouse (Los Angeles Superior Court, Northeast District)",
+    "address": "300 E. Walnut St., Pasadena, CA 91101",
+    "source": "https://locator.lacounty.gov/lac/Location/3176782/los-angeles-county-superior-court---northeast-district---pasadena"
+   }
+  },
+  "civil": {
+   "los-angeles": {
+    "name": "Stanley Mosk Courthouse (civil cases, Central District)",
+    "address": "111 North Hill Street, Los Angeles, CA 90012",
+    "source": "https://www.lacourt.org/division/civil/pdf/Trial_Courtrooms.pdf"
+   },
+   "long-beach": {
+    "name": "Governor George Deukmejian Courthouse (civil cases, South District)",
+    "address": "275 Magnolia Avenue, Long Beach, CA 90802",
+    "source": "https://www.lacourt.org/division/civil/pdf/Trial_Courtrooms.pdf"
+   },
+   "van-nuys": {
+    "name": "Van Nuys Courthouse East (civil cases, Northwest District)",
+    "address": "6230 Sylmar Avenue, Van Nuys, CA 91401",
+    "source": "https://www.lacourt.org/division/civil/pdf/Trial_Courtrooms.pdf"
+   },
+   "pasadena": {
+    "name": "Pasadena Courthouse (civil cases, Northeast District)",
+    "address": "300 East Walnut Street, Pasadena, CA 91101",
+    "source": "https://www.lacourt.org/division/civil/pdf/Trial_Courtrooms.pdf"
+   },
+   "santa-monica": {
+    "name": "Santa Monica Courthouse (civil cases, West District)",
+    "address": "1725 Main Street, Santa Monica, CA 90401",
+    "source": "https://www.lacourt.org/division/civil/pdf/Trial_Courtrooms.pdf"
+   }
+  },
+  "family": {
+   "los-angeles": {
+    "name": "Stanley Mosk Courthouse (family law, Central District)",
+    "address": "111 North Hill Street, Los Angeles, CA 90012",
+    "source": "https://www.lacourt.org/division/familylaw/pdf/CourtroomDirectory.pdf"
+   },
+   "long-beach": {
+    "name": "Governor George Deukmejian Courthouse (family law, South District)",
+    "address": "275 Magnolia Avenue, Long Beach, CA 90802",
+    "source": "https://www.lacourt.org/division/familylaw/pdf/CourtroomDirectory.pdf"
+   },
+   "van-nuys": {
+    "name": "Van Nuys Courthouse East (family law, Northwest District)",
+    "address": "6230 Sylmar Avenue, Van Nuys, CA 91401",
+    "source": "https://www.lacourt.org/division/familylaw/pdf/CourtroomDirectory.pdf"
+   },
+   "pasadena": {
+    "name": "Pasadena Courthouse (family law, Northeast District)",
+    "address": "300 East Walnut Street, Pasadena, CA 91101",
+    "source": "https://www.lacourt.org/division/familylaw/pdf/CourtroomDirectory.pdf"
+   },
+   "santa-monica": {
+    "name": "Santa Monica Courthouse (family law, West District)",
+    "address": "1725 Main Street, Santa Monica, CA 90401",
+    "source": "https://www.lacourt.org/division/familylaw/pdf/CourtroomDirectory.pdf"
+   }
+  },
+  "housing": {
+   "los-angeles": {
+    "name": "Stanley Mosk Courthouse (eviction / unlawful detainer cases)",
+    "address": "111 N. Hill Street, Los Angeles, CA 90012",
+    "source": "https://www.lacourt.ca.gov/courtrules/pdf/ThirdAmendedGeneralOrderRELimitedJurisdictionUnlawfulDetainerCases-HubFilingLocations-082715.pdf"
+   },
+   "long-beach": {
+    "name": "Governor George Deukmejian Courthouse (eviction / unlawful detainer cases)",
+    "address": "275 Magnolia Avenue, Long Beach, CA 90802",
+    "source": "https://www.lacourt.ca.gov/courtrules/pdf/ThirdAmendedGeneralOrderRELimitedJurisdictionUnlawfulDetainerCases-HubFilingLocations-082715.pdf"
+   },
+   "van-nuys": {
+    "name": "Van Nuys Courthouse East (eviction / unlawful detainer cases)",
+    "address": "6230 Sylmar Avenue, Van Nuys, CA 91401",
+    "source": "https://www.lacourt.ca.gov/courtrules/pdf/ThirdAmendedGeneralOrderRELimitedJurisdictionUnlawfulDetainerCases-HubFilingLocations-082715.pdf"
+   },
+   "pasadena": {
+    "name": "Pasadena Courthouse (eviction / unlawful detainer cases)",
+    "address": "300 East Walnut Street, Pasadena, CA 91101",
+    "source": "https://www.lacourt.ca.gov/courtrules/pdf/ThirdAmendedGeneralOrderRELimitedJurisdictionUnlawfulDetainerCases-HubFilingLocations-082715.pdf"
+   },
+   "santa-monica": {
+    "name": "Santa Monica Courthouse (eviction / unlawful detainer cases)",
+    "address": "1725 Main Street, Santa Monica, CA 90401",
+    "source": "https://www.lacourt.ca.gov/courtrules/pdf/ThirdAmendedGeneralOrderRELimitedJurisdictionUnlawfulDetainerCases-HubFilingLocations-082715.pdf"
+   }
+  }
+ },
+ "free_help": [
+  {
+   "name": "Legal Aid Foundation of Los Angeles (LAFLA)",
+   "phone": "(800) 399-4529",
+   "url": "https://lafla.org/",
+   "cats": [
+    "immigration-lawyer",
+    "family-lawyer",
+    "landlord-tenant-lawyer"
+   ]
+  },
+  {
+   "name": "Neighborhood Legal Services of Los Angeles County (NLSLA)",
+   "phone": "(800) 433-6251",
+   "url": "https://nlsla.org/",
+   "cats": [
+    "immigration-lawyer",
+    "family-lawyer",
+    "landlord-tenant-lawyer"
+   ]
+  },
+  {
+   "name": "Public Counsel",
+   "phone": "213-385-2977",
+   "url": "https://publiccounsel.org/",
+   "cats": [
+    "immigration-lawyer",
+    "family-lawyer",
+    "landlord-tenant-lawyer"
+   ]
+  },
+  {
+   "name": "Esperanza Immigrant Rights Project (Catholic Charities of Los Angeles)",
+   "phone": "(213) 251-3505",
+   "url": "https://www.esperanza-la.org/",
+   "cats": [
+    "immigration-lawyer",
+    "ice-detention-lawyer"
+   ]
+  },
+  {
+   "name": "Los Angeles County Public Defender",
+   "url": "https://pubdef.lacounty.gov/",
+   "cats": [
+    "criminal-defense-lawyer"
+   ]
+  },
+  {
+   "name": "LawHelpCA — find free legal help in California",
+   "url": "https://www.lawhelpca.org/",
+   "cats": [
+    "car-accident-lawyer",
+    "criminal-defense-lawyer",
+    "family-lawyer",
+    "landlord-tenant-lawyer",
+    "immigration-lawyer",
+    "ice-detention-lawyer"
+   ]
+  }
+ ]
+}

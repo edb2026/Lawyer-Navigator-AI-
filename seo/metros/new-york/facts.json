@@ -1,6 +1,8 @@
 {
+ "slug": "new-york",
+ "data": "ny",
+ "lookup": "https://iapps.courts.state.ny.us/attorneyservices/search",
  "checked": "2026-12-21",
- "ny_lookup": "https://iapps.courts.state.ny.us/attorneyservices/search",
  "lang_names": {
   "en": "English",
   "es": "Español",
