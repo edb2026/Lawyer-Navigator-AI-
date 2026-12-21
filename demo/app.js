@@ -447,7 +447,7 @@ const IMM_LINKS = [
 ];
 const NEWS_URL = () => `https://smartlawyernavigator.com/${LANG_LIST.some(l => l.code === LANG) ? LANG : "en"}/immigration-news/`;
 function immList() {
-  return `<div class="immgrid">${IMM_LINKS.map(([k, u], i) => ext(u, i ? "gh big" : "big", esc(t(k)))).join("")}<a class="btn gh big" href="#news">${esc(t("nav_news"))}</a></div>
+  return `<div class="immgrid">${IMM_LINKS.map(([k, u], i) => ext(u, i ? "gh big" : "big", esc(t(k)))).join("")}<a class="btn gh big" href="#countries">🌐 ${esc(t("cr_btn"))}</a><a class="btn gh big" href="#news">${esc(t("nav_news"))}</a></div>
     <p class="small muted">${esc(t("imm_fee_note"))}</p><p class="small muted">${esc(t("imm_note"))}</p>`;
 }
 function immBlock(open) {
@@ -532,6 +532,28 @@ async function newsPage() {
   if (CUR !== "news") return;
   newsRender();
   if (!NEWS.none) newsTranslate();
+}
+/* ---------- country reports: US State Department human rights reports (list in demo/countries.js) ---------- */
+let CR_Q = "";
+function countriesPage() {
+  const C = window.COUNTRY_REPORTS || { countries: [] };
+  let dn = null; try { dn = new Intl.DisplayNames([LANG], { type: "region" }); } catch {}
+  const local = c => { try { return (c.iso && dn && dn.of(c.iso)) || c.name; } catch { return c.name; } };
+  const rows = C.countries.map(c => ({ ...c, local: local(c) })).sort((a, b) => a.local.localeCompare(b.local, LANG));
+  const norm = x => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const draw = () => {
+    const q = norm(CR_Q.trim());
+    const list = q ? rows.filter(c => norm(c.local + " " + c.name).includes(q)) : rows;
+    $("#crlist").innerHTML = list.length ? list.map(c => `<li class="crrow"><span><b>${esc(c.local)}</b>${norm(c.local) !== norm(c.name) ? ` <span class="small muted" lang="en">${esc(c.name)}</span>` : ""}</span>${ext(c.url, "gh", esc(t("cr_open")) + " ↗")}</li>`).join("")
+      : `<li class="rs">${esc(t("cr_none"))}</li>`;
+  };
+  $("#app").innerHTML = `${backLink("#imm", "← " + t("imm_title"))}<section class="onepage"><h1 class="ptitle">${I.column(30)} ${esc(t("cr_title"))}</h1>
+    <p class="muted">${esc(t("cr_intro"))}</p>${C.edition ? `<p class="small muted">${esc(t("cr_edition", { y: C.edition }))}</p>` : ""}
+    <input id="crq" class="rvq" type="search" placeholder="${esc(t("cr_search"))}" aria-label="${esc(t("cr_search"))}" value="${esc(CR_Q)}">
+    <ul class="crlist" id="crlist"></ul><p class="small muted">${esc(t("cr_note"))}</p>
+    ${C.index ? `<p>${ext(C.index, "gh big", esc(t("cr_all")) + " ↗")}</p>` : ""}</section>`;
+  draw();
+  $("#crq").oninput = e => { CR_Q = e.target.value; draw(); };
 }
 /* ---------- client reviews of lawyers ----------
  * Only real reviews: the list starts empty and every review is checked before it is published (docs/REVIEWS.md).
@@ -904,7 +926,7 @@ function route(h) {
   chrome();
   if (h !== "letter") wipePhoto();
   if (h === "ny") { checkPage(); scrollTo(0, 0); return; }
-  if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else if (h === "free") freePage(); else if (h === "states") statesPage(); else if (h.startsWith("st-")) statePage(h.slice(3)); else if (h === "letter") letterPage(); else if (h === "imm") immPage(); else if (h === "news") newsPage(); else if (h === "reviews") reviewsPage(); else if (h === "review-new") reviewForm(); else home();
+  if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else if (h === "free") freePage(); else if (h === "states") statesPage(); else if (h.startsWith("st-")) statePage(h.slice(3)); else if (h === "letter") letterPage(); else if (h === "imm") immPage(); else if (h === "news") newsPage(); else if (h === "reviews") reviewsPage(); else if (h === "countries") countriesPage(); else if (h === "review-new") reviewForm(); else home();
   scrollTo(0, 0);
 }
 document.addEventListener("click", e => {

@@ -31,7 +31,7 @@ FIX = {  # names pycountry doesn't match by itself
     "kyrgyz-republic": "KG", "kyrgyzstan": "KG", "slovak-republic": "SK", "slovakia": "SK", "marshall-islands": "MH",
     "solomon-islands": "SB", "united-arab-emirates": "AE", "saudi-arabia": "SA", "sri-lanka": "LK", "new-zealand": "NZ",
     "costa-rica": "CR", "el-salvador": "SV", "dominican-republic": "DO", "sierra-leone": "SL", "burkina-faso": "BF",
-    "south-africa": "ZA", "north-korea-dprk": "KP", "nicaragua": "NI", "palau": "PW",
+    "south-africa": "ZA", "niger": "NE", "north-korea-dprk": "KP", "nicaragua": "NI", "palau": "PW",
 }
 
 
