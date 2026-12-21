@@ -274,13 +274,13 @@ function home() {
   const choices = last && !last.ready ? choicesFor(last.q) : [];
   const pick = started ? "" : `<section class="hero pickhero">${courthouse()}<div class="emblem">${I.scales(64)}</div><h1>${t("hero_title")}</h1><p class="muted">${t("hero_sub")}</p>
     <h2 class="pick">${t("pick_title")}</h2><p class="muted small pickhint">${t("pick_hint")}</p>
-    <div class="chips big">${Object.entries(cats).map(([slug, label]) => `<button class="chip ${slug === DET ? "det" : ""}" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}">${esc(label)}${t("cat_sub")[slug] ? `<small>${esc(t("cat_sub")[slug])}</small>` : ""}</button>`).join("")}</div>
+    <div class="chips big">${Object.entries(cats).map(([slug, label]) => `<button class="chip ${slug === DET ? "det" : ""}" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}">${esc(label)}${t("cat_sub")[slug] ? `<small>${esc(t("cat_sub")[slug])}</small>` : ""}</button>${slug === DET ? `<a class="chip immlink" href="#imm">${I.column(18)} ${esc(t("imm_home"))}</a>` : ""}`).join("")}</div>
     <p class="letterbtn"><a class="btn gh big" href="#letter">${I.doc(20)} ${t("letter_btn")}</a></p></section>`;
   $("#app").innerHTML = `${pick}${started ? `<section class="chat" aria-live="polite">${S.hist.map(m => m.r === "u" ? `<div class="bub u"><p>${esc(m.t)}</p></div>` : `<div class="bub a">${I.scales(20)}<div>${m.parts.map(p => `<p>${md(renderPart(p))}</p>`).join("")}</div></div>`).join("")}
   ${last && last.res.length ? `<div class="emg">${last.res.map(k => { const [n, c, x] = t("em." + k); return `<div><b>${esc(n)}:</b> ${c.startsWith("http") ? `<a href="${c}" target="_blank" rel="noopener">${c}</a>` : esc(c)} — ${esc(x)}</div>`; }).join("")}</div>` : ""}
   ${last && !last.ready && last.q === "location" ? statePicker() : ""}${choices.length ? `<div class="chips big">${choices.map(([id, label]) => `<button class="chip" data-choice="${esc(id)}" data-say="${esc(label)}">${esc(label)}</button>`).join("")}</div>` : ""}</section>
   <form class="comp" id="cf"><textarea id="msg" rows="${started ? 1 : 2}" aria-label="${t("input_label")}" placeholder="${esc(last && last.q === "city" ? t("ph_city") : started ? t("ph_next") : t("ph_first"))}"></textarea><button class="btn">${t("send")}</button>${started ? `<button type="button" class="btn gh" id="restart" title="${t("restart")}" aria-label="${t("restart")}">↺</button>` : ""}</form>` : ""}
-  ${started && S.spec === DET ? detBlock() : ""}
+  ${started && S.spec === DET ? detBlock() : ""}${started && (S.spec === DET || S.spec === "immigration") ? immBlock(false) : ""}
   <p class="disc">${t("disclaimer")}</p>
   ${S.ny ? nyBlock() : ""}${S.last && S.last.ready && S.state && !["WA", "NY"].includes(S.state) ? regBlock() : ""}
   ${S.last && S.last.ready && FREE_HELP[S.state] && !S.results.length ? freeChat() : ""}
@@ -421,6 +421,24 @@ function detBlock() {
   return `<div class="rs urgent"><h3>${I.shield(18)} ${esc(t("det_title"))}</h3>
     <p class="small">${esc(t("det_find"))}</p><p class="cft">${ext(ICE_LOCATOR, "big", esc(t("det_locator")))}${ext(EOIR_PRO_BONO, "gh", esc(t("det_probono")))}</p>
     <p class="small muted">${esc(t("det_probono_note"))}</p></div>`;
+}
+/* official U.S. government self-service pages for immigration (checked 2026-12-21) */
+const IMM_LINKS = [
+  ["imm_uscis", "https://egov.uscis.gov/"],
+  ["imm_court_case", "https://acis.eoir.justice.gov/en/"],
+  ["imm_court_site", "https://www.justice.gov/eoir"],
+  ["imm_fee_uscis", "https://my.uscis.gov/accounts/annual-asylum-fee/start/overview"],
+  ["imm_fee_court", "https://epay.eoir.justice.gov/index"],
+];
+function immList() {
+  return `<div class="immgrid">${IMM_LINKS.map(([k, u], i) => ext(u, i ? "gh big" : "big", esc(t(k)))).join("")}</div>
+    <p class="small muted">${esc(t("imm_fee_note"))}</p><p class="small muted">${esc(t("imm_note"))}</p>`;
+}
+function immBlock(open) {
+  return `<details class="fold rs" ${open ? "open" : ""}><summary>${I.column(18)} ${esc(t("imm_title"))}</summary>${immList()}</details>`;
+}
+function immPage() {
+  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle">${I.column(30)} ${esc(t("imm_title"))}</h1>${immList()}</section>`;
 }
 /* ---------- official registries for the other states (link-out only, no copying) ---------- */
 const ext = (href, cls, label) => `<a class="btn ${cls}" href="${esc(href)}" target="_blank" rel="noopener">${label}</a>`;
@@ -687,7 +705,7 @@ function route(h) {
   chrome();
   if (h !== "letter") wipePhoto();
   if (h === "ny") { checkPage(); scrollTo(0, 0); return; }
-  if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else if (h === "free") freePage(); else if (h === "states") statesPage(); else if (h.startsWith("st-")) statePage(h.slice(3)); else if (h === "letter") letterPage(); else home();
+  if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else if (h === "free") freePage(); else if (h === "states") statesPage(); else if (h.startsWith("st-")) statePage(h.slice(3)); else if (h === "letter") letterPage(); else if (h === "imm") immPage(); else home();
   scrollTo(0, 0);
 }
 document.addEventListener("click", e => {
