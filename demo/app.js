@@ -251,34 +251,35 @@ function home() {
   const started = S.hist.length > 0, last = S.last;
   const cats = t("cats");
   const choices = last && !last.ready ? choicesFor(last.q) : [];
-  $("#app").innerHTML = `${started ? "" : `<section class="hero pickhero">${courthouse()}<div class="emblem">${I.scales(64)}</div><h1>${t("hero_title")}</h1><p class="muted">${t("hero_sub")}</p>
-    <h2 class="pick">${t("pick_title")}</h2>
-    <div class="chips big">${Object.entries(cats).map(([slug, label]) => `<button class="chip" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}">${esc(label)}</button>`).join("")}</div>
-    <p class="muted small orw">${t("or_describe")}</p></section>`}
-  <section class="chat" aria-live="polite">${S.hist.map(m => m.r === "u" ? `<div class="bub u"><p>${esc(m.t)}</p></div>` : `<div class="bub a">${I.scales(20)}<div>${m.parts.map(p => `<p>${md(renderPart(p))}</p>`).join("")}</div></div>`).join("")}
-  ${last && last.res.length ? `<div class="emg">${last.res.map(k => { const [n, c, x] = t("em." + k); return `<div><b>${esc(n)}:</b> ${c.startsWith("http") ? `<a href="${c}" target="_blank" rel="noopener">${c}</a>` : esc(c)} — ${esc(x)}</div>`; }).join("")}</div>` : ""}
-  ${choices.length ? `<div class="chips">${choices.map(([id, label]) => `<button class="chip" data-choice="${esc(id)}" data-say="${esc(label)}">${esc(label)}</button>`).join("")}</div>` : ""}</section>
-  <form class="comp" id="cf"><textarea id="msg" rows="${started ? 1 : 2}" aria-label="${t("input_label")}" placeholder="${esc(started ? t("ph_next") : t("ph_first"))}"></textarea><button class="btn">${t("send")}</button>${started ? `<button type="button" class="btn gh" id="restart" title="${t("restart")}" aria-label="${t("restart")}">↺</button>` : ""}</form>
-  <p class="disc">${t("disclaimer")}</p>
-  ${started ? "" : `<section class="hero intro"><div class="trust"><span>${I.shield()} ${t("trust_license")}</span><span>${I.gavel(18)} ${t("trust_disc")}</span><span>${I.column(18)} ${t("trust_src")}</span></div>
-    <p class="nytop"><a class="btn nycta" href="#ny">${I.shield(18)} ${t("ny_cta")}</a> <a class="btn gh nycta" href="#states">${I.column(18)} ${t("states_cta")}</a> <a class="btn gh nycta" href="#free">${I.scales(18)} ${t("free_cta")}</a></p></section>
-    ${divider()}<section class="why"><h2 class="ptitle">${I.scales(30)} ${t("why_title")}</h2>
-    <div class="whygrid">${t("why_rows").map(([q, ai, us]) => `<div class="wy"><h3>${esc(q)}</h3><p class="wa"><span>${t("why_ai")}</span>${esc(ai)}</p><p class="wu"><span>${t("why_us")}</span>${I.shield(16)} ${esc(us)}</p></div>`).join("")}</div></section>
-    <section class="check"><h2 class="ptitle">${I.shield(28)} ${t("check_title")}</h2>
+  const pick = started ? "" : `<section class="hero pickhero">${courthouse()}<div class="emblem">${I.scales(64)}</div><h1>${t("hero_title")}</h1><p class="muted">${t("hero_sub")}</p>
+    <h2 class="pick">${t("pick_title")}</h2><p class="muted small pickhint">${t("pick_hint")}</p>
+    <div class="chips big">${Object.entries(cats).map(([slug, label]) => `<button class="chip" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}">${esc(label)}</button>`).join("")}</div></section>`;
+  const checkSec = `<section class="check"><h2 class="ptitle">${I.shield(28)} ${t("check_title")}</h2>
     <div class="seg"><label class="muted small" for="chkst">${t("check_where")}</label>
       <select id="chkst">${chkOptions()}</select></div>
     <form id="chk" class="chkf"><input type="text" id="chkq" placeholder="${CHK === "WA" ? t("check_ph") : t("ny_ph")}" aria-label="${t("check_ph")}" autocomplete="off"><button class="btn">${t("check_btn")}</button></form>
-    <div class="muted small" id="chkr">${chkHint()}</div></section>`}
+    <div class="muted small" id="chkr">${chkHint()}</div></section>`;
+  // first screen: only the lawyer-type cards; chat, name check and the rest come after the choice
+  const more = `${divider()}<section class="hero intro"><div class="trust"><span>${I.shield()} ${t("trust_license")}</span><span>${I.gavel(18)} ${t("trust_disc")}</span><span>${I.column(18)} ${t("trust_src")}</span></div>
+    <p class="nytop"><a class="btn nycta" href="#ny">${I.shield(18)} ${t("ny_cta")}</a> <a class="btn gh nycta" href="#states">${I.column(18)} ${t("states_cta")}</a> <a class="btn gh nycta" href="#free">${I.scales(18)} ${t("free_cta")}</a></p></section>
+    ${divider()}<section class="why"><h2 class="ptitle">${I.scales(30)} ${t("why_title")}</h2>
+    <div class="whygrid">${t("why_rows").map(([q, ai, us]) => `<div class="wy"><h3>${esc(q)}</h3><p class="wa"><span>${t("why_ai")}</span>${esc(ai)}</p><p class="wu"><span>${t("why_us")}</span>${I.shield(16)} ${esc(us)}</p></div>`).join("")}</div></section>
+    ${checkSec}`;
+  $("#app").innerHTML = `${pick}${started ? `<section class="chat" aria-live="polite">${S.hist.map(m => m.r === "u" ? `<div class="bub u"><p>${esc(m.t)}</p></div>` : `<div class="bub a">${I.scales(20)}<div>${m.parts.map(p => `<p>${md(renderPart(p))}</p>`).join("")}</div></div>`).join("")}
+  ${last && last.res.length ? `<div class="emg">${last.res.map(k => { const [n, c, x] = t("em." + k); return `<div><b>${esc(n)}:</b> ${c.startsWith("http") ? `<a href="${c}" target="_blank" rel="noopener">${c}</a>` : esc(c)} — ${esc(x)}</div>`; }).join("")}</div>` : ""}
+  ${choices.length ? `<div class="chips">${choices.map(([id, label]) => `<button class="chip" data-choice="${esc(id)}" data-say="${esc(label)}">${esc(label)}</button>`).join("")}</div>` : ""}</section>
+  <form class="comp" id="cf"><textarea id="msg" rows="${started ? 1 : 2}" aria-label="${t("input_label")}" placeholder="${esc(started ? t("ph_next") : t("ph_first"))}"></textarea><button class="btn">${t("send")}</button>${started ? `<button type="button" class="btn gh" id="restart" title="${t("restart")}" aria-label="${t("restart")}">↺</button>` : ""}</form>` : ""}
+  <p class="disc">${t("disclaimer")}</p>${!started && CHECK_FIRST ? checkSec : ""}
   ${S.ny ? nyBlock() : ""}${S.last && S.last.ready && S.state && !["WA", "NY"].includes(S.state) ? regBlock() : ""}
   ${S.last && S.last.ready && FREE_HELP[S.state] && !S.results.length ? freeChat() : ""}
   ${S.results.length ? `${divider()}<h2 class="ptitle">${I.gavel(30)} ${t("results_title")}</h2>
   <p class="muted small">${t("results_sub", { link: `<a href="#method">${t("nav_method").toLowerCase()}</a>` })}</p>
   <form class="filters" id="ff"><input type="text" id="fcity" placeholder="${t("f_city")}" value="${esc(filt.city)}" aria-label="${t("f_city")}"><select id="flang" aria-label="${t("languages")}"><option value="">${t("f_any_lang")}</option>${["Spanish","Russian","Ukrainian","Vietnamese","Korean","Polish","Portuguese"].map(l => `<option value="${l}" ${filt.lang === l ? "selected" : ""}>${langName(l)}</option>`).join("")}</select>
   <input type="text" inputmode="numeric" id="fyrs" placeholder="${t("f_min_years")}" value="${esc(filt.minYears)}" aria-label="${t("f_min_years")}"><label><input type="checkbox" id="fsc" ${filt.strictCity ? "checked" : ""}> ${t("f_this_city")}</label><label><input type="checkbox" id="fin" ${filt.inel ? "checked" : ""}> ${t("f_suspended")}</label><button class="btn">${t("f_update")}</button></form>
-  <div class="grid">${S.results.map(card).join("")}</div>${freeChat()}${CMP.length >= 2 ? `<a class="btn fab" href="#compare">${t("compare_n", { n: CMP.length })}</a>` : ""}` : ""}`;
+  <div class="grid">${S.results.map(card).join("")}</div>${freeChat()}${CMP.length >= 2 ? `<a class="btn fab" href="#compare">${t("compare_n", { n: CMP.length })}</a>` : ""}` : ""}${started ? more : ""}`;
   const ta = $("#msg");
-  $("#cf").onsubmit = e => { e.preventDefault(); say(ta.value); };
-  ta.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); say(ta.value); } };
+  if (ta) $("#cf").onsubmit = e => { e.preventDefault(); say(ta.value); };
+  if (ta) ta.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); say(ta.value); } };
   if ($("#chkst")) $("#chkst").onchange = e => {
     CHK = e.target.value; $("#chkq").placeholder = CHK === "WA" ? t("check_ph") : t("ny_ph");
     $("#chkr").innerHTML = chkHint();
@@ -338,7 +339,7 @@ function statesPage() {
 }
 
 /* ---------- live New York check (official open data, NYS Unified Court System) ---------- */
-let CHK = "WA";
+let CHK = "WA", CHECK_FIRST = false;
 const NY_API = "https://data.ny.gov/resource/eqw2-r5nb.json";
 const NY_OFFICIAL = "https://iapps.courts.state.ny.us/attorneyservices/search";
 const PUBLIC_SITE = "https://edb2026.github.io/Lawyer-Navigator-AI-/demo/";
@@ -543,6 +544,7 @@ function method() {
 function route() {
   chrome();
   const h = location.hash.slice(1);
+  CHECK_FIRST = h === "ny";
   if (h === "ny") {
     CHK = "NY"; if (S.hist.length) S = fresh(); home();
     const sec = document.querySelector(".check"); if (sec) { sec.scrollIntoView({ block: "start" }); $("#chkq").focus({ preventScroll: true }); }
