@@ -15,7 +15,7 @@ window.LANG_LIST = [
 window.I18N = {
   en: {
     nav_home: "Home", nav_compare: "Compare", nav_method: "Method", lang_label: "Language",
-    demo_strip: "Demo · all attorneys and records on this page are fictional · not legal advice",
+    demo_strip: "Demo · Washington attorneys are fictional · the New York check uses official live data · not legal advice",
     footer: "Lawyer Navigator AI is an independent information service. It is not a law firm or a lawyer referral service, does not give legal advice and does not recommend any attorney. Paid placements are labelled and never change rankings.",
     hero_title: "Find a lawyer you can actually trust",
     hero_sub: "Tell us what happened. Our AI asks a few questions and shows Washington attorneys whose license and discipline record are checked with the State Bar. Every fact links to its source, and no one can pay for a higher spot.",
@@ -140,7 +140,7 @@ window.I18N = {
 
   es: {
     nav_home: "Inicio", nav_compare: "Comparar", nav_method: "Método", lang_label: "Idioma",
-    demo_strip: "Demo · todos los abogados y registros de esta página son ficticios · no es asesoría legal",
+    demo_strip: "Demo · los abogados de Washington son ficticios · la verificación de Nueva York usa datos oficiales en vivo · no es asesoría legal",
     footer: "Lawyer Navigator AI es un servicio de información independiente. No es un bufete ni un servicio de referencia de abogados, no da asesoría legal y no recomienda a ningún abogado. Los anuncios pagados están identificados y nunca cambian el orden de los resultados.",
     hero_title: "Encuentre un abogado en quien realmente pueda confiar",
     hero_sub: "Cuéntenos qué pasó. Nuestra IA le hace unas preguntas y le muestra abogados de Washington cuya licencia e historial disciplinario se verifican con el Colegio de Abogados. Cada dato tiene su fuente, y nadie puede pagar por un mejor lugar.",
@@ -259,7 +259,7 @@ window.I18N = {
 
   ru: {
     nav_home: "Главная", nav_compare: "Сравнить", nav_method: "Методика", lang_label: "Язык",
-    demo_strip: "Демо · все адвокаты и данные на этой странице вымышлены · это не юридическая консультация",
+    demo_strip: "Демо · адвокаты Вашингтона вымышлены · проверка по Нью-Йорку — официальные данные онлайн · это не юридическая консультация",
     footer: "Lawyer Navigator AI — независимый информационный сервис. Это не юридическая фирма и не служба направления к адвокатам. Мы не даём юридических консультаций и не рекомендуем конкретных адвокатов. Платные размещения помечены и никогда не влияют на порядок результатов.",
     hero_title: "Найдите адвоката, которому можно доверять",
     hero_sub: "Расскажите, что случилось. Наш AI задаст несколько вопросов и покажет адвокатов штата Вашингтон, чья лицензия и дисциплинарная история проверены в коллегии адвокатов. У каждого факта есть источник, а место в списке нельзя купить.",

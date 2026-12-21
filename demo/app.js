@@ -273,7 +273,8 @@ const NY_OFFICIAL = "https://iapps.courts.state.ny.us/attorneyservices/search";
 const PUBLIC_SITE = "https://edb2026.github.io/Lawyer-Navigator-AI-/demo/";
 const NY_STATUS = { "Currently registered": "active", "Due to reregister within 30 days of birthday": "active", "Due to Register": "active", "Delinquent": "registration_overdue", "Disbarred": "disbarred", "Resigned from bar - disciplinary reason": "resigned_in_lieu_of_discipline", "Resigned": "inactive", "Incapacitated": "inactive" };
 const nyStatus = raw => raw && raw.startsWith("Suspended") ? "suspended" : (NY_STATUS[raw] || "unverified");
-const titleCase = s => (s || "").toLowerCase().replace(/(^|[\s'-])\p{L}/gu, c => c.toUpperCase());
+const titleCase = s => (s || "").toLowerCase().replace(/(^|[\s'-])\p{L}/gu, c => c.toUpperCase())
+  .replace(/\b(Llp|Pllc|Llc|Lpa|Pc|Pa|Ii|Iii|Iv|Usa|Nyc)\b/g, w => w.toUpperCase()).replace(/\bP\.c\./g, "P.C.").replace(/\bP\.a\./g, "P.A.");
 async function nyCheck(q) {
   const out = $("#chkr");
   const words = q.normalize("NFKD").replace(/[^a-z\s'-]/gi, " ").trim().toUpperCase().split(/\s+/).filter(Boolean);
