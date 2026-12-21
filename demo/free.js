@@ -72,7 +72,7 @@ window.FREE_HELP = {
 window.FREE_TAGS_FOR = {
   "car-accident": null, "personal-injury": null, "medical-malpractice": null,   // legal aid rarely takes injury cases
   "criminal-defense": "public-defender",
-  immigration: ["immigration"], "immigration-detention": ["immigration"], family: ["family", "dv"], employment: ["employment"],
+  immigration: ["immigration"], "immigration-detention": ["immigration"], "workers-comp": null, "landlord-tenant": ["housing", "eviction"], dui: "public-defender", traffic: ["all"], disability: ["benefits"], family: ["family", "dv"], employment: ["employment"],
   "real-estate": ["housing", "eviction"], bankruptcy: ["consumer"], "consumer-protection": ["consumer"],
   "estate-planning": ["elder", "all"], business: ["all"], "civil-litigation": ["all"],
 };

@@ -40,7 +40,17 @@ const divider = () => `<div class="divider"><span></span>${I.scales(22)}<span></
 /* ---------- classifier & extraction ---------- */
 /* immigration detention: a narrower kind of immigration case (bond hearings, habeas corpus, release from ICE custody) */
 const DET = "immigration-detention";
+const CAT_ICON = { "car-accident": "🚗", "personal-injury": "🤕", "workers-comp": "🦺", "medical-malpractice": "🩺", immigration: "🛂", [DET]: "🚨", family: "👨‍👩‍👧", "criminal-defense": "⚖️",
+  dui: "🚓", traffic: "🚦", employment: "💼", "landlord-tenant": "🔑", "real-estate": "🏠", bankruptcy: "💳", "estate-planning": "📜", "civil-litigation": "🏛️", "consumer-protection": "🛡️", disability: "♿", business: "🏢" };
 if (!D.spec.some(s => s.slug === DET)) D.spec.push({ slug: DET, parent: "immigration", kw: ["ice detention", "detained by ice", "ice custody", "immigration detention", "bond hearing", "immigration bond", "habeas", "deportation", "задержан ice", "задержали ice", "иммиграционн тюрьм", "detenido por ice", "detención de inmigración", "fianza de inmigración"] });
+const NEW_SPECS = [
+  { slug: "workers-comp", parent: "personal-injury", kw: ["workers comp", "workers' comp", "workers compensation", "injured at work", "hurt at work", "on the job injury", "травма на работе", "травмировался на работе", "производственн травм", "accidente de trabajo", "lesión en el trabajo", "compensación laboral"] },
+  { slug: "landlord-tenant", parent: "real-estate", kw: ["eviction", "evicted", "landlord", "tenant", "security deposit", "rent", "выселен", "выселяют", "арендодател", "хозяин квартиры", "залог за квартиру", "desalojo", "casero", "inquilino", "depósito de seguridad"] },
+  { slug: "dui", parent: "criminal-defense", kw: ["dui", "dwi", "drunk driving", "driving under the influence", "в нетрезвом виде", "пьяным за рулём", "пьяный за рулём", "manejar ebrio", "conducir ebrio", "manejar borracho"] },
+  { slug: "traffic", parent: "criminal-defense", kw: ["traffic ticket", "speeding ticket", "license suspended", "suspended license", "driver's license", "штраф за превышение", "лишили прав", "водительск", "multa de tránsito", "licencia suspendida"] },
+  { slug: "disability", parent: null, kw: ["ssdi", "ssi", "social security disability", "disability benefits", "denied disability", "инвалидност", "пособие по инвалидности", "discapacidad", "beneficios por incapacidad"] },
+];
+for (const n of NEW_SPECS) if (!D.spec.some(s => s.slug === n.slug)) D.spec.push(n);
 const SPEC = Object.fromEntries(D.spec.map(s => [s.slug, s]));
 for (const lang in window.EXTRA_KEYWORDS) for (const slug in window.EXTRA_KEYWORDS[lang]) SPEC[slug].kw.push(...window.EXTRA_KEYWORDS[lang][slug]);
 const rxCache = {};
@@ -104,6 +114,7 @@ const FLOW = {
   family: ["fam_matter", "children", "filed", "urgency"],
   "criminal-defense": ["stage", "court_date", "urgency"],
   [DET]: [],   // urgent: only the state and city, then straight to help
+  "workers-comp": ["injuries", "urgency"], dui: ["court_date", "urgency"], traffic: ["court_date", "urgency"], "landlord-tenant": ["court_date", "urgency"], disability: ["more", "urgency"],
   default: ["more", "urgency"],
 };
 const CITY_CHOICES = [["WA|Seattle", "Seattle, WA"], ["WA|Tacoma", "Tacoma, WA"], ["WA|Spokane", "Spokane, WA"], ["NY|Manhattan", "Manhattan, NY"], ["NY|Brooklyn", "Brooklyn, NY"], ["NY|Queens", "Queens, NY"], ["NY|Buffalo", "Buffalo, NY"], ["CA|Los Angeles", "Los Angeles, CA"], ["TX|Houston", "Houston, TX"], ["IL|Chicago", "Chicago, IL"], ["GA|Atlanta", "Atlanta, GA"], ["FL|Miami", "Miami, FL"]];
@@ -274,7 +285,7 @@ function home() {
   const choices = last && !last.ready ? choicesFor(last.q) : [];
   const pick = started ? "" : `<section class="hero pickhero">${courthouse()}<div class="emblem">${I.scales(64)}</div><h1>${t("hero_title")}</h1><p class="muted">${t("hero_sub")}</p>
     <h2 class="pick">${t("pick_title")}</h2><p class="muted small pickhint">${t("pick_hint")}</p>
-    <div class="chips big">${Object.entries(cats).map(([slug, label]) => `<button class="chip ${slug === DET ? "det" : ""}" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}">${esc(label)}${t("cat_sub")[slug] ? `<small>${esc(t("cat_sub")[slug])}</small>` : ""}</button>${slug === DET ? `<a class="chip immlink" href="#imm">${I.column(18)} ${esc(t("imm_home"))}</a>` : ""}`).join("")}</div>
+    <div class="chips big">${Object.entries(cats).map(([slug, label]) => `<button class="chip ${slug === DET ? "det" : ""}" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}"><span class="ci" aria-hidden="true">${CAT_ICON[slug] || ""}</span>${esc(label)}${t("cat_sub")[slug] ? `<small>${esc(t("cat_sub")[slug])}</small>` : ""}</button>${slug === DET ? `<a class="chip immlink" href="#imm">${I.column(18)} ${esc(t("imm_home"))}</a>` : ""}`).join("")}</div>
     <p class="letterbtn"><a class="btn gh big" href="#letter">${I.doc(20)} ${t("letter_btn")}</a></p></section>`;
   $("#app").innerHTML = `${pick}${started ? `<section class="chat" aria-live="polite">${S.hist.map(m => m.r === "u" ? `<div class="bub u"><p>${esc(m.t)}</p></div>` : `<div class="bub a">${I.scales(20)}<div>${m.parts.map(p => `<p>${md(renderPart(p))}</p>`).join("")}</div></div>`).join("")}
   ${last && last.res.length ? `<div class="emg">${last.res.map(k => { const [n, c, x] = t("em." + k); return `<div><b>${esc(n)}:</b> ${c.startsWith("http") ? `<a href="${c}" target="_blank" rel="noopener">${c}</a>` : esc(c)} — ${esc(x)}</div>`; }).join("")}</div>` : ""}
@@ -283,11 +294,12 @@ function home() {
   ${started && S.spec === DET ? detBlock() : ""}${started && (S.spec === DET || S.spec === "immigration") ? immBlock(false) : ""}
   <p class="disc">${t("disclaimer")}</p>
   ${S.ny ? nyBlock() : ""}${S.last && S.last.ready && S.state && !["WA", "NY"].includes(S.state) ? regBlock() : ""}
+  ${S.last && S.last.ready && S.state === "WA" && !S.results.length ? `<div class="rs"><p>${esc(t("no_match", { spec: specLabel(S.spec) }))}</p><p class="cft">${regLinks(ST.WA)}</p></div>` : ""}
   ${S.last && S.last.ready && FREE_HELP[S.state] && !S.results.length ? freeChat() : ""}
   ${S.results.length ? `${divider()}<h2 class="ptitle">${I.gavel(30)} ${t("results_title")}</h2>
   <details class="fold"><summary>${t("filters")}</summary><form class="filters" id="ff"><input type="text" id="fcity" placeholder="${t("f_city")}" value="${esc(filt.city)}" aria-label="${t("f_city")}"><select id="flang" aria-label="${t("languages")}"><option value="">${t("f_any_lang")}</option>${["Spanish","Russian","Ukrainian","Vietnamese","Korean","Polish","Portuguese"].map(l => `<option value="${l}" ${filt.lang === l ? "selected" : ""}>${langName(l)}</option>`).join("")}</select>
   <input type="text" inputmode="numeric" id="fyrs" placeholder="${t("f_min_years")}" value="${esc(filt.minYears)}" aria-label="${t("f_min_years")}"><label><input type="checkbox" id="fsc" ${filt.strictCity ? "checked" : ""}> ${t("f_this_city")}</label><label><input type="checkbox" id="fin" ${filt.inel ? "checked" : ""}> ${t("f_suspended")}</label><button class="btn">${t("f_update")}</button></form></details>
-  ${S.spec === DET ? `<p class="small warnbox">${esc(t("det_note"))}</p>` : ""}<div class="grid">${S.results.map(card).join("")}</div>${freeChat()}${CMP.length >= 2 ? `<a class="btn fab" href="#compare">${t("compare_n", { n: CMP.length })}</a>` : ""}` : ""}`;
+  ${S.spec === DET ? `<p class="small warnbox">${esc(t("det_note"))}</p>` : S.spec && !S.results.some(id => D.att.find(a => a.id === id).practice_areas.includes(S.spec)) ? `<p class="small warnbox">${esc(t("related_note", { spec: specLabel(S.spec) }))}</p>` : ""}<div class="grid">${S.results.map(card).join("")}</div>${freeChat()}${CMP.length >= 2 ? `<a class="btn fab" href="#compare">${t("compare_n", { n: CMP.length })}</a>` : ""}` : ""}`;
   const sq = $("#stq");
   if (sq) sq.oninput = () => { const v = sq.value.trim().toLowerCase(); document.querySelectorAll("#stgrid .chip").forEach(b => b.hidden = v && !b.dataset.find.includes(v)); };
   const ta = $("#msg");
@@ -332,7 +344,7 @@ function wipePhoto() {   // erase every copy this page holds: object URL, image,
   const f = $("#lfile"); if (f) f.value = "";
   LT.img = null; LT.url = null; LT.boxes = [];
 }
-const CAT_SLUGS = ["car-accident", "immigration", "family", "criminal-defense", "employment", "real-estate", "bankruptcy", "estate-planning"];
+const CAT_SLUGS = Object.keys(window.I18N.en.cats);
 function letterPage() {
   if (LT.result) return letterResult();
   if (LT.img) return letterEdit();
@@ -533,7 +545,7 @@ async function nyCheck(q) {
 /* ---------- New York matching from official data ----------
    Official NY data has no practice areas. We look for firms whose NAME contains words for the
    practice area, and say so plainly: this is a hint, not a verified specialization. */
-const NY_FIRM_WORDS = { [DET]: ["IMMIGRATION"], "car-accident": ["INJURY", "ACCIDENT"], "personal-injury": ["INJURY", "ACCIDENT"], "medical-malpractice": ["MALPRACTICE", "INJURY"], immigration: ["IMMIGRATION"], family: ["FAMILY", "DIVORCE", "MATRIMONIAL"], "criminal-defense": ["CRIMINAL", "DEFENSE"], employment: ["EMPLOYMENT", "LABOR"], bankruptcy: ["BANKRUPTCY"], "estate-planning": ["ESTATE", "ELDER", "TRUSTS"], "real-estate": ["REAL ESTATE", "LANDLORD", "TENANT"], business: ["BUSINESS", "CORPORATE"], "civil-litigation": ["LITIGATION", "TRIAL"], "consumer-protection": ["CONSUMER"] };
+const NY_FIRM_WORDS = { [DET]: ["IMMIGRATION"], "workers-comp": ["COMPENSATION", "INJURY"], "landlord-tenant": ["LANDLORD", "TENANT"], dui: ["DUI", "DWI", "CRIMINAL"], traffic: ["TRAFFIC"], disability: ["DISABILITY", "SOCIAL SECURITY"], "car-accident": ["INJURY", "ACCIDENT"], "personal-injury": ["INJURY", "ACCIDENT"], "medical-malpractice": ["MALPRACTICE", "INJURY"], immigration: ["IMMIGRATION"], family: ["FAMILY", "DIVORCE", "MATRIMONIAL"], "criminal-defense": ["CRIMINAL", "DEFENSE"], employment: ["EMPLOYMENT", "LABOR"], bankruptcy: ["BANKRUPTCY"], "estate-planning": ["ESTATE", "ELDER", "TRUSTS"], "real-estate": ["REAL ESTATE", "LANDLORD", "TENANT"], business: ["BUSINESS", "CORPORATE"], "civil-litigation": ["LITIGATION", "TRIAL"], "consumer-protection": ["CONSUMER"] };
 const NYC = ["New York", "Kings", "Queens", "Bronx", "Richmond"], NY_METRO = [...NYC, "Nassau", "Westchester", "Suffolk"];
 async function nyQuery(counties, words) {
   const where = ["status in('Currently registered','Due to reregister within 30 days of birthday')", "state = 'NY'"];
