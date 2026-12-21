@@ -1,42 +1,350 @@
 {
-  "checked": "2026-12-21",
-  "ny_lookup": "https://iapps.courts.state.ny.us/attorneyservices/search",
-  "cities": {
-    "new-york": {
-      "name": {"en": "New York City", "es": "Nueva York", "ru": "Нью-Йорк", "zh": "纽约市"},
-      "areas": {
-        "manhattan": {"name": {"en": "Manhattan", "es": "Manhattan", "ru": "Манхэттен", "zh": "曼哈顿"}, "county": "New York"},
-        "brooklyn": {"name": {"en": "Brooklyn", "es": "Brooklyn", "ru": "Бруклин", "zh": "布鲁克林"}, "county": "Kings"},
-        "queens": {"name": {"en": "Queens", "es": "Queens", "ru": "Квинс", "zh": "皇后区"}, "county": "Queens"},
-        "bronx": {"name": {"en": "the Bronx", "es": "el Bronx", "ru": "Бронкс", "zh": "布朗克斯"}, "county": "Bronx"},
-        "staten-island": {"name": {"en": "Staten Island", "es": "Staten Island", "ru": "Статен-Айленд", "zh": "史泰登岛"}, "county": "Richmond"}
-      }
-    }
+ "checked": "2026-12-21",
+ "ny_lookup": "https://iapps.courts.state.ny.us/attorneyservices/search",
+ "lang_names": {
+  "en": "English",
+  "es": "Español",
+  "ru": "Русский",
+  "zh": "中文"
+ },
+ "areas": {
+  "manhattan": {
+   "name": {
+    "en": "Manhattan",
+    "es": "Manhattan",
+    "ru": "Манхэттен",
+    "zh": "曼哈顿"
+   },
+   "county": "New York"
   },
-  "categories": {
-    "immigration-lawyer": {
-      "name": {"en": "immigration lawyer", "es": "abogado de inmigración", "ru": "иммиграционный адвокат", "zh": "移民律师"},
-      "firm_words": ["IMMIGRATION"],
-      "courts": [
-        {"name": "New York - Broadway Immigration Court (Ted Weiss Federal Building)", "address": "290 Broadway, 15th Floor, New York, NY 10007", "source": "https://www.justice.gov/eoir/immigration-court-administrative-control-list"},
-        {"name": "New York - Federal Plaza Immigration Court", "address": "26 Federal Plaza, 12th Floor, Room 1237, New York, NY 10278", "source": "https://www.justice.gov/eoir/new-york-federal-plaza"},
-        {"name": "New York - Varick Immigration Court", "address": "201 Varick Street, 5th Floor, Room 507, New York, NY 10014", "source": "https://www.justice.gov/eoir/new-york-varick"}
-      ],
-      "offices": [
-        {"name": "ICE New York Field Office (check-in office for all five boroughs)", "address": "26 Federal Plaza, 9th Floor, Suite 9-110, New York, NY 10278", "phone": "(212) 436-9315", "source": "https://www.ice.gov/node/62092"}
-      ],
-      "tools": [["uscis", "https://egov.uscis.gov/"], ["acis", "https://acis.eoir.justice.gov/en/"], ["locator", "https://locator.ice.gov/"], ["probono", "https://www.justice.gov/eoir/list-pro-bono-legal-service-providers"]]
-    }
+  "brooklyn": {
+   "name": {
+    "en": "Brooklyn",
+    "es": "Brooklyn",
+    "ru": "Бруклин",
+    "zh": "布鲁克林"
+   },
+   "county": "Kings"
   },
-  "free_help": {
-    "new-york": [
-      {"name": "Legal Services NYC", "phone": "917-661-4500", "url": "https://www.legalservicesnyc.org/", "cats": ["immigration-lawyer", "landlord-tenant-lawyer", "family-lawyer"]},
-      {"name": "The Legal Aid Society", "phone": "212-577-3300", "url": "https://www.legalaidnyc.org/", "cats": ["immigration-lawyer", "landlord-tenant-lawyer", "criminal-defense-lawyer"]},
-      {"name": "NYLAG — New York Legal Assistance Group", "phone": "212-613-5000", "url": "https://www.nylag.org/gethelp/", "cats": ["immigration-lawyer", "family-lawyer"]}
+  "queens": {
+   "name": {
+    "en": "Queens",
+    "es": "Queens",
+    "ru": "Квинс",
+    "zh": "皇后区"
+   },
+   "county": "Queens"
+  },
+  "bronx": {
+   "name": {
+    "en": "the Bronx",
+    "es": "el Bronx",
+    "ru": "Бронкс",
+    "zh": "布朗克斯"
+   },
+   "county": "Bronx"
+  },
+  "staten-island": {
+   "name": {
+    "en": "Staten Island",
+    "es": "Staten Island",
+    "ru": "Статен-Айленд",
+    "zh": "史泰登岛"
+   },
+   "county": "Richmond"
+  }
+ },
+ "categories": {
+  "immigration-lawyer": {
+   "firm_words": [
+    "IMMIGRATION",
+    "IMMIGRANT"
+   ],
+   "courts_all": [
+    {
+     "name": "New York - Broadway Immigration Court (Ted Weiss Federal Building)",
+     "address": "290 Broadway, 15th Floor, New York, NY 10007",
+     "source": "https://www.justice.gov/eoir/immigration-court-administrative-control-list"
+    },
+    {
+     "name": "New York - Federal Plaza Immigration Court",
+     "address": "26 Federal Plaza, 12th Floor, Room 1237, New York, NY 10278",
+     "source": "https://www.justice.gov/eoir/new-york-federal-plaza"
+    },
+    {
+     "name": "New York - Varick Immigration Court",
+     "address": "201 Varick Street, 5th Floor, Room 507, New York, NY 10014",
+     "source": "https://www.justice.gov/eoir/new-york-varick"
+    }
+   ],
+   "offices": [
+    {
+     "name": "ICE New York Field Office (check-in office for all five boroughs)",
+     "address": "26 Federal Plaza, 9th Floor, Suite 9-110, New York, NY 10278",
+     "phone": "(212) 436-9315",
+     "source": "https://www.ice.gov/node/62092"
+    }
+   ],
+   "tools": [
+    [
+     "uscis",
+     "https://egov.uscis.gov/"
+    ],
+    [
+     "acis",
+     "https://acis.eoir.justice.gov/en/"
+    ],
+    [
+     "locator",
+     "https://locator.ice.gov/"
+    ],
+    [
+     "probono",
+     "https://www.justice.gov/eoir/list-pro-bono-legal-service-providers"
     ]
+   ]
   },
-  "sample": [
-    {"city": "new-york", "area": "brooklyn", "cat": "immigration-lawyer", "langs": ["en", "ru"]}
-  ],
-  "full": []
+  "ice-detention-lawyer": {
+   "firm_words": [
+    "IMMIGRATION",
+    "IMMIGRANT",
+    "DEPORTATION"
+   ],
+   "courts_all": [
+    {
+     "name": "New York - Broadway Immigration Court (Ted Weiss Federal Building)",
+     "address": "290 Broadway, 15th Floor, New York, NY 10007",
+     "source": "https://www.justice.gov/eoir/immigration-court-administrative-control-list"
+    },
+    {
+     "name": "New York - Federal Plaza Immigration Court",
+     "address": "26 Federal Plaza, 12th Floor, Room 1237, New York, NY 10278",
+     "source": "https://www.justice.gov/eoir/new-york-federal-plaza"
+    },
+    {
+     "name": "New York - Varick Immigration Court",
+     "address": "201 Varick Street, 5th Floor, Room 507, New York, NY 10014",
+     "source": "https://www.justice.gov/eoir/new-york-varick"
+    }
+   ],
+   "offices": [
+    {
+     "name": "ICE New York Field Office (check-in office for all five boroughs)",
+     "address": "26 Federal Plaza, 9th Floor, Suite 9-110, New York, NY 10278",
+     "phone": "(212) 436-9315",
+     "source": "https://www.ice.gov/node/62092"
+    }
+   ],
+   "tools": [
+    [
+     "locator",
+     "https://locator.ice.gov/"
+    ],
+    [
+     "bond",
+     "https://ice.gov/bonds"
+    ],
+    [
+     "acis",
+     "https://acis.eoir.justice.gov/en/"
+    ],
+    [
+     "probono",
+     "https://www.justice.gov/eoir/list-pro-bono-legal-service-providers"
+    ]
+   ]
+  },
+  "criminal-defense-lawyer": {
+   "firm_words": [
+    "CRIMINAL",
+    "DWI",
+    "DUI"
+   ],
+   "court": "criminal"
+  },
+  "car-accident-lawyer": {
+   "firm_words": [
+    "INJURY",
+    "ACCIDENT"
+   ],
+   "court": "civil"
+  },
+  "family-lawyer": {
+   "firm_words": [
+    "FAMILY LAW",
+    "DIVORCE",
+    "MATRIMONIAL"
+   ],
+   "court": "family"
+  },
+  "landlord-tenant-lawyer": {
+   "firm_words": [
+    "LANDLORD",
+    "TENANT"
+   ],
+   "court": "housing",
+   "tools": [
+    [
+     "rtc",
+     "https://www.nyc.gov/site/hra/help/legal-services-for-tenants.page"
+    ]
+   ]
+  }
+ },
+ "courts": {
+  "criminal": {
+   "manhattan": {
+    "name": "Manhattan Criminal Courthouse (NYC Criminal Court, New York County)",
+    "address": "100 Centre Street, New York, NY 10013",
+    "source": "https://www.nyc.gov/site/dcas/business/dcasmanagedbuildings/manhattan-criminal-courthouse.page"
+   },
+   "brooklyn": {
+    "name": "Kings (Brooklyn) Criminal Court",
+    "address": "120 Schermerhorn Street, Brooklyn, NY 11201",
+    "source": "https://www.nycourts.gov/new-york-city-criminal-court/nyc-criminal-court-general-information-locations"
+   },
+   "queens": {
+    "name": "Queens County Criminal Court",
+    "address": "125-01 Queens Blvd., Kew Gardens, NY 11415",
+    "source": "https://www.nycourts.gov/courts/queens-county-ada-criminal-court"
+   },
+   "bronx": {
+    "name": "New York City Criminal Court, Bronx County Branch",
+    "address": "215 East 161st Street, Bronx, NY 10451",
+    "source": "https://www.nycourts.gov/courts/bronx-county-ada-criminal-court"
+   },
+   "staten-island": {
+    "name": "Richmond (Staten Island) Criminal Court Building",
+    "address": "26 Central Avenue, Staten Island, NY 10301",
+    "source": "https://www.nycourts.gov/new-york-city-criminal-court/nyc-criminal-court-general-information-locations"
+   }
+  },
+  "family": {
+   "manhattan": {
+    "name": "New York County (Manhattan) Family Court",
+    "address": "60 Lafayette Street, New York, NY 10013",
+    "source": "https://ww2.nycourts.gov/courts/nyc/family/infobycounty.shtml"
+   },
+   "brooklyn": {
+    "name": "Kings County (Brooklyn) Family Court",
+    "address": "330 Jay Street, Brooklyn, NY 11201",
+    "source": "https://ww2.nycourts.gov/courts/nyc/family/infobycounty.shtml"
+   },
+   "queens": {
+    "name": "Queens County Family Court",
+    "address": "151-20 Jamaica Ave., Jamaica, NY 11432",
+    "source": "https://ww2.nycourts.gov/courts/nyc/family/infobycounty.shtml"
+   },
+   "bronx": {
+    "name": "Bronx County Family Court",
+    "address": "900 Sheridan Ave, Bronx, NY 10451",
+    "source": "https://ww2.nycourts.gov/courts/nyc/family/infobycounty.shtml"
+   },
+   "staten-island": {
+    "name": "Richmond County Family Court",
+    "address": "100 Richmond Terrace, Staten Island, NY 10301",
+    "source": "https://ww2.nycourts.gov/courts/nyc/family/infobycounty.shtml"
+   }
+  },
+  "civil": {
+   "manhattan": {
+    "name": "Civil Court of the City of New York, New York County",
+    "address": "111 Centre Street, New York, NY 10013",
+    "source": "https://nycourts.gov/courtsnyccivil/directory-court.shtml"
+   },
+   "brooklyn": {
+    "name": "Civil Court of the City of New York, Kings County",
+    "address": "141 Livingston Street, Brooklyn, NY 11201",
+    "source": "https://nycourts.gov/courtsnyccivil/directory-court.shtml"
+   },
+   "queens": {
+    "name": "Civil Court of the City of New York, Queens County",
+    "address": "89-17 Sutphin Boulevard, Jamaica, NY 11435",
+    "source": "https://nycourts.gov/courtsnyccivil/directory-court.shtml"
+   },
+   "bronx": {
+    "name": "Civil Court of the City of New York, Bronx County",
+    "address": "851 Grand Concourse, Bronx, NY 10451",
+    "source": "https://nycourts.gov/courtsnyccivil/directory-court.shtml"
+   },
+   "staten-island": {
+    "name": "Civil Court of the City of New York, Richmond County",
+    "address": "927 Castleton Avenue, Staten Island, NY 10310",
+    "source": "https://nycourts.gov/courtsnyccivil/directory-court.shtml"
+   }
+  },
+  "housing": {
+   "manhattan": {
+    "name": "New York County Housing Court (Civil Court, Housing Part)",
+    "address": "111 Centre Street, New York, NY 10013",
+    "source": "https://nycourts.gov/courtsnyccivil/directory-court.shtml"
+   },
+   "brooklyn": {
+    "name": "Kings County Housing Court (Civil Court, Housing Part)",
+    "address": "141 Livingston Street, Brooklyn, NY 11201",
+    "source": "https://nycourts.gov/courtsnyccivil/directory-court.shtml"
+   },
+   "queens": {
+    "name": "Queens County Housing Court (Civil Court, Housing Part)",
+    "address": "89-17 Sutphin Boulevard, Jamaica, NY 11435",
+    "source": "https://nycourts.gov/courtsnyccivil/directory-court.shtml"
+   },
+   "bronx": {
+    "name": "Bronx County Housing Court (Civil Court, Housing Part)",
+    "address": "1118 Grand Concourse, Bronx, NY 10456",
+    "source": "https://nycourts.gov/courtsnyccivil/directory-court.shtml"
+   },
+   "staten-island": {
+    "name": "Richmond County Housing Court (Civil Court, Housing Part)",
+    "address": "927 Castleton Avenue, Staten Island, NY 10310",
+    "source": "https://nycourts.gov/courtsnyccivil/directory-court.shtml"
+   }
+  }
+ },
+ "free_help": [
+  {
+   "name": "Legal Services NYC",
+   "phone": "917-661-4500",
+   "url": "https://www.legalservicesnyc.org/",
+   "cats": [
+    "immigration-lawyer",
+    "ice-detention-lawyer",
+    "family-lawyer",
+    "landlord-tenant-lawyer"
+   ]
+  },
+  {
+   "name": "The Legal Aid Society",
+   "phone": "212-577-3300",
+   "url": "https://www.legalaidnyc.org/",
+   "cats": [
+    "immigration-lawyer",
+    "ice-detention-lawyer",
+    "criminal-defense-lawyer",
+    "landlord-tenant-lawyer"
+   ]
+  },
+  {
+   "name": "NYLAG — New York Legal Assistance Group",
+   "phone": "212-613-5000",
+   "url": "https://www.nylag.org/gethelp/",
+   "cats": [
+    "immigration-lawyer",
+    "ice-detention-lawyer",
+    "family-lawyer",
+    "landlord-tenant-lawyer"
+   ]
+  },
+  {
+   "name": "LawHelpNY — find free legal help in New York",
+   "url": "https://www.lawhelpny.org/",
+   "cats": [
+    "car-accident-lawyer",
+    "criminal-defense-lawyer",
+    "family-lawyer",
+    "landlord-tenant-lawyer",
+    "immigration-lawyer"
+   ]
+  }
+ ]
 }

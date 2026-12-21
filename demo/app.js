@@ -259,7 +259,8 @@ function chrome() {
   $("#langsel").onchange = e => { LANG = e.target.value; try { localStorage.setItem("ln-lang", LANG); } catch {} route(CUR); };
   $("#strip").textContent = t("demo_strip") + (LANG !== "en" && t("auto_tr") ? " · " + t("auto_tr") : "");
   $("#foottext").textContent = t("footer");
-  const fl = $("#footlinks"); if (fl) fl.innerHTML = `<a href="#states">${t("nav_states")}</a> · <a href="#method">${t("nav_method")}</a>`;
+  const nyc = ["es", "ru", "zh"].includes(LANG) ? LANG : "en";
+  const fl = $("#footlinks"); if (fl) fl.innerHTML = `<a href="#states">${t("nav_states")}</a> · <a href="#method">${t("nav_method")}</a> · <a href="https://edb2026.github.io/Lawyer-Navigator-AI-/${nyc}/new-york/">${t("nav_nyc")}</a>`;
 }
 
 /* ---------- views ---------- */

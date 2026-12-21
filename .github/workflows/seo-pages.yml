@@ -1,0 +1,37 @@
+name: Build SEO pages
+
+# Downloads the official NYS Attorney Registrations open data (data.ny.gov) and rebuilds
+# the static landing pages (en/ es/ ru/ zh/ + sitemap.xml). See docs/SEO.md.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 7 1 * *"        # monthly; the dataset is updated quarterly
+  push:
+    branches: [main]
+    paths: ["seo/**", ".github/workflows/seo-pages.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: seo-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build pages from data.ny.gov
+        run: python seo/build.py --fetch
+      - name: Commit pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git add -A en es ru zh sitemap.xml robots.txt seo/last_build.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "SEO pages: rebuild from NY open data"
+          git push

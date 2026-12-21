@@ -1,0 +1,209 @@
+{
+ "common": {
+  "cta": "Encuentre un abogado paso a paso",
+  "registered": "registro activo",
+  "none": "No se encontraron abogados en los datos oficiales.",
+  "lookup": "Verifique a cualquier abogado en la búsqueda oficial de abogados de NY Courts (tribunales de Nueva York)",
+  "source": "Fuente oficial",
+  "h_tools": "Herramientas oficiales",
+  "tools": {
+   "uscis": "Verificar el estatus de su caso en USCIS",
+   "acis": "Verificar un caso en la corte de inmigración (EOIR)",
+   "locator": "Encontrar a una persona detenida por ICE",
+   "probono": "Abogados de inmigración gratis (lista del Departamento de Justicia)",
+   "bond": "Cómo pagar una fianza de ICE (página oficial de ICE)",
+   "rtc": "Abogados gratis para inquilinos en NYC (Right to Counsel)"
+  },
+  "h_faq": "Preguntas frecuentes",
+  "h_related": "También en {area}",
+  "h_other_areas": "{Cat} en otros condados",
+  "data_note": "Lista de abogados de NYS Attorney Registrations (registro de abogados, NYS Unified Court System, datos abiertos), actualizada el {date}.",
+  "disclaimer": "Información general, no asesoría legal. Lawyer Navigator AI no es un bufete de abogados y no recomienda abogados. Siempre verifique la licencia de un abogado antes de contratarlo.",
+  "checked": "Direcciones verificadas el {date}.",
+  "hub_title": "Abogados en la ciudad de Nueva York por condado y tipo de caso",
+  "hub_intro": "Elija su condado y el tipo de ayuda que necesita. Cada página muestra abogados de los datos oficiales de registro del estado de Nueva York, las cortes cercanas y ayuda legal gratis.",
+  "count": "{n} abogados"
+ },
+ "cats": {
+  "immigration-lawyer": {
+   "name": "abogado de inmigración",
+   "title": "Abogado de inmigración en {area}, NY: licencia, cortes y ayuda",
+   "desc": "Abogados de inmigración en {area}, Nueva York, según los datos oficiales de registro de NY, direcciones de la corte de inmigración de NYC y de ICE, ayuda legal de inmigración gratis y respuestas a preguntas frecuentes.",
+   "h1": "Abogado de inmigración en {area}, Nueva York",
+   "intro": "¿Necesita un abogado de inmigración en {area}? Aquí están los abogados registrados en {area} según los datos oficiales del estado de Nueva York, las cortes de inmigración y la oficina de ICE que atienden {area}, ayuda legal de inmigración gratis y herramientas oficiales para verificar su caso.",
+   "h_lawyers": "Abogados de inmigración registrados en {area}",
+   "lawyers_note": "Los datos oficiales de NY no indican las áreas de práctica. Mostramos abogados en {area} con registro activo cuyo nombre de bufete menciona inmigración. Verifique la licencia usted mismo antes de contratar.",
+   "h_courts": "Cortes de inmigración para {area}",
+   "h_offices": "Oficina de ICE para {area}",
+   "h_free": "Ayuda legal de inmigración gratis en {area}",
+   "faq": [
+    [
+     "¿Cómo verifico que un abogado de inmigración en {area} tiene licencia?",
+     "Busque el nombre del abogado en la búsqueda oficial de abogados de NY Courts. Ahí se ve si el registro está activo. Los abogados con licencia en otro estado también pueden llevar casos de inmigración, así que verifique también en el colegio de abogados (bar) de su estado."
+    ],
+    [
+     "¿Dónde está la corte de inmigración para {area}?",
+     "Los casos de inmigración de {area} se ven en las cortes de inmigración de la ciudad de Nueva York en Manhattan: 290 Broadway, 26 Federal Plaza y 201 Varick Street. El aviso de la corte dice cuál y cuándo."
+    ],
+    [
+     "¿Dónde puedo obtener ayuda legal de inmigración gratis en {area}?",
+     "Legal Services NYC, The Legal Aid Society y NYLAG ayudan gratis a personas de bajos ingresos. El Departamento de Justicia también tiene una lista de proveedores de servicios legales de inmigración gratis."
+    ],
+    [
+     "¿Cómo reviso mi caso de inmigración en línea?",
+     "Para solicitudes de USCIS, use USCIS Case Status Online (estatus del caso en línea) con su número de recibo (receipt number). Para la corte de inmigración, use el sitio EOIR Automated Case Information con su número A (A-number)."
+    ]
+   ]
+  },
+  "ice-detention-lawyer": {
+   "name": "abogado de detención de ICE",
+   "title": "Abogado de detención de ICE y fianza en {area}, NY: ayuda gratis",
+   "desc": "¿Alguien de {area} fue detenido por ICE? Encuentre a la persona, la oficina de ICE en Nueva York, dónde se paga la fianza, abogados de inmigración registrados en {area} y ayuda legal gratis.",
+   "h1": "Abogado de detención de ICE y fianza en {area}, Nueva York",
+   "intro": "Si alguien de {area} fue detenido por ICE, actúe rápido. Primero averigüe dónde está detenida la persona. Luego hable con un abogado de inmigración sobre la fianza (bond) o la liberación. Abajo: las herramientas oficiales de ICE, la oficina de ICE en Nueva York, abogados de inmigración registrados en {area} y ayuda legal gratis.",
+   "h_lawyers": "Abogados de inmigración registrados en {area}",
+   "lawyers_note": "Los datos oficiales de NY no indican las áreas de práctica ni quién toma casos de detención, fianza o habeas corpus. Mostramos abogados en {area} con registro activo cuyo nombre de bufete menciona inmigración. Pregunte por casos de detención cuando llame.",
+   "h_courts": "Cortes de inmigración para {area}",
+   "h_offices": "Oficinas de ICE para personas de {area}",
+   "h_free": "Ayuda legal de inmigración gratis en {area}",
+   "faq": [
+    [
+     "¿Cómo encuentro a alguien de {area} detenido por ICE?",
+     "Use el ICE Online Detainee Locator (localizador oficial de detenidos). Necesita el nombre completo de la persona y su país de nacimiento, o su número A (A-number)."
+    ],
+    [
+     "¿Qué es una fianza de inmigración?",
+     "Una fianza (bond) es dinero que se paga a ICE para que una persona detenida sea liberada mientras sigue su caso. Un juez de inmigración o ICE fija la cantidad. Un abogado de inmigración puede pedir una audiencia de fianza (bond hearing)."
+    ],
+    [
+     "¿Qué oficina de ICE atiende {area}?",
+     "La ICE New York Field Office (oficina de ICE en Nueva York), en 26 Federal Plaza en Manhattan, cubre los cinco condados, incluido {area}."
+    ],
+    [
+     "¿Hay ayuda gratis para personas detenidas?",
+     "Legal Services NYC, The Legal Aid Society y NYLAG ayudan gratis a personas de bajos ingresos. El Departamento de Justicia tiene una lista de proveedores de servicios legales de inmigración gratis por corte."
+    ]
+   ]
+  },
+  "criminal-defense-lawyer": {
+   "name": "abogado penal",
+   "title": "Abogado penal y de DWI en {area}, NY: licencia, corte, ayuda gratis",
+   "desc": "Abogados penales y de DWI (manejar en estado de embriaguez) en {area}, Nueva York, según los datos oficiales de registro de NY, la dirección de la corte penal para {area} y cómo obtener un defensor público gratis.",
+   "h1": "Abogado penal y de DWI en {area}, Nueva York",
+   "intro": "¿Lo arrestaron o lo acusaron en {area}, incluso por DWI? Aquí están los abogados registrados en {area} según los datos oficiales del estado de Nueva York, la corte penal para {area} y cómo obtener un abogado gratis si no puede pagar.",
+   "h_lawyers": "Abogados penales registrados en {area}",
+   "lawyers_note": "Los datos oficiales de NY no indican las áreas de práctica. Mostramos abogados en {area} con registro activo cuyo nombre de bufete menciona defensa penal o DWI. Verifique la licencia usted mismo antes de contratar.",
+   "h_courts": "Corte penal para {area}",
+   "h_offices": "",
+   "h_free": "Abogado gratis si no puede pagar en {area}",
+   "faq": [
+    [
+     "¿Cómo verifico que un abogado penal en {area} tiene licencia?",
+     "Busque el nombre del abogado en la búsqueda oficial de abogados de NY Courts. Ahí se ve si el registro está activo."
+    ],
+    [
+     "¿Dónde está la corte penal para {area}?",
+     "Vea arriba la dirección de la New York City Criminal Court (corte penal de la ciudad de Nueva York) para {area}. Su citación (desk appearance ticket) o sus papeles de la corte indican la fecha y la sala (part)."
+    ],
+    [
+     "¿Puedo obtener un abogado gratis para un caso penal en {area}?",
+     "Sí. Si no puede pagar un abogado en un caso penal, la corte le asigna uno gratis. Pídaselo al juez en su primera comparecencia. The Legal Aid Society es uno de los principales defensores públicos de la ciudad de Nueva York."
+    ],
+    [
+     "¿Es un delito el DWI en Nueva York?",
+     "Manejar en estado de embriaguez (DWI) es un delito en Nueva York. Un abogado puede explicarle lo que significa para su licencia de manejar y sus antecedentes."
+    ]
+   ]
+  },
+  "car-accident-lawyer": {
+   "name": "abogado de accidentes de auto",
+   "title": "Abogado de accidentes de auto en {area}, NY: licencia y corte",
+   "desc": "Abogados de accidentes de auto y lesiones personales en {area}, Nueva York, según los datos oficiales de registro de NY, la corte civil para {area} y respuestas a preguntas frecuentes.",
+   "h1": "Abogado de accidentes de auto en {area}, Nueva York",
+   "intro": "¿Se lastimó en un accidente de auto en {area}? Aquí están los abogados registrados en {area} según los datos oficiales del estado de Nueva York, la corte para {area} y respuestas a preguntas frecuentes sobre reclamos por lesiones.",
+   "h_lawyers": "Abogados de accidentes y lesiones registrados en {area}",
+   "lawyers_note": "Los datos oficiales de NY no indican las áreas de práctica. Mostramos abogados en {area} con registro activo cuyo nombre de bufete menciona lesiones o accidentes. Verifique la licencia usted mismo antes de contratar.",
+   "h_courts": "Corte civil para {area}",
+   "h_offices": "",
+   "h_free": "Ayuda legal gratis en {area}",
+   "faq": [
+    [
+     "¿Cómo verifico que un abogado de accidentes en {area} tiene licencia?",
+     "Busque el nombre del abogado en la búsqueda oficial de abogados de NY Courts. Ahí se ve si el registro está activo."
+    ],
+    [
+     "¿Cuánto cuesta un abogado de accidentes de auto?",
+     "Muchos abogados de lesiones cobran por contingencia (contingency fee): reciben una parte del dinero que usted recibe, y nada si usted no recibe nada. Pida el acuerdo de honorarios por escrito antes de firmar."
+    ],
+    [
+     "¿Hay un plazo para presentar un reclamo?",
+     "Sí, los reclamos por lesiones tienen plazos legales, y algunos son cortos. Hable con un abogado poco después del accidente."
+    ],
+    [
+     "¿Los grupos de ayuda legal gratis toman casos de accidentes?",
+     "Por lo general no, porque los abogados de lesiones trabajan por una parte del pago. Los grupos de ayuda legal ayudan sobre todo con vivienda, familia, beneficios e inmigración."
+    ]
+   ]
+  },
+  "family-lawyer": {
+   "name": "abogado de familia",
+   "title": "Abogado de familia y divorcio en {area}, NY: licencia, corte, ayuda",
+   "desc": "Abogados de familia y de divorcio en {area}, Nueva York, según los datos oficiales de registro de NY, la dirección de la corte de familia para {area} y ayuda legal gratis.",
+   "h1": "Abogado de familia y divorcio en {area}, Nueva York",
+   "intro": "¿Divorcio, custodia, manutención de hijos o una orden de protección en {area}? Aquí están los abogados registrados en {area} según los datos oficiales del estado de Nueva York, la corte de familia para {area} y ayuda legal gratis.",
+   "h_lawyers": "Abogados de familia y divorcio registrados en {area}",
+   "lawyers_note": "Los datos oficiales de NY no indican las áreas de práctica. Mostramos abogados en {area} con registro activo cuyo nombre de bufete menciona derecho de familia, divorcio o derecho matrimonial. Verifique la licencia usted mismo antes de contratar.",
+   "h_courts": "Corte de familia para {area}",
+   "h_offices": "",
+   "h_free": "Ayuda legal de familia gratis en {area}",
+   "faq": [
+    [
+     "¿Cómo verifico que un abogado de familia en {area} tiene licencia?",
+     "Busque el nombre del abogado en la búsqueda oficial de abogados de NY Courts. Ahí se ve si el registro está activo."
+    ],
+    [
+     "¿Dónde está la corte de familia para {area}?",
+     "Vea arriba la dirección de la New York City Family Court (corte de familia de la ciudad de Nueva York) para {area}. Ahí se ven custodia, manutención de hijos y órdenes de protección. El divorcio en sí va a la Supreme Court (Corte Suprema del estado)."
+    ],
+    [
+     "¿Puedo obtener un abogado gratis en la corte de familia?",
+     "En algunos casos de la corte de familia, como custodia u órdenes de protección, la corte puede asignarle un abogado gratis si no puede pagar uno. Pregunte al secretario de la corte o al juez."
+    ],
+    [
+     "¿Dónde puedo obtener ayuda legal de familia gratis en {area}?",
+     "Legal Services NYC y NYLAG ayudan gratis a personas de bajos ingresos con muchos asuntos de familia."
+    ]
+   ]
+  },
+  "landlord-tenant-lawyer": {
+   "name": "abogado de desalojo",
+   "title": "Abogado de desalojo en {area}, NY: corte de vivienda, ayuda gratis",
+   "desc": "Abogados de desalojo y de propietarios e inquilinos en {area}, Nueva York, según los datos oficiales de registro de NY, la dirección de la corte de vivienda para {area} y los abogados gratis para inquilinos de NYC.",
+   "h1": "Abogado de desalojo e inquilinos en {area}, Nueva York",
+   "intro": "¿Enfrenta un desalojo o un problema con su casero en {area}? Aquí están los abogados registrados en {area} según los datos oficiales del estado de Nueva York, la corte de vivienda para {area} y cómo obtener un abogado gratis por el programa Right to Counsel (derecho a un abogado) de NYC.",
+   "h_lawyers": "Abogados de propietarios e inquilinos registrados en {area}",
+   "lawyers_note": "Los datos oficiales de NY no indican las áreas de práctica. Mostramos abogados en {area} con registro activo cuyo nombre de bufete menciona vivienda, propietarios o inquilinos. Verifique la licencia usted mismo antes de contratar.",
+   "h_courts": "Corte de vivienda para {area}",
+   "h_offices": "",
+   "h_free": "Abogados gratis para inquilinos en {area}",
+   "faq": [
+    [
+     "¿Puedo obtener un abogado gratis si me están desalojando en {area}?",
+     "El programa Right to Counsel (derecho a un abogado) de la Ciudad de Nueva York da ayuda legal gratuita a muchos inquilinos que enfrentan un desalojo en la Housing Court, sin importar su estatus migratorio. Vea la página oficial de NYC abajo."
+    ],
+    [
+     "¿Dónde está la corte de vivienda para {area}?",
+     "Vea arriba la dirección de la Housing Court (corte de vivienda) para {area}. Sus papeles de la corte indican la fecha y la sala (part)."
+    ],
+    [
+     "¿Cómo verifico que un abogado de inquilinos en {area} tiene licencia?",
+     "Busque el nombre del abogado en la búsqueda oficial de abogados de NY Courts. Ahí se ve si el registro está activo."
+    ],
+    [
+     "¿Puede mi casero dejarme fuera sin ir a la corte?",
+     "En Nueva York, un casero necesita un caso en la corte para desalojar a un inquilino. Si lo dejaron fuera de su vivienda, busque ayuda legal de inmediato."
+    ]
+   ]
+  }
+ }
+}
