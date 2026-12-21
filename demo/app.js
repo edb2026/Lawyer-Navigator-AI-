@@ -254,10 +254,10 @@ function chrome() {
   document.documentElement.lang = LANG;
   document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
   document.title = "Lawyer Navigator AI";
-  $("#navlinks").innerHTML = `<a href="#home" class="homebtn">${I.home(18)}<span>${t("nav_home")}</span></a><a href="#ny">${t("nav_check")}</a><a href="#free">${t("nav_free")}</a><a href="#news">${t("nav_newsshort")}</a>${CMP.length ? `<a href="#compare">${t("nav_compare")} (${CMP.length})</a>` : ""}
+  $("#navlinks").innerHTML = `<a href="#home" class="homebtn">${I.home(18)}<span>${t("nav_home")}</span></a><a href="#ny">${t("nav_check")}</a><a href="#free">${t("nav_free")}</a><a href="#news">${t("nav_newsshort")}</a><a href="#reviews">${t("nav_reviews")}</a>${CMP.length ? `<a href="#compare">${t("nav_compare")} (${CMP.length})</a>` : ""}
     <select id="langsel" class="langsel" aria-label="${t("lang_label")}">${LANG_LIST.map(l => `<option value="${l.code}" ${l.code === LANG ? "selected" : ""}>${esc(l.label)}</option>`).join("")}</select>`;
   $("#langsel").onchange = e => { LANG = e.target.value; try { localStorage.setItem("ln-lang", LANG); } catch {} route(CUR); };
-  $("#strip").textContent = t("demo_strip") + (LANG !== "en" && t("auto_tr") ? " · " + t("auto_tr") : "");
+  $("#strip").innerHTML = `<b class="demotag">${esc(t("demo_badge"))}</b> ${esc(t("demo_strip").replace(/^[^·]{1,25}·\s*/, "") + (LANG !== "en" && t("auto_tr") ? " · " + t("auto_tr") : ""))}`;
   $("#foottext").textContent = t("footer");
   const nyc = ["es", "ru", "zh"].includes(LANG) ? LANG : "en";
   const fl = $("#footlinks"); if (fl) fl.innerHTML = `<a href="#states">${t("nav_states")}</a> · <a href="#method">${t("nav_method")}</a> · <a href="https://smartlawyernavigator.com/${nyc}/">${t("nav_nyc")}</a> · <a href="#news">${t("nav_news")}</a>`;
@@ -289,8 +289,7 @@ function home() {
   const choices = last && !last.ready ? choicesFor(last.q) : [];
   const pick = started ? "" : `<section class="hero pickhero">${courthouse()}<div class="emblem">${I.scales(64)}</div><h1>${t("hero_title")}</h1><p class="muted">${t("hero_sub")}</p>
     <h2 class="pick">${t("pick_title")}</h2><p class="muted small pickhint">${t("pick_hint")}</p>
-    <div class="chips big">${Object.entries(cats).map(([slug, label]) => `<button class="chip ${slug === DET ? "det" : ""}" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}"><span class="ci" aria-hidden="true">${CAT_ICON[slug] || ""}</span>${esc(label)}${t("cat_sub")[slug] ? `<small>${esc(t("cat_sub")[slug])}</small>` : ""}</button>${slug === DET ? `<a class="chip immlink" href="#imm">${I.column(18)} ${esc(t("imm_home"))}</a>` : ""}`).join("")}</div>
-    <p class="letterbtn"><a class="btn gh big" href="#letter">${I.doc(20)} ${t("letter_btn")}</a></p></section>`;
+    <div class="chips big">${Object.entries(cats).map(([slug, label]) => `<button class="chip ${slug === DET ? "det" : ""}" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}"><span class="ci" aria-hidden="true">${CAT_ICON[slug] || ""}</span>${esc(label)}${t("cat_sub")[slug] ? `<small>${esc(t("cat_sub")[slug])}</small>` : ""}</button>${slug === DET ? `<a class="chip immlink" href="#imm">${I.column(18)} ${esc(t("imm_home"))}</a>` : ""}`).join("")}<a class="chip lettercard" href="#letter"><span class="ci" aria-hidden="true">📄</span>${esc(t("letter_btn"))}<small>${esc(t("letter_sub"))}</small></a></div></section>`;
   $("#app").innerHTML = `${pick}${started ? `<section class="chat" aria-live="polite">${S.hist.map(m => m.r === "u" ? `<div class="bub u"><p>${esc(m.t)}</p></div>` : `<div class="bub a">${I.scales(20)}<div>${m.parts.map(p => `<p>${md(renderPart(p))}</p>`).join("")}</div></div>`).join("")}
   ${last && last.res.length ? `<div class="emg">${last.res.map(k => { const [n, c, x] = t("em." + k); return `<div><b>${esc(n)}:</b> ${c.startsWith("http") ? `<a href="${c}" target="_blank" rel="noopener">${c}</a>` : esc(c)} — ${esc(x)}</div>`; }).join("")}</div>` : ""}
   ${last && !last.ready && last.q === "location" ? statePicker() : ""}${choices.length ? `<div class="chips big">${choices.map(([id, label]) => `<button class="chip" data-choice="${esc(id)}" data-say="${esc(label)}">${esc(label)}</button>`).join("")}</div>` : ""}</section>
@@ -533,6 +532,112 @@ async function newsPage() {
   if (CUR !== "news") return;
   newsRender();
   if (!NEWS.none) newsTranslate();
+}
+/* ---------- client reviews of lawyers ----------
+ * Only real reviews: the list starts empty and every review is checked before it is published (docs/REVIEWS.md).
+ * A review must name the lawyer and the month and year the person worked with them.
+ * Sending goes to REVIEW_ENDPOINT (a form-to-email service); until it is set, the form says reviews open soon. */
+const REVIEW_ENDPOINT = "";
+const RV = { q: "", pre: {}, sent: "" };
+const rvList = () => (window.REVIEWS || []).filter(r => r && r.lawyer && r.text);
+const rvMonth = ym => { const [y, m] = String(ym || "").split("-").map(Number); if (!y || !m) return ym || ""; try { return new Intl.DateTimeFormat(LANG, { year: "numeric", month: "long" }).format(new Date(y, m - 1, 1)); } catch { return ym; } };
+const rvStars = n => `<span class="stars" aria-label="${n}/5">${"★".repeat(n)}<span class="off">${"★".repeat(5 - n)}</span></span>`;
+async function rvSend(kind, data) {
+  if (!REVIEW_ENDPOINT) return "soon";
+  try {
+    const r = await fetch(REVIEW_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ _subject: `Lawyer Navigator: ${kind}`, _template: "table", kind, lang: LANG, sent_at: new Date().toISOString(), ...data }) });
+    return r.ok ? "ok" : "err";
+  } catch { return "err"; }
+}
+function rvCard(r) {
+  const cat = r.case && t("cats")[r.case];
+  return `<li class="rs review" data-rid="${esc(r.id)}"><p class="rvhead"><b>${esc(r.lawyer)}</b>${r.state ? ` · ${esc(stName(r.state))}` : ""}</p>
+    <p>${rvStars(Math.max(1, Math.min(5, r.stars | 0)))} <span class="small muted">${esc(t("rv_worked", { date: rvMonth(r.date) }))}${cat ? " · " + esc(cat) : ""}</span></p>
+    <p>${esc(r.text)}</p><p class="small muted">— ${esc(r.name || t("rv_anon"))} · <span class="badge b-ok">${esc(t("rv_moderated"))}</span></p>
+    ${r.reply && r.reply.text ? `<div class="rvreply"><p class="small"><b>${esc(t("rv_lawyer_reply"))}</b></p><p>${esc(r.reply.text)}</p></div>` : ""}
+    <p class="cft"><button class="linkbtn" data-rvrep="${esc(r.id)}">⚑ ${esc(t("rv_report"))}</button><button class="linkbtn" data-rvans="${esc(r.id)}">${esc(t("rv_reply_btn"))}</button></p><div class="rvx"></div></li>`;
+}
+function rvRules(open) {
+  return `<details class="fold" ${open ? "open" : ""}><summary>${esc(t("rv_rules_title"))}</summary><ul>${t("rv_rules").map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>`;
+}
+function reviewsPage() {
+  const all = rvList(), q = RV.q.trim().toLowerCase();
+  const list = q ? all.filter(r => r.lawyer.toLowerCase().includes(q)) : all;
+  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage">
+    <h1 class="ptitle">${I.scales(30)} ${esc(t("rv_title"))}</h1><p class="muted">${esc(t("rv_intro"))}</p>
+    <p><a class="btn big" href="#review-new">✍ ${esc(t("rv_write"))}</a></p>
+    ${all.length ? `<label class="small" for="rvq">${esc(t("rv_search"))}</label><input id="rvq" class="rvq" type="search" placeholder="${esc(t("rv_search_ph"))}" value="${esc(RV.q)}">
+      <p class="small muted">${esc(t("rv_count", { n: list.length }))}</p>
+      ${list.length ? `<ul class="rvlist">${list.map(rvCard).join("")}</ul>` : `<p class="rs">${esc(t("rv_none_for"))}</p>`}`
+      : `<div class="rs"><p>${esc(t("rv_none_yet"))}</p><p><a class="btn gh big" href="#review-new">${esc(t("rv_write"))}</a></p></div>`}
+    ${rvRules(false)}<p class="small muted">${esc(t("rv_disclaimer"))}</p></section>`;
+  const qi = $("#rvq"); if (qi) qi.oninput = () => { RV.q = qi.value; const pos = qi.selectionStart; reviewsPage(); const n = $("#rvq"); n.focus(); try { n.setSelectionRange(pos, pos); } catch {} };
+  document.querySelectorAll("[data-rvrep],[data-rvans]").forEach(b => b.onclick = () => rvSmallForm(b));
+}
+function rvSmallForm(b) {
+  const li = b.closest(".review"), box = li.querySelector(".rvx"), id = li.dataset.rid, rep = b.hasAttribute("data-rvrep");
+  const r = rvList().find(x => x.id === id) || {};
+  box.innerHTML = `<form class="ef rvf"><h3>${esc(t(rep ? "rv_report_title" : "rv_reply_title"))}</h3>
+    ${rep ? "" : `<input name="who" required minlength="5" placeholder="${esc(t("rv_reply_who"))}" aria-label="${esc(t("rv_reply_who"))}">`}
+    <textarea name="txt" required minlength="10" rows="4" placeholder="${esc(t(rep ? "rv_report_why" : "rv_reply_text"))}" aria-label="${esc(t(rep ? "rv_report_why" : "rv_reply_text"))}"></textarea>
+    ${rep ? "" : `<p class="small muted">${esc(t("rv_reply_note"))}</p>`}<input name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn">${esc(t(rep ? "rv_report_send" : "rv_reply_send"))}</button><p class="small rvmsg" aria-live="polite"></p></form>`;
+  const f = box.querySelector("form");
+  f.onsubmit = async e => {
+    e.preventDefault(); if (f.elements.namedItem("_honey").value) return;
+    f.querySelector("button").disabled = true; f.querySelector(".rvmsg").textContent = t("rv_sending");
+    const res = await rvSend(rep ? "report" : "lawyer reply", { review_id: id, lawyer: r.lawyer, text: f.elements.namedItem("txt").value.trim(), ...(rep ? {} : { from: f.elements.namedItem("who").value.trim() }) });
+    f.querySelector(".rvmsg").textContent = t(res === "ok" ? (rep ? "rv_report_sent" : "rv_sent") : res === "soon" ? "rv_soon" : "rv_err");
+    if (res !== "ok") f.querySelector("button").disabled = false;
+  };
+}
+function reviewForm() {
+  if (RV.sent) { $("#app").innerHTML = `${backLink("#reviews", "← " + t("rv_back"))}<section class="onepage"><h1 class="ptitle">${I.scales(30)} ${esc(t("rv_form_title"))}</h1><p class="okb">${esc(t("rv_sent"))}</p><p><a class="btn gh big" href="#reviews">${esc(t("rv_back"))}</a></p></section>`; RV.sent = ""; return; }
+  const now = new Date(), yNow = now.getFullYear(), p = RV.pre || {};
+  let mf; try { mf = new Intl.DateTimeFormat(LANG, { month: "long" }); } catch { mf = new Intl.DateTimeFormat("en", { month: "long" }); }
+  const months = Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">${esc(mf.format(new Date(2000, i, 1)))}</option>`).join("");
+  const years = Array.from({ length: 16 }, (_, i) => `<option value="${yNow - i}">${yNow - i}</option>`).join("");
+  const states = window.ALL_STATES.map(s => [s.code, stName(s.code)]).sort((a, b) => a[1].localeCompare(b[1], LANG)).map(([c, n]) => `<option value="${c}" ${p.state === c ? "selected" : ""}>${esc(n)}</option>`).join("");
+  const cats = Object.entries(t("cats")).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
+  const req = `<span class="req" title="${esc(t("rv_required"))}">*</span>`;
+  $("#app").innerHTML = `${backLink("#reviews", "← " + t("rv_back"))}<section class="onepage"><h1 class="ptitle">${I.scales(30)} ${esc(t("rv_form_title"))}</h1>
+  ${rvRules(false)}
+  <form class="ef rvform" id="rvf" novalidate>
+    <label>${esc(t("rv_lawyer"))} ${req}<input name="lawyer" autocomplete="off" value="${esc(p.lawyer || "")}"></label>
+    <label>${esc(t("rv_state"))}<select name="state"><option value=""></option>${states}</select></label>
+    <label>${esc(t("rv_bar"))}<input name="bar" autocomplete="off" value="${esc(p.bar || "")}"></label>
+    <fieldset><legend>${esc(t("rv_date"))} ${req}</legend><div class="rvdate"><select name="m" aria-label="${esc(t("rv_date"))}"><option value=""></option>${months}</select><select name="y" aria-label="${esc(t("rv_date"))}"><option value=""></option>${years}</select></div></fieldset>
+    <label>${esc(t("rv_case"))}<select name="case"><option value=""></option>${cats}</select></label>
+    <fieldset><legend>${esc(t("rv_stars"))} ${req}</legend><div class="starpick">${[1, 2, 3, 4, 5].map(n => `<label><input type="radio" name="stars" value="${n}"><span>${"★".repeat(n)}</span></label>`).join("")}</div></fieldset>
+    <label>${esc(t("rv_text"))} ${req}<textarea name="text" rows="6" placeholder="${esc(t("rv_text_ph"))}"></textarea></label>
+    <label>${esc(t("rv_name"))}<input name="name" autocomplete="off" placeholder="${esc(t("rv_name_ph"))}"></label>
+    <label>${esc(t("rv_email"))}<input name="email" type="email" autocomplete="email"></label>
+    <label class="ck"><input type="checkbox" name="c1"> ${esc(t("rv_c_client"))}</label>
+    <label class="ck"><input type="checkbox" name="c2"> ${esc(t("rv_c_paid"))}</label>
+    <label class="ck"><input type="checkbox" name="c3"> ${esc(t("rv_c_rules"))}</label>
+    <input name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div id="rverr" class="small warnbox" hidden aria-live="polite"></div>
+    <button class="btn big" id="rvgo">${esc(t("rv_send"))}</button><p class="small" id="rvmsg" aria-live="polite"></p>
+  </form><p class="small muted">${esc(t("rv_disclaimer"))}</p></section>`;
+  const f = $("#rvf");
+  f.onsubmit = async e => {
+    e.preventDefault(); if (f.elements.namedItem("_honey").value) return;
+    const el = k => f.elements.namedItem(k), v = k => (el(k).value || "").trim(), errs = [];
+    if (v("lawyer").length < 3 || !/\p{L}/u.test(v("lawyer"))) errs.push(t("rv_lawyer_req"));
+    const m = +v("m"), y = +v("y");
+    if (!m || !y) errs.push(t("rv_date_req")); else if (y > yNow || (y === yNow && m > now.getMonth() + 1)) errs.push(t("rv_date_future"));
+    const st = f.querySelector('input[name="stars"]:checked'); if (!st) errs.push(t("rv_stars_req"));
+    if (v("text").length < 30) errs.push(t("rv_text_short"));
+    if (!(el("c1").checked && el("c2").checked && el("c3").checked)) errs.push(t("rv_c_req"));
+    const eb = $("#rverr");
+    if (errs.length) { eb.hidden = false; eb.innerHTML = errs.map(x => esc(x)).join("<br>"); eb.scrollIntoView({ block: "center" }); return; }
+    eb.hidden = true; $("#rvgo").disabled = true; $("#rvmsg").textContent = t("rv_sending");
+    const res = await rvSend("review", { lawyer: v("lawyer"), state: v("state"), license_no: v("bar"), worked_with: `${y}-${String(m).padStart(2, "0")}`,
+      case: v("case"), stars: +st.value, text: v("text"), display_name: v("name"), email: v("email"), confirmed_client: true, confirmed_not_paid: true, agreed_rules: true });
+    if (res === "ok") { RV.sent = "1"; RV.pre = {}; reviewForm(); return; }
+    $("#rvmsg").textContent = t(res === "soon" ? "rv_soon" : "rv_err"); $("#rvgo").disabled = false;
+  };
 }
 /* ---------- official registries for the other states (link-out only, no copying) ---------- */
 const ext = (href, cls, label) => `<a class="btn ${cls}" href="${esc(href)}" target="_blank" rel="noopener">${label}</a>`;
@@ -799,7 +904,7 @@ function route(h) {
   chrome();
   if (h !== "letter") wipePhoto();
   if (h === "ny") { checkPage(); scrollTo(0, 0); return; }
-  if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else if (h === "free") freePage(); else if (h === "states") statesPage(); else if (h.startsWith("st-")) statePage(h.slice(3)); else if (h === "letter") letterPage(); else if (h === "imm") immPage(); else if (h === "news") newsPage(); else home();
+  if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else if (h === "free") freePage(); else if (h === "states") statesPage(); else if (h.startsWith("st-")) statePage(h.slice(3)); else if (h === "letter") letterPage(); else if (h === "imm") immPage(); else if (h === "news") newsPage(); else if (h === "reviews") reviewsPage(); else if (h === "review-new") reviewForm(); else home();
   scrollTo(0, 0);
 }
 document.addEventListener("click", e => {

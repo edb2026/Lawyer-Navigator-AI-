@@ -31,6 +31,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NEWS = os.path.join(ROOT, "news")
 BASE = "https://smartlawyernavigator.com/"
 UI = json.load(open(os.path.join(NEWS, "ui.json"), encoding="utf-8"))
+DEMO = json.load(open(os.path.join(ROOT, "seo", "demo_banner.json"), encoding="utf-8"))
 LANGS = list(UI)                       # en first, then the other 13 site languages
 SEO_LANGS = {"en", "es", "ru", "zh"}   # languages that have city pages
 ITEMS = os.path.join(NEWS, "items.json")
@@ -159,8 +160,10 @@ h1{{font-family:"Cormorant Garamond",Georgia,serif;font-size:2.1rem;line-height:
 .cta{{display:inline-block;background:linear-gradient(135deg,#f0d68f,#c9a24a 45%,#8a6b2a);color:#1a1408;font-weight:700;padding:14px 20px;border-radius:12px;text-decoration:none;margin:8px 0}}
 ul{{list-style:none;padding:0}}li{{background:#151922;border:1px solid #2a2f3c;border-left:3px solid #c9a24a;border-radius:12px;padding:12px 16px;margin:12px 0}}
 li b{{color:#f4ecd6}}.note{{background:rgba(227,180,91,.1);border:1px solid rgba(227,180,91,.35);color:#e3b45b;border-radius:10px;padding:10px 12px;font-size:.92rem}}
-.muted{{color:#a39d8c;font-size:.9rem}}</style>
+.muted{{color:#a39d8c;font-size:.9rem}}.demo{{background:rgba(227,180,91,.12);border:1px solid rgba(227,180,91,.45);color:#e3b45b;border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:.88rem}}
+.demo b{{background:#e3b45b;color:#1a1408;border-radius:6px;padding:1px 8px;margin-right:6px}}</style>
 </head><body>
+<div class="demo"><b>{e(DEMO[lang][0])}</b> {e(DEMO[lang][1].split(": ", 1)[-1].split("：", 1)[-1])}</div>
 <div class="top"><a class="logo" href="../../demo/">⚖ Lawyer Navigator AI</a><span class="muted"><a href="../../demo/#news">{e(T["title"])}</a>{cities}</span></div>
 <h1>{e(T["title"])}</h1>
 <p>{e(T["intro"])}</p>

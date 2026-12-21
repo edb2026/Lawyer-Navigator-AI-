@@ -59,6 +59,7 @@ TOP = {
 }
 
 e = lambda s: html.escape(str(s), quote=True)
+DEMO = json.load(open(os.path.join(SEO, "demo_banner.json"), encoding="utf-8"))   # "Demo version" banner, every page
 
 
 def fmt(s, **kw):
@@ -226,8 +227,9 @@ h1{{font-size:1.9rem;line-height:1.2;margin:.4em 0}}h2{{font-size:1.3rem;margin:
 .cta{{display:inline-block;background:#c9a24a;color:#1a1408;font-weight:700;padding:14px 20px;border-radius:12px;text-decoration:none;margin:8px 0}}
 ul{{padding-left:1.2em}}li{{margin:.5em 0}}.note{{background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:10px 12px;font-size:.92rem}}
 .cta2{{display:inline-block;border:2px solid #0b57d0;font-weight:700;padding:10px 16px;border-radius:12px;text-decoration:none}}
+.demo{{background:#fff4d6;border:1px solid #e3b45b;color:#5a4310;border-radius:10px;padding:8px 12px;margin:0 0 12px;font-size:.9rem}}.demo b{{background:#e3b45b;color:#1a1408;border-radius:6px;padding:1px 8px;margin-right:6px}}
 .muted{{color:#5b6470;font-size:.9rem}}details{{margin:.6em 0}}summary{{font-weight:600;cursor:pointer}}</style>
-</head><body>{body}
+</head><body><div class="demo"><b>{e(DEMO[lang][0])}</b> {e(DEMO[lang][1].split(": ", 1)[-1].split("：", 1)[-1])}</div>{body}
 </body></html>
 '''
 
