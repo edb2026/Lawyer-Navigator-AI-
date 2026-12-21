@@ -38,6 +38,9 @@ const courthouse = () => `<svg class="ct" viewBox="0 0 600 300" fill="none" stro
 const divider = () => `<div class="divider"><span></span>${I.scales(22)}<span></span></div>`;
 
 /* ---------- classifier & extraction ---------- */
+/* immigration detention: a narrower kind of immigration case (bond hearings, habeas corpus, release from ICE custody) */
+const DET = "immigration-detention";
+if (!D.spec.some(s => s.slug === DET)) D.spec.push({ slug: DET, parent: "immigration", kw: ["ice detention", "detained by ice", "ice custody", "immigration detention", "bond hearing", "immigration bond", "habeas", "deportation", "задержан ice", "задержали ice", "иммиграционн тюрьм", "detenido por ice", "detención de inmigración", "fianza de inmigración"] });
 const SPEC = Object.fromEntries(D.spec.map(s => [s.slug, s]));
 for (const lang in window.EXTRA_KEYWORDS) for (const slug in window.EXTRA_KEYWORDS[lang]) SPEC[slug].kw.push(...window.EXTRA_KEYWORDS[lang][slug]);
 const rxCache = {};
@@ -100,6 +103,7 @@ const FLOW = {
   immigration: ["imm_matter", "deadline", "urgency"],
   family: ["fam_matter", "children", "filed", "urgency"],
   "criminal-defense": ["stage", "court_date", "urgency"],
+  [DET]: [],   // urgent: only the state and city, then straight to help
   default: ["more", "urgency"],
 };
 const CITY_CHOICES = [["WA|Seattle", "Seattle, WA"], ["WA|Tacoma", "Tacoma, WA"], ["WA|Spokane", "Spokane, WA"], ["NY|Manhattan", "Manhattan, NY"], ["NY|Brooklyn", "Brooklyn, NY"], ["NY|Queens", "Queens, NY"], ["NY|Buffalo", "Buffalo, NY"], ["CA|Los Angeles", "Los Angeles, CA"], ["TX|Houston", "Houston, TX"], ["IL|Chicago", "Chicago, IL"], ["GA|Atlanta", "Atlanta, GA"], ["FL|Miami", "Miami, FL"]];
@@ -123,6 +127,7 @@ function processMsg(text, opt = {}) {
   for (const [n, rx, keys] of EMERG) if (rx.test(text) && !S.emg.includes(n)) { S.emg.push(n); res.push(...keys); }
   if (DEADLINE.test(text)) S.urgent = true;
   if (opt.spec) { S.spec = opt.spec; S.conf = 0.95; }
+  if (S.spec === DET) S.urgent = true;
   if (S.pending) {
     const k = S.pending; S.ans[k] = opt.choice || text;
     if (URGENT_CHOICES[k]?.includes(opt.choice)) S.urgent = true;
@@ -140,6 +145,8 @@ function processMsg(text, opt = {}) {
   if (!S.state) delete S.ans.location;   // keep asking for the state until we have one
   const lg = findLanguage(text); if (lg && !opt.choice) { S.lang = lg; S.ans.language ??= lg; }
   if (S.conf < 0.8) { const [s, c] = classify(S.hist.filter(m => m.r === "u").map(m => m.t).join(" ")); if (s && c >= S.conf) { S.spec = s; S.conf = c; } }
+  if (S.spec === "immigration" && /\bice\b|detain|detention|habeas|\bbond\b|задерж|залог|detenid|fianza/i.test(text)) { S.spec = DET; S.urgent = true; }
+  if (S.spec === DET) { for (const k of ["cust", "wsba"]) { const i = res.indexOf(k); if (i >= 0) res.splice(i, 1); } }
   const parts = []; let q = null;
   if (res.length) parts.push(["b_safety"]);
   if (S.state && !["WA", "NY"].includes(S.state) && S.noted !== S.state) { S.noted = S.state; parts.push([ST[S.state] ? "b_cov_state" : "b_other_state", { code: S.state }]); }
@@ -267,19 +274,20 @@ function home() {
   const choices = last && !last.ready ? choicesFor(last.q) : [];
   const pick = started ? "" : `<section class="hero pickhero">${courthouse()}<div class="emblem">${I.scales(64)}</div><h1>${t("hero_title")}</h1><p class="muted">${t("hero_sub")}</p>
     <h2 class="pick">${t("pick_title")}</h2><p class="muted small pickhint">${t("pick_hint")}</p>
-    <div class="chips big">${Object.entries(cats).map(([slug, label]) => `<button class="chip" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}">${esc(label)}</button>`).join("")}</div>
+    <div class="chips big">${Object.entries(cats).map(([slug, label]) => `<button class="chip ${slug === DET ? "det" : ""}" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}">${esc(label)}${t("cat_sub")[slug] ? `<small>${esc(t("cat_sub")[slug])}</small>` : ""}</button>`).join("")}</div>
     <p class="letterbtn"><a class="btn gh big" href="#letter">${I.doc(20)} ${t("letter_btn")}</a></p></section>`;
   $("#app").innerHTML = `${pick}${started ? `<section class="chat" aria-live="polite">${S.hist.map(m => m.r === "u" ? `<div class="bub u"><p>${esc(m.t)}</p></div>` : `<div class="bub a">${I.scales(20)}<div>${m.parts.map(p => `<p>${md(renderPart(p))}</p>`).join("")}</div></div>`).join("")}
   ${last && last.res.length ? `<div class="emg">${last.res.map(k => { const [n, c, x] = t("em." + k); return `<div><b>${esc(n)}:</b> ${c.startsWith("http") ? `<a href="${c}" target="_blank" rel="noopener">${c}</a>` : esc(c)} — ${esc(x)}</div>`; }).join("")}</div>` : ""}
   ${last && !last.ready && last.q === "location" ? statePicker() : ""}${choices.length ? `<div class="chips big">${choices.map(([id, label]) => `<button class="chip" data-choice="${esc(id)}" data-say="${esc(label)}">${esc(label)}</button>`).join("")}</div>` : ""}</section>
   <form class="comp" id="cf"><textarea id="msg" rows="${started ? 1 : 2}" aria-label="${t("input_label")}" placeholder="${esc(last && last.q === "city" ? t("ph_city") : started ? t("ph_next") : t("ph_first"))}"></textarea><button class="btn">${t("send")}</button>${started ? `<button type="button" class="btn gh" id="restart" title="${t("restart")}" aria-label="${t("restart")}">↺</button>` : ""}</form>` : ""}
+  ${started && S.spec === DET ? detBlock() : ""}
   <p class="disc">${t("disclaimer")}</p>
   ${S.ny ? nyBlock() : ""}${S.last && S.last.ready && S.state && !["WA", "NY"].includes(S.state) ? regBlock() : ""}
   ${S.last && S.last.ready && FREE_HELP[S.state] && !S.results.length ? freeChat() : ""}
   ${S.results.length ? `${divider()}<h2 class="ptitle">${I.gavel(30)} ${t("results_title")}</h2>
   <details class="fold"><summary>${t("filters")}</summary><form class="filters" id="ff"><input type="text" id="fcity" placeholder="${t("f_city")}" value="${esc(filt.city)}" aria-label="${t("f_city")}"><select id="flang" aria-label="${t("languages")}"><option value="">${t("f_any_lang")}</option>${["Spanish","Russian","Ukrainian","Vietnamese","Korean","Polish","Portuguese"].map(l => `<option value="${l}" ${filt.lang === l ? "selected" : ""}>${langName(l)}</option>`).join("")}</select>
   <input type="text" inputmode="numeric" id="fyrs" placeholder="${t("f_min_years")}" value="${esc(filt.minYears)}" aria-label="${t("f_min_years")}"><label><input type="checkbox" id="fsc" ${filt.strictCity ? "checked" : ""}> ${t("f_this_city")}</label><label><input type="checkbox" id="fin" ${filt.inel ? "checked" : ""}> ${t("f_suspended")}</label><button class="btn">${t("f_update")}</button></form></details>
-  <div class="grid">${S.results.map(card).join("")}</div>${freeChat()}${CMP.length >= 2 ? `<a class="btn fab" href="#compare">${t("compare_n", { n: CMP.length })}</a>` : ""}` : ""}`;
+  ${S.spec === DET ? `<p class="small warnbox">${esc(t("det_note"))}</p>` : ""}<div class="grid">${S.results.map(card).join("")}</div>${freeChat()}${CMP.length >= 2 ? `<a class="btn fab" href="#compare">${t("compare_n", { n: CMP.length })}</a>` : ""}` : ""}`;
   const sq = $("#stq");
   if (sq) sq.oninput = () => { const v = sq.value.trim().toLowerCase(); document.querySelectorAll("#stgrid .chip").forEach(b => b.hidden = v && !b.dataset.find.includes(v)); };
   const ta = $("#msg");
@@ -408,6 +416,12 @@ function letterResult() {
   document.querySelector("[data-spec]")?.addEventListener("click", () => { LT.result = null; LT.demo = false; });
 }
 
+const ICE_LOCATOR = "https://locator.ice.gov/", EOIR_PRO_BONO = "https://www.justice.gov/eoir/list-pro-bono-legal-service-providers";
+function detBlock() {
+  return `<div class="rs urgent"><h3>${I.shield(18)} ${esc(t("det_title"))}</h3>
+    <p class="small">${esc(t("det_find"))}</p><p class="cft">${ext(ICE_LOCATOR, "big", esc(t("det_locator")))}${ext(EOIR_PRO_BONO, "gh", esc(t("det_probono")))}</p>
+    <p class="small muted">${esc(t("det_probono_note"))}</p></div>`;
+}
 /* ---------- official registries for the other states (link-out only, no copying) ---------- */
 const ext = (href, cls, label) => `<a class="btn ${cls}" href="${esc(href)}" target="_blank" rel="noopener">${label}</a>`;
 function regLinks(s, q) {
@@ -501,7 +515,7 @@ async function nyCheck(q) {
 /* ---------- New York matching from official data ----------
    Official NY data has no practice areas. We look for firms whose NAME contains words for the
    practice area, and say so plainly: this is a hint, not a verified specialization. */
-const NY_FIRM_WORDS = { "car-accident": ["INJURY", "ACCIDENT"], "personal-injury": ["INJURY", "ACCIDENT"], "medical-malpractice": ["MALPRACTICE", "INJURY"], immigration: ["IMMIGRATION"], family: ["FAMILY", "DIVORCE", "MATRIMONIAL"], "criminal-defense": ["CRIMINAL", "DEFENSE"], employment: ["EMPLOYMENT", "LABOR"], bankruptcy: ["BANKRUPTCY"], "estate-planning": ["ESTATE", "ELDER", "TRUSTS"], "real-estate": ["REAL ESTATE", "LANDLORD", "TENANT"], business: ["BUSINESS", "CORPORATE"], "civil-litigation": ["LITIGATION", "TRIAL"], "consumer-protection": ["CONSUMER"] };
+const NY_FIRM_WORDS = { [DET]: ["IMMIGRATION"], "car-accident": ["INJURY", "ACCIDENT"], "personal-injury": ["INJURY", "ACCIDENT"], "medical-malpractice": ["MALPRACTICE", "INJURY"], immigration: ["IMMIGRATION"], family: ["FAMILY", "DIVORCE", "MATRIMONIAL"], "criminal-defense": ["CRIMINAL", "DEFENSE"], employment: ["EMPLOYMENT", "LABOR"], bankruptcy: ["BANKRUPTCY"], "estate-planning": ["ESTATE", "ELDER", "TRUSTS"], "real-estate": ["REAL ESTATE", "LANDLORD", "TENANT"], business: ["BUSINESS", "CORPORATE"], "civil-litigation": ["LITIGATION", "TRIAL"], "consumer-protection": ["CONSUMER"] };
 const NYC = ["New York", "Kings", "Queens", "Bronx", "Richmond"], NY_METRO = [...NYC, "Nassau", "Westchester", "Suffolk"];
 async function nyQuery(counties, words) {
   const where = ["status in('Currently registered','Due to reregister within 30 days of birthday')", "state = 'NY'"];
