@@ -65,7 +65,7 @@ def test_custody_screen():
 
 def test_out_of_state_note():
     _, r = chat("I need a divorce lawyer in Texas")
-    assert "only covers Washington" in r.message
+    assert "covers Washington, New York and Florida" in r.message
 
 
 def test_unclear_issue_asks_to_describe():

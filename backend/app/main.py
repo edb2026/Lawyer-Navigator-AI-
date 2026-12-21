@@ -17,7 +17,7 @@ from .core.specializations import SPECIALIZATIONS
 from .data.repository import Repository
 
 app = FastAPI(title="Lawyer Navigator AI API", version="0.1.0",
-              description="AI-assisted search, verification and comparison of attorneys. MVP: Washington State.")
+              description="AI-assisted search, verification and comparison of attorneys. States: WA (demo data), NY (official open data), FL (Bar records request).")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 repo = Repository()
 
@@ -120,7 +120,7 @@ def search(
                               include_ineligible=include_ineligible, limit=limit)
     results = matching.search(repo.all(), p)
     return {"count": len(results), "results": [_card(m) for m in results],
-            "note": None if state.upper() == "WA" else "MVP covers Washington State only."}
+            "note": None if state.upper() in triage.SUPPORTED_STATES else "Covered states: WA, NY, FL."}
 
 
 @app.get("/api/attorneys/{aid}")
@@ -146,7 +146,7 @@ def report(aid: str):
 @app.post("/api/compare")
 def compare(body: CompareIn):
     atts = [_attorney_or_404(i) for i in body.attorney_ids]
-    county = matching._county_for(body.city)
+    county = matching._county_for(body.city, atts[0].state)
     results = [matching.MatchResult(
         attorney=a, relevance=scoring.relevance(a, body.specialization, body.city, county, body.language),
         reasons=[], flags=[], client_rating=scoring.client_rating(a),

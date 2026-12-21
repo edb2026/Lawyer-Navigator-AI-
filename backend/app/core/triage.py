@@ -61,14 +61,44 @@ WA_CITIES = {
     "yakima": "Yakima", "bellingham": "Whatcom", "kennewick": "Benton", "richland": "Benton",
     "pasco": "Franklin", "wenatchee": "Chelan",
 }
+NY_CITIES = {
+    "new york city": "New York", "nyc": "New York", "manhattan": "New York", "brooklyn": "Kings",
+    "queens": "Queens", "bronx": "Bronx", "staten island": "Richmond", "buffalo": "Erie",
+    "rochester": "Monroe", "albany": "Albany", "syracuse": "Onondaga", "white plains": "Westchester",
+    "yonkers": "Westchester", "garden city": "Nassau", "hempstead": "Nassau", "mineola": "Nassau",
+    "бруклин": "Kings", "манхэттен": "New York", "нью-йорк": "New York",
+}
+FL_CITIES = {
+    "miami": "Miami-Dade", "hialeah": "Miami-Dade", "orlando": "Orange", "tampa": "Hillsborough",
+    "jacksonville": "Duval", "fort lauderdale": "Broward", "hollywood": "Broward", "tallahassee": "Leon",
+    "st. petersburg": "Pinellas", "st petersburg": "Pinellas", "clearwater": "Pinellas",
+    "boca raton": "Palm Beach", "west palm beach": "Palm Beach", "naples": "Collier",
+    "майами": "Miami-Dade", "орландо": "Orange", "тампа": "Hillsborough",
+}
+CITY_COUNTY = {"WA": WA_CITIES, "NY": NY_CITIES, "FL": FL_CITIES}
+CITY_DISPLAY = {"new york city": "New York", "nyc": "New York", "manhattan": "New York",
+                "бруклин": "Brooklyn", "манхэттен": "New York", "нью-йорк": "New York",
+                "майами": "Miami", "орландо": "Orlando", "тампа": "Tampa", "st petersburg": "St. Petersburg"}
+STATE_NAMES = {"WA": r"\bwashington( state)?\b|\bwa\b|вашингтон",
+               "NY": r"\bnew york\b|\bny\b|нью-йорк",
+               "FL": r"\bflorida\b|\bfl\b|флорид|florida"}
 OTHER_STATES = ["alabama", "alaska", "arizona", "arkansas", "california", "colorado", "connecticut",
-                "delaware", "florida", "georgia", "hawaii", "idaho", "illinois", "indiana", "iowa",
+                "delaware", "georgia", "hawaii", "idaho", "illinois", "indiana", "iowa",
                 "kansas", "kentucky", "louisiana", "maine", "maryland", "massachusetts", "michigan",
                 "minnesota", "mississippi", "missouri", "montana", "nebraska", "nevada", "new hampshire",
-                "new jersey", "new mexico", "new york", "north carolina", "north dakota", "ohio",
+                "new jersey", "new mexico", "north carolina", "north dakota", "ohio",
                 "oklahoma", "oregon", "pennsylvania", "rhode island", "south carolina", "south dakota",
                 "tennessee", "texas", "utah", "vermont", "virginia", "west virginia", "wisconsin", "wyoming"]
-SUPPORTED_STATES = {"WA"}
+SUPPORTED_STATES = {"WA", "NY", "FL"}
+STATE_LABEL = {"WA": "Washington", "NY": "New York", "FL": "Florida"}
+
+
+def county_for(state: Optional[str], city: Optional[str]) -> Optional[str]:
+    if not city:
+        return None
+    table = CITY_COUNTY.get(state or "", {})
+    c = city.lower()
+    return table.get(c) or next((v for k, v in table.items() if CITY_DISPLAY.get(k, k.title()).lower() == c), None)
 
 LANGS = {"spanish": "Spanish", "español": "Spanish", "russian": "Russian", "русск": "Russian",
          "по-русски": "Russian", "ukrainian": "Ukrainian", "украин": "Ukrainian", "vietnamese": "Vietnamese",
@@ -84,7 +114,7 @@ class Question:
     choices: list[str] = field(default_factory=list)
 
 
-COMMON_LOCATION = Question("location", "Which city in Washington are you in (or where did this happen)?")
+COMMON_LOCATION = Question("location", "Which city and state are you in (or where did this happen)? We cover Washington, New York and Florida.")
 COMMON_LANGUAGE = Question("language", "Do you prefer an attorney who speaks a language other than English?",
                            ["English is fine", "Spanish", "Russian", "Vietnamese", "Chinese", "Other"])
 
@@ -182,9 +212,13 @@ def classify(text: str) -> tuple[Optional[str], float]:
 
 def extract_location(text: str) -> tuple[Optional[str], Optional[str]]:
     t = text.lower()
-    city = next((c for c in sorted(WA_CITIES, key=len, reverse=True) if _kw_hit(t, c)), None)
-    if city or re.search(r"\bwashington( state)?\b|\bwa\b|вашингтон", t):
-        return "WA", city.title() if city else None
+    for state, table in CITY_COUNTY.items():
+        city = next((c for c in sorted(table, key=len, reverse=True) if _kw_hit(t, c)), None)
+        if city:
+            return state, CITY_DISPLAY.get(city, city.title())
+    for state, rx in STATE_NAMES.items():
+        if re.search(rx, t):
+            return state, None
     other = next((s for s in OTHER_STATES if _kw_hit(t, s)), None)
     return (other.title(), None) if other else (None, None)
 
@@ -209,7 +243,7 @@ def _questions_for(slug: Optional[str]) -> list[Question]:
 
 def _next_question(s: TriageSession) -> Optional[Question]:
     for q in _questions_for(s.specialization):
-        if q.key == "location" and s.state and (s.city or s.state != "WA"):
+        if q.key == "location" and s.state and (s.city or s.state not in SUPPORTED_STATES):
             continue
         if q.key == "language" and s.language:
             continue
@@ -265,7 +299,7 @@ def process(s: TriageSession, text: str) -> TriageReply:
         parts.append("Your safety comes first. Please see the resources below — "
                      "you can keep using the navigator at any time.")
     if s.state and s.state not in SUPPORTED_STATES:
-        parts.append(f"Right now Lawyer Navigator AI only covers Washington State, and you mentioned {s.state}. "
+        parts.append(f"Right now Lawyer Navigator AI covers Washington, New York and Florida, and you mentioned {s.state}. "
                      f"You can look up licensed attorneys with the {s.state} state bar's official directory.")
     if s.specialization is None:
         q = Question("describe", "Could you tell me a bit more — what happened, and what outcome do you want?")

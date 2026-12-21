@@ -5,3 +5,6 @@ __pycache__/
 node_modules/
 .next/
 *.tsbuildinfo
+backend/data/
+data/*.json
+*.xlsx

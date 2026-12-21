@@ -19,8 +19,17 @@ from ..models import (Attorney, CaseRecord, DisciplineKind, DisciplineRecord, Li
 from .demo_seed import DEMO_ATTORNEYS
 
 
+_FIELDS = None
+
+
 def attorney_from_dict(d: dict) -> Attorney:
+    global _FIELDS
+    if _FIELDS is None:
+        from dataclasses import fields
+        _FIELDS = {f.name for f in fields(Attorney)}
     d = dict(d)
+    extra = {k: d.pop(k) for k in list(d) if k not in _FIELDS}
+    d["extra"] = {**d.get("extra", {}), **extra}
     d["license_status"] = LicenseStatus(d["license_status"])
     d["discipline"] = [DisciplineRecord(**{**x, "kind": DisciplineKind(x["kind"])}) for x in d.get("discipline", [])]
     d["reviews"] = [ReviewSummary(**x) for x in d.get("reviews", [])]
@@ -33,8 +42,9 @@ def attorney_from_dict(d: dict) -> Attorney:
 class Repository:
     def __init__(self, records: Optional[list[dict]] = None):
         if records is None:
-            path = os.getenv("LN_DATA_FILE")
-            records = json.load(open(path)) if path else DEMO_ATTORNEYS
+            # LN_DATA_FILE may list several files: "data/ny.json,data/fl.json"
+            paths = [p for p in (os.getenv("LN_DATA_FILE") or "").split(",") if p.strip()]
+            records = [r for p in paths for r in json.load(open(p.strip()))] if paths else DEMO_ATTORNEYS
         self.attorneys: dict[str, Attorney] = {r["id"]: attorney_from_dict(r) for r in records}
         self.sessions: dict[str, TriageSession] = {}
         self.error_reports: list[dict] = []

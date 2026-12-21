@@ -7,7 +7,7 @@ from typing import Optional
 from ..models import Attorney
 from . import scoring
 from .specializations import SPECIALIZATIONS, related
-from .triage import WA_CITIES
+from .triage import county_for
 
 
 @dataclass
@@ -37,12 +37,12 @@ class MatchResult:
     sort_score: float = field(repr=False, default=0.0)
 
 
-def _county_for(city: Optional[str]) -> Optional[str]:
-    return WA_CITIES.get(city.lower()) if city else None
+def _county_for(city: Optional[str], state: str = "WA") -> Optional[str]:
+    return county_for(state, city)
 
 
 def search(attorneys: list[Attorney], p: SearchParams) -> list[MatchResult]:
-    county = _county_for(p.city)
+    county = _county_for(p.city, p.state)
     wanted = related(p.specialization) if p.specialization else None
     out: list[MatchResult] = []
 
@@ -75,6 +75,8 @@ def search(attorneys: list[Attorney], p: SearchParams) -> list[MatchResult]:
         flags: list[str] = []
         if not a.license_status.eligible_to_practice:
             flags.append(f"License status: {a.license_status.value} — not eligible to practice")
+        if a.license_status.value == "registration_overdue":
+            flags.append("Registration with the court system is overdue — check the official record")
         if a.license_status.value == "restricted":
             flags.append("Practice is subject to conditions — see official record")
         if recent["confirmed"]:

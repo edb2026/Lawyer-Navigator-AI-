@@ -14,6 +14,7 @@ class LicenseStatus(str, Enum):
     ACTIVE = "active"
     INACTIVE = "inactive"
     RESTRICTED = "restricted"          # active, but conditions on practice
+    REGISTRATION_DUE = "registration_overdue"  # licensed, but periodic registration is overdue (NY "Delinquent")
     SUSPENDED = "suspended"
     DISBARRED = "disbarred"
     RESIGNED_IN_LIEU = "resigned_in_lieu_of_discipline"
@@ -21,7 +22,7 @@ class LicenseStatus(str, Enum):
 
     @property
     def eligible_to_practice(self) -> bool:
-        return self in (LicenseStatus.ACTIVE, LicenseStatus.RESTRICTED)
+        return self in (LicenseStatus.ACTIVE, LicenseStatus.RESTRICTED, LicenseStatus.REGISTRATION_DUE)
 
 
 class DisciplineKind(str, Enum):
@@ -112,6 +113,8 @@ class Attorney:
     publications: list[Publication] = field(default_factory=list)
     cases: list[CaseRecord] = field(default_factory=list)
     sources: list[SourceRef] = field(default_factory=list)
+    official_lookup_url: Optional[str] = None  # "Check with the state bar" link for this person
+    extra: dict = field(default_factory=dict)  # source-specific fields kept for display/audit
     is_demo: bool = False    # synthetic record — must be labelled in the UI
     sponsored: bool = False  # paid placement; MUST NOT affect scoring (ТЗ 9)
 

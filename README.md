@@ -10,6 +10,8 @@ AI-платформа для поиска, проверки и сравнени�
 
 🌐 **Добавить язык:** скопируйте блок `en` в `demo/i18n.js`, переведите значения и добавьте язык в `LANG_LIST`. Ключевые слова для распознавания проблем на новом языке — в `EXTRA_KEYWORDS` там же.
 
+🗽 **Реальные данные:** Нью-Йорк — официальные открытые данные, импорт: `python -m app.sources.ny_open_data --in-state --out data/ny.json`. Флорида — запрос в коллегию адвокатов ([готовое письмо](docs/requests/florida_bar_request.md)), импорт: `python -m app.sources.fl_bar --file FloridaBar.xlsx --out data/fl.json`. Запуск: `LN_DATA_FILE=data/ny.json,data/fl.json uvicorn app.main:app`. Реальные записи в репозиторий не коммитятся.
+
 📄 **[Выводы и риски по ТЗ → docs/REVIEW.md](docs/REVIEW.md)** · [Источники данных](docs/DATA_SOURCES.md) · [Схема БД](db/schema.sql)
 
 ## Что умеет MVP
