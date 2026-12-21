@@ -281,6 +281,9 @@ def build(rows):
         p = f"{lang}/"
         open(os.path.join(ROOT, p, "index.html"), "w", encoding="utf-8").write(top(lang, today))
         written.append(p)
+    ui = os.path.join(ROOT, "news", "ui.json")          # news pages are written by news/build_news.py
+    if os.path.exists(ui):
+        written += [f"{l}/immigration-news/" for l in json.load(open(ui, encoding="utf-8"))]
     sm = "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{today}</lastmod></url>" for p in sorted(written))
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")

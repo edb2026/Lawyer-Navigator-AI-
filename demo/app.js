@@ -260,7 +260,7 @@ function chrome() {
   $("#strip").textContent = t("demo_strip") + (LANG !== "en" && t("auto_tr") ? " · " + t("auto_tr") : "");
   $("#foottext").textContent = t("footer");
   const nyc = ["es", "ru", "zh"].includes(LANG) ? LANG : "en";
-  const fl = $("#footlinks"); if (fl) fl.innerHTML = `<a href="#states">${t("nav_states")}</a> · <a href="#method">${t("nav_method")}</a> · <a href="https://edb2026.github.io/Lawyer-Navigator-AI-/${nyc}/">${t("nav_nyc")}</a>`;
+  const fl = $("#footlinks"); if (fl) fl.innerHTML = `<a href="#states">${t("nav_states")}</a> · <a href="#method">${t("nav_method")}</a> · <a href="https://edb2026.github.io/Lawyer-Navigator-AI-/${nyc}/">${t("nav_nyc")}</a> · <a href="${NEWS_URL()}">${t("nav_news")}</a>`;
 }
 
 /* ---------- views ---------- */
@@ -446,8 +446,9 @@ const IMM_LINKS = [
   ["imm_fee_uscis", "https://my.uscis.gov/accounts/annual-asylum-fee/start/overview"],
   ["imm_fee_court", "https://epay.eoir.justice.gov/index"],
 ];
+const NEWS_URL = () => `https://edb2026.github.io/Lawyer-Navigator-AI-/${LANG_LIST.some(l => l.code === LANG) ? LANG : "en"}/immigration-news/`;
 function immList() {
-  return `<div class="immgrid">${IMM_LINKS.map(([k, u], i) => ext(u, i ? "gh big" : "big", esc(t(k)))).join("")}</div>
+  return `<div class="immgrid">${IMM_LINKS.map(([k, u], i) => ext(u, i ? "gh big" : "big", esc(t(k)))).join("")}${ext(NEWS_URL(), "gh big", esc(t("nav_news")))}</div>
     <p class="small muted">${esc(t("imm_fee_note"))}</p><p class="small muted">${esc(t("imm_note"))}</p>`;
 }
 function immBlock(open) {

@@ -71,3 +71,5 @@ frontend (Next.js, TS) ──/api──▶ backend (FastAPI)
 * Жалоба ≠ нарушение (`test_complaint_is_never_counted_as_violation`).
 * Нет отзывов → «нет данных», а не 0 (`test_no_reviews_returns_none_not_zero`).
 * Утверждения в отчёте без источника уходят в «Information Gaps».
+
+- **Immigration news:** `/<lang>/immigration-news/` in 14 languages, updated every 3 hours from official sources (USCIS, Federal Register). Paid machine translation is prepared and off. See docs/NEWS.md.

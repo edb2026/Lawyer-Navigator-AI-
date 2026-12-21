@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: seo-pages
+  group: site-commits
   cancel-in-progress: false
 
 jobs:
@@ -34,4 +34,5 @@ jobs:
           git add -A en es ru zh sitemap.xml robots.txt seo/last_build.json
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "SEO pages: rebuild from NY open data"
-          git push
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done
+          exit 1
