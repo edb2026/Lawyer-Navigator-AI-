@@ -621,8 +621,9 @@ function countriesPage() {
 /* ---------- client reviews of lawyers ----------
  * Only real reviews: the list starts empty and every review is checked before it is published (docs/REVIEWS.md).
  * A review must name the lawyer and the month and year the person worked with them.
- * Sending goes to REVIEW_ENDPOINT (a form-to-email service); until it is set, the form says reviews open soon. */
-const REVIEW_ENDPOINT = "";
+ * Sending goes to REVIEW_ENDPOINT (FormSubmit's AJAX form-to-email service); if it is empty, the form says reviews open soon.
+ * The owner's address is assembled at run time so it isn't shown on the page or sitting in plain text for scrapers. */
+const REVIEW_ENDPOINT = "https://formsubmit.co/ajax/" + ["moc.oohay", "80krowtI"].map(x => [...x].reverse().join("")).reverse().join("@");
 const RV = { q: "", pre: {}, sent: "" };
 const rvList = () => (window.REVIEWS || []).filter(r => r && r.lawyer && r.text);
 const rvMonth = ym => { const [y, m] = String(ym || "").split("-").map(Number); if (!y || !m) return ym || ""; try { return new Intl.DateTimeFormat(LANG, { year: "numeric", month: "long" }).format(new Date(y, m - 1, 1)); } catch { return ym; } };
@@ -631,7 +632,7 @@ async function rvSend(kind, data) {
   if (!REVIEW_ENDPOINT) return "soon";
   try {
     const r = await fetch(REVIEW_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ _subject: `Lawyer Navigator: ${kind}`, _template: "table", kind, lang: LANG, sent_at: new Date().toISOString(), ...data }) });
+      body: JSON.stringify({ _subject: `Lawyer Navigator: ${kind}`, _template: "table", _captcha: "false", kind, lang: LANG, sent_at: new Date().toISOString(), ...data }) });
     return r.ok ? "ok" : "err";
   } catch { return "err"; }
 }

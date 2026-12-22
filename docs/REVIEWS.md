@@ -10,10 +10,11 @@ Section "Reviews" in the app (smartlawyernavigator.com/demo/#reviews), in all 14
 - Positive and negative reviews are published alike; a review is removed only if it breaks the rules.
 - Each published review has a "Report" button and a "Reply as the lawyer" form; replies are checked before they appear.
 
-## How reviews arrive (needs one setting)
-`REVIEW_ENDPOINT` in demo/app.js is empty, so the form shows "We start accepting reviews very soon".
-Set it to a form-to-email address (for example FormSubmit's AJAX endpoint `https://formsubmit.co/ajax/<code>` after the owner
-confirms their email with FormSubmit). Reviews, reports and lawyer replies then arrive by email; nothing is published automatically.
+## How reviews arrive
+`REVIEW_ENDPOINT` in demo/app.js points to FormSubmit's AJAX endpoint for the owner's mailbox (address assembled at run time,
+not shown on the page). Reviews, reports and lawyer replies arrive there by email; nothing is published automatically.
+FormSubmit sends one activation email to that mailbox on the first submission; until the owner clicks it, nothing is delivered.
+Set `REVIEW_ENDPOINT = ""` to switch the form back to "We start accepting reviews very soon".
 
 ## Moderation
 1. A review arrives by email.
