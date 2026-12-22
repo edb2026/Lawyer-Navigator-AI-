@@ -340,11 +340,11 @@ function statePicker() {
 let SAMPLE;   // undefined = still checking, null = no reader here
 const sampleReady = (async () => { try { SAMPLE = window.claude && window.claude.use ? await window.claude.use("sample") : null; } catch { SAMPLE = null; } return SAMPLE; })();
 const LT = { img: null, url: null, boxes: [], result: null, busy: false };
-function wipePhoto() {   // erase every copy this page holds: object URL, image, canvas pixels, file input
+function wipePhoto() { LT.pdfPages = 0;   // erase every copy this page holds: object URL, image, canvas pixels, file input
   if (LT.url) URL.revokeObjectURL(LT.url);
   if (LT.img) { LT.img.onload = null; LT.img.src = ""; }
   const cv = $("#lcv"); if (cv) { cv.getContext("2d").clearRect(0, 0, cv.width, cv.height); cv.width = cv.height = 0; }
-  const f = $("#lfile"); if (f) f.value = "";
+  document.querySelectorAll(".lfile").forEach(f => { f.value = ""; });
   LT.img = null; LT.url = null; LT.boxes = [];
 }
 const CAT_SLUGS = Object.keys(window.I18N.en.cats);
@@ -354,11 +354,35 @@ function letterPage() {
   const del = LT.deleted ? `<p class="okb">${esc(t("letter_deleted"))}</p>` : ""; LT.deleted = false;
   $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle">${I.doc(30)} ${t("letter_title")}</h1>${del}
     <p class="warnbox">${I.shield(18)} ${esc(t("letter_privacy"))}</p>
-    <label class="btn big filebtn">${t("letter_take")}<input type="file" id="lfile" accept="image/*" capture="environment" hidden></label>
+    <div class="pickgrid">
+      <label class="btn big filebtn">📷 ${esc(t("letter_cam"))}<input type="file" class="lfile" accept="image/*" capture="environment" hidden></label>
+      <label class="btn gh big filebtn">🖼 ${esc(t("letter_gallery"))}<input type="file" class="lfile" accept="image/*" hidden></label>
+      <label class="btn gh big filebtn">📁 ${esc(t("letter_files"))}<input type="file" class="lfile" accept="image/*,application/pdf,.pdf,.heic,.heif" hidden></label>
+    </div><p id="lpick" class="small" aria-live="polite"></p>
     <p class="small muted">${esc(t(SAMPLE ? "letter_where_ai" : SAMPLE === null ? "letter_where_demo" : "letter_where_ai"))}</p>
     <p class="small"><button class="linkbtn" id="lex">${t("letter_example")}</button></p></section>`;
-  $("#lfile").onchange = e => { const f = e.target.files[0]; if (!f) return; wipePhoto(); const im = new Image(); LT.url = URL.createObjectURL(f); e.target.value = ""; im.onload = () => { LT.img = im; LT.boxes = []; letterEdit(); }; im.src = LT.url; };
+  document.querySelectorAll(".lfile").forEach(inp => inp.onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) letterOpen(f); });
   $("#lex").onclick = () => { LT.result = letterExample(); LT.demo = true; letterResult(); };
+}
+const PDFJS = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/";
+async function letterOpen(f) {           // a photo from the camera or gallery, an image file, or a PDF (first page)
+  wipePhoto(); const msg = $("#lpick");
+  const show = url => { const im = new Image(); LT.url = url; im.onload = () => { LT.img = im; LT.boxes = []; letterEdit(); };
+    im.onerror = () => { wipePhoto(); if (msg) msg.textContent = t("letter_bad_file"); }; im.src = url; };
+  if (!(f.type === "application/pdf" || /\.pdf$/i.test(f.name || ""))) return show(URL.createObjectURL(f));
+  if (msg) msg.textContent = t("letter_pdf_opening");
+  try {
+    const lib = await import(PDFJS + "pdf.min.mjs");
+    lib.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.mjs";
+    const doc = await lib.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise;
+    const page = await doc.getPage(1), v0 = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale: Math.min(3, 1600 / Math.max(v0.width, v0.height)) });
+    const cv = document.createElement("canvas"); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+    const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height);
+    await page.render({ canvasContext: g, viewport: vp }).promise;
+    LT.pdfPages = doc.numPages; doc.destroy();
+    const blob = await new Promise(r => cv.toBlob(r, "image/png")); cv.width = cv.height = 0;
+    show(URL.createObjectURL(blob));
+  } catch { if (msg) msg.textContent = t("letter_pdf_fail"); }
 }
 function drawLetter(cv, preview) {
   const im = LT.img, k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight));
@@ -368,7 +392,7 @@ function drawLetter(cv, preview) {
 }
 function letterEdit() {
   $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle">${I.doc(30)} ${t("letter_mark_title")}</h1>
-    <p class="warnbox">${esc(t("letter_mark"))}</p><canvas id="lcv" class="lcv" aria-label="${esc(t("letter_mark"))}"></canvas>
+    <p class="warnbox">${esc(t("letter_mark"))}</p>${LT.pdfPages > 1 ? `<p class="small muted">${esc(t("letter_pdf_page", { n: LT.pdfPages }))}</p>` : ""}<canvas id="lcv" class="lcv" aria-label="${esc(t("letter_mark"))}"></canvas>
     <p class="cft"><button class="btn big" id="lgo">${t("letter_go")}</button><button class="linkbtn" id="lundo">${t("letter_undo")}</button><button class="linkbtn" id="lnew">${t("letter_other")}</button><button class="linkbtn" id="ldel">${t("letter_delete")}</button></p>
     <div id="lmsg" class="small" aria-live="polite"></div></section>`;
   const cv = $("#lcv"); drawLetter(cv);
