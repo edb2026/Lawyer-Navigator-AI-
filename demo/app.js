@@ -287,9 +287,13 @@ function home() {
   const started = S.hist.length > 0, last = S.last;
   const cats = t("cats");
   const choices = last && !last.ready ? choicesFor(last.q) : [];
-  const pick = started ? "" : `<section class="hero pickhero">${courthouse()}<div class="emblem">${I.scales(64)}</div><h1>${t("hero_title")}</h1><p class="muted">${t("hero_sub")}</p>
+  const order = [...URGENCY.filter(k => k in cats), ...Object.keys(cats).filter(k => !URGENCY.includes(k))];
+  const pick = started ? "" : `<section class="hero pickhero">${courthouse()}
+    <a class="letterhero lettercard" href="#letter"><span class="lhi" aria-hidden="true">📄</span><span class="lht"><b>${esc(t("letter_btn"))}</b><small>${esc(t("letter_sub"))}</small></span><span class="lhgo" aria-hidden="true">→</span></a>
+    <div class="emblem">${I.scales(64)}</div><h1>${t("hero_title")}</h1><p class="muted">${t("hero_sub")}</p>
     <h2 class="pick">${t("pick_title")}</h2><p class="muted small pickhint">${t("pick_hint")}</p>
-    <div class="chips big">${Object.entries(cats).map(([slug, label]) => `<button class="chip ${slug === DET ? "det" : ""}" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}"><span class="ci" aria-hidden="true">${CAT_ICON[slug] || ""}</span>${esc(label)}${t("cat_sub")[slug] ? `<small>${esc(t("cat_sub")[slug])}</small>` : ""}</button>${slug === DET ? `<a class="chip immlink" href="#imm">${I.column(18)} ${esc(t("imm_home"))}</a>` : ""}`).join("")}<a class="chip lettercard" href="#letter"><span class="ci" aria-hidden="true">📄</span>${esc(t("letter_btn"))}<small>${esc(t("letter_sub"))}</small></a></div></section>`;
+    <div class="chips big">${order.map(slug => [slug, cats[slug]]).map(([slug, label], i, all) => `<button class="chip ${slug === DET ? "det" : ""} ${i === all.length - 1 && all.filter(([k]) => k !== DET).length % 2 ? "wide" : ""}" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}"><span class="ci" aria-hidden="true">${CAT_ICON[slug] || ""}</span>${esc(label)}${t("cat_sub")[slug] ? `<small>${esc(t("cat_sub")[slug])}</small>` : ""}</button>`).join("")}</div>
+    <div class="immsep"><a class="chip immlink" href="#imm">${I.column(18)} ${esc(t("imm_home"))}</a></div></section>`;
   $("#app").innerHTML = `${pick}${started ? `<section class="chat" aria-live="polite">${S.hist.map(m => m.r === "u" ? `<div class="bub u"><p>${esc(m.t)}</p></div>` : `<div class="bub a">${I.scales(20)}<div>${m.parts.map(p => `<p>${md(renderPart(p))}</p>`).join("")}</div></div>`).join("")}
   ${last && last.res.length ? `<div class="emg">${last.res.map(k => { const [n, c, x] = t("em." + k); return `<div><b>${esc(n)}:</b> ${c.startsWith("http") ? `<a href="${c}" target="_blank" rel="noopener">${c}</a>` : esc(c)} — ${esc(x)}</div>`; }).join("")}</div>` : ""}
   ${last && !last.ready && last.q === "location" ? statePicker() : ""}${choices.length ? `<div class="chips big">${choices.map(([id, label]) => `<button class="chip" data-choice="${esc(id)}" data-say="${esc(label)}">${esc(label)}</button>`).join("")}</div>` : ""}</section>
@@ -365,6 +369,8 @@ function letterPage() {
   $("#lex").onclick = () => { LT.result = letterExample(); LT.demo = true; letterResult(); };
 }
 /* next steps after a letter is explained: the kind of lawyer, free help, and official sites for that kind of letter (all checked) */
+/* home cards, most urgent first */
+const URGENCY = ["car-accident", "personal-injury", "immigration-detention", "criminal-defense", "dui", "immigration", "landlord-tenant", "family", "medical-malpractice", "workers-comp", "employment", "traffic", "bankruptcy", "consumer-protection", "disability", "civil-litigation", "real-estate", "estate-planning", "business"];
 const DOC_TYPES = ["insurance_claim", "car_accident", "medical_bill", "debt_collection", "eviction_rent", "immigration_court", "uscis", "ice_detention", "criminal_court", "traffic_ticket", "family_court", "employment", "tax_irs", "benefits", "other"];
 const DOC_LINKS = {
   insurance_claim: [["lx_naic", "https://content.naic.org/state-insurance-departments"]],
