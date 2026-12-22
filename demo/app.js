@@ -364,6 +364,18 @@ function letterPage() {
   document.querySelectorAll(".lfile").forEach(inp => inp.onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) letterOpen(f); });
   $("#lex").onclick = () => { LT.result = letterExample(); LT.demo = true; letterResult(); };
 }
+/* next steps after a letter is explained: the kind of lawyer, free help, and official sites for that kind of letter (all checked) */
+const DOC_TYPES = ["insurance_claim", "car_accident", "medical_bill", "debt_collection", "eviction_rent", "immigration_court", "uscis", "ice_detention", "criminal_court", "traffic_ticket", "family_court", "employment", "tax_irs", "benefits", "other"];
+const DOC_LINKS = {
+  insurance_claim: [["lx_naic", "https://content.naic.org/state-insurance-departments"]],
+  car_accident: [["lx_naic", "https://content.naic.org/state-insurance-departments"]],
+  medical_bill: [["lx_cms", "https://www.cms.gov/medical-bill-rights"]],
+  debt_collection: [["lx_cfpb", "https://www.consumerfinance.gov/consumer-tools/debt-collection/"]],
+  immigration_court: [["imm_court_case", "https://acis.eoir.justice.gov/en/"], ["det_probono", "https://www.justice.gov/eoir/list-pro-bono-legal-service-providers"]],
+  uscis: [["imm_uscis", "https://egov.uscis.gov/"]],
+  ice_detention: [["det_locator", "https://locator.ice.gov/"], ["det_probono", "https://www.justice.gov/eoir/list-pro-bono-legal-service-providers"]],
+  tax_irs: [["lx_tas", "https://www.taxpayeradvocate.irs.gov/"]],
+};
 const PDFJS = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/";
 async function letterOpen(f) {           // a photo from the camera or gallery, an image file, or a PDF (first page)
   wipePhoto(); const msg = $("#lpick");
@@ -422,6 +434,8 @@ Return JSON only: {"readable": true|false, "kind": "short name of the document t
 "summary": "2-3 short sentences: what it is and what it means for the person",
 "actions": ["2-5 short steps, each one sentence: first what the letter itself asks the person to do (pay, reply, appear, send documents, sign, attend an interview), then practical steps that follow from it (keep a copy, gather the documents it names, contact a lawyer or free legal help before the deadline). Describe; never tell the person which legal option to choose."],
 "dates": [{"date": "YYYY-MM-DD", "what": "what happens or must be done by that date"}] (every date in the letter that matters to the person, earliest first; [] if none),
+"state": "two-letter code of the U.S. state the matter is in, taken from the person's address, the court or the office in the letter, or null if no state is shown",
+"doc_type": one of ${JSON.stringify(DOC_TYPES)} (what kind of letter it is; "other" if none fits),
 "deadline": "YYYY-MM-DD or null (the main date to respond or appear by)", "deadline_what": "what must happen by that date, one sentence, or empty", "category": one of ${JSON.stringify(CAT_SLUGS)} or null (the kind of lawyer it relates to)}.
 If the image is not a letter or document, or is unreadable, set readable to false.`;
       const r = await sample.json(prompt, { images: [blob], modelTier: "default" });
@@ -437,7 +451,7 @@ If the image is not a letter or document, or is unreadable, set readable to fals
 function letterExample() {
   const d = new Date(Date.now() + 10 * 864e5).toISOString().slice(0, 10);
   const d2 = new Date(Date.now() + 11 * 864e5).toISOString().slice(0, 10);
-  return { ...t("letter_ex"), actions: t("letter_ex_actions"), dates: [{ date: d, what: t("letter_ex").deadline_what }, { date: d2, what: t("letter_ex_date2") }], deadline: d, category: "landlord-tenant", readable: true };
+  return { ...t("letter_ex"), doc_type: "eviction_rent", state: "NY", actions: t("letter_ex_actions"), dates: [{ date: d, what: t("letter_ex").deadline_what }, { date: d2, what: t("letter_ex_date2") }], deadline: d, category: "landlord-tenant", readable: true };
 }
 function letterResult() {
   const r = LT.result || {}, again = `<p class="small"><button class="linkbtn" id="lagain">${t("letter_again")}</button></p>`;
@@ -446,6 +460,7 @@ function letterResult() {
   const dl = /^\d{4}-\d{2}-\d{2}$/.test(r.deadline || "") ? new Date(r.deadline + "T12:00:00") : null;
   const days = dl ? Math.ceil((dl - new Date()) / 864e5) : null;
   const cat = CAT_SLUGS.includes(r.category) ? r.category : null, catLabel = cat ? t("cats")[cat] : "";
+  const lst = typeof r.state === "string" && ALLS[r.state.trim().toUpperCase()] ? r.state.trim().toUpperCase() : null;
   const fmtD = d => d.toLocaleDateString(LANG, { day: "numeric", month: "long", year: "numeric" });
   const acts = (Array.isArray(r.actions) ? r.actions : []).filter(x => typeof x === "string" && x.trim()).slice(0, 6);
   const others = (Array.isArray(r.dates) ? r.dates : []).filter(x => x && /^\d{4}-\d{2}-\d{2}$/.test(x.date || "") && x.date !== r.deadline)
@@ -459,11 +474,19 @@ function letterResult() {
       ${dl ? `<p class="small muted">${esc(t("letter_main"))}</p><p class="dl">${esc(fmtD(dl))}</p><p>${esc(days < 0 ? t("letter_past") : t("letter_days", { n: days }))}${r.deadline_what ? " · " + esc(r.deadline_what) : ""}</p>${days >= 0 && days <= 7 ? `<p><b>${esc(t("letter_urgent"))}</b></p>` : ""}` : ""}
       ${others.length ? `<ul class="ldates">${others.map(x => `<li><b>${esc(fmtD(x.d))}</b> · ${esc(x.what || "")}</li>`).join("")}</ul>` : ""}
       ${!dl && !others.length ? `<p>${esc(t("letter_no_dates"))}</p>` : ""}</div>
-    <p class="cft">${cat ? `<button class="btn big" data-spec="${cat}" data-say="${esc(t("cat_msg", { cat: catLabel }))}">${esc(t("letter_find", { cat: catLabel }))}</button>` : big("#home", esc(t("letter_find_any")))}<a class="linkbtn" href="#free">${t("nav_free")}</a></p>
+    <div class="rs lnext"><h3>${esc(t("letter_next"))}</h3>${lst ? `<p class="small muted">📍 ${esc(t("letter_state", { st: stName(lst) }))}</p>` : ""}<div class="nextgrid">
+      ${cat ? `<button class="btn big" data-spec="${cat}" data-say="${esc(t("cat_msg", { cat: catLabel }))}">⚖ ${esc(t("letter_paid", { cat: catLabel }))}</button>` : big("#home", "⚖ " + esc(t("letter_find_any")))}
+      <a class="btn gh big" href="#free" ${lst ? `data-freest-go="${lst}"` : ""}>🤝 ${esc(t("letter_freebtn"))}</a>
+      ${(DOC_LINKS[r.doc_type] || []).map(([k, u]) => ext(u, "gh big", esc(t(k)) + " ↗")).join("")}
+    </div>${(DOC_LINKS[r.doc_type] || []).length ? `<p class="small muted">${esc(t("letter_next_note"))}</p>` : ""}</div>
+
     <p class="small muted">${esc(t("letter_disc"))}</p>${LT.deleted ? `<p class="small okb">${esc(t("letter_deleted"))}</p>` : ""}${again}</section>`;
   LT.deleted = false;
   done();
-  document.querySelector("[data-spec]")?.addEventListener("click", () => { LT.result = null; LT.demo = false; });
+  document.querySelector(".lnext [data-spec]")?.addEventListener("click", () => {   // start the lawyer search with the state from the letter
+    LT.result = null; LT.demo = false;
+    if (lst) { S = fresh(); S.state = lst; S.ans.location = stName(lst); }
+  });
 }
 
 const ICE_LOCATOR = "https://locator.ice.gov/", EOIR_PRO_BONO = "https://www.justice.gov/eoir/list-pro-bono-legal-service-providers";
