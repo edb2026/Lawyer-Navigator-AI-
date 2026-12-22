@@ -828,9 +828,31 @@ async function nyQuery(counties, words) {
   if (!r.ok) throw new Error(r.status);
   return r.json();
 }
+/* The official NY list bundled with the site (demo/ny-lawyers.js, rebuilt by the SEO job) is used first:
+ * same filters as the city pages (whole words, no courts or agencies) and it works where live requests are blocked. */
+function nyLocal(counties, words) {
+  const all = window.NY_LAWYERS || [];
+  const rx = words.map(w => new RegExp("(^|[^A-Z])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^A-Z]|$)"));
+  return all.filter(r => (!counties || counties.includes(r.county)) && (!rx.length || rx.some(x => x.test((r.company_name || "").toUpperCase()))))
+    .sort((a, b) => (a.year_admitted || "9999").localeCompare(b.year_admitted || "9999") || (a.last_name || "").localeCompare(b.last_name || ""));
+}
 async function nyMatch() {
   const words = NY_FIRM_WORDS[S.spec] || [];
   const county = nyCounty(S.city);
+  if ((window.NY_LAWYERS || []).length) {
+    let rows = county ? nyLocal([county], words).slice(0, 12) : [], wider = false;
+    if (rows.length < 5) {
+      const area = county && NY_METRO.includes(county) ? NY_METRO : NYC;
+      const seen = new Set(rows.map(r => r.registration_number));
+      const more = nyLocal(area, words).filter(r => !seen.has(r.registration_number));
+      rows = rows.concat(more).slice(0, 12); wider = more.length > 0;
+    }
+    if (rows.length) {
+      S.ny = { rows, words, county, wider };
+      if (!CUR || CUR === "home") { home(); document.querySelector(".nyres")?.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      return;
+    }
+  }
   try {
     let rows = county ? await nyQuery([county], words) : [], wider = false;
     if (rows.length < 5) {   // too few in the city: widen to the metro area, then the whole state
