@@ -359,9 +359,8 @@ function letterPage() {
   $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle">${I.doc(30)} ${t("letter_title")}</h1>${del}
     <p class="warnbox">${I.shield(18)} ${esc(t("letter_privacy"))}</p>
     <div class="pickgrid">
-      <label class="btn big filebtn">📷 ${esc(t("letter_cam"))}<input type="file" class="lfile" accept="image/*" capture="environment" hidden></label>
-      <label class="btn gh big filebtn">🖼 ${esc(t("letter_gallery"))}<input type="file" class="lfile" accept="image/*" hidden></label>
-      <label class="btn gh big filebtn">📁 ${esc(t("letter_files"))}<input type="file" class="lfile" accept="image/*,application/pdf,.pdf,.heic,.heif" hidden></label>
+      <label class="btn big filebtn">📷 ${esc(t("letter_one"))}<input type="file" class="lfile" accept="image/*,application/pdf,.pdf,.heic,.heif" hidden></label>
+      <p class="small muted">${esc(t("letter_one_sub"))}</p>
     </div><p id="lpick" class="small" aria-live="polite"></p>
     <p class="small muted">${esc(t(SAMPLE ? "letter_where_ai" : SAMPLE === null ? "letter_where_demo" : "letter_where_ai"))}</p>
     <p class="small"><button class="linkbtn" id="lex">${t("letter_example")}</button></p></section>`;
