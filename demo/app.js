@@ -583,6 +583,7 @@ ${JSON.stringify(todo.map(i => ({ id: i.id, title: i.title, summary: i.summary |
   if (CUR === "news" && LANG === lang) newsRender();
 }
 function newsRender() {
+  const nlKeep = $("#nlemail") ? { e: $("#nlemail").value, l: $("#nllang").value } : null;
   const list = NEWS.items.slice(0, NEWS.shown);
   const more = NEWS.items.length > NEWS.shown;
   const pending = LANG !== "en" && list.some(i => !newsTr(i));
@@ -590,11 +591,55 @@ function newsRender() {
     <h1 class="ptitle">${I.column(30)} ${esc(t("news_title"))}</h1><p class="muted">${esc(t("news_intro"))}</p>
     ${NEWS.updated ? `<p class="small muted">${esc(t("news_updated").replace("{date}", NEWS.updated))}</p>` : ""}
     ${NEWS.busy ? `<p class="banner">${esc(t("news_tr_doing"))}</p>` : pending && NEWS.none ? `<p class="small muted">${esc(t("news_tr_none"))}</p>` : ""}
+    ${nlBox()}
     ${list.length ? `<ul class="newslist">${list.map(newsItem).join("")}</ul>` : `<p>${esc(t("news_empty"))}</p>`}
     ${more ? `<p><button class="btn gh big" id="newsmore">${esc(LANG === "en" || NEWS.none ? "↓" : t("news_tr_more"))}</button></p>` : ""}
     <p class="small muted">${esc(t("news_disclaimer"))}</p>
     <p><a class="btn big" href="#home">${esc(t("news_cta"))}</a></p></section>`;
+  nlWire(); if (nlKeep && $("#nlemail")) { $("#nlemail").value = nlKeep.e; $("#nllang").value = nlKeep.l; }
   const m = $("#newsmore"); if (m) m.onclick = () => { NEWS.shown += 12; newsRender(); newsTranslate(); };
+}
+/* ---------- weekly newsletter sign-up (docs/NEWSLETTER.md) ----------
+ * Sign-ups go to the owner's MailerLite account through its embedded-form endpoint (no secret key on the page).
+ * Until NEWSLETTER.account and NEWSLETTER.form are filled in, the box is hidden on the public site and shown
+ * as a preview elsewhere (inside the Claude app), where nothing is sent or saved.
+ * The subscriber picks the language of the emails; it is stored in the MailerLite field NEWSLETTER.langField. */
+const NEWSLETTER = { account: "", form: "", langField: "language", groups: {} };
+const NL_ON = !!(NEWSLETTER.account && NEWSLETTER.form);
+const NL_PREVIEW = !NL_ON && !/(^|\.)smartlawyernavigator\.com$|github\.io$/.test(location.hostname);
+function nlBox() {
+  if (!NL_ON && !NL_PREVIEW) return "";
+  const langs = (LANG_LIST || []).map(l => `<option value="${esc(l.code)}" ${l.code === LANG ? "selected" : ""}>${esc(l.label)}</option>`).join("");
+  return `<form class="rs ef nlbox" id="nlform" novalidate><h2>📩 ${esc(t("nl_title"))}</h2><p>${esc(t("nl_text"))}</p>
+    <label for="nlemail">${esc(t("nl_email"))}</label><input id="nlemail" name="email" type="email" autocomplete="email" inputmode="email" required>
+    <label for="nllang">${esc(t("nl_lang"))}</label><select id="nllang" name="lang">${langs}</select>
+    <input name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn big">${esc(t("nl_btn"))}</button><p class="small nlmsg" aria-live="polite"></p>
+    <p class="small muted">${esc(t("nl_note"))}</p>${NL_PREVIEW ? `<p class="small muted">${esc(t("nl_preview"))}</p>` : ""}</form>`;
+}
+async function nlSend(email, lang) {
+  if (!NL_ON) return "preview";
+  const fd = new FormData();
+  fd.append("fields[email]", email); fd.append(`fields[${NEWSLETTER.langField}]`, lang);
+  if (NEWSLETTER.groups[lang]) fd.append("groups[]", NEWSLETTER.groups[lang]);
+  fd.append("ml-submit", "1"); fd.append("anticsrf", "true");
+  try {
+    const r = await fetch(`https://assets.mailerlite.com/jsonp/${NEWSLETTER.account}/forms/${NEWSLETTER.form}/subscribe`, { method: "POST", body: fd });
+    let j = null; try { j = await r.json(); } catch {}
+    return r.ok && !(j && j.success === false) ? "ok" : "err";
+  } catch { return "err"; }
+}
+function nlWire() {
+  const f = $("#nlform"); if (!f) return;
+  f.onsubmit = async e => {
+    e.preventDefault(); if (f.elements.namedItem("_honey").value) return;
+    const msg = f.querySelector(".nlmsg"), em = f.elements.namedItem("email").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { msg.textContent = t("nl_bad"); return; }
+    const b = f.querySelector("button"); b.disabled = true; msg.textContent = t("nl_sending");
+    const res = await nlSend(em, f.elements.namedItem("lang").value);
+    msg.textContent = t(res === "ok" ? "nl_ok" : res === "preview" ? "nl_preview" : "nl_err");
+    if (res === "ok") f.elements.namedItem("email").value = ""; else b.disabled = false;
+  };
 }
 async function newsPage() {
   newsRender();
