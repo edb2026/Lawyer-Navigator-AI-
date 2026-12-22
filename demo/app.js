@@ -633,8 +633,11 @@ async function rvSend(kind, data) {
   try {
     const r = await fetch(REVIEW_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({ _subject: `Lawyer Navigator: ${kind}`, _template: "table", _captcha: "false", kind, lang: LANG, sent_at: new Date().toISOString(), ...data }) });
-    return r.ok ? "ok" : "err";
-  } catch { return "err"; }
+    let j = null; try { j = await r.json(); } catch {}
+    if (r.ok && !(j && String(j.success) === "false")) return "ok";
+    RV.why = `HTTP ${r.status}${j && j.message ? ": " + String(j.message).slice(0, 160) : ""}`;
+    return "err";
+  } catch (e) { RV.why = "network: " + String(e && e.message || e).slice(0, 80); return "err"; }
 }
 function rvCard(r) {
   const cat = r.case && t("cats")[r.case];
@@ -722,7 +725,7 @@ function reviewForm() {
     const res = await rvSend("review", { lawyer: v("lawyer"), state: v("state"), license_no: v("bar"), worked_with: `${y}-${String(m).padStart(2, "0")}`,
       case: v("case"), stars: +st.value, text: v("text"), display_name: v("name"), email: v("email"), confirmed_client: true, confirmed_not_paid: true, agreed_rules: true });
     if (res === "ok") { RV.sent = "1"; RV.pre = {}; reviewForm(); return; }
-    $("#rvmsg").textContent = t(res === "soon" ? "rv_soon" : "rv_err"); $("#rvgo").disabled = false;
+    $("#rvmsg").textContent = t(res === "soon" ? "rv_soon" : "rv_err") + (res === "err" && RV.why ? ` (${RV.why})` : ""); $("#rvgo").disabled = false;
   };
 }
 /* ---------- official registries for the other states (link-out only, no copying) ---------- */
