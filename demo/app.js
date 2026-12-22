@@ -419,8 +419,10 @@ async function letterRead(cv) {
 This is general information, not legal advice: describe what the document is and what it asks, never tell the person what they should decide.
 Never repeat personal identifiers (Social Security, account, card or case numbers, birth dates, addresses) in your answer. Today is ${new Date().toISOString().slice(0, 10)}.
 Return JSON only: {"readable": true|false, "kind": "short name of the document type", "from": "who sent it (organisation or court), or empty",
-"summary": "2-3 short sentences: what it is and what it asks for", "deadline": "YYYY-MM-DD or null (the main date to respond or appear by)",
-"deadline_what": "what must happen by that date, one sentence, or empty", "category": one of ${JSON.stringify(CAT_SLUGS)} or null (the kind of lawyer it relates to)}.
+"summary": "2-3 short sentences: what it is and what it means for the person",
+"actions": ["2-5 short steps, each one sentence: first what the letter itself asks the person to do (pay, reply, appear, send documents, sign, attend an interview), then practical steps that follow from it (keep a copy, gather the documents it names, contact a lawyer or free legal help before the deadline). Describe; never tell the person which legal option to choose."],
+"dates": [{"date": "YYYY-MM-DD", "what": "what happens or must be done by that date"}] (every date in the letter that matters to the person, earliest first; [] if none),
+"deadline": "YYYY-MM-DD or null (the main date to respond or appear by)", "deadline_what": "what must happen by that date, one sentence, or empty", "category": one of ${JSON.stringify(CAT_SLUGS)} or null (the kind of lawyer it relates to)}.
 If the image is not a letter or document, or is unreadable, set readable to false.`;
       const r = await sample.json(prompt, { images: [blob], modelTier: "default" });
       LT.result = r && typeof r === "object" ? r : { readable: false }; LT.demo = false;
@@ -434,7 +436,8 @@ If the image is not a letter or document, or is unreadable, set readable to fals
 }
 function letterExample() {
   const d = new Date(Date.now() + 10 * 864e5).toISOString().slice(0, 10);
-  return { ...t("letter_ex"), deadline: d, category: "real-estate", readable: true };
+  const d2 = new Date(Date.now() + 11 * 864e5).toISOString().slice(0, 10);
+  return { ...t("letter_ex"), actions: t("letter_ex_actions"), dates: [{ date: d, what: t("letter_ex").deadline_what }, { date: d2, what: t("letter_ex_date2") }], deadline: d, category: "landlord-tenant", readable: true };
 }
 function letterResult() {
   const r = LT.result || {}, again = `<p class="small"><button class="linkbtn" id="lagain">${t("letter_again")}</button></p>`;
@@ -443,11 +446,19 @@ function letterResult() {
   const dl = /^\d{4}-\d{2}-\d{2}$/.test(r.deadline || "") ? new Date(r.deadline + "T12:00:00") : null;
   const days = dl ? Math.ceil((dl - new Date()) / 864e5) : null;
   const cat = CAT_SLUGS.includes(r.category) ? r.category : null, catLabel = cat ? t("cats")[cat] : "";
+  const fmtD = d => d.toLocaleDateString(LANG, { day: "numeric", month: "long", year: "numeric" });
+  const acts = (Array.isArray(r.actions) ? r.actions : []).filter(x => typeof x === "string" && x.trim()).slice(0, 6);
+  const others = (Array.isArray(r.dates) ? r.dates : []).filter(x => x && /^\d{4}-\d{2}-\d{2}$/.test(x.date || "") && x.date !== r.deadline)
+    .map(x => ({ d: new Date(x.date + "T12:00:00"), what: String(x.what || "") })).sort((a, b) => a.d - b.d).slice(0, 6);
   $("#app").innerHTML = `<section class="onepage">${LT.demo ? `<p class="banner">${esc(t("letter_demo"))}</p>` : ""}
     <p class="small muted">${esc(t("letter_kind"))}</p><h1 class="ptitle">${I.doc(30)} ${esc(r.kind || t("letter_title"))}</h1>
-    ${r.from ? `<p class="muted">${esc(r.from)}</p>` : ""}<p>${esc(r.summary || "")}</p>
-    <div class="rs deadline ${days != null && days <= 7 ? "soon" : ""}"><p class="small muted">${esc(t("letter_deadline"))}</p>
-      ${dl ? `<p class="dl">${esc(dl.toLocaleDateString(LANG, { day: "numeric", month: "long", year: "numeric" }))}</p><p>${esc(days < 0 ? t("letter_past") : t("letter_days", { n: days }))}${r.deadline_what ? " · " + esc(r.deadline_what) : ""}</p>${days >= 0 && days <= 7 ? `<p><b>${esc(t("letter_urgent"))}</b></p>` : ""}` : `<p>${esc(t("letter_no_deadline"))}</p>`}</div>
+    ${r.from ? `<p class="muted">${esc(r.from)}</p>` : ""}
+    <div class="rs lpart"><h3>${esc(t("letter_s1"))}</h3><p>${esc(r.summary || "")}</p></div>
+    <div class="rs lpart"><h3>${esc(t("letter_s2"))}</h3>${acts.length ? `<ol class="lacts">${acts.map(x => `<li>${esc(x)}</li>`).join("")}</ol><p class="small muted">${esc(t("letter_act_note"))}</p>` : `<p>${esc(t("letter_no_actions"))}</p>`}</div>
+    <div class="rs lpart deadline ${days != null && days >= 0 && days <= 7 ? "soon" : ""}"><h3>${esc(t("letter_s3"))}</h3>
+      ${dl ? `<p class="small muted">${esc(t("letter_main"))}</p><p class="dl">${esc(fmtD(dl))}</p><p>${esc(days < 0 ? t("letter_past") : t("letter_days", { n: days }))}${r.deadline_what ? " · " + esc(r.deadline_what) : ""}</p>${days >= 0 && days <= 7 ? `<p><b>${esc(t("letter_urgent"))}</b></p>` : ""}` : ""}
+      ${others.length ? `<ul class="ldates">${others.map(x => `<li><b>${esc(fmtD(x.d))}</b> · ${esc(x.what || "")}</li>`).join("")}</ul>` : ""}
+      ${!dl && !others.length ? `<p>${esc(t("letter_no_dates"))}</p>` : ""}</div>
     <p class="cft">${cat ? `<button class="btn big" data-spec="${cat}" data-say="${esc(t("cat_msg", { cat: catLabel }))}">${esc(t("letter_find", { cat: catLabel }))}</button>` : big("#home", esc(t("letter_find_any")))}<a class="linkbtn" href="#free">${t("nav_free")}</a></p>
     <p class="small muted">${esc(t("letter_disc"))}</p>${LT.deleted ? `<p class="small okb">${esc(t("letter_deleted"))}</p>` : ""}${again}</section>`;
   LT.deleted = false;
