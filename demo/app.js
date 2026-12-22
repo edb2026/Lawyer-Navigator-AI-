@@ -583,7 +583,7 @@ ${JSON.stringify(todo.map(i => ({ id: i.id, title: i.title, summary: i.summary |
   if (CUR === "news" && LANG === lang) newsRender();
 }
 function newsRender() {
-  const nlKeep = $("#nllang") ? { e: $("#nlemail") ? $("#nlemail").value : "", l: $("#nllang").value } : null;
+  const nlKeep = $("#nllang") && (NL_PICKED || $("#nlemail")) ? { e: $("#nlemail") ? $("#nlemail").value : "", l: $("#nllang").value } : null;
   const list = NEWS.items.slice(0, NEWS.shown);
   const more = NEWS.items.length > NEWS.shown;
   const pending = LANG !== "en" && list.some(i => !newsTr(i));
@@ -608,6 +608,7 @@ const NEWSLETTER = { account: "2883411", embed: "c8QHsG", langField: "language" 
 const NL_SITE = /(^|\.)smartlawyernavigator\.com$|github\.io$/.test(location.hostname);
 const NL_ON = !!(NEWSLETTER.account && NEWSLETTER.embed) && NL_SITE;
 const NL_PREVIEW = !NL_ON && !NL_SITE;
+let NL_PICKED = false;               // the visitor chose an email language themselves (keep it when the site language changes)
 let NL_EL = null;                     // MailerLite's form lives here and is moved, not rebuilt, when the page re-renders
 function nlBox() {
   if (!NL_ON && !NL_PREVIEW) return "";
@@ -642,7 +643,7 @@ function nlMount() {
     window.ml("account", NEWSLETTER.account);
     new MutationObserver(nlSync).observe(NL_EL, { childList: true, subtree: true });
   } else slot.appendChild(NL_EL);
-  const sel = $("#nllang"); if (sel) sel.onchange = nlSync;
+  const sel = $("#nllang"); if (sel) sel.onchange = () => { NL_PICKED = true; nlSync(); };
   nlSync();
 }
 function nlWire() {
