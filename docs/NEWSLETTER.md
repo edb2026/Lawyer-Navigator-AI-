@@ -37,10 +37,15 @@ Translations are machine-made; the official English original is the one that cou
   and shown only as a preview inside the Claude app, where nothing is sent or saved.
 
 ## Turning it on (owner)
-1. MailerLite account (free plan: up to 250 subscribers, 2,500 emails a month, 3 forms; the free plan's API can't send campaigns).
-2. Subscribers > Fields: add a text field `language`.
-3. Forms > Embedded forms: a form with email + `language`, double opt-in on. Send its embed code: the account id and form id go into `NEWSLETTER`.
-4. Sender address on the smartlawyernavigator.com domain, verified in MailerLite.
+One MailerLite account serves both of the owner's sites (free plan: 250 subscribers in total, 2,500 emails a month, 3 forms;
+the free plan's API can't send campaigns). Lawyer Navigator has its own group, form and sender, separate from Seattle Furniture Hub.
+1. Subscribers > Fields: add a text field named `language`.
+2. Subscribers > Groups: add a group `Lawyer Navigator`.
+3. Forms > Embedded forms: new form for group `Lawyer Navigator` with fields Email and `language`, double opt-in on.
+   Send its embed code (nothing secret): the account id and form id from it go into `NEWSLETTER` in demo/app.js.
+4. Domains: add smartlawyernavigator.com, put the DNS records MailerLite shows into Cloudflare DNS, press Verify.
+   Sender: news@smartlawyernavigator.com (Cloudflare Email Routing forwards it to the owner's inbox, so the confirmation email arrives).
+No API key is needed for the sign-up form.
 
 ## Weekly run (to be set up later, only after the owner says yes)
 Once a week: read the sources above for the last 7 days, drop the excluded kinds, write the issue in the format above,
