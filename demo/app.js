@@ -481,8 +481,8 @@ function letterResult() {
       ${!dl && !others.length ? `<p>${esc(t("letter_no_dates"))}</p>` : ""}</div>
     <div class="rs lnext"><h3>${esc(t("letter_next"))}</h3>${lst ? `<p class="small muted">📍 ${esc(t("letter_state", { st: stName(lst) }))}</p>` : ""}<div class="nextgrid">
       ${cat ? `<button class="btn big" data-spec="${cat}" data-say="${esc(t("cat_msg", { cat: catLabel }))}">⚖ ${esc(t("letter_paid", { cat: catLabel }))}</button>` : big("#home", "⚖ " + esc(t("letter_find_any")))}
-      <a class="btn gh big" href="#free" ${lst ? `data-freest-go="${lst}"` : ""}>🤝 ${esc(t("letter_freebtn"))}</a>
-      ${(DOC_LINKS[r.doc_type] || []).map(([k, u]) => ext(u, "gh big", esc(t(k)) + " ↗")).join("")}
+      <a class="btn big" href="#free" ${lst ? `data-freest-go="${lst}"` : ""}>🤝 ${esc(t("letter_freebtn"))}</a>
+      ${(DOC_LINKS[r.doc_type] || []).map(([k, u]) => ext(u, "big", esc(t(k)) + " ↗")).join("")}
     </div>${(DOC_LINKS[r.doc_type] || []).length ? `<p class="small muted">${esc(t("letter_next_note"))}</p>` : ""}</div>
 
     <p class="small muted">${esc(t("letter_disc"))}</p>${LT.deleted ? `<p class="small okb">${esc(t("letter_deleted"))}</p>` : ""}${again}</section>`;
@@ -497,7 +497,7 @@ function letterResult() {
 const ICE_LOCATOR = "https://locator.ice.gov/", EOIR_PRO_BONO = "https://www.justice.gov/eoir/list-pro-bono-legal-service-providers";
 function detBlock() {
   return `<div class="rs urgent"><h3>${I.shield(18)} ${esc(t("det_title"))}</h3>
-    <p class="small">${esc(t("det_find"))}</p><p class="cft">${ext(ICE_LOCATOR, "big", esc(t("det_locator")))}${ext(EOIR_PRO_BONO, "gh", esc(t("det_probono")))}</p>
+    <p class="small">${esc(t("det_find"))}</p><p class="cft">${ext(ICE_LOCATOR, "big", esc(t("det_locator")))}${ext(EOIR_PRO_BONO, "big", esc(t("det_probono")))}</p>
     <p class="small muted">${esc(t("det_probono_note"))}</p></div>`;
 }
 /* official U.S. government self-service pages for immigration (checked 2026-12-21) */
@@ -510,7 +510,7 @@ const IMM_LINKS = [
 ];
 const NEWS_URL = () => `https://smartlawyernavigator.com/${LANG_LIST.some(l => l.code === LANG) ? LANG : "en"}/immigration-news/`;
 function immList() {
-  return `<div class="immgrid">${IMM_LINKS.map(([k, u], i) => ext(u, i ? "gh big" : "big", esc(t(k)))).join("")}<a class="btn gh big" href="#countries">🌐 ${esc(t("cr_btn"))}</a><a class="btn gh big" href="#news">${esc(t("nav_news"))}</a></div>
+  return `<div class="immgrid">${IMM_LINKS.map(([k, u], i) => ext(u, "big", esc(t(k)))).join("")}<a class="btn big" href="#countries">🌐 ${esc(t("cr_btn"))}</a><a class="btn big" href="#news">${esc(t("nav_news"))}</a></div>
     <p class="small muted">${esc(t("imm_fee_note"))}</p><p class="small muted">${esc(t("imm_note"))}</p>`;
 }
 function immBlock(open) {
