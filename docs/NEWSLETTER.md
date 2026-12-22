@@ -30,11 +30,12 @@ Each week the issue is written in English from the sources, then in each languag
 Translations are machine-made; the official English original is the one that counts.
 
 ## Sign-up form
-- `#news` page of the site, box "Weekly immigration news by email": email + language + Subscribe.
-- Code: `NEWSLETTER`, `nlBox`, `nlSend` in demo/app.js; labels in demo/i18n-newsletter.js.
-- Sign-ups go to the owner's MailerLite account through its public embedded-form endpoint. No secret key on the page.
-- While `NEWSLETTER.account` and `NEWSLETTER.form` are empty, the box is hidden on smartlawyernavigator.com
-  and shown only as a preview inside the Claude app, where nothing is sent or saved.
+- `#news` page of the site, box "Weekly immigration news by email": our language picker (14 site languages) + MailerLite's own embedded form.
+- Code: `NEWSLETTER`, `nlBox`, `nlMount`, `nlSync` in demo/app.js; labels in demo/i18n-newsletter.js.
+- MailerLite account 2883411, embedded form `c8QHsG` (group "Lawyer navigator", fields Email and language, reCAPTCHA on).
+  The page loads MailerLite's universal.js; the form renders inside the box; the picked language is copied into the form's
+  hidden `language` field. No secret key on the page.
+- On smartlawyernavigator.com the MailerLite form loads. Inside the Claude app (which blocks outside scripts) a preview shows and nothing is sent.
 
 ## Turning it on (owner)
 One MailerLite account serves both of the owner's sites (free plan: 250 subscribers in total, 2,500 emails a month, 3 forms;

@@ -583,7 +583,7 @@ ${JSON.stringify(todo.map(i => ({ id: i.id, title: i.title, summary: i.summary |
   if (CUR === "news" && LANG === lang) newsRender();
 }
 function newsRender() {
-  const nlKeep = $("#nlemail") ? { e: $("#nlemail").value, l: $("#nllang").value } : null;
+  const nlKeep = $("#nllang") ? { e: $("#nlemail") ? $("#nlemail").value : "", l: $("#nllang").value } : null;
   const list = NEWS.items.slice(0, NEWS.shown);
   const more = NEWS.items.length > NEWS.shown;
   const pending = LANG !== "en" && list.some(i => !newsTr(i));
@@ -596,49 +596,59 @@ function newsRender() {
     ${more ? `<p><button class="btn gh big" id="newsmore">${esc(LANG === "en" || NEWS.none ? "↓" : t("news_tr_more"))}</button></p>` : ""}
     <p class="small muted">${esc(t("news_disclaimer"))}</p>
     <p><a class="btn big" href="#home">${esc(t("news_cta"))}</a></p></section>`;
-  nlWire(); if (nlKeep && $("#nlemail")) { $("#nlemail").value = nlKeep.e; $("#nllang").value = nlKeep.l; }
+  nlWire(); if (nlKeep && $("#nllang")) { if ($("#nlemail")) $("#nlemail").value = nlKeep.e; $("#nllang").value = nlKeep.l; nlSync(); }
   const m = $("#newsmore"); if (m) m.onclick = () => { NEWS.shown += 12; newsRender(); newsTranslate(); };
 }
 /* ---------- weekly newsletter sign-up (docs/NEWSLETTER.md) ----------
- * Sign-ups go to the owner's MailerLite account through its embedded-form endpoint (no secret key on the page).
- * Until NEWSLETTER.account and NEWSLETTER.form are filled in, the box is hidden on the public site and shown
- * as a preview elsewhere (inside the Claude app), where nothing is sent or saved.
- * The subscriber picks the language of the emails; it is stored in the MailerLite field NEWSLETTER.langField. */
-const NEWSLETTER = { account: "", form: "", langField: "language", groups: {} };
-const NL_ON = !!(NEWSLETTER.account && NEWSLETTER.form);
-const NL_PREVIEW = !NL_ON && !/(^|\.)smartlawyernavigator\.com$|github\.io$/.test(location.hostname);
+ * Sign-ups go to the owner's MailerLite account through MailerLite's own embedded form (group "Lawyer navigator";
+ * fields Email and language; MailerLite handles reCAPTCHA and confirmation). No secret key on the page.
+ * Our box adds the language picker (14 site languages); its value is copied into the form's hidden "language" field.
+ * On the public site the MailerLite form loads; anywhere else (inside the Claude app) a preview shows and nothing is sent. */
+const NEWSLETTER = { account: "2883411", embed: "c8QHsG", langField: "language" };
+const NL_SITE = /(^|\.)smartlawyernavigator\.com$|github\.io$/.test(location.hostname);
+const NL_ON = !!(NEWSLETTER.account && NEWSLETTER.embed) && NL_SITE;
+const NL_PREVIEW = !NL_ON && !NL_SITE;
+let NL_EL = null;                     // MailerLite's form lives here and is moved, not rebuilt, when the page re-renders
 function nlBox() {
   if (!NL_ON && !NL_PREVIEW) return "";
   const langs = (LANG_LIST || []).map(l => `<option value="${esc(l.code)}" ${l.code === LANG ? "selected" : ""}>${esc(l.label)}</option>`).join("");
+  const pick = `<label for="nllang">${esc(t("nl_lang"))}</label><select id="nllang" name="lang">${langs}</select>`;
+  const note = `<p class="small muted">${esc(t("nl_note"))}</p>`;
+  if (NL_ON) return `<div class="rs ef nlbox"><h2>📩 ${esc(t("nl_title"))}</h2><p>${esc(t("nl_text"))}</p>${pick}<div id="nlslot"></div>${note}</div>`;
   return `<form class="rs ef nlbox" id="nlform" novalidate><h2>📩 ${esc(t("nl_title"))}</h2><p>${esc(t("nl_text"))}</p>
     <label for="nlemail">${esc(t("nl_email"))}</label><input id="nlemail" name="email" type="email" autocomplete="email" inputmode="email" required>
-    <label for="nllang">${esc(t("nl_lang"))}</label><select id="nllang" name="lang">${langs}</select>
-    <input name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    ${pick}<input name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="btn big">${esc(t("nl_btn"))}</button><p class="small nlmsg" aria-live="polite"></p>
-    <p class="small muted">${esc(t("nl_note"))}</p>${NL_PREVIEW ? `<p class="small muted">${esc(t("nl_preview"))}</p>` : ""}</form>`;
+    ${note}<p class="small muted">${esc(t("nl_preview"))}</p></form>`;
 }
-async function nlSend(email, lang) {
-  if (!NL_ON) return "preview";
-  const fd = new FormData();
-  fd.append("fields[email]", email); fd.append(`fields[${NEWSLETTER.langField}]`, lang);
-  if (NEWSLETTER.groups[lang]) fd.append("groups[]", NEWSLETTER.groups[lang]);
-  fd.append("ml-submit", "1"); fd.append("anticsrf", "true");
-  try {
-    const r = await fetch(`https://assets.mailerlite.com/jsonp/${NEWSLETTER.account}/forms/${NEWSLETTER.form}/subscribe`, { method: "POST", body: fd });
-    let j = null; try { j = await r.json(); } catch {}
-    return r.ok && !(j && j.success === false) ? "ok" : "err";
-  } catch { return "err"; }
+function nlSync() {                   // copy the picked language into MailerLite's own field and hide that field
+  if (!NL_EL) return;
+  const sel = $("#nllang"), f = NL_EL.querySelector(`[name="fields[${NEWSLETTER.langField}]"]`);
+  if (!f) return;
+  if (sel) f.value = sel.value;
+  const g = f.closest(".ml-field-group") || f.parentElement; if (g && g.style.display !== "none") g.style.display = "none";
+}
+function nlMount() {
+  const slot = $("#nlslot"); if (!slot) return;
+  if (!NL_EL) {
+    NL_EL = document.createElement("div");
+    NL_EL.className = "ml-embedded"; NL_EL.dataset.form = NEWSLETTER.embed;
+    slot.appendChild(NL_EL);
+    (function (w, d, e, u, f) { w[f] = w[f] || function () { (w[f].q = w[f].q || []).push(arguments); };
+      const l = d.createElement(e); l.async = 1; l.src = u; d.head.appendChild(l); })(window, document, "script", "https://assets.mailerlite.com/js/universal.js", "ml");
+    window.ml("account", NEWSLETTER.account);
+    new MutationObserver(nlSync).observe(NL_EL, { childList: true, subtree: true });
+  } else slot.appendChild(NL_EL);
+  const sel = $("#nllang"); if (sel) sel.onchange = nlSync;
+  nlSync();
 }
 function nlWire() {
+  if (NL_ON) { nlMount(); return; }
   const f = $("#nlform"); if (!f) return;
-  f.onsubmit = async e => {
+  f.onsubmit = e => {
     e.preventDefault(); if (f.elements.namedItem("_honey").value) return;
-    const msg = f.querySelector(".nlmsg"), em = f.elements.namedItem("email").value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { msg.textContent = t("nl_bad"); return; }
-    const b = f.querySelector("button"); b.disabled = true; msg.textContent = t("nl_sending");
-    const res = await nlSend(em, f.elements.namedItem("lang").value);
-    msg.textContent = t(res === "ok" ? "nl_ok" : res === "preview" ? "nl_preview" : "nl_err");
-    if (res === "ok") f.elements.namedItem("email").value = ""; else b.disabled = false;
+    const em = f.elements.namedItem("email").value.trim();
+    f.querySelector(".nlmsg").textContent = t(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em) ? "nl_preview" : "nl_bad");
   };
 }
 async function newsPage() {
