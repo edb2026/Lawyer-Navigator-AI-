@@ -627,6 +627,9 @@ function nlSync() {                   // copy the picked language into MailerLit
   if (!f) return;
   if (sel) f.value = sel.value;
   const g = f.closest(".ml-field-group") || f.parentElement; if (g && g.style.display !== "none") g.style.display = "none";
+  NL_EL.querySelectorAll("h4").forEach(h => { const c = h.parentElement; if (c && c.style.display !== "none") c.style.display = "none"; });  // MailerLite's default title text
+  const em = NL_EL.querySelector('input[name="fields[email]"]'); if (em && em.placeholder !== t("nl_email")) em.placeholder = t("nl_email");
+  NL_EL.querySelectorAll('button[type="submit"]').forEach(b => { if ([...b.childNodes].every(n => n.nodeType === 3) && b.textContent.trim() && b.textContent !== t("nl_btn")) b.textContent = t("nl_btn"); });
 }
 function nlMount() {
   const slot = $("#nlslot"); if (!slot) return;
