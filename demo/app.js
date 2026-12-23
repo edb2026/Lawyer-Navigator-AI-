@@ -301,12 +301,13 @@ function home() {
     <div class="chips big">${order.map(slug => [slug, cats[slug]]).map(([slug, label], i, all) => `<button class="chip ${slug === DET ? "det" : ""} ${i === all.length - 1 && all.filter(([k]) => k !== DET).length % 2 ? "wide" : ""}" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}"><span class="ci" aria-hidden="true">${CAT_ICON[slug] || ""}</span>${esc(label)}${t("cat_sub")[slug] ? `<small>${esc(t("cat_sub")[slug])}</small>` : ""}</button>`).join("")}</div>
     <div class="immsep"><a class="chip immlink" href="#imm">${I.column(18)} ${esc(t("imm_home"))}</a></div>
     <div class="immsep rvsep"><a class="chip immlink" href="#review-new"><span aria-hidden="true">⭐</span><span>${esc(t("rv_write"))}</span><span class="small muted">${esc(t("rv_title"))}</span></a></div></section>`;
-  $("#app").innerHTML = `${pick}${started && S.state && !picking ? `<div class="stcorner"><button type="button" class="linkbtn" id="chst">📍 ${esc(stName(S.state))} · ${esc(t("st_change"))}</button></div>` : ""}${started ? `<section class="chat" aria-live="polite">${S.hist.map(m => m.r === "u" ? `<div class="bub u"><p>${esc(m.t)}</p></div>` : `<div class="bub a">${I.scales(20)}<div>${m.parts.map(p => `<p>${md(renderPart(p))}</p>`).join("")}</div></div>`).join("")}
+  $("#app").innerHTML = `${pick}${started && S.state && !picking ? `<div class="stcorner"><button type="button" class="linkbtn chst" id="chst">📍 ${esc(stName(S.state))} · ${esc(t("st_change"))}</button></div>` : ""}${started ? `<section class="chat" aria-live="polite">${S.hist.map(m => m.r === "u" ? `<div class="bub u"><p>${esc(m.t)}</p></div>` : `<div class="bub a">${I.scales(20)}<div>${m.parts.map(p => `<p>${md(renderPart(p))}</p>`).join("")}</div></div>`).join("")}
   ${last && last.res.length ? `<div class="emg">${last.res.map(k => { const [n, c, x] = t("em." + k); return `<div><b>${esc(n)}:</b> ${c.startsWith("http") ? `<a href="${c}" target="_blank" rel="noopener">${c}</a>` : esc(c)} — ${esc(x)}</div>`; }).join("")}</div>` : ""}
   ${last && !last.ready && last.q === "location" ? statePicker() : ""}${choices.length ? `<div class="chips big">${choices.map(([id, label]) => `<button class="chip" data-choice="${esc(id)}" data-say="${esc(label)}">${esc(label)}</button>`).join("")}</div>` : ""}</section>
   ${picking ? "" : `<form class="comp" id="cf"><textarea id="msg" rows="${started ? 1 : 2}" aria-label="${t("input_label")}" placeholder="${esc(last && last.q === "city" ? t("ph_city") : started ? t("ph_next") : t("ph_first"))}"></textarea><button class="btn">${t("send")}</button>${started ? `<button type="button" class="btn gh" id="restart" title="${t("restart")}" aria-label="${t("restart")}">↺</button>` : ""}</form>`}` : ""}
   ${started && S.spec === DET ? detBlock() : ""}${started && S.spec === "immigration" ? dvCard() : ""}${started && (S.spec === DET || S.spec === "immigration") ? immBlock(false) : ""}
   <p class="disc">${t("disclaimer")}</p>
+  ${started && S.state && !picking ? `<p class="stbottom"><button type="button" class="btn gh chst">📍 ${esc(stName(S.state))} · ${esc(t("st_change"))}</button></p>` : ""}
   ${S.ny ? nyBlock() : ""}${S.last && S.last.ready && S.state && !["WA", "NY"].includes(S.state) ? regBlock() : ""}
   ${S.last && S.last.ready && S.state === "WA" && !S.results.length ? `<div class="rs"><p>${esc(t("no_match", { spec: specLabel(S.spec) }))}</p><p class="cft">${regLinks(ST.WA)}</p></div>` : ""}
   ${S.last && S.last.ready && FREE_HELP[S.state] && !S.results.length ? freeChat() : ""}
@@ -316,12 +317,12 @@ function home() {
   ${S.spec === DET ? `<p class="small warnbox">${esc(t("det_note"))}</p>` : S.spec && !S.results.some(id => D.att.find(a => a.id === id).practice_areas.includes(S.spec)) ? `<p class="small warnbox">${esc(t("related_note", { spec: specLabel(S.spec) }))}</p>` : ""}<div class="grid">${S.results.map(card).join("")}</div>${freeChat()}${CMP.length >= 2 ? `<a class="btn fab" href="#compare">${t("compare_n", { n: CMP.length })}</a>` : ""}` : ""}`;
   const sq = $("#stq");
   if (sq) sq.oninput = () => { const v = sq.value.trim().toLowerCase(); document.querySelectorAll("#stgrid .chip").forEach(b => b.hidden = v && !b.dataset.find.includes(v)); };
-  if ($("#chst")) $("#chst").onclick = () => {   // pick another state: back to the list of all states
+  document.querySelectorAll(".chst").forEach(b => b.onclick = () => {   // pick another state: back to the list of all states
     S.state = null; S.city = null; S.zip = null; S.noted = null; S.ny = null; S.results = []; S.picking = true;
     delete S.ans.location; delete S.ans.city;
     S.pending = "location"; S.last = { q: "location", res: [], ready: false }; S.hist.push({ r: "a", parts: [["q.location.0"]] });
     home(); $("#stgrid")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+  });
   const ta = $("#msg");
   if (ta) $("#cf").onsubmit = e => { e.preventDefault(); say(ta.value); };
   if (ta) ta.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); say(ta.value); } };
