@@ -305,7 +305,7 @@ function home() {
   ${last && last.res.length ? `<div class="emg">${last.res.map(k => { const [n, c, x] = t("em." + k); return `<div><b>${esc(n)}:</b> ${c.startsWith("http") ? `<a href="${c}" target="_blank" rel="noopener">${c}</a>` : esc(c)} — ${esc(x)}</div>`; }).join("")}</div>` : ""}
   ${last && !last.ready && last.q === "location" ? statePicker() : ""}${choices.length ? `<div class="chips big">${choices.map(([id, label]) => `<button class="chip" data-choice="${esc(id)}" data-say="${esc(label)}">${esc(label)}</button>`).join("")}</div>` : ""}</section>
   ${picking ? "" : `<form class="comp" id="cf"><textarea id="msg" rows="${started ? 1 : 2}" aria-label="${t("input_label")}" placeholder="${esc(last && last.q === "city" ? t("ph_city") : started ? t("ph_next") : t("ph_first"))}"></textarea><button class="btn">${t("send")}</button>${started ? `<button type="button" class="btn gh" id="restart" title="${t("restart")}" aria-label="${t("restart")}">↺</button>` : ""}</form>`}` : ""}
-  ${started && S.spec === DET ? detBlock() : ""}${started && S.spec === "immigration" ? dvCard() : ""}${started && (S.spec === DET || S.spec === "immigration") ? immBlock(false) : ""}
+  ${started && S.spec === DET ? detBlock() : ""}${started && S.spec === "immigration" ? `<section class="rs immq"><h2 class="ptitle">${I.column(22)} ${esc(t("imm_title"))}</h2>${immList(false)}</section>` : ""}${started && S.spec === DET ? immBlock(false) : ""}
   <p class="disc">${t("disclaimer")}</p>
   ${started && S.state && !picking ? `<p class="stbottom"><button type="button" class="btn gh chst">📍 ${esc(stName(S.state))} · ${esc(t("st_change"))}</button></p>` : ""}
   ${S.ny ? nyBlock() : ""}${S.last && S.last.ready && S.state && !["WA", "NY"].includes(S.state) ? regBlock() : ""}
@@ -529,8 +529,8 @@ function dvCard() {             // Green Card lottery: official State Department
   return `<div class="immsep rvsep dvsep"><a class="chip immlink" href="${DV_URL}" target="_blank" rel="noopener"><span aria-hidden="true">🎟️</span><span>${esc(t("dv_btn"))}</span><span class="small muted">${esc(t("dv_sub"))}</span></a>
     <p class="small muted dvinfo"><a href="${DV_INFO}" target="_blank" rel="noopener">${esc(t("dv_info"))}</a></p></div>`;
 }
-function immList() {
-  return `${dvCard()}<div class="immgrid">${IMM_LINKS.map(([k, u], i) => ext(u, "big", esc(t(k)))).join("")}<a class="btn big" href="#countries">🌐 ${esc(t("cr_btn"))}</a><a class="btn big" href="#news">${esc(t("nav_news"))}</a></div>
+function immList(dv = true) {
+  return `${dv ? dvCard() : ""}<div class="immgrid">${IMM_LINKS.map(([k, u], i) => ext(u, "big", esc(t(k)))).join("")}<a class="btn big" href="#countries">🌐 ${esc(t("cr_btn"))}</a><a class="btn big" href="#news">${esc(t("nav_news"))}</a></div>
     <p class="small muted">${esc(t("imm_fee_note"))}</p><p class="small muted">${esc(t("imm_note"))}</p>`;
 }
 function immBlock(open) {
