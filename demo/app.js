@@ -970,9 +970,12 @@ function freeCard(o) {
     <div class="cft">${o.phone ? `<a class="btn" href="${telHref(o.phone)}">☎ ${esc(o.phone)}</a>` : ""}${o.phone2 ? `<span class="btn gh">☎ ${esc(o.phone2)}</span>` : ""}<a class="btn gh" href="${esc(o.url)}" target="_blank" rel="noopener">${esc(t("free_site"))}</a></div>
     <p class="small muted">${esc(t("free_verified", { date: FREE_HELP.verified, src: "" }))}${o.src.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}</p></article>`;
 }
+const BENEFIT_FINDER = "https://www.usa.gov/benefit-finder";   // USAGov Benefit Finder (official, all states)
 function freePage() {
   const list = FREE_ST ? FREE_HELP[FREE_ST] || [] : [];
-  $("#app").innerHTML = `<h1 class="ptitle">${I.scales(32)} ${t("free_title")}</h1><h2 class="pick">${t("free_pick")}</h2>
+  $("#app").innerHTML = `<h1 class="ptitle">${I.scales(32)} ${t("free_title")}</h1>
+    <div class="rs benef"><p><b>${esc(t("bf_title"))}</b></p><p class="small">${esc(t("bf_sub"))}</p><p>${ext(BENEFIT_FINDER, "big", "🧭 " + esc(t("bf_btn")) + " ↗")}</p></div>
+    <h2 class="pick">${t("free_pick")}</h2>
     <div class="chips big three">${["WA", "NY", "FL"].map(k => `<button class="chip ${k === FREE_ST ? "on" : ""}" data-freest="${k}" aria-pressed="${k === FREE_ST}">${esc(t("free_states." + k))}</button>`).join("")}</div>
     ${FREE_ST ? `<div class="grid" style="margin-top:14px">${list.map(freeCard).join("")}</div>
     <details class="fold"><summary>${t("free_more")}</summary><p class="small">${esc(t("free_sub", { date: FREE_HELP.verified }))}</p><p class="small">${esc(t("free_criminal"))}</p><p class="small">${esc(t("free_note"))}</p></details>` : ""}`;
