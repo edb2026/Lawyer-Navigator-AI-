@@ -124,6 +124,9 @@ const URGENT_CHOICES = { urgency: ["today", "week"], court_date: ["soon"], deadl
 /* ---------- conversation state (messages stored as keys so they re-translate) ---------- */
 const fresh = () => ({ ny: null, hist: [], spec: null, conf: 0, state: null, city: null, lang: null, ans: {}, pending: null, urgent: false, emg: [], results: [], last: null });
 let S = fresh();
+/* the state the visitor picked last time is remembered on this device, so they don't pick it again */
+const savedState = () => { try { const v = localStorage.getItem("ln-state"); return v && (window.ALL_STATES || []).some(s => s.code === v) ? v : null; } catch { return null; } };
+const saveState = v => { try { if (v) localStorage.setItem("ln-state", v); } catch {} };
 function nextQ() {
   for (const k of ["location", "city", ...(FLOW[S.spec] || FLOW.default), "language"]) {
     if (k === "location" && S.state) continue;
@@ -144,7 +147,7 @@ function processMsg(text, opt = {}) {
     const k = S.pending; S.ans[k] = opt.choice || text;
     if (URGENT_CHOICES[k]?.includes(opt.choice)) S.urgent = true;
     if (k === "language" && opt.choice) S.lang = opt.choice === "en" ? "English" : opt.choice;
-    if (k === "location" && opt.choice) { [S.state, S.city] = opt.choice.split("|"); }
+    if (k === "location" && opt.choice) { [S.state, S.city] = opt.choice.split("|"); saveState(S.state); }
     if (k === "city" && opt.choice && opt.choice !== "skip") S.city = opt.choice;
     if (k === "city" && !opt.choice) {   // typed: a city name or a ZIP code
       const [st2, c2] = findLocation(text);
@@ -159,6 +162,8 @@ function processMsg(text, opt = {}) {
   if (S.conf < 0.8) { const [s, c] = classify(S.hist.filter(m => m.r === "u").map(m => m.t).join(" ")); if (s && c >= S.conf) { S.spec = s; S.conf = c; } }
   if (S.spec === "immigration" && /\bice\b|detain|detention|habeas|\bbond\b|задерж|залог|detenid|fianza/i.test(text)) { S.spec = DET; S.urgent = true; }
   if (S.spec === DET) { for (const k of ["cust", "wsba"]) { const i = res.indexOf(k); if (i >= 0) res.splice(i, 1); } }
+  if (!S.state && S.spec && !S.picking) { const sv = savedState(); if (sv) { S.state = sv; S.ans.location ??= stName(sv); } }
+  if (S.state) S.picking = false;
   const parts = []; let q = null;
   if (res.length) parts.push(["b_safety"]);
   if (S.state && !["WA", "NY"].includes(S.state) && S.noted !== S.state) { S.noted = S.state; parts.push([ST[S.state] ? "b_cov_state" : "b_other_state", { code: S.state }]); }
@@ -285,6 +290,7 @@ function card(id) {
 
 function home() {
   const started = S.hist.length > 0, last = S.last;
+  const picking = !!(last && !last.ready && last.q === "location");
   const cats = t("cats");
   const choices = last && !last.ready ? choicesFor(last.q) : [];
   const order = [...URGENCY.filter(k => k in cats), ...Object.keys(cats).filter(k => !URGENCY.includes(k))];
@@ -295,10 +301,10 @@ function home() {
     <div class="chips big">${order.map(slug => [slug, cats[slug]]).map(([slug, label], i, all) => `<button class="chip ${slug === DET ? "det" : ""} ${i === all.length - 1 && all.filter(([k]) => k !== DET).length % 2 ? "wide" : ""}" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}"><span class="ci" aria-hidden="true">${CAT_ICON[slug] || ""}</span>${esc(label)}${t("cat_sub")[slug] ? `<small>${esc(t("cat_sub")[slug])}</small>` : ""}</button>`).join("")}</div>
     <div class="immsep"><a class="chip immlink" href="#imm">${I.column(18)} ${esc(t("imm_home"))}</a></div>
     <div class="immsep rvsep"><a class="chip immlink" href="#review-new"><span aria-hidden="true">⭐</span><span>${esc(t("rv_write"))}</span><span class="small muted">${esc(t("rv_title"))}</span></a></div></section>`;
-  $("#app").innerHTML = `${pick}${started ? `<section class="chat" aria-live="polite">${S.hist.map(m => m.r === "u" ? `<div class="bub u"><p>${esc(m.t)}</p></div>` : `<div class="bub a">${I.scales(20)}<div>${m.parts.map(p => `<p>${md(renderPart(p))}</p>`).join("")}</div></div>`).join("")}
+  $("#app").innerHTML = `${pick}${started && S.state && !picking ? `<div class="stcorner"><button type="button" class="linkbtn" id="chst">📍 ${esc(stName(S.state))} · ${esc(t("st_change"))}</button></div>` : ""}${started ? `<section class="chat" aria-live="polite">${S.hist.map(m => m.r === "u" ? `<div class="bub u"><p>${esc(m.t)}</p></div>` : `<div class="bub a">${I.scales(20)}<div>${m.parts.map(p => `<p>${md(renderPart(p))}</p>`).join("")}</div></div>`).join("")}
   ${last && last.res.length ? `<div class="emg">${last.res.map(k => { const [n, c, x] = t("em." + k); return `<div><b>${esc(n)}:</b> ${c.startsWith("http") ? `<a href="${c}" target="_blank" rel="noopener">${c}</a>` : esc(c)} — ${esc(x)}</div>`; }).join("")}</div>` : ""}
   ${last && !last.ready && last.q === "location" ? statePicker() : ""}${choices.length ? `<div class="chips big">${choices.map(([id, label]) => `<button class="chip" data-choice="${esc(id)}" data-say="${esc(label)}">${esc(label)}</button>`).join("")}</div>` : ""}</section>
-  <form class="comp" id="cf"><textarea id="msg" rows="${started ? 1 : 2}" aria-label="${t("input_label")}" placeholder="${esc(last && last.q === "city" ? t("ph_city") : started ? t("ph_next") : t("ph_first"))}"></textarea><button class="btn">${t("send")}</button>${started ? `<button type="button" class="btn gh" id="restart" title="${t("restart")}" aria-label="${t("restart")}">↺</button>` : ""}</form>` : ""}
+  ${picking ? "" : `<form class="comp" id="cf"><textarea id="msg" rows="${started ? 1 : 2}" aria-label="${t("input_label")}" placeholder="${esc(last && last.q === "city" ? t("ph_city") : started ? t("ph_next") : t("ph_first"))}"></textarea><button class="btn">${t("send")}</button>${started ? `<button type="button" class="btn gh" id="restart" title="${t("restart")}" aria-label="${t("restart")}">↺</button>` : ""}</form>`}` : ""}
   ${started && S.spec === DET ? detBlock() : ""}${started && S.spec === "immigration" ? dvCard() : ""}${started && (S.spec === DET || S.spec === "immigration") ? immBlock(false) : ""}
   <p class="disc">${t("disclaimer")}</p>
   ${S.ny ? nyBlock() : ""}${S.last && S.last.ready && S.state && !["WA", "NY"].includes(S.state) ? regBlock() : ""}
@@ -310,6 +316,12 @@ function home() {
   ${S.spec === DET ? `<p class="small warnbox">${esc(t("det_note"))}</p>` : S.spec && !S.results.some(id => D.att.find(a => a.id === id).practice_areas.includes(S.spec)) ? `<p class="small warnbox">${esc(t("related_note", { spec: specLabel(S.spec) }))}</p>` : ""}<div class="grid">${S.results.map(card).join("")}</div>${freeChat()}${CMP.length >= 2 ? `<a class="btn fab" href="#compare">${t("compare_n", { n: CMP.length })}</a>` : ""}` : ""}`;
   const sq = $("#stq");
   if (sq) sq.oninput = () => { const v = sq.value.trim().toLowerCase(); document.querySelectorAll("#stgrid .chip").forEach(b => b.hidden = v && !b.dataset.find.includes(v)); };
+  if ($("#chst")) $("#chst").onclick = () => {   // pick another state: back to the list of all states
+    S.state = null; S.city = null; S.zip = null; S.noted = null; S.ny = null; S.results = []; S.picking = true;
+    delete S.ans.location; delete S.ans.city;
+    S.pending = "location"; S.last = { q: "location", res: [], ready: false }; S.hist.push({ r: "a", parts: [["q.location.0"]] });
+    home(); $("#stgrid")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   const ta = $("#msg");
   if (ta) $("#cf").onsubmit = e => { e.preventDefault(); say(ta.value); };
   if (ta) ta.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); say(ta.value); } };
@@ -335,7 +347,7 @@ function checkPage() {
 }
 function statePicker() {
   const list = window.ALL_STATES.map(s => s.code).sort((a, b) => stName(a).localeCompare(stName(b), LANG));
-  return `<p class="small muted">${esc(t("st_note"))}</p><input id="stq" class="stq" type="search" placeholder="${esc(t("st_search"))}" aria-label="${esc(t("st_search"))}" autocomplete="off">
+  return `<p class="small muted">${esc(t("st_note"))}</p>
     <div class="chips big" id="stgrid">${list.map(c => `<button class="chip" data-choice="${c}|" data-say="${esc(stName(c))}" data-find="${esc((stName(c) + " " + ALLS[c].name.en + " " + c).toLowerCase())}">${esc(stName(c))}</button>`).join("")}</div>`;
 }
 /* ---------- understand a legal letter ----------

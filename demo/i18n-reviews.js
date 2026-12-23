@@ -130,3 +130,18 @@ Object.assign(window.I18N["ht"], {"bf_title": "Mache nan tout eta: èd gouvènma
 Object.assign(window.I18N["uk"], {"bf_title": "Працює в усіх штатах: допомога держави у скрутний час", "bf_sub": "Офіційний інструмент сайту USA.gov. Якщо ви у скрутній ситуації й не можете оплатити найнеобхідніше, або маєте хворобу, інвалідність, втрату близької людини чи стихійне лихо, дайте відповіді на кілька запитань і подивіться, на які державні програми ви можете претендувати: харчування, медицина, житло, грошова допомога тощо."});
 Object.assign(window.I18N["pt"], {"bf_title": "Funciona em todos os estados: ajuda do governo em momentos difíceis", "bf_sub": "Ferramenta oficial do USA.gov. Se você está passando por um momento difícil e não consegue pagar o que precisa, ou enfrenta doença, deficiência, a perda de alguém querido ou um desastre, responda a algumas perguntas e veja os programas do governo aos quais pode ter direito: alimentação, saúde, moradia, ajuda financeira e mais."});
 Object.assign(window.I18N["bn"], {"bf_title": "সব রাজ্যে চলে: কঠিন সময়ে সরকারি সাহায্য", "bf_sub": "USA.gov-এর সরকারি টুল। আপনি যদি কঠিন সময় পার করছেন এবং প্রয়োজনীয় জিনিসের খরচ দিতে পারছেন না, বা অসুস্থতা, প্রতিবন্ধিতা, প্রিয়জন হারানো বা দুর্যোগের মুখোমুখি হন, কয়েকটি প্রশ্নের উত্তর দিন এবং দেখুন কোন সরকারি প্রোগ্রামের জন্য আপনি যোগ্য হতে পারেন: খাদ্য, স্বাস্থ্যসেবা, আবাসন, আর্থিক সাহায্য ও আরও অনেক কিছু।"});
+/* state picker: change remembered state */
+Object.assign(window.I18N["en"], {st_change: "Choose another state"});
+Object.assign(window.I18N["es"], {st_change: "Elegir otro estado"});
+Object.assign(window.I18N["ru"], {st_change: "Выбрать другой штат"});
+Object.assign(window.I18N["zh"], {st_change: "选择其他州"});
+Object.assign(window.I18N["ar"], {st_change: "اختر ولاية أخرى"});
+Object.assign(window.I18N["hi"], {st_change: "दूसरा राज्य चुनें"});
+Object.assign(window.I18N["pl"], {st_change: "Wybierz inny stan"});
+Object.assign(window.I18N["tl"], {st_change: "Pumili ng ibang estado"});
+Object.assign(window.I18N["vi"], {st_change: "Chọn tiểu bang khác"});
+Object.assign(window.I18N["ko"], {st_change: "다른 주 선택"});
+Object.assign(window.I18N["ht"], {st_change: "Chwazi yon lòt eta"});
+Object.assign(window.I18N["uk"], {st_change: "Обрати інший штат"});
+Object.assign(window.I18N["pt"], {st_change: "Escolher outro estado"});
+Object.assign(window.I18N["bn"], {st_change: "অন্য রাজ্য বেছে নিন"});
