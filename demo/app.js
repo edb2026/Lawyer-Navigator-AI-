@@ -288,6 +288,13 @@ function card(id) {
   <div class="cft">${big("#a-" + a.id, t("more_btn"))}<button class="linkbtn ${inC ? "on" : ""}" data-cmp="${a.id}">${inC ? t("compare_in") : t("compare_add")}</button></div></article>`;
 }
 
+/* home headline: three lines in the visitor's language, sized so the longest line fits one row */
+function taglineHtml() {
+  const lines = t("tagline"); if (!Array.isArray(lines)) return "";
+  const w = ch => /[\u1100-\u11ff\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]/.test(ch) ? 1 : /[\u0900-\u09ff]/.test(ch) ? .62 : .58;
+  const em = Math.max(...lines.map(l => [...l].reduce((n, c) => n + w(c), 0)));
+  return `<p class="tagline" style="font-size:clamp(1.3rem, calc((100vw - 44px) / ${Math.max(em, 10.5).toFixed(2)}), 3.6rem)">${lines.map(l => `<span>${esc(l)}</span>`).join("")}</p>`;
+}
 function home() {
   const started = S.hist.length > 0, last = S.last;
   const picking = !!(last && !last.ready && last.q === "location");
@@ -295,7 +302,7 @@ function home() {
   const choices = last && !last.ready ? choicesFor(last.q) : [];
   const order = [...URGENCY.filter(k => k in cats), ...Object.keys(cats).filter(k => !URGENCY.includes(k))];
   const pick = started ? "" : `<section class="hero pickhero">${courthouse()}
-    <p class="tagline" lang="en"><span>1 Minute.</span><span>One Place.</span><span>All Your Legal Access.</span></p>
+    ${taglineHtml()}
     <a class="letterhero lettercard" href="#letter"><span class="lhi" aria-hidden="true">📄</span><span class="lht"><b>${esc(t("letter_btn"))}</b><small>${esc(t("letter_sub"))}</small></span><span class="lhgo" aria-hidden="true">→</span></a>
     <div class="emblem">${I.scales(64)}</div><h1>${t("hero_title")}</h1><p class="muted">${t("hero_sub")}</p>
     <h2 class="pick">${t("pick_title")}</h2><p class="muted small pickhint">${t("pick_hint")}</p>

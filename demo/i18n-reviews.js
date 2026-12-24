@@ -145,3 +145,18 @@ Object.assign(window.I18N["ht"], {st_change: "Chwazi yon lòt eta"});
 Object.assign(window.I18N["uk"], {st_change: "Обрати інший штат"});
 Object.assign(window.I18N["pt"], {st_change: "Escolher outro estado"});
 Object.assign(window.I18N["bn"], {st_change: "অন্য রাজ্য বেছে নিন"});
+/* home headline */
+Object.assign(window.I18N["en"], {tagline: ["1 Minute.", "One Place.", "All Your Legal Access."]});
+Object.assign(window.I18N["es"], {tagline: ["1 minuto.", "Un solo lugar.", "Toda tu ayuda legal."]});
+Object.assign(window.I18N["ru"], {tagline: ["1 минута.", "Одно место.", "Вся правовая помощь."]});
+Object.assign(window.I18N["zh"], {tagline: ["1 分钟。", "一个地方。", "所有法律帮助。"]});
+Object.assign(window.I18N["ar"], {tagline: ["دقيقة واحدة.", "مكان واحد.", "كل المساعدة القانونية."]});
+Object.assign(window.I18N["hi"], {tagline: ["1 मिनट।", "एक जगह।", "पूरी कानूनी मदद।"]});
+Object.assign(window.I18N["pl"], {tagline: ["1 minuta.", "Jedno miejsce.", "Cała pomoc prawna."]});
+Object.assign(window.I18N["tl"], {tagline: ["1 Minuto.", "Isang Lugar.", "Lahat ng Legal na Tulong."]});
+Object.assign(window.I18N["vi"], {tagline: ["1 phút.", "Một nơi.", "Mọi trợ giúp pháp lý."]});
+Object.assign(window.I18N["ko"], {tagline: ["1분.", "한 곳에서.", "모든 법률 도움."]});
+Object.assign(window.I18N["ht"], {tagline: ["1 Minit.", "Yon sèl kote.", "Tout èd legal ou."]});
+Object.assign(window.I18N["uk"], {tagline: ["1 хвилина.", "Одне місце.", "Уся правова допомога."]});
+Object.assign(window.I18N["pt"], {tagline: ["1 minuto.", "Um só lugar.", "Toda a sua ajuda jurídica."]});
+Object.assign(window.I18N["bn"], {tagline: ["১ মিনিট।", "এক জায়গায়।", "সব আইনি সহায়তা।"]});
