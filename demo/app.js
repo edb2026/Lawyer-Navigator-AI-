@@ -259,7 +259,7 @@ const saveCmp = () => { try { localStorage.setItem("ln-cmp", JSON.stringify(CMP)
 function nlFab() {
   let b = document.getElementById("nlfab");
   if (!b) {
-    b = document.createElement("a"); b.id = "nlfab"; b.href = "#news";
+    b = document.createElement("div"); b.id = "nlfab"; b.setAttribute("role", "link"); b.tabIndex = 0; b.draggable = false;
     let sy = 0, st = 0, moved = false, down = false;
     const clamp = y => Math.max(8, Math.min(y, window.innerHeight - b.offsetHeight - 8));
     const place = y => { b.style.top = clamp(y) + "px"; };
@@ -277,10 +277,12 @@ function nlFab() {
     });
     const end = () => { if (!down) return; down = false; b.classList.remove("drag"); if (moved) { try { localStorage.setItem("nlfabTop", parseFloat(b.style.top)); } catch {} } };
     b.addEventListener("pointerup", end); b.addEventListener("pointercancel", end);
-    b.addEventListener("click", e => {
-      if (moved) { e.preventDefault(); moved = false; return; }
+    const open = () => {
+      if (location.hash !== "#news") location.hash = "#news";
       [80, 700, 1500].forEach(ms => setTimeout(() => { const x = document.querySelector(".nlbox"); if (x && CUR === "news") x.scrollIntoView({ block: "start", behavior: "smooth" }); }, ms));
-    });
+    };
+    b.addEventListener("click", e => { if (moved) { moved = false; return; } open(); });
+    b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
     b.addEventListener("dragstart", e => e.preventDefault());
     document.body.appendChild(b);
     [0, 400, 1500].forEach(ms => setTimeout(() => { if (!down && !isFinite(saved)) place(defTop()); else place(parseFloat(b.style.top) || 120); }, ms));
