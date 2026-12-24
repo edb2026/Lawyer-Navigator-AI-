@@ -353,6 +353,7 @@ function home() {
   ${last && !last.ready && last.q === "location" ? statePicker() : ""}${choices.length ? `<div class="chips big">${choices.map(([id, label]) => `<button class="chip" data-choice="${esc(id)}" data-say="${esc(label)}">${esc(label)}</button>`).join("")}</div>` : ""}</section>
   ${picking ? "" : `<form class="comp" id="cf"><textarea id="msg" rows="${started ? 1 : 2}" aria-label="${t("input_label")}" placeholder="${esc(last && last.q === "city" ? t("ph_city") : started ? t("ph_next") : t("ph_first"))}"></textarea><button class="btn">${t("send")}</button>${started ? `<button type="button" class="btn gh" id="restart" title="${t("restart")}" aria-label="${t("restart")}">↺</button>` : ""}</form>`}` : ""}
   ${started && S.spec === DET ? detBlock() : ""}${started && S.spec === "immigration" ? `<section class="rs immq"><h2 class="ptitle">${I.column(22)} ${esc(t("imm_title"))}</h2>${immList(false)}</section>` : ""}${started && S.spec === DET ? immBlock(false) : ""}
+  ${started && S.state && !picking && !(S.last && S.last.ready) && !S.results.length ? freeChat(true) : ""}
   <p class="disc">${t("disclaimer")}</p>
   ${started && S.state && !picking ? `<p class="stbottom"><button type="button" class="btn gh chst">📍 ${esc(stName(S.state))} · ${esc(t("st_change"))}</button></p>` : ""}
   ${S.ny ? nyBlock() : ""}${S.last && S.last.ready && S.state && !["WA", "NY"].includes(S.state) ? regBlock() : ""}
@@ -1113,7 +1114,7 @@ function freePage() {
     ${list.length ? `<details class="fold"><summary>${t("free_more")}</summary><p class="small">${esc(t("free_sub", { date: FREE_HELP.verified }))}</p><p class="small">${esc(t("free_note"))}</p></details>` : ""}` : ""}`;
   const sel = $("#freesel"); if (sel) sel.onchange = () => { FREE_ST = sel.value || null; if (FREE_ST) saveState(FREE_ST); freePage(); };
 }
-function freeChat() {
+function freeChat(full) {
   const st = S.state; if (!FREE_HELP[st] && !(window.FREE_STATES && FREE_STATES[st])) return "";
   const all = FREE_HELP[st] || [];
   // local offices for the user's city first; organizations without "near" serve the whole state
@@ -1121,6 +1122,10 @@ function freeChat() {
   const list = [...local, ...all.filter(o => !o.near)];
   const want = FREE_TAGS_FOR[S.spec];
   let note = "", picks = [];
+  if (full) {   // right after the state is picked: the whole free list for that state, before any question
+    return `${divider()}<h2 class="ptitle">${I.scales(28)} ${esc(t("free_chat_title", { state: stName(st) }))}</h2>
+    ${list.length ? `<div class="grid">${list.map(freeCard).join("")}</div>` : ""}${freeStateBlock(st, false)}`;
+  }
   if (want === null) { note = t("fs_injury"); picks = list.filter(o => o.tags.includes("all")).slice(0, 2); }
   else if (want === "public-defender") { note = t("free_criminal"); picks = []; }
   else if (list.length) { const w = want || ["all"]; picks = list.filter(o => o.tags.some(g => w.includes(g))).slice(0, 3); if (!picks.length) picks = list.slice(0, 2); }
