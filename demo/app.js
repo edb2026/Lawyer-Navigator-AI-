@@ -264,8 +264,8 @@ function nlFab() {
     const clamp = y => Math.max(8, Math.min(y, window.innerHeight - b.offsetHeight - 8));
     const place = y => { b.style.top = clamp(y) + "px"; };
     let saved = NaN; try { saved = parseFloat(localStorage.getItem("nlfabTop")); } catch {}
-    const nav = document.querySelector("nav");
-    place(isFinite(saved) ? saved : (nav ? nav.getBoundingClientRect().bottom + 10 : 120));
+    const defTop = () => { const nav = document.querySelector("nav"); return nav ? nav.getBoundingClientRect().bottom + 10 : 120; };
+    place(isFinite(saved) ? saved : defTop());
     window.addEventListener("resize", () => place(parseFloat(b.style.top) || 120));
     b.addEventListener("pointerdown", e => { down = true; moved = false; sy = e.clientY; st = b.getBoundingClientRect().top; });
     b.addEventListener("pointermove", e => {
@@ -283,7 +283,7 @@ function nlFab() {
     });
     b.addEventListener("dragstart", e => e.preventDefault());
     document.body.appendChild(b);
-    setTimeout(() => place(parseFloat(b.style.top) || 120), 0);
+    [0, 400, 1500].forEach(ms => setTimeout(() => { if (!down && !isFinite(saved)) place(defTop()); else place(parseFloat(b.style.top) || 120); }, ms));
   }
   b.textContent = t("nl_fab");
   b.hidden = (CUR || "") === "news";
