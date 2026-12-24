@@ -206,3 +206,19 @@ Object.assign(window.I18N["ht"], {"ph_first": "egz.: yon machin frape m pa dèy�
 Object.assign(window.I18N["uk"], {"ph_first": "напр.: у мою машину врізалися ззаду, і страхова іншого водія постійно дзвонить", "st_note": "Справжні дані про адвокатів поки є для Нью-Йорка (офіційні, наживо). Для всіх інших штатів ми показуємо, де офіційно перевірити адвоката.", "states_sub": "{n} найбільших за населенням штатів та їхні великі міста. Для Нью-Йорка — офіційні відкриті дані наживо. Для інших штатів ми ведемо вас прямо в офіційний реєстр адвокатів, де видно ліцензію адвоката і публічні дисциплінарні стягнення."});
 Object.assign(window.I18N["pt"], {"ph_first": "ex.: bateram na traseira do meu carro e o seguro do outro motorista não para de ligar", "st_note": "Dados reais de advogados por enquanto: Nova York (oficiais, ao vivo). Para os outros estados, mostramos onde verificar um advogado de forma oficial.", "states_sub": "Os {n} estados mais populosos e suas grandes cidades. Nova York usa dados abertos oficiais, ao vivo. Para os outros estados, levamos você direto ao registro oficial de advogados, onde dá para ver a licença do advogado e as punições públicas."});
 Object.assign(window.I18N["bn"], {"ph_first": "যেমন: আমার গাড়ির পেছনে ধাক্কা দিয়েছে, আর অন্য চালকের ইনস্যুরেন্স বারবার ফোন করছে", "st_note": "এখন পর্যন্ত আসল আইনজীবী তথ্য: নিউ ইয়র্ক (সরকারি, সরাসরি)। বাকি সব অঙ্গরাজ্যে আমরা দেখাই কোথায় সরকারিভাবে আইনজীবী যাচাই করা যায়।", "states_sub": "সবচেয়ে বেশি জনসংখ্যার {n}টি অঙ্গরাজ্য ও তাদের বড় শহর। নিউ ইয়র্কে সরাসরি সরকারি খোলা তথ্য। বাকি অঙ্গরাজ্যে আমরা আপনাকে সোজা সরকারি আইনজীবী রেজিস্ট্রিতে নিয়ে যাই, যেখানে আইনজীবীর লাইসেন্স ও প্রকাশ্য শাস্তি দেখা যায়।"});
+
+/* letter card wording: 'Explain my letter' (24 Dec 2026) */
+Object.assign(window.I18N["en"], {"letter_btn": "Got a legal letter? Explain my letter", "letter_title": "Explain my letter"});
+Object.assign(window.I18N["es"], {"letter_btn": "¿Recibió una carta legal? Explíquenme mi carta", "letter_title": "Explíquenme mi carta"});
+Object.assign(window.I18N["ru"], {"letter_btn": "Пришло письмо? Разъяснить мне письмо", "letter_title": "Разъяснить мне письмо"});
+Object.assign(window.I18N["zh"], {"letter_btn": "收到法律信件？给我解释这封信", "letter_title": "给我解释这封信"});
+Object.assign(window.I18N["ar"], {"letter_btn": "وصلتك رسالة قانونية؟ اشرحوا لي رسالتي", "letter_title": "اشرحوا لي رسالتي"});
+Object.assign(window.I18N["hi"], {"letter_btn": "कोई कानूनी चिट्ठी आई है? मुझे मेरी चिट्ठी समझाएँ", "letter_title": "मुझे मेरी चिट्ठी समझाएँ"});
+Object.assign(window.I18N["pl"], {"letter_btn": "Dostałeś pismo prawne? Wyjaśnij mi moje pismo", "letter_title": "Wyjaśnij mi moje pismo"});
+Object.assign(window.I18N["tl"], {"letter_btn": "May natanggap kang legal na sulat? Ipaliwanag sa akin ang sulat ko", "letter_title": "Ipaliwanag sa akin ang sulat ko"});
+Object.assign(window.I18N["vi"], {"letter_btn": "Nhận được thư pháp lý? Giải thích thư của tôi", "letter_title": "Giải thích thư của tôi"});
+Object.assign(window.I18N["ko"], {"letter_btn": "법률 관련 편지를 받으셨나요? 제 편지를 설명해 주세요", "letter_title": "제 편지를 설명해 주세요"});
+Object.assign(window.I18N["ht"], {"letter_btn": "Ou resevwa yon lèt legal? Eksplike m lèt mwen an", "letter_title": "Eksplike m lèt mwen an"});
+Object.assign(window.I18N["uk"], {"letter_btn": "Отримали юридичний лист? Роз'ясніть мені лист", "letter_title": "Роз'ясніть мені лист"});
+Object.assign(window.I18N["pt"], {"letter_btn": "Recebeu uma carta jurídica? Explique minha carta", "letter_title": "Explique minha carta"});
+Object.assign(window.I18N["bn"], {"letter_btn": "আইনি চিঠি পেয়েছেন? আমার চিঠি বুঝিয়ে দিন", "letter_title": "আমার চিঠি বুঝিয়ে দিন"});
