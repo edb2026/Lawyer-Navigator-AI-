@@ -288,12 +288,10 @@ function card(id) {
   <div class="cft">${big("#a-" + a.id, t("more_btn"))}<button class="linkbtn ${inC ? "on" : ""}" data-cmp="${a.id}">${inC ? t("compare_in") : t("compare_add")}</button></div></article>`;
 }
 
-/* home headline: three lines in the visitor's language, sized so the longest line fits one row */
+/* home headline: three phrases in the visitor's language, capitals, aligned to the left */
 function taglineHtml() {
   const lines = t("tagline"); if (!Array.isArray(lines)) return "";
-  const w = ch => /[\u1100-\u11ff\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]/.test(ch) ? 1 : /[\u0900-\u09ff]/.test(ch) ? .62 : .58;
-  const em = Math.max(...lines.map(l => [...l].reduce((n, c) => n + w(c), 0)));
-  return `<p class="tagline" style="font-size:clamp(1.3rem, calc((100vw - 44px) / ${Math.max(em, 10.5).toFixed(2)}), 3.6rem)">${lines.map(l => `<span>${esc(l)}</span>`).join("")}</p>`;
+  return `<p class="tagline">${lines.map(l => `<span>${esc(l)}</span>`).join("")}</p>`;
 }
 function home() {
   const started = S.hist.length > 0, last = S.last;
