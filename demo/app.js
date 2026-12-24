@@ -734,8 +734,8 @@ function nlBox() {
   const topics = `<fieldset class="nltopics"><legend>${esc(t("nl_topics"))}</legend>${NL_TOPICS.map(c => `<label class="nltopic"><input type="checkbox" value="${c}" ${NL_TOPICS_ON.includes(c) ? "checked" : ""}> <span>${esc(names[c] || c)}</span></label>`).join("")}<p class="small muted">${esc(t("nl_topics_hint"))}</p></fieldset>`;
   const pick = `<label for="nllang">${esc(t("nl_lang"))}</label><select id="nllang" name="lang">${langs}</select>${topics}`;
   const note = `<p class="nllegal">${esc(t("nl_legal"))}</p><p class="small muted">${esc(t("nl_note"))}</p>`;
-  if (NL_ON) return `<div class="rs ef nlbox"><h2>📩 ${esc(t("nl_title"))}</h2><p>${esc(t("nl_text"))}</p><p class="nlask">${esc(t("nl_ask"))}</p>${pick}<div id="nlslot"></div>${note}</div>`;
-  return `<form class="rs ef nlbox" id="nlform" novalidate><h2>📩 ${esc(t("nl_title"))}</h2><p>${esc(t("nl_text"))}</p><p class="nlask">${esc(t("nl_ask"))}</p>
+  if (NL_ON) return `<div class="rs ef nlbox"><h2>📩 ${esc(t("nl_title"))}</h2><p class="nlyear">✓ ${esc(t("nl_year"))}</p><p>${esc(t("nl_text"))}</p><p class="nlask">${esc(t("nl_ask"))}</p>${pick}<div id="nlslot"></div>${note}</div>`;
+  return `<form class="rs ef nlbox" id="nlform" novalidate><h2>📩 ${esc(t("nl_title"))}</h2><p class="nlyear">✓ ${esc(t("nl_year"))}</p><p>${esc(t("nl_text"))}</p><p class="nlask">${esc(t("nl_ask"))}</p>
     <label for="nlemail">${esc(t("nl_email"))}</label><input id="nlemail" name="email" type="email" autocomplete="email" inputmode="email" required>
     ${pick}<input name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="btn big">${esc(t("nl_btn"))}</button><p class="small nlmsg" aria-live="polite"></p>

@@ -85,3 +85,17 @@ if (window.I18N["ht"]) Object.assign(window.I18N["ht"], {"nl_ask": "Pou chak nou
 if (window.I18N["uk"]) Object.assign(window.I18N["uk"], {"nl_ask": "До кожної нової новини ми надішлемо вам п’ять правильних питань, які варто поставити вашому адвокату, щоб ви були впевнені, що ваша ситуація під контролем."});
 if (window.I18N["pt"]) Object.assign(window.I18N["pt"], {"nl_ask": "A cada nova notícia, enviaremos cinco perguntas certas para você fazer ao seu advogado, para ter certeza de que sua situação está sob controle."});
 if (window.I18N["bn"]) Object.assign(window.I18N["bn"], {"nl_ask": "প্রতিটি নতুন খবরের সাথে আমরা আপনাকে পাঁচটি সঠিক প্রশ্ন পাঠাব, যা আপনার আইনজীবীকে করা উচিত, যাতে আপনি নিশ্চিত থাকতে পারেন যে আপনার পরিস্থিতি নিয়ন্ত্রণে আছে।"});
+if (window.I18N["ru"]) Object.assign(window.I18N["ru"], {"nl_year": "Получить все новости по выбранной теме за последний год"});
+if (window.I18N["en"]) Object.assign(window.I18N["en"], {"nl_year": "Get all the news on your chosen topic from the past year"});
+if (window.I18N["es"]) Object.assign(window.I18N["es"], {"nl_year": "Reciba todas las noticias del último año sobre el tema que elija"});
+if (window.I18N["zh"]) Object.assign(window.I18N["zh"], {"nl_year": "获取您所选主题过去一年的全部新闻"});
+if (window.I18N["ar"]) Object.assign(window.I18N["ar"], {"nl_year": "احصل على كل أخبار السنة الماضية في الموضوع الذي تختاره"});
+if (window.I18N["hi"]) Object.assign(window.I18N["hi"], {"nl_year": "अपने चुने विषय की पिछले एक साल की सारी खबरें पाएँ"});
+if (window.I18N["pl"]) Object.assign(window.I18N["pl"], {"nl_year": "Otrzymaj wszystkie wiadomości z ostatniego roku na wybrany temat"});
+if (window.I18N["tl"]) Object.assign(window.I18N["tl"], {"nl_year": "Makuha ang lahat ng balita sa napili mong paksa mula sa nakaraang taon"});
+if (window.I18N["vi"]) Object.assign(window.I18N["vi"], {"nl_year": "Nhận tất cả tin tức trong năm qua về chủ đề bạn chọn"});
+if (window.I18N["ko"]) Object.assign(window.I18N["ko"], {"nl_year": "선택한 주제의 지난 1년간 소식을 모두 받아 보세요"});
+if (window.I18N["ht"]) Object.assign(window.I18N["ht"], {"nl_year": "Resevwa tout nouvèl ane pase a sou sijè ou chwazi a"});
+if (window.I18N["uk"]) Object.assign(window.I18N["uk"], {"nl_year": "Отримати всі новини за обраною темою за останній рік"});
+if (window.I18N["pt"]) Object.assign(window.I18N["pt"], {"nl_year": "Receba todas as notícias do último ano sobre o tema escolhido"});
+if (window.I18N["bn"]) Object.assign(window.I18N["bn"], {"nl_year": "আপনার বেছে নেওয়া বিষয়ে গত এক বছরের সব খবর পান"});
