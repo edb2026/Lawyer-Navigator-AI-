@@ -1,0 +1,626 @@
+{
+ "period": {
+  "from": "2026-09-24",
+  "to": "2026-12-24"
+ },
+ "ru": {
+  "labels": {
+   "what": "Что поменялось",
+   "who": "Кого касается",
+   "work": "Разрешение на работу",
+   "todo": "Что делать",
+   "src": "Источник",
+   "ask": "Вопросы, которые можно задать адвокату по своей ситуации",
+   "before": "Как было",
+   "now": "Как стало"
+  },
+  "unsub": "Отписаться",
+  "site": "Новости на сайте",
+  "subject": "Новости по теме «{topic}» за последние 3 месяца",
+  "subject_all": "Иммиграционные новости за последние 3 месяца",
+  "title": "{topic}: новости за 3 месяца",
+  "title_all": "Иммиграционные новости за 3 месяца",
+  "intro": "Всё, что изменилось с 24 сентября по 24 декабря 2026 года, по официальным источникам. Дальше будем присылать новости в день выхода.",
+  "foot": [
+   "Главный текст всегда официальный, по ссылке.",
+   "Не включили: пресс-релизы о судебных делах и проверках, они не меняют правил для заявителей.",
+   "Вы получили это письмо, потому что подписались на smartlawyernavigator.com."
+  ]
+ },
+ "en": {
+  "labels": {
+   "what": "What changed",
+   "who": "Who it affects",
+   "work": "Work permit",
+   "todo": "What to do",
+   "src": "Source",
+   "ask": "Questions you can ask a lawyer about your situation",
+   "before": "Before",
+   "now": "Now"
+  },
+  "unsub": "Unsubscribe",
+  "site": "News on the website",
+  "subject": "News from the past 3 months: {topic}",
+  "subject_all": "Immigration news from the past 3 months",
+  "title": "News from the past 3 months: {topic}",
+  "title_all": "Immigration news from the past 3 months",
+  "intro": "Everything that changed from September 24 to December 24, 2026, from official sources. From now on we'll send news on the day it comes out.",
+  "foot": [
+   "The official text at the link is the one that counts.",
+   "Left out: press releases about criminal cases and enforcement checks; they don't change the rules for applicants.",
+   "You got this email because you subscribed at smartlawyernavigator.com."
+  ]
+ },
+ "items": [
+  {
+   "id": "eb5_min",
+   "topics": [
+    "eb",
+    "business"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26241/adjustment-of-the-eb-5-minimum-investment-amounts",
+   "ru": {
+    "h": "EB-5: минимальная сумма инвестиций растёт с 1 января 2027",
+    "who": "Инвесторы, которые подают петицию EB-5 1 января 2027 или позже.",
+    "todo": "Если петиция подаётся до 1 января 2027, по уведомлению новые суммы к ней не применяются. Если подаёте позже, планируйте новую сумму.",
+    "src": "Federal Register, уведомление с датой публикации 28 декабря 2026",
+    "ask": [
+     "Касается ли новая сумма моей петиции, если я уже начал готовить документы?",
+     "Как определить, относится ли мой проект к целевому району занятости (TEA)?",
+     "Какие документы нужны, чтобы показать законное происхождение моих денег?",
+     "Что будет с моей петицией, если проект не создаст нужное число рабочих мест?",
+     "Какие сроки и риски у моего пути к грин-карте через EB-5?"
+    ],
+    "before": "Минимальная инвестиция по EB-5 была $1 050 000. Для целевых районов занятости (TEA) и инфраструктурных проектов: $800 000.",
+    "now": "С 1 января 2027 минимальная инвестиция $1 250 000. Для TEA и инфраструктурных проектов: $937 500."
+   },
+   "en": {
+    "h": "EB-5: the minimum investment goes up on January 1, 2027",
+    "who": "Investors who file an EB-5 petition on or after January 1, 2027.",
+    "todo": "Under the notice, petitions filed before January 1, 2027 are not subject to the new amounts. If you file later, plan for the new amount.",
+    "src": "Federal Register, notice with publication date December 28, 2026",
+    "ask": [
+     "Does the new amount apply to my petition if I've already started preparing documents?",
+     "How do I find out whether my project is in a targeted employment area (TEA)?",
+     "What documents do I need to show the lawful source of my funds?",
+     "What happens to my petition if the project doesn't create enough jobs?",
+     "What timeline and risks come with my EB-5 path to a green card?"
+    ],
+    "before": "The EB-5 minimum investment was $1,050,000. For targeted employment areas (TEA) and infrastructure projects it was $800,000.",
+    "now": "From January 1, 2027 the minimum investment is $1,250,000. For TEA and infrastructure projects it is $937,500."
+   }
+  },
+  {
+   "id": "vb",
+   "topics": [
+    "visa_bulletin",
+    "family",
+    "eb"
+   ],
+   "url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html",
+   "ru": {
+    "h": "Визовые бюллетени: октябрь 2026 – январь 2027",
+    "before": "В бюллетене на октябрь 2026 Госдеп сдвинул назад даты по некоторым рабочим категориям для стран «остального мира» (Rest of World).",
+    "now": "По бюллетеню на январь 2027, в последние месяцы даты по разным категориям продвигались вперёд, но в ближайшие месяцы может понадобиться откат. Категория религиозных работников (SR) продлена до 19 марта 2027.",
+    "who": "Люди, которые ждут грин-карту по семейной или рабочей категории.",
+    "todo": "Подавая I-485, пользуйтесь таблицей Final Action Dates, если USCIS на своём сайте не указал, что в этом месяце действует таблица Dates for Filing.",
+    "src": "Госдеп, Visa Bulletin на январь 2027",
+    "ask": [
+     "Где моё место в очереди по моей категории и стране?",
+     "Какую таблицу мне смотреть в этом месяце?",
+     "Что мне делать, если даты по моей категории откатятся назад?",
+     "Могу ли я подать I-485 уже сейчас?",
+     "Что будет с моим делом, если категория станет недоступна до конца года?"
+    ]
+   },
+   "en": {
+    "h": "Visa Bulletins: October 2026 to January 2027",
+    "before": "In the October 2026 bulletin, the State Department moved back the dates for some employment categories for Rest of World countries.",
+    "now": "Per the January 2027 bulletin, dates advanced across various categories in recent months, but retrogression may be needed in the coming months. The religious workers category (SR) is extended through March 19, 2027.",
+    "who": "People waiting for a green card in a family or employment category.",
+    "todo": "When filing an I-485, use the Final Action Dates chart unless USCIS says on its website that the Dates for Filing chart applies this month.",
+    "src": "State Department, Visa Bulletin for January 2027",
+    "ask": [
+     "Where am I in line for my category and country?",
+     "Which chart should I use this month?",
+     "What should I do if my category's dates move back?",
+     "Can I file my I-485 now?",
+     "What happens to my case if my category becomes unavailable before year-end?"
+    ]
+   }
+  },
+  {
+   "id": "n400",
+   "topics": [
+    "citizenship",
+    "fees_forms"
+   ],
+   "url": "https://www.uscis.gov/newsroom/alerts/uscis-updates-naturalization-application-to-collect-additional-vetting-information",
+   "ru": {
+    "h": "Новая редакция формы N-400 на гражданство",
+    "who": "Все, кто собирается подавать на гражданство.",
+    "todo": "Скачивайте форму только со страницы N-400 на сайте USCIS прямо перед подачей и проверьте там, какие редакции сейчас принимают.",
+    "src": "USCIS, 17 декабря 2026",
+    "ask": [
+     "Могу ли я уже подавать на гражданство по моим срокам проживания?",
+     "Какие сведения о соцсетях мне нужно указать и за какой период?",
+     "Есть ли в моей истории что-то, что нужно объяснить в N-400?",
+     "Какие документы мне подготовить к подаче и к интервью?",
+     "Что мне делать, если я подал старую редакцию формы?"
+    ],
+    "before": "Подавали прежнюю редакцию формы N-400.",
+    "now": "USCIS выпустил новую редакцию N-400 с дополнительными вопросами для проверки, в том числе об именах пользователей в соцсетях."
+   },
+   "en": {
+    "h": "New edition of Form N-400 for citizenship",
+    "who": "Anyone planning to apply for citizenship.",
+    "todo": "Download the form only from the N-400 page on the USCIS site right before you file, and check there which editions are accepted.",
+    "src": "USCIS, December 17, 2026",
+    "ask": [
+     "Am I eligible to apply for citizenship based on my time in the U.S.?",
+     "Which social media details do I need to list, and for what period?",
+     "Is there anything in my history I should explain on the N-400?",
+     "Which documents should I prepare for filing and for the interview?",
+     "What should I do if I already filed an older edition of the form?"
+    ],
+    "before": "Applicants filed the previous edition of Form N-400.",
+    "now": "USCIS published a new edition of Form N-400 with more vetting questions, including social media usernames."
+   }
+  },
+  {
+   "id": "sudan",
+   "topics": [
+    "tps_parole"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/12/17/2026-25758/termination-of-the-designation-of-sudan-for-temporary-protected-status",
+   "ru": {
+    "h": "Судан: TPS заканчивается 16 февраля 2027",
+    "who": "Люди с TPS по Судану, по оценке DHS около 2 000 человек.",
+    "work": "Разрешения на работу (EAD) по TPS Судана с категорией A-12 или C-19 автоматически продлены до 16 февраля 2027. Список дат на карточке, к которым это относится, есть в уведомлении.",
+    "todo": "Подавать ничего не нужно. До 16 февраля проверьте, есть ли у вас другой статус или основание оставаться в США. Если не уверены, поговорите с иммиграционным адвокатом.",
+    "src": "Federal Register, 17 декабря 2026",
+    "ask": [
+     "Какие у меня есть другие основания оставаться в США после 16 февраля 2027?",
+     "Что будет с моим разрешением на работу после окончания TPS?",
+     "Могу ли я подать на убежище или другой статус, и есть ли для этого сроки?",
+     "Как окончание TPS влияет на поездки за границу и на мой текущий процесс?",
+     "Что мне делать, если у меня есть открытое дело в иммиграционном суде?"
+    ],
+    "before": "У людей из Судана был временный защищённый статус (TPS) и разрешение на работу по нему.",
+    "now": "DHS прекращает TPS для Судана. Статус действует до 23:59 по местному времени 16 февраля 2027 года."
+   },
+   "en": {
+    "h": "Sudan: TPS ends February 16, 2027",
+    "who": "People with TPS under Sudan, about 2,000 people by DHS's estimate.",
+    "work": "Sudan TPS work permits (EADs) with category A-12 or C-19 are automatically extended through February 16, 2027. The notice lists which card dates this covers.",
+    "todo": "You don't need to file anything. Before February 16, check whether you have another status or basis to stay in the U.S. If you're not sure, talk to an immigration lawyer.",
+    "src": "Federal Register, December 17, 2026",
+    "ask": [
+     "What other grounds might I have to stay in the U.S. after February 16, 2027?",
+     "What happens to my work permit when TPS ends?",
+     "Can I apply for asylum or another status, and are there deadlines?",
+     "How does the end of TPS affect travel abroad and my pending case?",
+     "What should I do if I have an open case in immigration court?"
+    ],
+    "before": "People from Sudan had Temporary Protected Status (TPS) and work permits based on it.",
+    "now": "DHS is ending TPS for Sudan. The status lasts until 11:59 p.m. local time on February 16, 2027."
+   }
+  },
+  {
+   "id": "lebanon",
+   "topics": [
+    "tps_parole"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25329/termination-of-the-designation-of-lebanon-for-temporary-protected-status",
+   "ru": {
+    "h": "Ливан: TPS заканчивается 12 февраля 2027",
+    "work": "EAD категории A-12 или C-19 с датой «Card Expires» 27 мая 2026 или 27 ноября 2026 автоматически продлены до 12 февраля 2027.",
+    "todo": "Подавать ничего не нужно. До 12 февраля проверьте другие варианты статуса и при сомнениях поговорите с адвокатом.",
+    "src": "Federal Register, 14 декабря 2026",
+    "ask": [
+     "Какие у меня есть другие основания оставаться в США после 12 февраля 2027?",
+     "Что будет с моим разрешением на работу после окончания TPS?",
+     "Могу ли я подать на другой статус, и есть ли для этого сроки?",
+     "Как окончание TPS влияет на поездки за границу?",
+     "Что мне делать, если у меня есть открытое дело в иммиграционном суде?"
+    ],
+    "before": "У людей из Ливана был временный защищённый статус (TPS) и разрешение на работу по нему.",
+    "now": "DHS прекращает TPS для Ливана. Статус действует до 23:59 по местному времени 12 февраля 2027 года."
+   },
+   "en": {
+    "h": "Lebanon: TPS ends February 12, 2027",
+    "work": "EADs with category A-12 or C-19 and a \"Card Expires\" date of May 27, 2026 or November 27, 2026 are automatically extended through February 12, 2027.",
+    "todo": "You don't need to file anything. Before February 12, check your other status options and talk to a lawyer if you're unsure.",
+    "src": "Federal Register, December 14, 2026",
+    "ask": [
+     "What other grounds might I have to stay in the U.S. after February 12, 2027?",
+     "What happens to my work permit when TPS ends?",
+     "Can I apply for another status, and are there deadlines?",
+     "How does the end of TPS affect travel abroad?",
+     "What should I do if I have an open case in immigration court?"
+    ],
+    "before": "People from Lebanon had Temporary Protected Status (TPS) and work permits based on it.",
+    "now": "DHS is ending TPS for Lebanon. The status lasts until 11:59 p.m. local time on February 12, 2027."
+   }
+  },
+  {
+   "id": "frp",
+   "topics": [
+    "family",
+    "tps_parole"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/12/11/2026-25224/termination-of-family-reunification-parole-processes-for-colombians-cubans-ecuadorians-guatemalans",
+   "ru": {
+    "h": "Программы воссоединения семей (FRP) закрыты с 11 декабря 2026",
+    "who": "Люди, въехавшие по этим программам, и члены их семей. Если USCIS получил ваше заявление I-485 11 декабря 2026 или раньше, пароль по FRP не прекращают.",
+    "todo": "Следите за письмами от USCIS. Если уведомление пришло, а поданного I-485 или другого основания оставаться нет, поговорите с адвокатом сразу: по уведомлению DHS, выехать нужно до даты окончания пароля.",
+    "src": "Federal Register, 11 декабря 2026",
+    "ask": [
+     "Касается ли закрытие программы меня, если у меня уже подан I-485?",
+     "Что мне делать, если пришло уведомление о прекращении пароля?",
+     "Есть ли у меня другие основания оставаться в США?",
+     "Что будет с моим разрешением на работу?",
+     "Как это влияет на членов моей семьи, которые ещё не приехали?"
+    ],
+    "before": "Действовали программы Family Reunification Parole (запущены в 2007, 2014 и 2023 годах) для граждан Колумбии, Кубы, Эквадора, Сальвадора, Гватемалы, Гаити и Гондураса и их близких родственников.",
+    "now": "С 11 декабря 2026 программы закрыты. Каждому, у кого пароль ещё действует, придёт письменное уведомление. Пароль заканчивается через 60 дней после даты этого уведомления."
+   },
+   "en": {
+    "h": "Family Reunification Parole (FRP) programs closed as of December 11, 2026",
+    "who": "People who came under these programs and their family members. If USCIS received your Form I-485 on or before December 11, 2026, your FRP parole is not ended.",
+    "todo": "Watch for mail from USCIS. If you get a notice and have no pending I-485 or other basis to stay, talk to a lawyer right away: the DHS notice says people must leave by their parole end date.",
+    "src": "Federal Register, December 11, 2026",
+    "ask": [
+     "Does the end of the program affect me if my I-485 is already filed?",
+     "What should I do if I get a notice that my parole is ending?",
+     "Do I have other grounds to stay in the U.S.?",
+     "What happens to my work permit?",
+     "How does this affect family members who haven't arrived yet?"
+    ],
+    "before": "Family Reunification Parole programs (started in 2007, 2014 and 2023) were open to nationals of Colombia, Cuba, Ecuador, El Salvador, Guatemala, Haiti and Honduras and their immediate family members.",
+    "now": "The programs closed on December 11, 2026. Everyone whose parole is still valid will get a written notice. Parole ends 60 days after the date of that notice."
+   }
+  },
+  {
+   "id": "address",
+   "topics": [
+    "*"
+   ],
+   "url": "https://www.uscis.gov/newsroom/alerts/uscis-updated-guidance-on-address-reporting-requirements",
+   "ru": {
+    "h": "USCIS разъяснил правила о смене адреса",
+    "before": "Требование сообщать о смене адреса уже действовало.",
+    "now": "USCIS обновил разъяснения: какие требования о сообщении нового адреса действуют для иностранцев в США и чем грозит их невыполнение.",
+    "who": "Иностранцы, которые живут в США.",
+    "todo": "Если вы переезжали, проверьте, сообщили ли вы новый адрес. Как это сделать, написано на странице USCIS.",
+    "src": "USCIS, 9 декабря 2026",
+    "ask": [
+     "В какой срок мне нужно было сообщить о переезде в моей ситуации?",
+     "Как проверить, что USCIS получил мой новый адрес?",
+     "Что делать, если я забыл сообщить о прошлом переезде?",
+     "Нужно ли отдельно сообщать адрес в иммиграционный суд, если у меня там дело?",
+     "Как смена адреса влияет на письма и уведомления по моему делу?"
+    ]
+   },
+   "en": {
+    "h": "USCIS clarified the change-of-address rules",
+    "before": "The requirement to report a change of address already applied.",
+    "now": "USCIS updated its guidance on the change-of-address reporting requirements for aliens in the U.S. and the consequences of not complying.",
+    "who": "Aliens living in the U.S.",
+    "todo": "If you have moved, check that you reported your new address. The USCIS page explains how.",
+    "src": "USCIS, December 9, 2026",
+    "ask": [
+     "By when did I need to report my move in my situation?",
+     "How can I check that USCIS has my new address?",
+     "What should I do if I forgot to report an earlier move?",
+     "Do I need to report my address separately to immigration court if I have a case there?",
+     "How does a change of address affect notices about my case?"
+    ]
+   }
+  },
+  {
+   "id": "bia",
+   "topics": [
+    "court",
+    "asylum"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/11/17/2026-23320/appellate-procedures-for-the-board-of-immigration-appeals",
+   "ru": {
+    "h": "Апелляции в BIA: правила закреплены окончательно",
+    "before": "До 9 марта 2026 на апелляцию в Апелляционный совет (BIA) давалось 30 дней. Временное правило с 9 марта 2026 сократило срок до 10 дней (кроме некоторых апелляций по убежищу) и ввело отклонение апелляции одним членом совета за 15 дней. 8 марта 2026 суд частично отменил три пункта: 10-дневный срок, отказ от доводов, не указанных в уведомлении об апелляции, и 15-дневное отклонение.",
+    "now": "Окончательное правило вступает в силу 17 декабря 2026. Оно закрепляет временное правило с небольшими правками и, по тексту правила, отвечает на претензии суда к процедуре.",
+    "who": "Люди, которые обжалуют решение иммиграционного судьи.",
+    "todo": "Если вы собираетесь обжаловать решение судьи, узнайте свой срок у адвоката сразу после решения: он может быть всего 10 дней. Все доводы указывайте уже в уведомлении об апелляции.",
+    "src": "Federal Register, окончательное правило от 17 ноября 2026",
+    "ask": [
+     "Какой срок на апелляцию действует для моего решения?",
+     "Какие доводы нужно указать уже в уведомлении об апелляции?",
+     "Что будет, если апелляцию отклонят без рассмотрения по существу?",
+     "Как изменились сроки подачи письменных доводов (брифов)?",
+     "Есть ли в моём деле другие варианты, кроме апелляции?"
+    ]
+   },
+   "en": {
+    "h": "BIA appeals: the rules are now final",
+    "before": "Until March 9, 2026, appeals to the Board of Immigration Appeals (BIA) were due in 30 days. An interim rule from March 9, 2026 cut this to 10 days (except some asylum appeals) and added summary dismissal by a single Board member within 15 days. On March 8, 2026 a court partly vacated three provisions: the 10-day deadline, waiver of issues not raised in the notice of appeal, and the 15-day summary dismissal.",
+    "now": "The final rule takes effect December 17, 2026. It finalizes the interim rule with minor changes and, by its own text, responds to the court's procedural concerns.",
+    "who": "People appealing an immigration judge's decision.",
+    "todo": "If you plan to appeal a judge's decision, ask a lawyer about your deadline right after the decision: it may be only 10 days. Raise every argument in the notice of appeal.",
+    "src": "Federal Register, final rule of November 17, 2026",
+    "ask": [
+     "What appeal deadline applies to my decision?",
+     "Which arguments must I raise in the notice of appeal itself?",
+     "What happens if my appeal is summarily dismissed?",
+     "How have the deadlines for written briefs changed?",
+     "Are there options in my case besides an appeal?"
+    ]
+   }
+  },
+  {
+   "id": "sileiri",
+   "topics": [
+    "tps_parole"
+   ],
+   "url": "https://www.uscis.gov/newsroom/alerts/litigation-related-update-sileiri-doe-class-members-may-request-reopening-or-reconsideration-of-an",
+   "ru": {
+    "h": "Пароль через CBP One: можно попросить пересмотр без пошлины",
+    "before": "У людей, въехавших по паролю после записи через приложение CBP One, федеральное правительство прекратило пароль, и по части из них были вынесены отрицательные решения.",
+    "now": "28 сентября 2026 федеральный суд округа Массачусетс обязал DHS исправить некоторые последствия. Члены группы (класса) Sileiri Doe могут попросить заново открыть или пересмотреть отрицательное решение без пошлины.",
+    "who": "Люди, въехавшие по паролю после записи через CBP One, чей пароль был прекращён.",
+    "todo": "Проверьте на странице USCIS, входите ли вы в эту группу и как подать просьбу.",
+    "src": "USCIS, 26 октября 2026",
+    "ask": [
+     "Вхожу ли я в группу Sileiri Doe?",
+     "Какое решение по моему делу можно попросить пересмотреть?",
+     "Есть ли срок, до которого нужно подать просьбу?",
+     "Какие документы приложить к просьбе о пересмотре?",
+     "Как это влияет на моё разрешение на работу и другие заявления?"
+    ]
+   },
+   "en": {
+    "h": "CBP One parole: you can ask for reconsideration without a fee",
+    "before": "The federal government terminated the parole of people paroled in after scheduling through the CBP One app, and some of them received adverse decisions.",
+    "now": "On September 28, 2026 the U.S. District Court for the District of Massachusetts ordered DHS to remedy certain consequences. Sileiri Doe class members may request reopening or reconsideration of an adverse decision without a fee.",
+    "who": "People paroled in after a CBP One appointment whose parole was terminated.",
+    "todo": "Check the USCIS page to see whether you are in the class and how to make a request.",
+    "src": "USCIS, October 26, 2026",
+    "ask": [
+     "Am I a member of the Sileiri Doe class?",
+     "Which decision in my case can I ask to reopen or reconsider?",
+     "Is there a deadline to make the request?",
+     "What documents should I include with my request?",
+     "How does this affect my work permit and other applications?"
+    ]
+   }
+  },
+  {
+   "id": "penalties",
+   "topics": [
+    "court"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/10/14/2026-21024/imposition-and-collection-of-civil-penalties-for-certain-immigration-related-violations",
+   "ru": {
+    "h": "Штрафы за невыезд и незаконный въезд: правило стало окончательным",
+    "before": "С июня 2025 действовало временное правило: штраф назначает сотрудник DHS письменным решением, обжаловать можно в DHS в течение 15 рабочих дней на форме 281, без апелляции в BIA.",
+    "now": "С 14 октября 2026 правило окончательное и почти без изменений. Новое: ICE может принять опоздавшую жалобу, если задержка почты подтверждена и от человека не зависела. Суммы: до $998 за каждый день невыезда после окончательного решения о высылке; от $1 992 до $9 970 за невыезд в срок добровольного выезда; от $100 до $500 за каждую попытку незаконного въезда.",
+    "who": "Люди с окончательным решением о высылке, с добровольным выездом или задержанные при незаконном въезде.",
+    "todo": "Если пришло решение о штрафе, срок на жалобу 15 рабочих дней. Сохраните конверт и всё, что показывает дату получения.",
+    "src": "Federal Register, окончательное правило от 14 октября 2026",
+    "ask": [
+     "Может ли этот штраф быть назначен в моей ситуации?",
+     "Как правильно и в какой срок обжаловать решение о штрафе?",
+     "Что делать, если письмо с решением пришло с опозданием?",
+     "Как штраф влияет на мои будущие заявления?",
+     "Есть ли способы уменьшить или отменить штраф?"
+    ]
+   },
+   "en": {
+    "h": "Fines for failing to depart and unlawful entry: the rule is now final",
+    "before": "Since June 2025 an interim rule applied: a DHS officer issues the fine in a written decision, which can be appealed to DHS within 15 business days on Form 281, with no appeal to the BIA.",
+    "now": "From October 14, 2026 the rule is final, almost unchanged. New: ICE may accept a late appeal if a documented mail delay was beyond the person's control. Amounts: up to $998 per day of failing to depart after a final removal order; $1,992 to $9,970 for failing to depart under voluntary departure; $100 to $500 per unlawful entry or attempt.",
+    "who": "People with a final removal order, with voluntary departure, or apprehended entering unlawfully.",
+    "todo": "If you get a fine decision, you have 15 business days to appeal. Keep the envelope and anything that shows when you received it.",
+    "src": "Federal Register, final rule of October 14, 2026",
+    "ask": [
+     "Could this fine apply in my situation?",
+     "How and by when do I appeal a fine decision?",
+     "What should I do if the decision reached me late by mail?",
+     "How does a fine affect my future applications?",
+     "Are there ways to reduce or cancel the fine?"
+    ]
+   }
+  },
+  {
+   "id": "charlotte",
+   "topics": [
+    "asylum"
+   ],
+   "url": "https://www.uscis.gov/newsroom/alerts/uscis-opens-asylum-office-in-charlotte",
+   "ru": {
+    "h": "USCIS открывает офис по убежищу в Шарлотте",
+    "before": "Офиса USCIS по убежищу в Шарлотте (Северная Каролина) не было.",
+    "now": "USCIS открывает офис по убежищу в Шарлотте.",
+    "who": "Люди, которые ждут интервью по убежищу в USCIS.",
+    "todo": "Где пройдёт ваше интервью, смотрите в уведомлении USCIS по вашему делу.",
+    "src": "USCIS, 9 октября 2026",
+    "ask": [
+     "Переведут ли моё дело в новый офис?",
+     "Как я узнаю, где и когда будет моё интервью?",
+     "Что делать, если мне неудобно ехать в назначенный офис?",
+     "Какие документы подготовить к интервью по убежищу?",
+     "Можно ли прийти на интервью с адвокатом и переводчиком?"
+    ]
+   },
+   "en": {
+    "h": "USCIS is opening an asylum office in Charlotte",
+    "before": "There was no USCIS asylum office in Charlotte, North Carolina.",
+    "now": "USCIS is opening an asylum office in Charlotte.",
+    "who": "People waiting for an asylum interview with USCIS.",
+    "todo": "Check the USCIS notice for your case to see where your interview will be.",
+    "src": "USCIS, October 9, 2026",
+    "ask": [
+     "Will my case move to the new office?",
+     "How will I find out where and when my interview is?",
+     "What if I can't easily travel to the assigned office?",
+     "What documents should I prepare for my asylum interview?",
+     "Can I bring a lawyer and an interpreter to the interview?"
+    ]
+   }
+  },
+  {
+   "id": "hr1_uscis",
+   "topics": [
+    "fees_forms",
+    "asylum",
+    "tps_parole"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/10/01/2026-20187/fiscal-year-2027-inflation-adjustment-to-hr-1-immigration-fees",
+   "ru": {
+    "h": "Сборы по закону H.R. 1 выросли на инфляцию",
+    "before": "Ежегодный сбор за ожидающее заявление на убежище: $102. Первое разрешение на работу (EAD) для просителей убежища, пароля и TPS: $560. Сбор за TPS (I-821): $510. Сбор за пароль (I-131): $1 020.",
+    "now": "Для заявлений, отправленных с 16 октября 2026 (15 дней после публикации 1 октября): ежегодный сбор $105, первое EAD $570, TPS $520, пароль $1 050. Не изменились: первичный сбор за убежище $100, продление EAD $275 и $280, SIJ $250, I-94 $24.",
+    "who": "Просители убежища, люди с паролем и TPS.",
+    "todo": "Заявления без правильной суммы сбора USCIS отклоняет. Перед отправкой сверьте сумму на сайте USCIS.",
+    "src": "Federal Register, уведомление от 1 октября 2026",
+    "ask": [
+     "Какие сборы я должен платить по моим заявлениям сейчас?",
+     "Когда и как платить ежегодный сбор за заявление на убежище?",
+     "Что будет, если я отправил заявление со старой суммой?",
+     "Можно ли получить освобождение от сбора в моей ситуации?",
+     "Как проверить, что мой платёж принят?"
+    ]
+   },
+   "en": {
+    "h": "H.R. 1 fees rose with inflation",
+    "before": "Annual pending asylum application fee: $102. Initial work permit (EAD) for asylum applicants, parolees and TPS: $560. TPS fee (I-821): $510. Parole fee (I-131): $1,020.",
+    "now": "For requests postmarked on or after October 16, 2026 (15 days after the October 1 publication): annual fee $105, initial EAD $570, TPS $520, parole $1,050. Unchanged: initial asylum fee $100, EAD renewals $275 and $280, SIJ $250, I-94 $24.",
+    "who": "Asylum applicants, parolees and people with TPS.",
+    "todo": "USCIS rejects requests without the proper fee. Check the amount on the USCIS site before mailing.",
+    "src": "Federal Register, notice of October 1, 2026",
+    "ask": [
+     "Which fees do I owe on my applications now?",
+     "When and how do I pay the annual asylum application fee?",
+     "What happens if I mailed my application with the old amount?",
+     "Can I get a fee exemption in my situation?",
+     "How can I check that my payment was accepted?"
+    ]
+   }
+  },
+  {
+   "id": "hr1_ice",
+   "topics": [
+    "court"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/10/01/2026-20186/certain-dhs-immigration-related-fees-required-by-hr-1-fiscal-year-2027-adjustments-for-inflation",
+   "ru": {
+    "h": "Сборы ICE по H.R. 1: $5 300 вместо $5 130",
+    "before": "С 1 декабря 2025 два сбора по закону H.R. 1 составляли $5 130 каждый.",
+    "now": "С 16 октября 2026 каждый сбор составляет $5 300.",
+    "who": "Люди, получившие решение о высылке заочно (in absentia) и затем задержанные ICE, и люди, задержанные при въезде вне пунктов пропуска.",
+    "todo": "DHS сообщает о сборе каждому напрямую и даёт инструкции по оплате. Если вы получили такое уведомление, обсудите его с адвокатом.",
+    "src": "Federal Register, уведомление от 1 октября 2026",
+    "ask": [
+     "Касается ли меня этот сбор?",
+     "Можно ли отменить заочное решение о высылке в моём деле?",
+     "Что будет, если я не смогу оплатить сбор?",
+     "Как этот сбор связан с моим делом в иммиграционном суде?",
+     "Какие у меня есть варианты защиты от высылки?"
+    ]
+   },
+   "en": {
+    "h": "ICE fees under H.R. 1: $5,300 instead of $5,130",
+    "before": "Since December 1, 2025, two H.R. 1 fees were $5,130 each.",
+    "now": "From October 16, 2026 each fee is $5,300.",
+    "who": "People ordered removed in absentia and later arrested by ICE, and people apprehended between ports of entry.",
+    "todo": "DHS notifies each person directly and gives payment instructions. If you get such a notice, discuss it with a lawyer.",
+    "src": "Federal Register, notice of October 1, 2026",
+    "ask": [
+     "Does this fee apply to me?",
+     "Can the in absentia removal order in my case be reopened?",
+     "What happens if I can't pay the fee?",
+     "How is this fee connected to my immigration court case?",
+     "What defenses against removal might I have?"
+    ]
+   }
+  },
+  {
+   "id": "eb5_fees",
+   "topics": [
+    "eb",
+    "business",
+    "fees_forms"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/09/30/2026-20016/us-citizenship-and-immigration-services-employment-based-immigrant-visa-fifth-preference-eb-5-fee",
+   "ru": {
+    "h": "EB-5: новые пошлины USCIS",
+    "before": "I-526 и I-526E: $3 675. I-829: $3 750. I-956 и I-956F: $17 795. I-956G: $3 035. Взнос в фонд EB-5 Integrity Fund за I-526E: $1 000.",
+    "now": "По окончательному правилу (вступает в силу через 60 дней после публикации 30 сентября 2026): I-526 $7 615, I-526E $7 850, I-829 $5 000, I-956 (первичная) $44 115, I-956F $42 675, I-956G $2 165. Новая форма I-956K для промоутеров: $2 165. Взнос в Integrity Fund: $1 100.",
+    "who": "Инвесторы EB-5 и региональные центры.",
+    "todo": "Перед подачей сверьте сумму пошлины на странице нужной формы на сайте USCIS.",
+    "src": "Federal Register, окончательное правило от 30 сентября 2026",
+    "ask": [
+     "Какая пошлина применяется к моей петиции с учётом даты подачи?",
+     "Нужно ли мне подавать новую форму I-527 или I-956K в моей ситуации?",
+     "Как новые пошлины влияют на общий бюджет моего пути через EB-5?",
+     "Что будет, если я отправлю документы со старой суммой пошлины?",
+     "Какие ещё расходы, кроме пошлин USCIS, мне стоит заложить?"
+    ]
+   },
+   "en": {
+    "h": "EB-5: new USCIS fees",
+    "before": "I-526 and I-526E: $3,675. I-829: $3,750. I-956 and I-956F: $17,795. I-956G: $3,035. EB-5 Integrity Fund fee for I-526E: $1,000.",
+    "now": "Under the final rule (effective 60 days after its September 30, 2026 publication): I-526 $7,615, I-526E $7,850, I-829 $5,000, I-956 (initial) $44,115, I-956F $42,675, I-956G $2,165. New Form I-956K for promoters: $2,165. Integrity Fund fee: $1,100.",
+    "who": "EB-5 investors and regional centers.",
+    "todo": "Before you file, check the fee on the USCIS page for the form you need.",
+    "src": "Federal Register, final rule of September 30, 2026",
+    "ask": [
+     "Which fee applies to my petition based on its filing date?",
+     "Do I need to file the new Form I-527 or I-956K in my situation?",
+     "How do the new fees change the total budget of my EB-5 path?",
+     "What happens if I send my filing with the old fee amount?",
+     "What other costs besides USCIS fees should I plan for?"
+    ]
+   }
+  },
+  {
+   "id": "eoir_fees",
+   "topics": [
+    "court",
+    "fees_forms",
+    "asylum",
+    "tps_parole"
+   ],
+   "url": "https://www.federalregister.gov/documents/2026/09/29/2026-19841/inflation-adjustment-for-eoir-obbba-fees-for-certain-dhs-forms-fiscal-year-2027",
+   "ru": {
+    "h": "Сборы в иммиграционном суде выросли с 1 октября 2026",
+    "before": "Сборы по закону OBBBA при подаче в иммиграционный суд (EOIR): I-485 $1 540, ежегодный сбор по I-589 $102, I-601 $1 070, I-821 $510.",
+    "now": "С 1 октября 2026: I-485 $1 590, ежегодный сбор по I-589 $105, I-601 $1 100, I-821 $520. Первичный сбор по I-589 не изменился: $100.",
+    "who": "Люди, которые подают эти формы в иммиграционный суд.",
+    "todo": "На платёжном портале EOIR показана общая сумма, включая другие сборы. Перед оплатой сверьте её там.",
+    "src": "Federal Register, уведомление от 29 сентября 2026",
+    "ask": [
+     "Какие формы и сборы мне нужно подать в суд по моему делу?",
+     "Как правильно оплатить сбор через портал EOIR?",
+     "Что будет, если я заплатил старую сумму?",
+     "Можно ли получить освобождение от сбора в суде?",
+     "Как сроки оплаты связаны с датами моих слушаний?"
+    ]
+   },
+   "en": {
+    "h": "Immigration court fees rose on October 1, 2026",
+    "before": "OBBBA fees when filing with immigration court (EOIR): I-485 $1,540, I-589 annual fee $102, I-601 $1,070, I-821 $510.",
+    "now": "From October 1, 2026: I-485 $1,590, I-589 annual fee $105, I-601 $1,100, I-821 $520. The initial I-589 fee is unchanged: $100.",
+    "who": "People filing these forms with immigration court.",
+    "todo": "The EOIR payment portal shows the combined total, including other fees. Check it there before paying.",
+    "src": "Federal Register, notice of September 29, 2026",
+    "ask": [
+     "Which forms and fees do I need to file in court in my case?",
+     "How do I pay correctly through the EOIR portal?",
+     "What happens if I paid the old amount?",
+     "Can I get a fee waiver in court?",
+     "How do payment deadlines relate to my hearing dates?"
+    ]
+   }
+  }
+ ]
+}

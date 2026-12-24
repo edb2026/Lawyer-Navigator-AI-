@@ -75,3 +75,12 @@ Each news item in an issue carries `ask`: about five questions the reader can as
 ## Item layout
 
 Each item: title; "Before" and "Now" side by side (fields `before`, `now`, every fact from the official source); who it affects; work permit (if any); what to do; the official source link; then `ask`, about five questions for a lawyer. Labels exist in all 14 languages (BEFORE_NOW, ASK_LABEL in build_issue.py).
+
+## Welcome digest (news from the past 3 months)
+
+New subscribers get, right after joining the group "Lawyer navigator", every official change of the past 3 months on the topics they ticked (same item layout as a daily issue).
+
+- Content: `newsletter/digest/<date>.json`; each item has `topics` (`*` = every topic). Build with `python newsletter/build_digest.py newsletter/digest/<date>.json` → `newsletter/out/digest-<date>/<topic>.<lang>.html` and `all.<lang>.html`.
+- MailerLite: one draft automation per topic (trigger: joins group; condition: field `topics` contains the code; then field `language` is `ru` → Russian email, else English), plus "all topics" (topics is `all` or empty). Automations stay OFF until the owner checks the test sent to news@.
+- Topics with no official news in the window (as of 2026-12-24: greencard_lottery, work, students, visitors, daca) get no email.
+- Refresh: add new items, drop items older than 3 months, rebuild, then paste each HTML into its automation email (automation must be turned off while editing).
