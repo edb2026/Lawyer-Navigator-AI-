@@ -160,3 +160,18 @@ Object.assign(window.I18N["ht"], {tagline: ["1 Minit.", "Yon sèl kote.", "Tout 
 Object.assign(window.I18N["uk"], {tagline: ["1 хвилина.", "Одне місце.", "Уся правова допомога."]});
 Object.assign(window.I18N["pt"], {tagline: ["1 minuto.", "Um só lugar.", "Toda a sua ajuda jurídica."]});
 Object.assign(window.I18N["bn"], {tagline: ["১ মিনিট।", "এক জায়গায়।", "সব আইনি সহায়তা।"]});
+/* letter: translating after a language switch */
+Object.assign(window.I18N["en"], {letter_translating: "Translating the explanation…"});
+Object.assign(window.I18N["es"], {letter_translating: "Traduciendo la explicación…"});
+Object.assign(window.I18N["ru"], {letter_translating: "Перевожу разбор письма…"});
+Object.assign(window.I18N["zh"], {letter_translating: "正在翻译说明…"});
+Object.assign(window.I18N["ar"], {letter_translating: "جارٍ ترجمة الشرح…"});
+Object.assign(window.I18N["hi"], {letter_translating: "व्याख्या का अनुवाद हो रहा है…"});
+Object.assign(window.I18N["pl"], {letter_translating: "Tłumaczę wyjaśnienie…"});
+Object.assign(window.I18N["tl"], {letter_translating: "Isinasalin ang paliwanag…"});
+Object.assign(window.I18N["vi"], {letter_translating: "Đang dịch phần giải thích…"});
+Object.assign(window.I18N["ko"], {letter_translating: "설명을 번역하는 중…"});
+Object.assign(window.I18N["ht"], {letter_translating: "N ap tradui eksplikasyon an…"});
+Object.assign(window.I18N["uk"], {letter_translating: "Перекладаю пояснення…"});
+Object.assign(window.I18N["pt"], {letter_translating: "Traduzindo a explicação…"});
+Object.assign(window.I18N["bn"], {letter_translating: "ব্যাখ্যা অনুবাদ করা হচ্ছে…"});

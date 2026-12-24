@@ -445,6 +445,26 @@ function letterEdit() {
   $("#ldel").onclick = () => { wipePhoto(); LT.deleted = true; letterPage(); };
   $("#lgo").onclick = () => letterRead(cv);
 }
+const LETTER_LANG = { en: "English", es: "Spanish", ru: "Russian", zh: "Simplified Chinese", ar: "Arabic", hi: "Hindi", pl: "Polish", tl: "Tagalog", vi: "Vietnamese", ko: "Korean", ht: "Haitian Creole", uk: "Ukrainian", pt: "Portuguese", bn: "Bengali" };
+/* the visitor switched the site language after the letter was explained: show the explanation in the new language too */
+function letterLangSync() {
+  if (LT.demo) { LT.result = letterExample(); return ""; }
+  if (!LT.byLang || !LT.result || LT.result.readable === false) return "";
+  if (LT.byLang[LANG]) { LT.result = LT.byLang[LANG]; return ""; }
+  LT.result = LT.byLang[LT.lang];
+  if (LT.trFail[LANG]) return "";
+  if (LT.trBusy !== LANG) {
+    const want = LANG; LT.trBusy = want;
+    (async () => {
+      const sample = await sampleReady, src = LT.byLang[LT.lang];
+      const r = sample ? await letterTranslate(sample, src, LETTER_LANG[want] || "English") : src;
+      if (r !== src && LT.byLang) LT.byLang[want] = r; else LT.trFail[want] = true;
+      if (LT.trBusy === want) LT.trBusy = null;
+      if (CUR === "letter" && LANG === want && LT.byLang) letterResult();
+    })();
+  }
+  return `<p class="small muted" aria-live="polite">${esc(t("letter_translating"))}</p>`;
+}
 async function letterRead(cv) {
   if (LT.busy) return; LT.busy = true; $("#lgo").disabled = true;
   $("#lmsg").textContent = t("letter_reading");
@@ -453,7 +473,7 @@ async function letterRead(cv) {
     if (!sample || !(await sample.limits()).images) { LT.result = letterExample(); LT.demo = true; }
     else {
       const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", 0.85));   // black boxes are part of the pixels sent
-      const lang = { en: "English", es: "Spanish", ru: "Russian", zh: "Simplified Chinese", ar: "Arabic", hi: "Hindi", pl: "Polish", tl: "Tagalog", vi: "Vietnamese", ko: "Korean", ht: "Haitian Creole", uk: "Ukrainian", pt: "Portuguese", bn: "Bengali" }[LANG] || "English";
+      const lang = LETTER_LANG[LANG] || "English";
       const prompt = `You explain a photographed letter or legal document to a person with no legal training, in plain words a child could follow.
 LANGUAGE: the person reads ${lang}. Write every text value in your answer (kind, from, summary, actions, dates[].what, deadline_what) in ${lang}, even when the letter itself is in English or another language. Keep names of people and organisations, phone numbers, amounts, form numbers and official program names exactly as they appear in the letter.
 This is general information, not legal advice: describe what the document is and what it asks, never tell the person what they should decide.
@@ -469,6 +489,7 @@ If the image is not a letter or document, or is unreadable, set readable to fals
       let r = await sample.json(prompt, { images: [blob], modelTier: "default" });
       if (r && typeof r === "object" && r.readable !== false && LANG !== "en" && looksEnglish(r, LANG)) r = await letterTranslate(sample, r, lang);
       LT.result = r && typeof r === "object" ? r : { readable: false }; LT.demo = false;
+      LT.lang = LANG; LT.byLang = { [LANG]: LT.result }; LT.trFail = {};
     }
     wipePhoto(); LT.deleted = true;   // erase the photo as soon as it has been read
     letterResult();
@@ -504,8 +525,9 @@ function letterExample() {
   return { ...t("letter_ex"), doc_type: "eviction_rent", state: "NY", actions: t("letter_ex_actions"), dates: [{ date: d, what: t("letter_ex").deadline_what }, { date: d2, what: t("letter_ex_date2") }], deadline: d, category: "landlord-tenant", readable: true };
 }
 function letterResult() {
+  const trNote = letterLangSync();
   const r = LT.result || {}, again = `<p class="small"><button class="linkbtn" id="lagain">${t("letter_again")}</button></p>`;
-  const done = () => { $("#lagain").onclick = () => { LT.result = null; LT.img = null; LT.demo = false; letterPage(); }; };
+  const done = () => { $("#lagain").onclick = () => { LT.result = null; LT.img = null; LT.demo = false; LT.byLang = null; LT.trBusy = null; letterPage(); }; };
   if (!r.readable) { $("#app").innerHTML = `<section class="onepage"><h1 class="ptitle">${I.doc(30)} ${t("letter_title")}</h1><p class="warnbox">${esc(t("letter_unread"))}</p>${again}</section>`; return done(); }
   const dl = /^\d{4}-\d{2}-\d{2}$/.test(r.deadline || "") ? new Date(r.deadline + "T12:00:00") : null;
   const days = dl ? Math.ceil((dl - new Date()) / 864e5) : null;
@@ -515,7 +537,7 @@ function letterResult() {
   const acts = (Array.isArray(r.actions) ? r.actions : []).filter(x => typeof x === "string" && x.trim()).slice(0, 6);
   const others = (Array.isArray(r.dates) ? r.dates : []).filter(x => x && /^\d{4}-\d{2}-\d{2}$/.test(x.date || "") && x.date !== r.deadline)
     .map(x => ({ d: new Date(x.date + "T12:00:00"), what: String(x.what || "") })).sort((a, b) => a.d - b.d).slice(0, 6);
-  $("#app").innerHTML = `<section class="onepage">${LT.demo ? `<p class="banner">${esc(t("letter_demo"))}</p>` : ""}
+  $("#app").innerHTML = `<section class="onepage">${LT.demo ? `<p class="banner">${esc(t("letter_demo"))}</p>` : ""}${trNote}
     <p class="small muted">${esc(t("letter_kind"))}</p><h1 class="ptitle">${I.doc(30)} ${esc(r.kind || t("letter_title"))}</h1>
     ${r.from ? `<p class="muted">${esc(r.from)}</p>` : ""}
     <div class="rs lpart"><h3>${esc(t("letter_s1"))}</h3><p>${esc(r.summary || "")}</p></div>
