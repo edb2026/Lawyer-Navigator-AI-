@@ -302,7 +302,7 @@ function chrome() {
   $("#navlinks").innerHTML = `<a href="#home" class="homebtn">${I.home(18)}<span>${t("nav_home")}</span></a><a href="#ny">${t("nav_check")}</a><a href="#free">${t("nav_free")}</a><a href="#news">${t("nav_newsshort")}</a><a href="#reviews">${t("nav_reviews")}</a>${CMP.length ? `<a href="#compare">${t("nav_compare")} (${CMP.length})</a>` : ""}
     <select id="langsel" class="langsel" aria-label="${t("lang_label")}">${LANG_LIST.map(l => `<option value="${l.code}" ${l.code === LANG ? "selected" : ""}>${esc(l.label)}</option>`).join("")}</select>`;
   $("#langsel").onchange = e => { LANG = e.target.value; try { localStorage.setItem("ln-lang", LANG); } catch {} route(CUR); };
-  $("#strip").innerHTML = `<b class="demotag">${esc(t("demo_badge"))}</b> ${esc(t("demo_strip").replace(/^[^·]{1,25}·\s*/, "") + (LANG !== "en" && t("auto_tr") ? " · " + t("auto_tr") : ""))}`;
+  stripText();
   $("#foottext").textContent = t("footer");
   const nyc = ["es", "ru", "zh"].includes(LANG) ? LANG : "en";
   const fl = $("#footlinks"); if (fl) fl.innerHTML = `<a href="#states">${t("nav_states")}</a> · <a href="#method">${t("nav_method")}</a> · <a href="https://smartlawyernavigator.com/${nyc}/">${t("nav_nyc")}</a> · <a href="#news">${t("nav_news")}</a> <a class="statlink" href="https://smartlawyernavigator.com/stats/">stats</a>`;
@@ -333,7 +333,14 @@ function taglineHtml() {
   const lines = t("tagline"); if (!Array.isArray(lines)) return "";
   return `<p class="tagline">${lines.map(l => `<span>${esc(l)}</span>`).join("")}</p>`;
 }
+function stripText() {   // shared pages name no state; the fictional-Washington note shows only once Washington is chosen
+  const el = $("#strip"); if (!el) return;
+  const seg = t("demo_strip").split(" · "); seg.shift();
+  if (!(S && S.state === "WA")) seg.splice(0, 1);
+  el.innerHTML = `<b class="demotag">${esc(t("demo_badge"))}</b> ${esc(seg.join(" · ") + (LANG !== "en" && t("auto_tr") ? " · " + t("auto_tr") : ""))}`;
+}
 function home() {
+  stripText();
   const started = S.hist.length > 0, last = S.last;
   const picking = !!(last && !last.ready && last.q === "location");
   const cats = t("cats");
@@ -343,7 +350,7 @@ function home() {
     ${taglineHtml()}
     <a class="letterhero lettercard" href="#letter"><span class="lhi" aria-hidden="true"><svg class="envico" viewBox="0 0 124 104" width="64" height="54" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#2a2522" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 46 58 14q4-2.6 8 0l46 32v46H12Z" fill="#ec9a2f"/><g transform="rotate(4 62 44)"><rect x="28" y="18" width="62" height="54" rx="3" fill="#fff"/><path d="M38 32h40M38 42h40M38 52h40" stroke="#ebbfa6" stroke-width="3.4"/></g><path d="M12 46 62 74l50-28v46H12Z" fill="#f4b04a"/><path d="M12 92 55 62q7-5 14 0l43 30Z" fill="#f3ae47"/><circle cx="104" cy="22" r="16" fill="#d9534f"/><path d="M100 17l6-4v20" stroke="#fff" stroke-width="4.2"/></svg></span><span class="lht"><b>${esc(t("letter_btn"))}</b><small>${esc(t("letter_sub"))}</small></span><span class="lhgo" aria-hidden="true">→</span></a>
     <div class="newshero"><p class="nhk">${esc(t("nh_kicker"))}</p><h2 class="nht">${esc(t("nh_title"))}</h2><p class="nhx">${esc(t("nh_text"))}</p><p class="nhask">${esc(t("nl_ask"))}</p><a class="nhcta" href="#news">${esc(t("nh_cta"))} <span aria-hidden="true">→</span></a><p class="nhlegal">${esc(t("nl_legal"))}</p></div>
-    <div class="emblem">${I.scales(64)}</div><h1>${t("hero_title")}</h1><p class="muted">${t("hero_sub")}</p>
+    <div class="emblem">${I.scales(64)}</div><h1>${t("hero_title")}</h1>
     <h2 class="pick">${t("pick_title")}</h2><p class="muted small pickhint">${t("pick_hint")}</p>
     <div class="chips big">${order.map(slug => [slug, cats[slug]]).map(([slug, label], i, all) => `<button class="chip ${slug === DET ? "det" : ""} ${i === all.length - 1 && all.filter(([k]) => k !== DET).length % 2 ? "wide" : ""}" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}"><span class="ci" aria-hidden="true">${CAT_ICON[slug] || ""}</span>${esc(label)}${t("cat_sub")[slug] ? `<small>${esc(t("cat_sub")[slug])}</small>` : ""}</button>`).join("")}</div>
     <div class="immsep"><a class="chip immlink" href="#imm">${I.column(18)} ${esc(t("imm_home"))}</a></div>
@@ -378,6 +385,7 @@ function home() {
   if ($("#ff")) $("#ff").onsubmit = e => { e.preventDefault(); filt = { city: $("#fcity").value.trim(), lang: $("#flang").value, minYears: $("#fyrs").value, strictCity: $("#fsc").checked, inel: $("#fin").checked }; runSearch(); home(); };
 }
 function checkPage() {
+  if (!CHK) { const sv = savedState(); CHK = sv && ST[sv] ? sv : "NY"; }
   $("#app").innerHTML = `<section class="check onepage"><h1 class="ptitle">${I.shield(32)} ${t("check_title")}</h1>
     <div class="seg"><label class="small" for="chkst">${t("check_where")}</label><select id="chkst">${chkOptions()}</select></div>
     <form id="chk" class="chkf"><input type="text" id="chkq" placeholder="${CHK === "WA" ? t("check_ph") : t("ny_ph")}" aria-label="${t("check_ph")}" autocomplete="off"><button class="btn big">${t("check_btn")}</button></form>
@@ -919,9 +927,9 @@ function regLinks(s, q) {
 }
 const regNote = s => s.code === "TX" ? `<p class="small">${esc(t("tx_inel_note"))}</p>` : "";
 function chkOptions() {
-  const rest = STATES.filter(s => !["WA", "NY"].includes(s.code)).sort((a, b) => stName(a.code).localeCompare(stName(b.code), LANG));
+  const rest = STATES.filter(s => s.code !== "NY" && (s.code === "WA" || ST[s.code])).sort((a, b) => stName(a.code).localeCompare(stName(b.code), LANG));
   const o = (v, label) => `<option value="${v}" ${CHK === v ? "selected" : ""}>${esc(label)}</option>`;
-  return o("WA", t("check_wa")) + o("NY", t("check_ny")) + rest.map(s => o(s.code, `${stName(s.code)} — ${t("check_reg")}`)).join("");
+  return o("NY", t("check_ny")) + rest.map(s => o(s.code, s.code === "WA" ? t("check_wa") : `${stName(s.code)} — ${t("check_reg")}`)).join("");
 }
 function chkHint() {
   if (CHK === "NY") return esc(t("ny_hint"));
@@ -960,7 +968,7 @@ function statePage(code) {
 }
 
 /* ---------- live New York check (official open data, NYS Unified Court System) ---------- */
-let CHK = "WA";
+let CHK = null;
 const NY_API = "https://data.ny.gov/resource/eqw2-r5nb.json";
 const NY_OFFICIAL = "https://iapps.courts.state.ny.us/attorneyservices/search";
 const PUBLIC_SITE = "https://smartlawyernavigator.com/demo/";
