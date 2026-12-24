@@ -668,7 +668,10 @@ function newsRender() {
  * fields Email and language; MailerLite handles reCAPTCHA and confirmation). No secret key on the page.
  * Our box adds the language picker (14 site languages); its value is copied into the form's hidden "language" field.
  * On the public site the MailerLite form loads; anywhere else (inside the Claude app) a preview shows and nothing is sent. */
-const NEWSLETTER = { account: "2883411", embed: "c8QHsG", langField: "language" };
+const NEWSLETTER = { account: "2883411", embed: "c8QHsG", langField: "language", topicsField: "topics" };
+/* topic codes stored (comma-separated) in the MailerLite field "topics"; none picked = "all" */
+const NL_TOPICS = ["greencard_lottery", "family", "work", "eb", "students", "visitors", "asylum", "tps_parole", "daca", "citizenship", "visa_bulletin", "business", "court", "fees_forms"];
+let NL_TOPICS_ON = [];
 const NL_SITE = /(^|\.)smartlawyernavigator\.com$|github\.io$/.test(location.hostname);
 const NL_ON = !!(NEWSLETTER.account && NEWSLETTER.embed) && NL_SITE;
 const NL_PREVIEW = !NL_ON && !NL_SITE;
@@ -677,7 +680,9 @@ let NL_EL = null;                     // MailerLite's form lives here and is mov
 function nlBox() {
   if (!NL_ON && !NL_PREVIEW) return "";
   const langs = (LANG_LIST || []).map(l => `<option value="${esc(l.code)}" ${l.code === LANG ? "selected" : ""}>${esc(l.label)}</option>`).join("");
-  const pick = `<label for="nllang">${esc(t("nl_lang"))}</label><select id="nllang" name="lang">${langs}</select>`;
+  const names = t("nl_topic") || {};
+  const topics = `<fieldset class="nltopics"><legend>${esc(t("nl_topics"))}</legend>${NL_TOPICS.map(c => `<label class="nltopic"><input type="checkbox" value="${c}" ${NL_TOPICS_ON.includes(c) ? "checked" : ""}> <span>${esc(names[c] || c)}</span></label>`).join("")}<p class="small muted">${esc(t("nl_topics_hint"))}</p></fieldset>`;
+  const pick = `<label for="nllang">${esc(t("nl_lang"))}</label><select id="nllang" name="lang">${langs}</select>${topics}`;
   const note = `<p class="small muted">${esc(t("nl_note"))}</p>`;
   if (NL_ON) return `<div class="rs ef nlbox"><h2>📩 ${esc(t("nl_title"))}</h2><p>${esc(t("nl_text"))}</p>${pick}<div id="nlslot"></div>${note}</div>`;
   return `<form class="rs ef nlbox" id="nlform" novalidate><h2>📩 ${esc(t("nl_title"))}</h2><p>${esc(t("nl_text"))}</p>
@@ -691,6 +696,10 @@ function nlSync() {                   // copy the picked language into MailerLit
   const sel = $("#nllang"), f = NL_EL.querySelector(`[name="fields[${NEWSLETTER.langField}]"]`);
   if (!f) return;
   if (sel) f.value = sel.value;
+  const form = f.closest("form");
+  let tp = NL_EL.querySelector(`[name="fields[${NEWSLETTER.topicsField}]"]`);
+  if (!tp && form) { tp = document.createElement("input"); tp.type = "hidden"; tp.name = `fields[${NEWSLETTER.topicsField}]`; form.appendChild(tp); }
+  if (tp) { tp.value = NL_TOPICS_ON.length ? NL_TOPICS_ON.join(",") : "all"; const tg = tp.type === "hidden" ? null : (tp.closest(".ml-field-group") || tp.parentElement); if (tg && tg.style.display !== "none") tg.style.display = "none"; }
   const g = f.closest(".ml-field-group") || f.parentElement; if (g && g.style.display !== "none") g.style.display = "none";
   NL_EL.querySelectorAll("h4").forEach(h => { const c = h.parentElement; if (c && c.style.display !== "none") c.style.display = "none"; });  // MailerLite's default title text
   const em = NL_EL.querySelector('input[name="fields[email]"]'); if (em && em.placeholder !== t("nl_email_ph")) { em.placeholder = t("nl_email_ph"); em.setAttribute("aria-label", t("nl_email_ph")); }
@@ -708,10 +717,12 @@ function nlMount() {
     new MutationObserver(nlSync).observe(NL_EL, { childList: true, subtree: true });
   } else slot.appendChild(NL_EL);
   const sel = $("#nllang"); if (sel) sel.onchange = () => { NL_PICKED = true; nlSync(); };
+  document.querySelectorAll(".nltopic input").forEach(b => b.onchange = () => { NL_TOPICS_ON = [...document.querySelectorAll(".nltopic input:checked")].map(x => x.value); nlSync(); });
   nlSync();
 }
 function nlWire() {
   if (NL_ON) { nlMount(); return; }
+  document.querySelectorAll(".nltopic input").forEach(b => b.onchange = () => { NL_TOPICS_ON = [...document.querySelectorAll(".nltopic input:checked")].map(x => x.value); });
   const f = $("#nlform"); if (!f) return;
   f.onsubmit = e => {
     e.preventDefault(); if (f.elements.namedItem("_honey").value) return;

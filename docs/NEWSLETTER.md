@@ -37,6 +37,13 @@ Translations are machine-made; the official English original is the one that cou
   hidden `language` field. No secret key on the page.
 - On smartlawyernavigator.com the MailerLite form loads. Inside the Claude app (which blocks outside scripts) a preview shows and nothing is sent.
 
+## Topics
+Subscribers tick any topics; codes go comma-separated into the MailerLite text field `topics` ("all" when none is ticked).
+greencard_lottery (Green Card lottery, DV), family, work (work visas), eb (employment green cards EB-1 to EB-5), students (F-1, OPT),
+visitors (tourist/visitor visas, entry), asylum, tps_parole, daca, citizenship (N-400), visa_bulletin, business (E-1/E-2, entrepreneurs),
+court (immigration court and deportation), fees_forms (USCIS fees and forms). Labels in 14 languages: demo/i18n-newsletter.js.
+The embedded MailerLite form has no topics field of its own, so the page adds a hidden `fields[topics]` input to it.
+
 ## Turning it on (owner)
 One MailerLite account serves both of the owner's sites (free plan: 250 subscribers in total, 2,500 emails a month, 3 forms;
 the free plan's API can't send campaigns). Lawyer Navigator has its own group, form and sender, separate from Seattle Furniture Hub.
