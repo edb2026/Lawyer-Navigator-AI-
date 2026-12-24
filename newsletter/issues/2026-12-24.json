@@ -11,7 +11,9 @@
    "work": "Разрешение на работу",
    "todo": "Что делать",
    "src": "Источник",
-   "ask": "Вопросы, которые можно задать адвокату по своей ситуации"
+   "ask": "Вопросы, которые можно задать адвокату по своей ситуации",
+   "before": "Как было",
+   "now": "Как стало"
   },
   "items": [
    {
@@ -27,7 +29,9 @@
      "Какие документы нужны, чтобы показать законное происхождение моих денег?",
      "Что будет с моей петицией, если проект не создаст нужное число рабочих мест?",
      "Какие сроки и риски у моего пути к грин-карте через EB-5?"
-    ]
+    ],
+    "before": "Минимальная инвестиция по EB-5 была $1 050 000. Для целевых районов занятости (TEA) и инфраструктурных проектов: $800 000.",
+    "now": "С 1 января 2027 минимальная инвестиция $1 250 000. Для TEA и инфраструктурных проектов: $937 500."
    },
    {
     "h": "Вышел визовый бюллетень на январь 2027",
@@ -41,7 +45,9 @@
      "Могу ли я уже подать I-485 или мне нужно ждать?",
      "Что мне делать, если очередь по моей категории сдвинулась назад?",
      "Как часто мне нужно проверять бюллетень в моей ситуации?"
-    ]
+    ],
+    "before": "Действовали даты из визового бюллетеня на декабрь 2026.",
+    "now": "Госдеп опубликовал бюллетень на январь 2027 с новыми датами очереди на грин-карту по каждой категории и стране."
    },
    {
     "h": "Судан: TPS заканчивается 16 февраля 2027",
@@ -57,7 +63,9 @@
      "Могу ли я подать на убежище или другой статус, и есть ли для этого сроки?",
      "Как окончание TPS влияет на поездки за границу и на мой текущий процесс?",
      "Что мне делать, если у меня есть открытое дело в иммиграционном суде?"
-    ]
+    ],
+    "before": "У людей из Судана был временный защищённый статус (TPS) и разрешение на работу по нему.",
+    "now": "DHS прекращает TPS для Судана. Статус действует до 23:59 по местному времени 16 февраля 2027 года."
    },
    {
     "h": "Ливан: TPS заканчивается 12 февраля 2027",
@@ -72,7 +80,9 @@
      "Могу ли я подать на другой статус, и есть ли для этого сроки?",
      "Как окончание TPS влияет на поездки за границу?",
      "Что мне делать, если у меня есть открытое дело в иммиграционном суде?"
-    ]
+    ],
+    "before": "У людей из Ливана был временный защищённый статус (TPS) и разрешение на работу по нему.",
+    "now": "DHS прекращает TPS для Ливана. Статус действует до 23:59 по местному времени 12 февраля 2027 года."
    },
    {
     "h": "Программы воссоединения семей (FRP) закрыты с 11 декабря 2026",
@@ -87,7 +97,9 @@
      "Есть ли у меня другие основания оставаться в США?",
      "Что будет с моим разрешением на работу?",
      "Как это влияет на членов моей семьи, которые ещё не приехали?"
-    ]
+    ],
+    "before": "Действовали программы Family Reunification Parole (запущены в 2007, 2014 и 2023 годах) для граждан Колумбии, Кубы, Эквадора, Сальвадора, Гватемалы, Гаити и Гондураса и их близких родственников.",
+    "now": "С 11 декабря 2026 программы закрыты. Каждому, у кого пароль ещё действует, придёт письменное уведомление. Пароль заканчивается через 60 дней после даты этого уведомления."
    },
    {
     "h": "Новая редакция формы N-400 на гражданство",
@@ -102,7 +114,9 @@
      "Есть ли в моей истории что-то, что нужно объяснить в N-400?",
      "Какие документы мне подготовить к подаче и к интервью?",
      "Что мне делать, если я подал старую редакцию формы?"
-    ]
+    ],
+    "before": "Подавали прежнюю редакцию формы N-400.",
+    "now": "USCIS выпустил новую редакцию N-400 с дополнительными вопросами для проверки, в том числе об именах пользователей в соцсетях."
    }
   ],
   "foot": [
@@ -124,7 +138,9 @@
    "work": "Work permit",
    "todo": "What to do",
    "src": "Source",
-   "ask": "Questions you can ask a lawyer about your situation"
+   "ask": "Questions you can ask a lawyer about your situation",
+   "before": "Before",
+   "now": "Now"
   },
   "items": [
    {
@@ -140,7 +156,9 @@
      "What documents do I need to show the lawful source of my funds?",
      "What happens to my petition if the project doesn't create enough jobs?",
      "What timeline and risks come with my EB-5 path to a green card?"
-    ]
+    ],
+    "before": "The EB-5 minimum investment was $1,050,000. For targeted employment areas (TEA) and infrastructure projects it was $800,000.",
+    "now": "From January 1, 2027 the minimum investment is $1,250,000. For TEA and infrastructure projects it is $937,500."
    },
    {
     "h": "The January 2027 Visa Bulletin is out",
@@ -154,7 +172,9 @@
      "Can I file my I-485 now, or do I need to wait?",
      "What should I do if my category's date moved back?",
      "How often should I check the bulletin in my situation?"
-    ]
+    ],
+    "before": "The December 2026 Visa Bulletin dates applied.",
+    "now": "The State Department published the January 2027 bulletin with new green card line dates for each category and country."
    },
    {
     "h": "Sudan: TPS ends February 16, 2027",
@@ -170,7 +190,9 @@
      "Can I apply for asylum or another status, and are there deadlines?",
      "How does the end of TPS affect travel abroad and my pending case?",
      "What should I do if I have an open case in immigration court?"
-    ]
+    ],
+    "before": "People from Sudan had Temporary Protected Status (TPS) and work permits based on it.",
+    "now": "DHS is ending TPS for Sudan. The status lasts until 11:59 p.m. local time on February 16, 2027."
    },
    {
     "h": "Lebanon: TPS ends February 12, 2027",
@@ -185,7 +207,9 @@
      "Can I apply for another status, and are there deadlines?",
      "How does the end of TPS affect travel abroad?",
      "What should I do if I have an open case in immigration court?"
-    ]
+    ],
+    "before": "People from Lebanon had Temporary Protected Status (TPS) and work permits based on it.",
+    "now": "DHS is ending TPS for Lebanon. The status lasts until 11:59 p.m. local time on February 12, 2027."
    },
    {
     "h": "Family Reunification Parole (FRP) programs closed as of December 11, 2026",
@@ -200,7 +224,9 @@
      "Do I have other grounds to stay in the U.S.?",
      "What happens to my work permit?",
      "How does this affect family members who haven't arrived yet?"
-    ]
+    ],
+    "before": "Family Reunification Parole programs (started in 2007, 2014 and 2023) were open to nationals of Colombia, Cuba, Ecuador, El Salvador, Guatemala, Haiti and Honduras and their immediate family members.",
+    "now": "The programs closed on December 11, 2026. Everyone whose parole is still valid will get a written notice. Parole ends 60 days after the date of that notice."
    },
    {
     "h": "New edition of Form N-400 for citizenship",
@@ -215,7 +241,9 @@
      "Is there anything in my history I should explain on the N-400?",
      "Which documents should I prepare for filing and for the interview?",
      "What should I do if I already filed an older edition of the form?"
-    ]
+    ],
+    "before": "Applicants filed the previous edition of Form N-400.",
+    "now": "USCIS published a new edition of Form N-400 with more vetting questions, including social media usernames."
    }
   ],
   "foot": [

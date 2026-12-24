@@ -71,3 +71,7 @@ Every issue, the sign-up box and the home-page news block say, in the reader's l
 ## Questions for a lawyer (each item)
 
 Each news item in an issue carries `ask`: about five questions the reader can ask a lawyer about their own situation. Questions only, never answers or advice. The builder shows them under the item and adds the line "For each news item we add a list of questions you can ask a lawyer" at the top. The sign-up box says the same (key nl_ask).
+
+## Item layout
+
+Each item: title; "Before" and "Now" side by side (fields `before`, `now`, every fact from the official source); who it affects; work permit (if any); what to do; the official source link; then `ask`, about five questions for a lawyer. Labels exist in all 14 languages (BEFORE_NOW, ASK_LABEL in build_issue.py).

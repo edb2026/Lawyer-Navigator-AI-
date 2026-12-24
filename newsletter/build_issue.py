@@ -33,21 +33,33 @@ ASK_LABEL = {'en': 'Questions you can ask a lawyer about your situation', 'ru': 
 ASK_NOTE = {'en': 'For each news item we add a list of questions you can ask a lawyer about your own situation.', 'ru': 'К каждой новости мы добавляем список вопросов, которые можно задать адвокату по вашей ситуации.', 'es': 'En cada noticia incluimos una lista de preguntas que puede hacerle a un abogado sobre su situación.', 'zh': '每条新闻都附有一份问题清单，您可以就自己的情况向律师提问。', 'ar': 'نضيف إلى كل خبر قائمة أسئلة يمكنك طرحها على محامٍ بشأن وضعك.', 'hi': 'हर खबर के साथ हम उन सवालों की सूची देते हैं जो आप अपनी स्थिति के बारे में वकील से पूछ सकते हैं।', 'pl': 'Do każdej wiadomości dodajemy listę pytań, które możesz zadać prawnikowi o swojej sytuacji.', 'tl': 'Sa bawat balita, naglalagay kami ng listahan ng mga tanong na puwede mong itanong sa abogado tungkol sa iyong sitwasyon.', 'vi': 'Mỗi tin đều kèm danh sách câu hỏi bạn có thể hỏi luật sư về trường hợp của mình.', 'ko': '각 소식마다 본인 상황에 대해 변호사에게 물어볼 수 있는 질문 목록을 함께 드립니다.', 'ht': 'Pou chak nouvèl, nou mete yon lis kesyon ou ka poze yon avoka sou pwòp sitiyasyon w.', 'uk': 'До кожної новини ми додаємо список питань, які можна поставити адвокату щодо вашої ситуації.', 'pt': 'Em cada notícia incluímos uma lista de perguntas que você pode fazer a um advogado sobre a sua situação.', 'bn': 'প্রতিটি খবরের সাথে আমরা এমন প্রশ্নের তালিকা দিই, যা আপনি নিজের পরিস্থিতি নিয়ে আইনজীবীকে করতে পারেন।'}
 
 
+BEFORE_NOW = {'en': ('Before', 'Now'), 'ru': ('Как было', 'Как стало'), 'es': ('Antes', 'Ahora'), 'zh': ('以前', '现在'), 'ar': ('كيف كان', 'كيف أصبح'), 'hi': ('पहले', 'अब'), 'pl': ('Jak było', 'Jak jest'), 'tl': ('Dati', 'Ngayon'), 'vi': ('Trước đây', 'Bây giờ'), 'ko': ('이전', '현재'), 'ht': ('Anvan', 'Kounye a'), 'uk': ('Як було', 'Як стало'), 'pt': ('Antes', 'Agora'), 'bn': ('আগে', 'এখন')}
+
+
 def item(it, L, lang="en"):
-    rows = [(L["what"], it["what"])]
-    if it.get("who"): rows.append((L["who"], it["who"]))
-    if it.get("work"): rows.append((L["work"], it["work"]))
-    rows.append((L["todo"], it["todo"]))
-    body = "".join(f'<p style="margin:10px 0 0;font-size:16px;line-height:1.5;color:#14181f"><strong>{e(k)}:</strong> {e(v)}</p>' for k, v in rows)
+    """One news item: before / now side by side, who it affects, what to do, the official source, then questions for a lawyer."""
+    P = '<p style="margin:10px 0 0;font-size:16px;line-height:1.5;color:#14181f"><strong>{}:</strong> {}</p>'
+    body = ""
+    if it.get("before") and it.get("now"):
+        bl, nl = L.get("before") or BEFORE_NOW.get(lang, BEFORE_NOW["en"])[0], L.get("now") or BEFORE_NOW.get(lang, BEFORE_NOW["en"])[1]
+        cell = '<td valign="top" width="50%" style="padding:10px 12px;background:{bg};border-radius:8px;font-size:15px;line-height:1.45;color:#14181f"><p style="margin:0 0 4px;font-size:13px;font-weight:bold;color:{c};text-transform:uppercase">{h}</p>{t}</td>'
+        body += ('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:12px 0 0;border-collapse:separate;border-spacing:6px 0"><tr>'
+                 + cell.format(bg="#f3f4f6", c="#5a6372", h=e(bl), t=e(it["before"]))
+                 + cell.format(bg="#eaf7ee", c="#1a7f37", h=e(nl), t=e(it["now"])) + '</tr></table>')
+    else:
+        body += P.format(e(L["what"]), e(it["what"]))
+    if it.get("who"): body += P.format(e(L["who"]), e(it["who"]))
+    if it.get("work"): body += P.format(e(L["work"]), e(it["work"]))
+    body += P.format(e(L["todo"]), e(it["todo"]))
+    body += (f'<p style="margin:12px 0 0;font-size:15px"><strong>{e(L["src"])}:</strong> '
+             f'<a href="{e(it["url"])}" style="color:{BLUE};font-weight:bold">{e(it["src"])}</a></p>')
     if it.get("ask"):
         qs = "".join(f'<li style="margin:4px 0">{e(q)}</li>' for q in it["ask"])
         body += (f'<div style="margin:12px 0 0;padding:10px 14px;background:#f2f6ff;border-left:4px solid {BLUE};border-radius:6px">'
                  f'<p style="margin:0;font-size:15px;color:#14181f"><strong>{e(L.get("ask") or ASK_LABEL.get(lang, ASK_LABEL["en"]))}:</strong></p>'
                  f'<ol style="margin:6px 0 0;padding-left:20px;font-size:15px;line-height:1.45;color:#14181f">{qs}</ol></div>')
     return (f'<tr><td style="padding:20px 24px;border-top:1px solid #dde2ea">'
-            f'<h2 style="margin:0;font-size:19px;line-height:1.3;color:#14181f">{e(it["h"])}</h2>{body}'
-            f'<p style="margin:12px 0 0;font-size:15px"><strong>{e(L["src"])}:</strong> '
-            f'<a href="{e(it["url"])}" style="color:{BLUE};font-weight:bold">{e(it["src"])}</a></p></td></tr>')
+            f'<h2 style="margin:0;font-size:19px;line-height:1.3;color:#14181f">{e(it["h"])}</h2>{body}</td></tr>')
 
 
 def build(d, lang):
