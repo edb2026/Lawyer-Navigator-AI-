@@ -295,6 +295,7 @@ function home() {
   const choices = last && !last.ready ? choicesFor(last.q) : [];
   const order = [...URGENCY.filter(k => k in cats), ...Object.keys(cats).filter(k => !URGENCY.includes(k))];
   const pick = started ? "" : `<section class="hero pickhero">${courthouse()}
+    <p class="tagline" lang="en"><span>1 Minute.</span><span>One Place.</span><span>All Your Legal Access.</span></p>
     <a class="letterhero lettercard" href="#letter"><span class="lhi" aria-hidden="true">📄</span><span class="lht"><b>${esc(t("letter_btn"))}</b><small>${esc(t("letter_sub"))}</small></span><span class="lhgo" aria-hidden="true">→</span></a>
     <div class="emblem">${I.scales(64)}</div><h1>${t("hero_title")}</h1><p class="muted">${t("hero_sub")}</p>
     <h2 class="pick">${t("pick_title")}</h2><p class="muted small pickhint">${t("pick_hint")}</p>
