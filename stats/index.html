@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Статистика · Smart Lawyer Navigator</title>
+<style>
+body{margin:0;background:#0b0d12;color:#e9e4d6;font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:640px;margin:0 auto;padding:24px 16px 60px}h1{font-size:1.5rem;margin:.2em 0 .6em}h2{font-size:1.1rem;margin:1.6em 0 .6em;color:#e6c87a}
+.box{background:#141821;border:1px solid #2a2f3a;border-radius:14px;padding:14px 16px;margin:10px 0}
+.big{display:flex;gap:12px}.big div{flex:1;background:#141821;border:1px solid #2a2f3a;border-radius:14px;padding:12px}.big b{display:block;font-size:2rem;color:#fff}
+.row{display:flex;align-items:center;gap:10px;margin:6px 0}.row span:first-child{flex:0 0 42%;font-size:.92rem}.bar{height:12px;background:#c9a24a;border-radius:6px}.row em{font-style:normal;font-size:.9rem;color:#b9b2a0}
+.muted{color:#8d8a80;font-size:.85rem}input,button{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid #3a3f4a;background:#0f1218;color:#fff}button{background:#c9a24a;color:#1a1408;border:0;font-weight:600;cursor:pointer}
+a{color:#e6c87a}
+</style></head><body><div class="w">
+<p><a href="/demo/">← Smart Lawyer Navigator</a></p>
+<h1>Статистика посещений</h1>
+<div id="gate" class="box"><p>Введите код, чтобы увидеть статистику. На этом устройстве его спросят один раз.</p>
+<form id="gf"><input id="gc" inputmode="numeric" autocomplete="off" placeholder="Код" aria-label="Код"> <button>Открыть</button></form><p id="gm" class="muted"></p></div>
+<div id="st" hidden>
+<div class="big"><div>Сегодня<b id="t-v">…</b><span class="muted" id="t-u"></span></div><div>За 7 дней<b id="w-v">…</b><span class="muted" id="w-u"></span></div></div>
+<h2>По дням</h2><div id="days" class="box"></div>
+<h2>Страницы на этой неделе</h2><div id="pages" class="box"><p class="muted">Загружаю…</p></div>
+<p class="muted">Просмотры: сколько раз открывали страницы. Посетители: сколько разных устройств заходило за день. Время по Нью-Йорку. Посещения с этого устройства не считаются. Данные без cookie и без личных данных посетителей.</p>
+</div></div>
+<script>
+(function () {
+  var NS = "smartlawyernavigator.com", GET = "https://abacus.jasoncameron.dev/get/" + NS + "/", HASH = "9788ebd6e161440f27d2fb6fa31497e74b3ea952c280d9cf8587c7ebcb207a01";
+  var GROUPS = [["app-home","Главная"],["app-letter","Разобраться с письмом"],["app-free","Бесплатная помощь"],["app-news","Новости (в приложении)"],["app-reviews","Отзывы"],["app-review","Оставить отзыв"],["app-imm","Иммиграция: официальные сайты"],["app-countries","Доклады по странам"],["app-states","16 штатов"],["app-ny","Проверить адвоката"],["app-method","Методика"],["app-compare","Сравнение"],["app-profile","Карточка адвоката"],["city-new-york","Страницы: Нью-Йорк"],["city-long-island","Страницы: Лонг-Айленд"],["city-miami","Страницы: Майами"],["city-los-angeles","Страницы: Лос-Анджелес"],["city-seattle","Страницы: Сиэтл"],["city-hub","Страницы: список городов"],["news-pages","Страницы новостей"]];
+  function nyDate(off) { var d = new Date(Date.now() - (off || 0) * 864e5); return d.toLocaleDateString("en-CA", { timeZone: "America/New_York" }); }
+  function isoWeek(ds) { var d = new Date(ds + "T12:00:00Z"), day = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - day + 3);
+    var y = d.getUTCFullYear(), w = 1 + Math.round(((d - Date.UTC(y, 0, 4)) / 864e5 - 3 + ((new Date(Date.UTC(y, 0, 4)).getUTCDay() + 6) % 7)) / 7); return y + "-w" + (w < 10 ? "0" : "") + w; }
+  var q = [], busy = false;   // the free counter allows 30 requests per 10 seconds, so ask one at a time
+  function get(key) { return new Promise(function (res) { q.push([key, res]); pump(); }); }
+  function pump() { if (busy || !q.length) return; busy = true; var j = q.shift();
+    fetch(GET + j[0], { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : { value: 0 }; }).then(function (x) { j[1](+(x && x.value) || 0); }, function () { j[1](0); })
+      .then(function () { setTimeout(function () { busy = false; pump(); }, 360); }); }
+  function el(id) { return document.getElementById(id); }
+  async function sha(s) { var b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, "0"); }).join(""); }
+  async function show() {
+    el("gate").hidden = true; el("st").hidden = false;
+    try { localStorage.setItem("sln-nocount", "1"); } catch (e) {}
+    var days = [], i; for (i = 0; i < 7; i++) days.push(nyDate(i));
+    var v = await Promise.all(days.map(function (d) { return get("v-" + d); })), u = await Promise.all(days.map(function (d) { return get("u-" + d); }));
+    el("t-v").textContent = v[0]; el("t-u").textContent = "посетителей: " + u[0];
+    el("w-v").textContent = v.reduce(function (a, b) { return a + b; }, 0); el("w-u").textContent = "посетителей: " + u.reduce(function (a, b) { return a + b; }, 0);
+    var mx = Math.max.apply(null, v.concat([1]));
+    el("days").innerHTML = days.map(function (d, k) { var dt = new Date(d + "T12:00:00Z").toLocaleDateString("ru-RU", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+      return '<div class="row"><span>' + dt + '</span><div class="bar" style="width:' + Math.round(v[k] / mx * 45) + '%"></div><em>' + v[k] + ' · ' + u[k] + ' чел.</em></div>'; }).join("");
+    var wk = isoWeek(days[0]), p = await Promise.all(GROUPS.map(function (g) { return get("p-" + wk + "-" + g[0]); }));
+    var rows = GROUPS.map(function (g, k) { return [g[1], p[k]]; }).filter(function (r) { return r[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; });
+    var pm = rows.length ? rows[0][1] : 1;
+    el("pages").innerHTML = rows.length ? rows.map(function (r) { return '<div class="row"><span>' + r[0] + '</span><div class="bar" style="width:' + Math.round(r[1] / pm * 45) + '%"></div><em>' + r[1] + '</em></div>'; }).join("") : '<p class="muted">На этой неделе пока нет просмотров.</p>';
+  }
+  try { if (localStorage.getItem("sln-stats-ok") === HASH) return show(); } catch (e) {}
+  el("gf").onsubmit = async function (e) { e.preventDefault(); var h = await sha("sln-stats:" + el("gc").value.trim());
+    if (h === HASH) { try { localStorage.setItem("sln-stats-ok", HASH); } catch (x) {} show(); } else el("gm").textContent = "Код не подходит."; };
+})();
+</script></body></html>

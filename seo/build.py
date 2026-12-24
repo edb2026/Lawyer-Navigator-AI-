@@ -230,6 +230,7 @@ ul{{padding-left:1.2em}}li{{margin:.5em 0}}.note{{background:#fff7e6;border:1px 
 .demo{{background:#fff4d6;border:1px solid #e3b45b;color:#5a4310;border-radius:10px;padding:8px 12px;margin:0 0 12px;font-size:.9rem}}.demo b{{background:#e3b45b;color:#1a1408;border-radius:6px;padding:1px 8px;margin-right:6px}}
 .muted{{color:#5b6470;font-size:.9rem}}details{{margin:.6em 0}}summary{{font-weight:600;cursor:pointer}}</style>
 </head><body><div class="demo"><b>{e(DEMO[lang][0])}</b> {e(DEMO[lang][1].split(": ", 1)[-1].split("：", 1)[-1])}</div>{body}
+<script src="/stats/count.js" defer></script>
 </body></html>
 '''
 

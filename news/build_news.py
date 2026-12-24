@@ -173,6 +173,7 @@ li b{{color:#f4ecd6}}.note{{background:rgba(227,180,91,.1);border:1px solid rgba
 {f"<ul>{lis}</ul>" if lis else f"<p>{e(T['empty'])}</p>"}
 <p class="muted">{e(T["disclaimer"])}</p>
 <p class="muted">{others}</p>
+<script src="/stats/count.js" defer></script>
 </body></html>
 '''
 

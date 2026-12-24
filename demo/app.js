@@ -265,7 +265,7 @@ function chrome() {
   $("#strip").innerHTML = `<b class="demotag">${esc(t("demo_badge"))}</b> ${esc(t("demo_strip").replace(/^[^·]{1,25}·\s*/, "") + (LANG !== "en" && t("auto_tr") ? " · " + t("auto_tr") : ""))}`;
   $("#foottext").textContent = t("footer");
   const nyc = ["es", "ru", "zh"].includes(LANG) ? LANG : "en";
-  const fl = $("#footlinks"); if (fl) fl.innerHTML = `<a href="#states">${t("nav_states")}</a> · <a href="#method">${t("nav_method")}</a> · <a href="https://smartlawyernavigator.com/${nyc}/">${t("nav_nyc")}</a> · <a href="#news">${t("nav_news")}</a>`;
+  const fl = $("#footlinks"); if (fl) fl.innerHTML = `<a href="#states">${t("nav_states")}</a> · <a href="#method">${t("nav_method")}</a> · <a href="https://smartlawyernavigator.com/${nyc}/">${t("nav_nyc")}</a> · <a href="#news">${t("nav_news")}</a> <a class="statlink" href="https://smartlawyernavigator.com/stats/">stats</a>`;
 }
 
 /* ---------- views ---------- */
@@ -1177,3 +1177,5 @@ addEventListener("hashchange", () => route());
 addEventListener("popstate", () => route());
 route();
 }
+/* visit counter (only on smartlawyernavigator.com; nothing personal is sent, see /stats/count.js) */
+if (location.hostname === "smartlawyernavigator.com") { const sc = document.createElement("script"); sc.src = "/stats/count.js"; sc.defer = true; document.head.appendChild(sc); }
