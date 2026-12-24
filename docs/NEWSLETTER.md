@@ -1,6 +1,6 @@
-# Weekly immigration newsletter
+# Immigration newsletter (sent the day news comes out)
 
-A free weekly email for site visitors: what changed on official U.S. government immigration sites and what to do.
+A free email for site visitors, sent on the day a change is published (no news, no email): what changed on official U.S. government immigration sites and what to do.
 It is our own newsletter, not an official government one, and never called "official".
 
 ## Rules for every issue
@@ -13,7 +13,7 @@ It is our own newsletter, not an official government one, and never called "offi
   paperwork notices and meetings (same filter as news/build_news.py).
 - Footer: not official, not legal advice, the official text counts, one-click unsubscribe.
 
-## Sources the weekly run checks
+## Sources the daily run checks
 | Source | Where | How |
 |---|---|---|
 | USCIS news and alerts | `https://www.uscis.gov/news/rss-feed/59144` | RSS (already read by news/build_news.py) |
@@ -26,11 +26,11 @@ uscis.gov refuses requests from Claude's cloud computer; the GitHub Action (news
 ## Languages
 The subscriber picks the language of the emails in the sign-up form (the 14 site languages).
 The choice is stored in the MailerLite field `language` (and, if set, a group per language: `NEWSLETTER.groups` in demo/app.js).
-Each week the issue is written in English from the sources, then in each language that has subscribers.
+Each issue is written in English from the sources, then in each language that has subscribers.
 Translations are machine-made; the official English original is the one that counts.
 
 ## Sign-up form
-- `#news` page of the site, box "Weekly immigration news by email": our language picker (14 site languages) + MailerLite's own embedded form.
+- `#news` page of the site, box "Immigration news by email, the day it comes out": our language picker (14 site languages) + MailerLite's own embedded form.
 - Code: `NEWSLETTER`, `nlBox`, `nlMount`, `nlSync` in demo/app.js; labels in demo/i18n-newsletter.js.
 - MailerLite account 2883411, embedded form `c8QHsG` (group "Lawyer navigator", fields Email and language, reCAPTCHA on).
   The page loads MailerLite's universal.js; the form renders inside the box; the picked language is copied into the form's
@@ -55,11 +55,11 @@ the free plan's API can't send campaigns). Lawyer Navigator has its own group, f
    Sender: news@smartlawyernavigator.com (Cloudflare Email Routing forwards it to the owner's inbox, so the confirmation email arrives).
 No API key is needed for the sign-up form.
 
-## Weekly issue on the free MailerLite plan
+## Issues on the free MailerLite plan
 The free plan has no RSS campaigns and its API can't send, so each issue is sent by the owner in MailerLite.
 1. An issue is written in newsletter/issues/<date>.json (one block per language that has subscribers), following the rules above.
 2. `python newsletter/build_issue.py newsletter/issues/<date>.json` writes newsletter/out/<date>/<lang>.html (not committed).
    The HTML has MailerLite's `{$unsubscribe}` link.
 3. In MailerLite: Campaigns > Create campaign > Regular; sender news@smartlawyernavigator.com; recipients = the segment
    for that language (group "Lawyer navigator" and field language = code); content = Custom HTML, paste; send a test to yourself first.
-A weekly routine that writes the issue is set up only after the owner says yes. Automatic sending (RSS campaigns or API) needs the paid Comfort plan.
+A daily routine that writes the issue (only on days with news) is set up only after the owner says yes. Automatic sending (RSS campaigns or API) needs the paid Comfort plan.
