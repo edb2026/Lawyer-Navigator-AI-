@@ -66,7 +66,7 @@ A daily routine that writes the issue (only on days with news) is set up only af
 
 ## Legal line (required)
 
-Every issue, the sign-up box and the home-page news block say, in the reader's language: "This is not legal advice. We do not give legal advice." The issue builder (newsletter/build_issue.py, LEGAL) adds it at the top and in the footer of every email; the site uses the key nl_legal.
+Every issue, the sign-up box and the home-page news block say, in the reader's language: "This is not legal advice. We do not provide legal consultations." (ru: «Это не юридическая консультация. Мы не даём юридических консультаций.»), bold in a red-bordered box The issue builder (newsletter/build_issue.py, LEGAL) adds it at the top and in the footer of every email; the site uses the key nl_legal.
 
 ## Questions for a lawyer (each item)
 

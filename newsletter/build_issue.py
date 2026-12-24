@@ -11,21 +11,7 @@ e = lambda s: html.escape(str(s), quote=True)
 BLUE = "#0a5cff"
 
 # Always shown in every issue, at the top and in the footer (owner's rule, 2026-12-24).
-LEGAL = {
-    'en': 'This is not legal advice. We do not give legal advice.',
-    'ru': 'Это не юридическая консультация. Мы не даём юридических советов.',
-    'es': 'Esto no es asesoría legal. No damos asesoría legal.',
-    'zh': '这不是法律意见。我们不提供法律建议。',
-    'ar': 'هذه ليست استشارة قانونية. نحن لا نقدّم نصائح قانونية.',
-    'hi': 'यह कानूनी सलाह नहीं है। हम कानूनी सलाह नहीं देते।',
-    'pl': 'To nie jest porada prawna. Nie udzielamy porad prawnych.',
-    'tl': 'Hindi ito legal na payo. Hindi kami nagbibigay ng legal na payo.',
-    'vi': 'Đây không phải là tư vấn pháp lý. Chúng tôi không đưa ra tư vấn pháp lý.',
-    'ko': '이것은 법률 자문이 아닙니다. 저희는 법률 자문을 제공하지 않습니다.',
-    'ht': 'Sa a se pa yon konsèy legal. Nou pa bay konsèy legal.',
-    'uk': 'Це не юридична консультація. Ми не надаємо юридичних порад.',
-    'pt': 'Isto não é aconselhamento jurídico. Não damos aconselhamento jurídico.',
-    'bn': 'এটি আইনি পরামর্শ নয়। আমরা আইনি পরামর্শ দিই না।'}
+LEGAL = {'ru': 'Это не юридическая консультация. Мы не даём юридических консультаций.', 'en': 'This is not legal advice. We do not provide legal consultations.', 'es': 'Esto no es asesoría legal. No ofrecemos consultas legales.', 'zh': '这不是法律意见。我们不提供法律咨询。', 'ar': 'هذه ليست استشارة قانونية. نحن لا نقدّم استشارات قانونية.', 'hi': 'यह कानूनी सलाह नहीं है। हम कानूनी परामर्श नहीं देते।', 'pl': 'To nie jest porada prawna. Nie udzielamy konsultacji prawnych.', 'tl': 'Hindi ito legal na payo. Hindi kami nagbibigay ng legal na konsultasyon.', 'vi': 'Đây không phải là tư vấn pháp lý. Chúng tôi không cung cấp dịch vụ tư vấn pháp lý.', 'ko': '이것은 법률 자문이 아닙니다. 저희는 법률 상담을 제공하지 않습니다.', 'ht': 'Sa a se pa yon konsèy legal. Nou pa bay konsiltasyon legal.', 'uk': 'Це не юридична консультація. Ми не надаємо юридичних консультацій.', 'pt': 'Isto não é aconselhamento jurídico. Não oferecemos consultas jurídicas.', 'bn': 'এটি আইনি পরামর্শ নয়। আমরা আইনি পরামর্শ সেবা দিই না।'}
 
 
 # Each item may carry "ask": questions the reader can ask a lawyer (questions only, no answers).
@@ -75,7 +61,8 @@ def build(d, lang):
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;background:#ffffff;border-radius:12px;overflow:hidden">
 <tr><td style="background:{BLUE};padding:24px;color:#ffffff"><p style="margin:0 0 6px;font-size:13px;opacity:.9">Smart Lawyer Navigator</p>
 <h1 style="margin:0 0 8px;font-size:28px;line-height:1.15">{e(x["title"])}</h1><p style="margin:0;font-size:16px;line-height:1.5">{e(x["intro"])}</p></td></tr>
-<tr><td style="padding:12px 24px;background:#fff6e5;color:#5a3d00;font-size:15px;line-height:1.45;font-weight:bold;border-bottom:1px solid #f0d9a8">{e(legal)}<br><span style="font-weight:normal">{e(ASK_NOTE.get(lang, ASK_NOTE["en"]))}</span></td></tr>
+<tr><td style="padding:16px 24px 0"><div style="padding:12px 14px;border:2px solid #d62828;border-radius:8px;background:#fff4f4;color:#14181f;font-size:16px;line-height:1.4;font-weight:bold">{e(legal)}</div>
+<p style="margin:12px 0 0;font-size:15px;line-height:1.45;color:#14181f">{e(ASK_NOTE.get(lang, ASK_NOTE["en"]))}</p></td></tr>
 {"".join(item(it, x["labels"], lang) for it in x["items"])}
 <tr><td style="padding:18px 24px;background:#f6f8fb;color:#5a6372;font-size:13px;line-height:1.5;border-top:1px solid #dde2ea">{foot}
 <p style="margin:10px 0 0"><a href="{news}" style="color:#5a6372">{e(x["site"])}</a> · <a href="{{$unsubscribe}}" style="color:#5a6372">{e(x["unsub"])}</a></p></td></tr>
