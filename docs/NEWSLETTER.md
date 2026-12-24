@@ -63,3 +63,11 @@ The free plan has no RSS campaigns and its API can't send, so each issue is sent
 3. In MailerLite: Campaigns > Create campaign > Regular; sender news@smartlawyernavigator.com; recipients = the segment
    for that language (group "Lawyer navigator" and field language = code); content = Custom HTML, paste; send a test to yourself first.
 A daily routine that writes the issue (only on days with news) is set up only after the owner says yes. Automatic sending (RSS campaigns or API) needs the paid Comfort plan.
+
+## Legal line (required)
+
+Every issue, the sign-up box and the home-page news block say, in the reader's language: "This is not legal advice. We do not give legal advice." The issue builder (newsletter/build_issue.py, LEGAL) adds it at the top and in the footer of every email; the site uses the key nl_legal.
+
+## Questions for a lawyer (each item)
+
+Each news item in an issue carries `ask`: about five questions the reader can ask a lawyer about their own situation. Questions only, never answers or advice. The builder shows them under the item and adds the line "For each news item we add a list of questions you can ask a lawyer" at the top. The sign-up box says the same (key nl_ask).

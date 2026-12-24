@@ -342,7 +342,7 @@ function home() {
   const pick = started ? "" : `<section class="hero pickhero">${courthouse()}
     ${taglineHtml()}
     <a class="letterhero lettercard" href="#letter"><span class="lhi" aria-hidden="true"><svg class="envico" viewBox="0 0 124 104" width="64" height="54" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#2a2522" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 46 58 14q4-2.6 8 0l46 32v46H12Z" fill="#ec9a2f"/><g transform="rotate(4 62 44)"><rect x="28" y="18" width="62" height="54" rx="3" fill="#fff"/><path d="M38 32h40M38 42h40M38 52h40" stroke="#ebbfa6" stroke-width="3.4"/></g><path d="M12 46 62 74l50-28v46H12Z" fill="#f4b04a"/><path d="M12 92 55 62q7-5 14 0l43 30Z" fill="#f3ae47"/><circle cx="104" cy="22" r="16" fill="#d9534f"/><path d="M100 17l6-4v20" stroke="#fff" stroke-width="4.2"/></svg></span><span class="lht"><b>${esc(t("letter_btn"))}</b><small>${esc(t("letter_sub"))}</small></span><span class="lhgo" aria-hidden="true">→</span></a>
-    <div class="newshero"><p class="nhk">${esc(t("nh_kicker"))}</p><h2 class="nht">${esc(t("nh_title"))}</h2><p class="nhx">${esc(t("nh_text"))}</p><a class="nhcta" href="#news">${esc(t("nh_cta"))} <span aria-hidden="true">→</span></a></div>
+    <div class="newshero"><p class="nhk">${esc(t("nh_kicker"))}</p><h2 class="nht">${esc(t("nh_title"))}</h2><p class="nhx">${esc(t("nh_text"))}</p><a class="nhcta" href="#news">${esc(t("nh_cta"))} <span aria-hidden="true">→</span></a><p class="nhlegal">${esc(t("nl_legal"))}</p></div>
     <div class="emblem">${I.scales(64)}</div><h1>${t("hero_title")}</h1><p class="muted">${t("hero_sub")}</p>
     <h2 class="pick">${t("pick_title")}</h2><p class="muted small pickhint">${t("pick_hint")}</p>
     <div class="chips big">${order.map(slug => [slug, cats[slug]]).map(([slug, label], i, all) => `<button class="chip ${slug === DET ? "det" : ""} ${i === all.length - 1 && all.filter(([k]) => k !== DET).length % 2 ? "wide" : ""}" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}"><span class="ci" aria-hidden="true">${CAT_ICON[slug] || ""}</span>${esc(label)}${t("cat_sub")[slug] ? `<small>${esc(t("cat_sub")[slug])}</small>` : ""}</button>`).join("")}</div>
@@ -725,9 +725,9 @@ function nlBox() {
   const names = t("nl_topic") || {};
   const topics = `<fieldset class="nltopics"><legend>${esc(t("nl_topics"))}</legend>${NL_TOPICS.map(c => `<label class="nltopic"><input type="checkbox" value="${c}" ${NL_TOPICS_ON.includes(c) ? "checked" : ""}> <span>${esc(names[c] || c)}</span></label>`).join("")}<p class="small muted">${esc(t("nl_topics_hint"))}</p></fieldset>`;
   const pick = `<label for="nllang">${esc(t("nl_lang"))}</label><select id="nllang" name="lang">${langs}</select>${topics}`;
-  const note = `<p class="small muted">${esc(t("nl_note"))}</p>`;
-  if (NL_ON) return `<div class="rs ef nlbox"><h2>📩 ${esc(t("nl_title"))}</h2><p>${esc(t("nl_text"))}</p>${pick}<div id="nlslot"></div>${note}</div>`;
-  return `<form class="rs ef nlbox" id="nlform" novalidate><h2>📩 ${esc(t("nl_title"))}</h2><p>${esc(t("nl_text"))}</p>
+  const note = `<p class="nllegal">${esc(t("nl_legal"))}</p><p class="small muted">${esc(t("nl_note"))}</p>`;
+  if (NL_ON) return `<div class="rs ef nlbox"><h2>📩 ${esc(t("nl_title"))}</h2><p>${esc(t("nl_text"))}</p><p class="nlask">${esc(t("nl_ask"))}</p>${pick}<div id="nlslot"></div>${note}</div>`;
+  return `<form class="rs ef nlbox" id="nlform" novalidate><h2>📩 ${esc(t("nl_title"))}</h2><p>${esc(t("nl_text"))}</p><p class="nlask">${esc(t("nl_ask"))}</p>
     <label for="nlemail">${esc(t("nl_email"))}</label><input id="nlemail" name="email" type="email" autocomplete="email" inputmode="email" required>
     ${pick}<input name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="btn big">${esc(t("nl_btn"))}</button><p class="small nlmsg" aria-live="polite"></p>

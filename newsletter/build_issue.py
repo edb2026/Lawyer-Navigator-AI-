@@ -10,13 +10,40 @@ import html, json, os, sys
 e = lambda s: html.escape(str(s), quote=True)
 BLUE = "#0a5cff"
 
+# Always shown in every issue, at the top and in the footer (owner's rule, 2026-12-24).
+LEGAL = {
+    'en': 'This is not legal advice. We do not give legal advice.',
+    'ru': 'Это не юридическая консультация. Мы не даём юридических советов.',
+    'es': 'Esto no es asesoría legal. No damos asesoría legal.',
+    'zh': '这不是法律意见。我们不提供法律建议。',
+    'ar': 'هذه ليست استشارة قانونية. نحن لا نقدّم نصائح قانونية.',
+    'hi': 'यह कानूनी सलाह नहीं है। हम कानूनी सलाह नहीं देते।',
+    'pl': 'To nie jest porada prawna. Nie udzielamy porad prawnych.',
+    'tl': 'Hindi ito legal na payo. Hindi kami nagbibigay ng legal na payo.',
+    'vi': 'Đây không phải là tư vấn pháp lý. Chúng tôi không đưa ra tư vấn pháp lý.',
+    'ko': '이것은 법률 자문이 아닙니다. 저희는 법률 자문을 제공하지 않습니다.',
+    'ht': 'Sa a se pa yon konsèy legal. Nou pa bay konsèy legal.',
+    'uk': 'Це не юридична консультація. Ми не надаємо юридичних порад.',
+    'pt': 'Isto não é aconselhamento jurídico. Não damos aconselhamento jurídico.',
+    'bn': 'এটি আইনি পরামর্শ নয়। আমরা আইনি পরামর্শ দিই না।'}
 
-def item(it, L):
+
+# Each item may carry "ask": questions the reader can ask a lawyer (questions only, no answers).
+ASK_LABEL = {'en': 'Questions you can ask a lawyer about your situation', 'ru': 'Вопросы, которые можно задать адвокату по своей ситуации', 'es': 'Preguntas que puede hacerle a un abogado sobre su situación', 'zh': '可以就您的情况向律师提出的问题', 'ar': 'أسئلة يمكنك طرحها على محامٍ بشأن وضعك', 'hi': 'अपनी स्थिति के बारे में वकील से पूछे जा सकने वाले सवाल', 'pl': 'Pytania, które możesz zadać prawnikowi o swojej sytuacji', 'tl': 'Mga tanong na puwede mong itanong sa abogado tungkol sa iyong sitwasyon', 'vi': 'Những câu hỏi bạn có thể hỏi luật sư về trường hợp của mình', 'ko': '본인 상황에 대해 변호사에게 물어볼 수 있는 질문', 'ht': 'Kesyon ou ka poze yon avoka sou sitiyasyon w', 'uk': 'Питання, які можна поставити адвокату щодо своєї ситуації', 'pt': 'Perguntas que você pode fazer a um advogado sobre a sua situação', 'bn': 'আপনার পরিস্থিতি নিয়ে আইনজীবীকে যে প্রশ্নগুলো করতে পারেন'}
+ASK_NOTE = {'en': 'For each news item we add a list of questions you can ask a lawyer about your own situation.', 'ru': 'К каждой новости мы добавляем список вопросов, которые можно задать адвокату по вашей ситуации.', 'es': 'En cada noticia incluimos una lista de preguntas que puede hacerle a un abogado sobre su situación.', 'zh': '每条新闻都附有一份问题清单，您可以就自己的情况向律师提问。', 'ar': 'نضيف إلى كل خبر قائمة أسئلة يمكنك طرحها على محامٍ بشأن وضعك.', 'hi': 'हर खबर के साथ हम उन सवालों की सूची देते हैं जो आप अपनी स्थिति के बारे में वकील से पूछ सकते हैं।', 'pl': 'Do każdej wiadomości dodajemy listę pytań, które możesz zadać prawnikowi o swojej sytuacji.', 'tl': 'Sa bawat balita, naglalagay kami ng listahan ng mga tanong na puwede mong itanong sa abogado tungkol sa iyong sitwasyon.', 'vi': 'Mỗi tin đều kèm danh sách câu hỏi bạn có thể hỏi luật sư về trường hợp của mình.', 'ko': '각 소식마다 본인 상황에 대해 변호사에게 물어볼 수 있는 질문 목록을 함께 드립니다.', 'ht': 'Pou chak nouvèl, nou mete yon lis kesyon ou ka poze yon avoka sou pwòp sitiyasyon w.', 'uk': 'До кожної новини ми додаємо список питань, які можна поставити адвокату щодо вашої ситуації.', 'pt': 'Em cada notícia incluímos uma lista de perguntas que você pode fazer a um advogado sobre a sua situação.', 'bn': 'প্রতিটি খবরের সাথে আমরা এমন প্রশ্নের তালিকা দিই, যা আপনি নিজের পরিস্থিতি নিয়ে আইনজীবীকে করতে পারেন।'}
+
+
+def item(it, L, lang="en"):
     rows = [(L["what"], it["what"])]
     if it.get("who"): rows.append((L["who"], it["who"]))
     if it.get("work"): rows.append((L["work"], it["work"]))
     rows.append((L["todo"], it["todo"]))
     body = "".join(f'<p style="margin:10px 0 0;font-size:16px;line-height:1.5;color:#14181f"><strong>{e(k)}:</strong> {e(v)}</p>' for k, v in rows)
+    if it.get("ask"):
+        qs = "".join(f'<li style="margin:4px 0">{e(q)}</li>' for q in it["ask"])
+        body += (f'<div style="margin:12px 0 0;padding:10px 14px;background:#f2f6ff;border-left:4px solid {BLUE};border-radius:6px">'
+                 f'<p style="margin:0;font-size:15px;color:#14181f"><strong>{e(L.get("ask") or ASK_LABEL.get(lang, ASK_LABEL["en"]))}:</strong></p>'
+                 f'<ol style="margin:6px 0 0;padding-left:20px;font-size:15px;line-height:1.45;color:#14181f">{qs}</ol></div>')
     return (f'<tr><td style="padding:20px 24px;border-top:1px solid #dde2ea">'
             f'<h2 style="margin:0;font-size:19px;line-height:1.3;color:#14181f">{e(it["h"])}</h2>{body}'
             f'<p style="margin:12px 0 0;font-size:15px"><strong>{e(L["src"])}:</strong> '
@@ -26,7 +53,8 @@ def item(it, L):
 def build(d, lang):
     x = d[lang]
     news = f"https://smartlawyernavigator.com/demo/#news"
-    foot = "".join(f'<p style="margin:6px 0">{e(p)}</p>' for p in x["foot"])
+    legal = LEGAL.get(lang, LEGAL["en"])
+    foot = f'<p style="margin:6px 0;font-weight:bold">{e(legal)}</p>' + "".join(f'<p style="margin:6px 0">{e(p)}</p>' for p in x["foot"])
     return f"""<!DOCTYPE html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{e(x["subject"])}</title></head>
 <body style="margin:0;padding:0;background:#eef1f5;font-family:Arial,Helvetica,sans-serif">
@@ -35,7 +63,8 @@ def build(d, lang):
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;background:#ffffff;border-radius:12px;overflow:hidden">
 <tr><td style="background:{BLUE};padding:24px;color:#ffffff"><p style="margin:0 0 6px;font-size:13px;opacity:.9">Smart Lawyer Navigator</p>
 <h1 style="margin:0 0 8px;font-size:28px;line-height:1.15">{e(x["title"])}</h1><p style="margin:0;font-size:16px;line-height:1.5">{e(x["intro"])}</p></td></tr>
-{"".join(item(it, x["labels"]) for it in x["items"])}
+<tr><td style="padding:12px 24px;background:#fff6e5;color:#5a3d00;font-size:15px;line-height:1.45;font-weight:bold;border-bottom:1px solid #f0d9a8">{e(legal)}<br><span style="font-weight:normal">{e(ASK_NOTE.get(lang, ASK_NOTE["en"]))}</span></td></tr>
+{"".join(item(it, x["labels"], lang) for it in x["items"])}
 <tr><td style="padding:18px 24px;background:#f6f8fb;color:#5a6372;font-size:13px;line-height:1.5;border-top:1px solid #dde2ea">{foot}
 <p style="margin:10px 0 0"><a href="{news}" style="color:#5a6372">{e(x["site"])}</a> · <a href="{{$unsubscribe}}" style="color:#5a6372">{e(x["unsub"])}</a></p></td></tr>
 </table></td></tr></table></body></html>
