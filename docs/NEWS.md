@@ -1,7 +1,7 @@
 # Immigration news section
 
 Pages: `/<lang>/immigration-news/` for all 14 site languages (e.g. https://smartlawyernavigator.com/ru/immigration-news/).
-Built by `news/build_news.py`, run every 3 hours by `.github/workflows/news.yml`.
+Built by `news/build_news.py`, run once a day at 6 pm New York time by `.github/workflows/news.yml`.
 
 ## Sources (official, free, no key)
 - USCIS "All News" RSS (`uscis.gov/news/rss-feed/59144`), falling back to the USCIS News Releases feed mirror.

@@ -592,7 +592,7 @@ function immBlock(open) {
 function immPage() {
   $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle">${I.column(30)} ${esc(t("imm_title"))}</h1>${immList()}</section>`;
 }
-/* ---------- immigration news (official sources; built every 3 hours by news/build_news.py) ---------- */
+/* ---------- immigration news (official sources; built once a day at 6 pm New York time by news/build_news.py) ---------- */
 const NEWS_LIVE = "https://smartlawyernavigator.com/news/items.json";
 const NEWS = { items: window.NEWS_ITEMS || [], updated: window.NEWS_UPDATED || "", live: false, shown: 12, tr: {}, busy: false, none: false };
 const NEWS_LANGNAME = { en: "English", es: "Spanish", ru: "Russian", zh: "Simplified Chinese", ar: "Arabic", hi: "Hindi", pl: "Polish", tl: "Tagalog", vi: "Vietnamese", ko: "Korean", ht: "Haitian Creole", uk: "Ukrainian", pt: "Portuguese", bn: "Bengali" };

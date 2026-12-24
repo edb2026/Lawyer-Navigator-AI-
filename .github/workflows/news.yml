@@ -1,13 +1,16 @@
 name: Immigration news
 
-# Every 3 hours: pull official immigration updates (USCIS news, Federal Register documents from
+# Once a day at 6 pm New York time: pull official immigration updates (USCIS news, Federal Register documents from
 # USCIS, EOIR and ICE) and rewrite /<lang>/immigration-news/. See docs/NEWS.md.
 # Machine translation is prepared but OFF: it runs only when the repository variable
 # NEWS_TRANSLATE is "on" AND the secret ANTHROPIC_API_KEY is set (paid API usage).
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 */3 * * *"
+    # GitHub cron runs in UTC. 6 pm in New York is 22:00 UTC in summer (EDT) and 23:00 UTC in winter (EST),
+    # so both are scheduled and the first step lets only the run that lands at 18:xx New York time go on.
+    - cron: "0 22 * * *"
+    - cron: "0 23 * * *"
   push:
     branches: [main]
     paths: ["news/**", ".github/workflows/news.yml"]
@@ -28,16 +31,26 @@ jobs:
       NEWS_TRANSLATE_MAX: ${{ vars.NEWS_TRANSLATE_MAX }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
     steps:
+      - name: Run only at 6 pm New York time (scheduled runs)
+        id: gate
+        run: |
+          h=$(TZ=America/New_York date +%H)
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$h" = "18" ]; then echo "run=true" >> "$GITHUB_OUTPUT"
+          else echo "run=false" >> "$GITHUB_OUTPUT"; echo "It is ${h}:xx in New York, not 18:xx: skipping this run."; fi
       - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
         with:
           python-version: "3.12"
       - name: Install translation library (only when translation is on)
-        if: ${{ vars.NEWS_TRANSLATE == 'on' }}
+        if: steps.gate.outputs.run == 'true' && vars.NEWS_TRANSLATE == 'on'
         run: pip install anthropic pydantic
       - name: Fetch news and write pages
+        if: steps.gate.outputs.run == 'true'
         run: python news/build_news.py
       - name: Commit
+        if: steps.gate.outputs.run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
