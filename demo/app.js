@@ -255,7 +255,19 @@ let CMP = []; try { CMP = JSON.parse(localStorage.getItem("ln-cmp") || "[]"); } 
 const saveCmp = () => { try { localStorage.setItem("ln-cmp", JSON.stringify(CMP)); } catch {} };
 
 /* ---------- chrome (nav, footer) ---------- */
+/* small floating "Subscribe to news" button: opens #news at the sign-up box; hidden on #news itself */
+function nlFab() {
+  let b = document.getElementById("nlfab");
+  if (!b) {
+    b = document.createElement("a"); b.id = "nlfab"; b.href = "#news";
+    b.addEventListener("click", () => { [80, 700, 1500].forEach(ms => setTimeout(() => { const x = document.querySelector(".nlbox"); if (x && CUR === "news") x.scrollIntoView({ block: "start", behavior: "smooth" }); }, ms)); });
+    document.body.appendChild(b);
+  }
+  b.textContent = "📩 " + t("nl_fab");
+  b.hidden = (CUR || "") === "news";
+}
 function chrome() {
+  try { nlFab(); } catch {}
   document.documentElement.lang = LANG;
   document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
   document.title = "Smart Lawyer Navigator";

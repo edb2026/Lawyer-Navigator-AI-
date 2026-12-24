@@ -28,3 +28,18 @@ if (window.I18N["ht"]) Object.assign(window.I18N["ht"], {"nl_topics": "Mwen vle 
 if (window.I18N["uk"]) Object.assign(window.I18N["uk"], {"nl_topics": "Я хочу отримувати новини на теми:", "nl_topics_hint": "Оберіть будь-які. Якщо нічого не обрати, надходитимуть усі теми.", "nl_topic": {"greencard_lottery": "Лотерея Green Card (DV)", "family": "Сімейна імміграція", "work": "Робочі візи (H-1B, L-1, O-1 та інші)", "eb": "Грін-карта за категоріями EB-1 – EB-5", "students": "Навчання: віза F-1 та OPT", "visitors": "Туристичні та гостьові візи, в'їзд до США", "asylum": "Притулок", "tps_parole": "TPS і пароль", "daca": "DACA", "citizenship": "Громадянство (N-400)", "visa_bulletin": "Візовий бюлетень", "business": "Бізнес-імміграція: візи E-1/E-2, підприємці", "court": "Імміграційний суд і депортація", "fees_forms": "Збори та форми USCIS"}});
 if (window.I18N["pt"]) Object.assign(window.I18N["pt"], {"nl_topics": "Quero receber notícias sobre estes temas:", "nl_topics_hint": "Escolha quantos quiser. Se não escolher nenhum, você recebe todos os temas.", "nl_topic": {"greencard_lottery": "Loteria do Green Card (DV)", "family": "Imigração familiar", "work": "Vistos de trabalho (H-1B, L-1, O-1 e outros)", "eb": "Green card por emprego: EB-1 a EB-5", "students": "Estudantes: visto F-1 e OPT", "visitors": "Vistos de turista e visitante, entrada nos EUA", "asylum": "Asilo", "tps_parole": "TPS e parole", "daca": "DACA", "citizenship": "Cidadania (N-400)", "visa_bulletin": "Boletim de Vistos", "business": "Imigração de negócios: vistos E-1/E-2, empreendedores", "court": "Tribunal de imigração e deportação", "fees_forms": "Taxas e formulários do USCIS"}});
 if (window.I18N["bn"]) Object.assign(window.I18N["bn"], {"nl_topics": "আমি এসব বিষয়ের খবর পেতে চাই:", "nl_topics_hint": "যতগুলো খুশি বেছে নিন। কিছু না বাছলে সব বিষয়ের খবর পাবেন।", "nl_topic": {"greencard_lottery": "গ্রিন কার্ড লটারি (DV)", "family": "পারিবারিক অভিবাসন", "work": "কাজের ভিসা (H-1B, L-1, O-1 ও অন্যান্য)", "eb": "কর্মসংস্থানভিত্তিক গ্রিন কার্ড: EB-1 থেকে EB-5", "students": "শিক্ষার্থী: F-1 ভিসা ও OPT", "visitors": "ট্যুরিস্ট ও ভিজিটর ভিসা, যুক্তরাষ্ট্রে প্রবেশ", "asylum": "আশ্রয় (অ্যাসাইলাম)", "tps_parole": "TPS ও প্যারোল", "daca": "DACA", "citizenship": "নাগরিকত্ব (N-400)", "visa_bulletin": "ভিসা বুলেটিন", "business": "ব্যবসায়িক অভিবাসন: E-1/E-2 ভিসা, উদ্যোক্তা", "court": "অভিবাসন আদালত ও নির্বাসন", "fees_forms": "USCIS ফি ও ফর্ম"}});
+/* floating 'subscribe to news' button */
+if (window.I18N["en"]) Object.assign(window.I18N["en"], {"nl_fab": "Subscribe to news"});
+if (window.I18N["es"]) Object.assign(window.I18N["es"], {"nl_fab": "Suscribirse a noticias"});
+if (window.I18N["ru"]) Object.assign(window.I18N["ru"], {"nl_fab": "Подписаться на новости"});
+if (window.I18N["zh"]) Object.assign(window.I18N["zh"], {"nl_fab": "订阅新闻"});
+if (window.I18N["ar"]) Object.assign(window.I18N["ar"], {"nl_fab": "اشترك في الأخبار"});
+if (window.I18N["hi"]) Object.assign(window.I18N["hi"], {"nl_fab": "समाचार की सदस्यता लें"});
+if (window.I18N["pl"]) Object.assign(window.I18N["pl"], {"nl_fab": "Subskrybuj wiadomości"});
+if (window.I18N["tl"]) Object.assign(window.I18N["tl"], {"nl_fab": "Mag-subscribe sa balita"});
+if (window.I18N["vi"]) Object.assign(window.I18N["vi"], {"nl_fab": "Đăng ký nhận tin"});
+if (window.I18N["ko"]) Object.assign(window.I18N["ko"], {"nl_fab": "소식 구독하기"});
+if (window.I18N["ht"]) Object.assign(window.I18N["ht"], {"nl_fab": "Abòne nan nouvèl"});
+if (window.I18N["uk"]) Object.assign(window.I18N["uk"], {"nl_fab": "Підписатися на новини"});
+if (window.I18N["pt"]) Object.assign(window.I18N["pt"], {"nl_fab": "Assinar notícias"});
+if (window.I18N["bn"]) Object.assign(window.I18N["bn"], {"nl_fab": "খবরের সাবস্ক্রিপশন নিন"});
