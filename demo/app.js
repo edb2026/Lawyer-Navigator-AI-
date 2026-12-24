@@ -260,10 +260,32 @@ function nlFab() {
   let b = document.getElementById("nlfab");
   if (!b) {
     b = document.createElement("a"); b.id = "nlfab"; b.href = "#news";
-    b.addEventListener("click", () => { [80, 700, 1500].forEach(ms => setTimeout(() => { const x = document.querySelector(".nlbox"); if (x && CUR === "news") x.scrollIntoView({ block: "start", behavior: "smooth" }); }, ms)); });
+    let sy = 0, st = 0, moved = false, down = false;
+    const clamp = y => Math.max(8, Math.min(y, window.innerHeight - b.offsetHeight - 8));
+    const place = y => { b.style.top = clamp(y) + "px"; };
+    let saved = NaN; try { saved = parseFloat(localStorage.getItem("nlfabTop")); } catch {}
+    const nav = document.querySelector("nav");
+    place(isFinite(saved) ? saved : (nav ? nav.getBoundingClientRect().bottom + 10 : 120));
+    window.addEventListener("resize", () => place(parseFloat(b.style.top) || 120));
+    b.addEventListener("pointerdown", e => { down = true; moved = false; sy = e.clientY; st = b.getBoundingClientRect().top; });
+    b.addEventListener("pointermove", e => {
+      if (!down) return;
+      const dy = e.clientY - sy;
+      if (!moved && Math.abs(dy) < 6) return;
+      if (!moved) { moved = true; b.classList.add("drag"); try { b.setPointerCapture(e.pointerId); } catch {} }
+      place(st + dy); e.preventDefault();
+    });
+    const end = () => { if (!down) return; down = false; b.classList.remove("drag"); if (moved) { try { localStorage.setItem("nlfabTop", parseFloat(b.style.top)); } catch {} } };
+    b.addEventListener("pointerup", end); b.addEventListener("pointercancel", end);
+    b.addEventListener("click", e => {
+      if (moved) { e.preventDefault(); moved = false; return; }
+      [80, 700, 1500].forEach(ms => setTimeout(() => { const x = document.querySelector(".nlbox"); if (x && CUR === "news") x.scrollIntoView({ block: "start", behavior: "smooth" }); }, ms));
+    });
+    b.addEventListener("dragstart", e => e.preventDefault());
     document.body.appendChild(b);
+    setTimeout(() => place(parseFloat(b.style.top) || 120), 0);
   }
-  b.textContent = "📩 " + t("nl_fab");
+  b.textContent = t("nl_fab");
   b.hidden = (CUR || "") === "news";
 }
 function chrome() {
