@@ -350,7 +350,7 @@ function home() {
   ${started && S.state && !picking ? `<p class="stbottom"><button type="button" class="btn gh chst">📍 ${esc(stName(S.state))} · ${esc(t("st_change"))}</button></p>` : ""}
   ${S.ny ? nyBlock() : ""}${S.last && S.last.ready && S.state && !["WA", "NY"].includes(S.state) ? regBlock() : ""}
   ${S.last && S.last.ready && S.state === "WA" && !S.results.length ? `<div class="rs"><p>${esc(t("no_match", { spec: specLabel(S.spec) }))}</p><p class="cft">${regLinks(ST.WA)}</p></div>` : ""}
-  ${S.last && S.last.ready && FREE_HELP[S.state] && !S.results.length ? freeChat() : ""}
+  ${S.last && S.last.ready && S.state && !S.results.length ? freeChat() : ""}
   ${S.results.length ? `${divider()}<h2 class="ptitle">${I.gavel(30)} ${t("results_title")}</h2>
   <details class="fold"><summary>${t("filters")}</summary><form class="filters" id="ff"><input type="text" id="fcity" placeholder="${t("f_city")}" value="${esc(filt.city)}" aria-label="${t("f_city")}"><select id="flang" aria-label="${t("languages")}"><option value="">${t("f_any_lang")}</option>${["Spanish","Russian","Ukrainian","Vietnamese","Korean","Polish","Portuguese"].map(l => `<option value="${l}" ${filt.lang === l ? "selected" : ""}>${langName(l)}</option>`).join("")}</select>
   <input type="text" inputmode="numeric" id="fyrs" placeholder="${t("f_min_years")}" value="${esc(filt.minYears)}" aria-label="${t("f_min_years")}"><label><input type="checkbox" id="fsc" ${filt.strictCity ? "checked" : ""}> ${t("f_this_city")}</label><label><input type="checkbox" id="fin" ${filt.inel ? "checked" : ""}> ${t("f_suspended")}</label><button class="btn">${t("f_update")}</button></form></details>
@@ -1080,29 +1080,47 @@ function freeCard(o) {
     <p class="small muted">${esc(t("free_verified", { date: FREE_HELP.verified, src: "" }))}${o.src.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}</p></article>`;
 }
 const BENEFIT_FINDER = "https://www.usa.gov/benefit-finder";   // USAGov Benefit Finder (official, all states)
+/* free legal help for any state: the state's free legal help website, LSC-funded programs, online answers, immigration */
+function freeStateBlock(st, compact) {
+  const s = window.FREE_STATES && FREE_STATES[st], F = window.FREE_LINKS; if (!s) return "";
+  const aba = !(window.ABA_NO || []).includes(st);
+  const portal = `<div class="rs fstate"><p class="small muted">${esc(t("fs_portal"))}</p><p class="fsname">${esc(s.name)}</p><p class="small muted">${esc(s.by)}</p>
+    <div class="cft">${ext(s.url, "big", "🌐 " + esc(t("fs_site")) + " ↗")}${s.phone ? `<a class="btn" href="${telHref(s.phone)}">☎ ${esc(s.phone)}</a>` : ""}</div>
+    <p class="small muted">${esc(t("fs_income"))}</p></div>`;
+  if (compact) return portal;
+  return `${portal}
+    <div class="rs"><h3>${esc(t("fs_lsc_title"))}</h3><ul class="fslsc">${s.lsc.map(n => `<li>${esc(n)}</li>`).join("")}</ul><p>${ext(F.lsc, "gh", esc(t("fs_lsc_find")) + " ↗")}</p></div>
+    <div class="rs"><h3>${esc(t("fs_more_title"))}</h3><div class="immgrid">${aba ? ext(F.aba, "big", "💬 " + esc(t("fs_aba")) + " ↗") : ""}${ext(F.imm, "big", "🛂 " + esc(t("fs_imm")) + " ↗")}${ext(F.eoir, "big", "⚖️ " + esc(t("det_probono")) + " ↗")}</div>
+    ${aba ? `<p class="small muted">${esc(t("fs_aba_sub"))}</p>` : ""}<p class="small muted">${esc(t("fs_injury"))}</p><p class="small muted">${esc(t("free_criminal"))}</p></div>
+    <p class="small muted">${esc(t("fs_src", { date: window.FREE_STATES_CHECKED || "" }))}</p>`;
+}
 function freePage() {
+  if (!FREE_ST) FREE_ST = savedState();
   const list = FREE_ST ? FREE_HELP[FREE_ST] || [] : [];
+  const states = (window.ALL_STATES || []).map(s => s.code).filter(c => window.FREE_STATES && FREE_STATES[c]).sort((a, b) => stName(a).localeCompare(stName(b), LANG));
   $("#app").innerHTML = `<h1 class="ptitle">${I.scales(32)} ${t("free_title")}</h1>
     <div class="rs benef"><p><b>${esc(t("bf_title"))}</b></p><p class="small">${esc(t("bf_sub"))}</p><p>${ext(BENEFIT_FINDER, "big", "🧭 " + esc(t("bf_btn")) + " ↗")}</p></div>
     <h2 class="pick">${t("free_pick")}</h2>
-    <div class="chips big three">${["WA", "NY", "FL"].map(k => `<button class="chip ${k === FREE_ST ? "on" : ""}" data-freest="${k}" aria-pressed="${k === FREE_ST}">${esc(t("free_states." + k))}</button>`).join("")}</div>
-    ${FREE_ST ? `<div class="grid" style="margin-top:14px">${list.map(freeCard).join("")}</div>
-    <details class="fold"><summary>${t("free_more")}</summary><p class="small">${esc(t("free_sub", { date: FREE_HELP.verified }))}</p><p class="small">${esc(t("free_criminal"))}</p><p class="small">${esc(t("free_note"))}</p></details>` : ""}`;
+    <select id="freesel" class="freesel" aria-label="${esc(t("free_pick"))}"><option value="">${esc(t("fs_pick"))}</option>${states.map(c => `<option value="${c}" ${c === FREE_ST ? "selected" : ""}>${esc(stName(c))}</option>`).join("")}</select>
+    ${FREE_ST ? `${list.length ? `<div class="grid" style="margin-top:14px">${list.map(freeCard).join("")}</div>` : ""}${freeStateBlock(FREE_ST, false)}
+    ${list.length ? `<details class="fold"><summary>${t("free_more")}</summary><p class="small">${esc(t("free_sub", { date: FREE_HELP.verified }))}</p><p class="small">${esc(t("free_note"))}</p></details>` : ""}` : ""}`;
+  const sel = $("#freesel"); if (sel) sel.onchange = () => { FREE_ST = sel.value || null; if (FREE_ST) saveState(FREE_ST); freePage(); };
 }
 function freeChat() {
-  const st = S.state; if (!FREE_HELP[st]) return "";
+  const st = S.state; if (!FREE_HELP[st] && !(window.FREE_STATES && FREE_STATES[st])) return "";
+  const all = FREE_HELP[st] || [];
   // local offices for the user's city first; organizations without "near" serve the whole state
-  const local = FREE_HELP[st].filter(o => o.near && S.city && o.near.includes(S.city));
-  const list = [...local, ...FREE_HELP[st].filter(o => !o.near)];
+  const local = all.filter(o => o.near && S.city && o.near.includes(S.city));
+  const list = [...local, ...all.filter(o => !o.near)];
   const want = FREE_TAGS_FOR[S.spec];
-  let note = "", picks;
-  if (want === null) { note = t("free_injury"); picks = list.filter(o => o.tags.includes("all")).slice(0, 2); }
+  let note = "", picks = [];
+  if (want === null) { note = t("fs_injury"); picks = list.filter(o => o.tags.includes("all")).slice(0, 2); }
   else if (want === "public-defender") { note = t("free_criminal"); picks = []; }
-  else { const w = want || ["all"]; picks = list.filter(o => o.tags.some(g => w.includes(g))).slice(0, 3); if (!picks.length) picks = list.slice(0, 2); }
-  return `${divider()}<h2 class="ptitle">${I.scales(28)} ${esc(t("free_chat_title", { state: t("free_states." + st) }))}</h2>
+  else if (list.length) { const w = want || ["all"]; picks = list.filter(o => o.tags.some(g => w.includes(g))).slice(0, 3); if (!picks.length) picks = list.slice(0, 2); }
+  return `${divider()}<h2 class="ptitle">${I.scales(28)} ${esc(t("free_chat_title", { state: stName(st) }))}</h2>
     ${note ? `<div class="rs"><p class="small">${esc(note)}</p></div>` : ""}
-    <div class="grid">${picks.map(freeCard).join("")}</div>
-    <p><a class="btn gh" href="#free" data-freest-go="${st}">${esc(t("free_all", { state: t("free_states." + st) }))}</a></p>`;
+    ${picks.length ? `<div class="grid">${picks.map(freeCard).join("")}</div>` : ""}${freeStateBlock(st, true)}
+    <p><a class="btn gh" href="#free" data-freest-go="${st}">${esc(t("free_all", { state: stName(st) }))}</a></p>`;
 }
 
 function runSearch() {
