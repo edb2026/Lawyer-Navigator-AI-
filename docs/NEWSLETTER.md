@@ -48,7 +48,11 @@ the free plan's API can't send campaigns). Lawyer Navigator has its own group, f
    Sender: news@smartlawyernavigator.com (Cloudflare Email Routing forwards it to the owner's inbox, so the confirmation email arrives).
 No API key is needed for the sign-up form.
 
-## Weekly run (to be set up later, only after the owner says yes)
-Once a week: read the sources above for the last 7 days, drop the excluded kinds, write the issue in the format above,
-make one version per subscriber language, and prepare one MailerLite campaign per language.
-On the free plan the owner presses Send in MailerLite; automatic sending needs a paid plan and an API key stored as a GitHub secret.
+## Weekly issue on the free MailerLite plan
+The free plan has no RSS campaigns and its API can't send, so each issue is sent by the owner in MailerLite.
+1. An issue is written in newsletter/issues/<date>.json (one block per language that has subscribers), following the rules above.
+2. `python newsletter/build_issue.py newsletter/issues/<date>.json` writes newsletter/out/<date>/<lang>.html (not committed).
+   The HTML has MailerLite's `{$unsubscribe}` link.
+3. In MailerLite: Campaigns > Create campaign > Regular; sender news@smartlawyernavigator.com; recipients = the segment
+   for that language (group "Lawyer navigator" and field language = code); content = Custom HTML, paste; send a test to yourself first.
+A weekly routine that writes the issue is set up only after the owner says yes. Automatic sending (RSS campaigns or API) needs the paid Comfort plan.
