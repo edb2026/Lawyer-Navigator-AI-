@@ -1,4 +1,4 @@
-/* Lawyer Navigator AI — browser demo. Port of backend/app/core (triage, matching, scoring, reports). */
+/* Smart Lawyer Navigator — browser demo. Port of backend/app/core (triage, matching, scoring, reports). */
 {
 const D = window.D, I18N = window.I18N, LANG_LIST = window.LANG_LIST;
 const YEAR = new Date().getFullYear();
@@ -258,7 +258,7 @@ const saveCmp = () => { try { localStorage.setItem("ln-cmp", JSON.stringify(CMP)
 function chrome() {
   document.documentElement.lang = LANG;
   document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
-  document.title = "Lawyer Navigator AI";
+  document.title = "Smart Lawyer Navigator";
   $("#navlinks").innerHTML = `<a href="#home" class="homebtn">${I.home(18)}<span>${t("nav_home")}</span></a><a href="#ny">${t("nav_check")}</a><a href="#free">${t("nav_free")}</a><a href="#news">${t("nav_newsshort")}</a><a href="#reviews">${t("nav_reviews")}</a>${CMP.length ? `<a href="#compare">${t("nav_compare")} (${CMP.length})</a>` : ""}
     <select id="langsel" class="langsel" aria-label="${t("lang_label")}">${LANG_LIST.map(l => `<option value="${l.code}" ${l.code === LANG ? "selected" : ""}>${esc(l.label)}</option>`).join("")}</select>`;
   $("#langsel").onchange = e => { LANG = e.target.value; try { localStorage.setItem("ln-lang", LANG); } catch {} route(CUR); };
@@ -712,7 +712,7 @@ async function rvSend(kind, data) {
   if (!REVIEW_ENDPOINT) return "soon";
   try {
     const r = await fetch(REVIEW_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ _subject: `Lawyer Navigator: ${kind}`, _template: "table", _captcha: "false", kind, lang: LANG, sent_at: new Date().toISOString(), ...data }) });
+      body: JSON.stringify({ _subject: `Smart Lawyer Navigator: ${kind}`, _template: "table", _captcha: "false", kind, lang: LANG, sent_at: new Date().toISOString(), ...data }) });
     let j = null; try { j = await r.json(); } catch {}
     if (r.ok && !(j && String(j.success) === "false")) return "ok";
     RV.why = `HTTP ${r.status}${j && j.message ? ": " + String(j.message).slice(0, 160) : ""}`;

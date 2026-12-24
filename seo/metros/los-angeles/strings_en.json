@@ -19,7 +19,7 @@
   "h_related": "Also in {area}",
   "h_other_areas": "{Cat} in other parts of Los Angeles County",
   "data_note": "California does not publish its lawyer data as open data yet (checked {date}).",
-  "disclaimer": "General information, not legal advice. Lawyer Navigator AI is not a law firm and doesn't recommend lawyers. Always check a lawyer's license before you hire.",
+  "disclaimer": "General information, not legal advice. Smart Lawyer Navigator is not a law firm and doesn't recommend lawyers. Always check a lawyer's license before you hire.",
   "checked": "Addresses checked on {date}.",
   "hub_title": "Lawyers in Los Angeles County by city and type of case",
   "hub_intro": "Choose your city and the kind of help you need. Every page shows how to check a lawyer's license with the State Bar of California, nearby courts, free legal help and answers to common questions.",

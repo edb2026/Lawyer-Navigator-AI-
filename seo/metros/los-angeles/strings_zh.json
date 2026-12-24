@@ -19,7 +19,7 @@
   "h_related": "{area}的其他页面",
   "h_other_areas": "洛杉矶县其他地区的{Cat}",
   "data_note": "加州尚未以开放数据形式公布律师数据（核查于 {date}）。",
-  "disclaimer": "一般信息，不构成法律建议。Lawyer Navigator AI 不是律师事务所，也不推荐律师。聘请律师前，请务必核查其执照。",
+  "disclaimer": "一般信息，不构成法律建议。Smart Lawyer Navigator 不是律师事务所，也不推荐律师。聘请律师前，请务必核查其执照。",
   "checked": "地址核查于 {date}。",
   "hub_title": "洛杉矶县律师：按城市和案件类型查找",
   "hub_intro": "选择您所在的城市和需要的帮助类型。每个页面都说明如何在 The State Bar of California 核查律师执照，并列出附近的法院、免费法律援助和常见问题解答。",

@@ -1,4 +1,4 @@
-/* Lawyer Navigator AI — the 16 most populous states we cover.
+/* Smart Lawyer Navigator — the 16 most populous states we cover.
  *
  * Source of truth for the research: docs/STATES.md (checked 2026-12-20/21).
  * Only official routes: each state links out to its official attorney lookup.

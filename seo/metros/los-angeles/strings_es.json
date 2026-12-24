@@ -19,7 +19,7 @@
   "h_related": "También en {area}",
   "h_other_areas": "{Cat} en otras ciudades del condado de Los Ángeles",
   "data_note": "California todavía no publica los datos de sus abogados como datos abiertos (verificado el {date}).",
-  "disclaimer": "Información general, no asesoría legal. Lawyer Navigator AI no es un bufete de abogados y no recomienda abogados. Siempre verifique la licencia de un abogado antes de contratarlo.",
+  "disclaimer": "Información general, no asesoría legal. Smart Lawyer Navigator no es un bufete de abogados y no recomienda abogados. Siempre verifique la licencia de un abogado antes de contratarlo.",
   "checked": "Direcciones verificadas el {date}.",
   "hub_title": "Abogados en el condado de Los Ángeles por ciudad y tipo de caso",
   "hub_intro": "Elija su ciudad y el tipo de ayuda que necesita. Cada página explica cómo verificar la licencia de un abogado con The State Bar of California y muestra las cortes cercanas, ayuda legal gratis y respuestas a preguntas frecuentes.",

@@ -1,4 +1,4 @@
-"""Static SEO landing pages for Lawyer Navigator AI (GitHub Pages). See docs/SEO.md.
+"""Static SEO landing pages for Smart Lawyer Navigator (GitHub Pages). See docs/SEO.md.
 
 One page per language x metro area x kind of case, e.g. /ru/new-york/brooklyn/immigration-lawyer/
 Metros live in seo/metros/<slug>/ (facts.json + strings_<lang>.json). A metro with "data": "ny" lists
@@ -169,12 +169,12 @@ def page(lang, area, cat, lawyers, built, today):
         {"@type": "WebPage", "name": h1, "url": BASE + p, "inLanguage": lang, "dateModified": today},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
         {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Lawyer Navigator AI", "item": BASE + "demo/"},
+            {"@type": "ListItem", "position": 1, "name": "Smart Lawyer Navigator", "item": BASE + "demo/"},
             {"@type": "ListItem", "position": 2, "name": TOP[lang]["title"], "item": BASE + f"{lang}/"},
             {"@type": "ListItem", "position": 3, "name": L["hub_title"], "item": BASE + f"{lang}/{CITY}/"},
             {"@type": "ListItem", "position": 4, "name": h1, "item": BASE + p}]}]}
     return shell(lang, fmt(C["title"], **kw), fmt(C["desc"], **kw), BASE + p, alts, ld, f'''
-<nav class="muted"><a href="../../../../demo/">Lawyer Navigator AI</a> › <a href="../../../">{e(TOP[lang]["title"])}</a> › <a href="../../">{e(L["hub_title"])}</a> › {e(A)}</nav>
+<nav class="muted"><a href="../../../../demo/">Smart Lawyer Navigator</a> › <a href="../../../">{e(TOP[lang]["title"])}</a> › <a href="../../">{e(L["hub_title"])}</a> › {e(A)}</nav>
 <h1>{e(h1)}</h1>
 <p>{e(fmt(C["intro"], **kw))}</p>
 <p><a class="cta" href="../../../../demo/">{e(L["cta"])}</a></p>
@@ -206,8 +206,8 @@ def hub(lang, built, counts, today):
     p = f"{lang}/{CITY}/"
     alts = "".join(f'<link rel="alternate" hreflang="{x}" href="{BASE}{x}/{CITY}/">\n' for x in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{BASE}en/{CITY}/">'
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": L["hub_title"], "url": BASE + p, "inLanguage": lang, "dateModified": today}
-    return shell(lang, L["hub_title"] + " | Lawyer Navigator AI", L["hub_intro"], BASE + p, alts, ld, f'''
-<nav class="muted"><a href="../../demo/">Lawyer Navigator AI</a> › <a href="../">{e(TOP[lang]["title"])}</a></nav>
+    return shell(lang, L["hub_title"] + " | Smart Lawyer Navigator", L["hub_intro"], BASE + p, alts, ld, f'''
+<nav class="muted"><a href="../../demo/">Smart Lawyer Navigator</a> › <a href="../">{e(TOP[lang]["title"])}</a></nav>
 <h1>{e(L["hub_title"])}</h1><p>{e(L["hub_intro"])}</p><p><a class="cta" href="../../demo/">{e(L["cta"])}</a></p>
 {blocks}<p class="muted">{e(L["disclaimer"])}</p>
 <p class="muted">{langs_line(lang, lambda x: f"{BASE}{x}/{CITY}/")}</p>''')
@@ -267,8 +267,8 @@ def top(lang, today):
     alts = "".join(f'<link rel="alternate" hreflang="{x}" href="{BASE}{x}/">\n' for x in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{BASE}en/">'
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": T["title"], "url": BASE + f"{lang}/", "inLanguage": lang, "dateModified": today}
     L0 = ALL[METROS[0]][1][lang]["common"]
-    return shell(lang, T["title"] + " | Lawyer Navigator AI", T["intro"], BASE + f"{lang}/", alts, ld, f'''
-<nav class="muted"><a href="../demo/">Lawyer Navigator AI</a></nav>
+    return shell(lang, T["title"] + " | Smart Lawyer Navigator", T["intro"], BASE + f"{lang}/", alts, ld, f'''
+<nav class="muted"><a href="../demo/">Smart Lawyer Navigator</a></nav>
 <h1>{e(T["title"])}</h1><p>{e(T["intro"])}</p><p><a class="cta" href="../demo/">{e(L0["cta"])}</a></p>
 <ul>{items}</ul><p class="muted">{e(L0["disclaimer"])}</p>
 <p class="muted">{" · ".join(f'<a href="{BASE}{x}/" hreflang="{x}">{e(ALL[METROS[0]][0]["lang_names"][x])}</a>' for x in LANGS if x != lang)}</p>''')

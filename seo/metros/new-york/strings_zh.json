@@ -18,7 +18,7 @@
   "h_related": "{area}的其他页面",
   "h_other_areas": "其他区的{Cat}",
   "data_note": "律师名单来自 NYS Attorney Registrations（纽约州律师注册，NYS Unified Court System 开放数据），更新于 {date}。",
-  "disclaimer": "一般信息，不构成法律建议。Lawyer Navigator AI 不是律师事务所，也不推荐律师。聘请律师前，请务必核查其执照。",
+  "disclaimer": "一般信息，不构成法律建议。Smart Lawyer Navigator 不是律师事务所，也不推荐律师。聘请律师前，请务必核查其执照。",
   "checked": "地址核查于 {date}。",
   "hub_title": "纽约市律师：按区和案件类型查找",
   "hub_intro": "选择您所在的区和需要的帮助类型。每个页面都列出纽约州官方注册数据中的律师、附近的法院和免费法律援助。",
