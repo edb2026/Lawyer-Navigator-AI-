@@ -358,6 +358,7 @@ function home() {
       <a class="appic" href="#billally"><img class="aimg" src="icons/bill.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_bill"))}</span></a>
       <a class="appic" href="#imm"><img class="aimg" src="icons/status.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_status"))}</span></a>
       <a class="appic" href="#free"><img class="aimg" src="icons/free.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_free"))}</span></a>
+      <a class="appic" href="#account"><img class="aimg" src="icons/account.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_acct"))}</span></a>
     </nav>
     <div id="lawpanel" class="lawpanel" ${HOME_LAWYERS_OPEN ? "" : "hidden"}><h2 class="pick">${t("pick_title")}</h2>
     <div class="chips big">${order.map(slug => [slug, cats[slug]]).map(([slug, label], i, all) => `<button class="chip ${slug === DET ? "det" : ""} ${i === all.length - 1 && all.filter(([k]) => k !== DET).length % 2 ? "wide" : ""}" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}"><span class="ci" aria-hidden="true">${CAT_ICON[slug] || ""}</span>${esc(label)}${t("cat_sub")[slug] ? `<small>${esc(t("cat_sub")[slug])}</small>` : ""}</button>`).join("")}</div>
@@ -1320,6 +1321,10 @@ Return JSON {"en": "the letter in English"${native ? `, "native": "the same lett
   CG.letter = out; CG.letterLang = LANG; CG.busy = false; congressPage();
   document.getElementById("cgletter")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
+function accountPage() {
+  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle"><img src="icons/account.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("ic_acct"))}</h1>
+    <p>${esc(t("acct_soon"))}</p></section>`;
+}
 function billPage() {
   $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle"><img src="icons/bill.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("ic_bill"))}</h1>
     <p>${esc(t("bill_soon"))}</p><p class="nllegal">${esc(t("nl_legal"))}</p></section>`;
@@ -1381,7 +1386,7 @@ function route(h) {
   chrome();
   if (h !== "letter") wipePhoto();
   if (h === "ny") { checkPage(); scrollTo(0, 0); return; }
-  if (h === "congress") { congressPage(); scrollTo(0, 0); return; } if (h === "billally") { billPage(); scrollTo(0, 0); return; }
+  if (h === "congress") { congressPage(); scrollTo(0, 0); return; } if (h === "billally") { billPage(); scrollTo(0, 0); return; } if (h === "account") { accountPage(); scrollTo(0, 0); return; }
   if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else if (h === "free") freePage(); else if (h === "states") statesPage(); else if (h.startsWith("st-")) statePage(h.slice(3)); else if (h === "letter") letterPage(); else if (h === "imm") immPage(); else if (h === "news") newsPage(); else if (h === "reviews") reviewsPage(); else if (h === "countries") countriesPage(); else if (h === "review-new") reviewForm(); else home();
   scrollTo(0, 0);
 }

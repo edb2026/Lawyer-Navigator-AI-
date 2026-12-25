@@ -27,3 +27,17 @@ Object.assign(window.I18N["ht"], {"ic_free": "Èd legal gratis ak lòt asistans"
 Object.assign(window.I18N["uk"], {"ic_free": "Безкоштовна юридична та інша допомога", "bf_ss": "Соціальна служба вашого штату (USA.gov)"});
 Object.assign(window.I18N["pt"], {"ic_free": "Ajuda jurídica gratuita e outras assistências", "bf_ss": "Agência de serviços sociais do seu estado (USA.gov)"});
 Object.assign(window.I18N["bn"], {"ic_free": "বিনামূল্যে আইনি ও অন্যান্য সহায়তা", "bf_ss": "আপনার রাজ্যের সমাজসেবা সংস্থা (USA.gov)"});
+Object.assign(window.I18N["en"], {"ic_acct": "My Account", "acct_soon": "We are preparing this section. It will open soon."});
+Object.assign(window.I18N["es"], {"ic_acct": "Mi cuenta", "acct_soon": "Estamos preparando esta sección. Abrirá pronto."});
+Object.assign(window.I18N["ru"], {"ic_acct": "Мой кабинет", "acct_soon": "Мы готовим этот раздел. Он скоро откроется."});
+Object.assign(window.I18N["zh"], {"ic_acct": "我的账户", "acct_soon": "我们正在准备这个栏目，很快开放。"});
+Object.assign(window.I18N["ar"], {"ic_acct": "حسابي", "acct_soon": "نحن نُعدّ هذا القسم. سيُفتح قريبًا."});
+Object.assign(window.I18N["hi"], {"ic_acct": "मेरा खाता", "acct_soon": "हम यह हिस्सा तैयार कर रहे हैं। यह जल्द खुलेगा।"});
+Object.assign(window.I18N["pl"], {"ic_acct": "Moje konto", "acct_soon": "Przygotowujemy tę sekcję. Wkrótce ją otworzymy."});
+Object.assign(window.I18N["tl"], {"ic_acct": "Aking account", "acct_soon": "Inihahanda pa namin ang seksyong ito. Magbubukas ito sa lalong madaling panahon."});
+Object.assign(window.I18N["vi"], {"ic_acct": "Tài khoản của tôi", "acct_soon": "Chúng tôi đang chuẩn bị mục này. Sẽ sớm mở."});
+Object.assign(window.I18N["ko"], {"ic_acct": "내 계정", "acct_soon": "이 섹션을 준비하고 있습니다. 곧 열립니다."});
+Object.assign(window.I18N["ht"], {"ic_acct": "Kont mwen", "acct_soon": "N ap prepare seksyon sa a. Li pral louvri byento."});
+Object.assign(window.I18N["uk"], {"ic_acct": "Мій кабінет", "acct_soon": "Ми готуємо цей розділ. Він скоро відкриється."});
+Object.assign(window.I18N["pt"], {"ic_acct": "Minha conta", "acct_soon": "Estamos preparando esta seção. Ela abrirá em breve."});
+Object.assign(window.I18N["bn"], {"ic_acct": "আমার অ্যাকাউন্ট", "acct_soon": "আমরা এই অংশটি তৈরি করছি। শীঘ্রই খুলবে।"});
