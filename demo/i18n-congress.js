@@ -61,3 +61,19 @@ Object.assign(window.I18N["ht"], {"cg_multi": "Kòd ZIP sa a separe ant plizyè 
 Object.assign(window.I18N["uk"], {"cg_multi": "Цей ZIP-код ділиться між округами, тому показуємо всіх його конгресменів. Ваш той, чий округ включає вашу адресу: якщо не впевнені, перевірте на house.gov."});
 Object.assign(window.I18N["pt"], {"cg_multi": "Este CEP fica em mais de um distrito, então mostramos todos os representantes dele. O seu é o do seu endereço: confira em house.gov se tiver dúvida."});
 Object.assign(window.I18N["bn"], {"cg_multi": "এই ZIP কোড একাধিক এলাকায় ভাগ করা, তাই এর সব প্রতিনিধিকে দেখাচ্ছি। আপনার প্রতিনিধি আপনার ঠিকানা অনুযায়ী: নিশ্চিত না হলে house.gov-এ দেখে নিন।"});
+
+/* home headline: green line next to the title (25 Dec 2026) */
+Object.assign(window.I18N["en"], {"tagline_sub": "Your Guide to Life in America and Immigration"});
+Object.assign(window.I18N["es"], {"tagline_sub": "Su guía para la vida en Estados Unidos y la inmigración"});
+Object.assign(window.I18N["ru"], {"tagline_sub": "Ваш гид по жизни в Америке и иммиграции"});
+Object.assign(window.I18N["zh"], {"tagline_sub": "您的美国生活与移民指南"});
+Object.assign(window.I18N["ar"], {"tagline_sub": "دليلك للحياة في أمريكا والهجرة"});
+Object.assign(window.I18N["hi"], {"tagline_sub": "अमेरिका में जीवन और इमिग्रेशन के लिए आपकी गाइड"});
+Object.assign(window.I18N["pl"], {"tagline_sub": "Twój przewodnik po życiu w Ameryce i imigracji"});
+Object.assign(window.I18N["tl"], {"tagline_sub": "Ang gabay mo sa buhay sa Amerika at imigrasyon"});
+Object.assign(window.I18N["vi"], {"tagline_sub": "Hướng dẫn của bạn về cuộc sống ở Mỹ và nhập cư"});
+Object.assign(window.I18N["ko"], {"tagline_sub": "미국 생활과 이민을 위한 안내서"});
+Object.assign(window.I18N["ht"], {"tagline_sub": "Gid ou pou lavi Ozetazini ak imigrasyon"});
+Object.assign(window.I18N["uk"], {"tagline_sub": "Ваш гід із життя в Америці та імміграції"});
+Object.assign(window.I18N["pt"], {"tagline_sub": "Seu guia para a vida nos Estados Unidos e a imigração"});
+Object.assign(window.I18N["bn"], {"tagline_sub": "আমেরিকায় জীবন ও অভিবাসনের জন্য আপনার গাইড"});

@@ -331,7 +331,8 @@ function card(id) {
 /* home headline: three phrases in the visitor's language, capitals, aligned to the left */
 function taglineHtml() {
   const lines = t("tagline"); if (!Array.isArray(lines)) return "";
-  return `<p class="tagline">${lines.map(l => `<span>${esc(l)}</span>`).join("")}</p>`;
+  const sub = t("tagline_sub");   // the green line sits next to the last word of the title, or under it when there is no room
+  return `<p class="tagline">${lines.map((l, i) => `<span>${esc(l)}${i === lines.length - 1 && sub && sub !== "tagline_sub" ? ` <em class="tgsub">${esc(sub)}</em>` : ""}</span>`).join("")}</p>`;
 }
 function stripText() {   // shared pages name no state; the fictional-Washington note shows only once Washington is chosen
   const el = $("#strip"); if (!el) return;
