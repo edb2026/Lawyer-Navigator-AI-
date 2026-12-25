@@ -340,6 +340,7 @@ function stripText() {   // shared pages name no state; the fictional-Washington
   if (!(S && S.state === "WA")) seg.splice(0, 1);
   el.innerHTML = `<b class="demotag">${esc(t("demo_badge"))}</b> ${esc(seg.join(" · ") + (LANG !== "en" && t("auto_tr") ? " · " + t("auto_tr") : ""))}`;
 }
+let HOME_LAWYERS_OPEN = false;
 function home() {
   stripText();
   const started = S.hist.length > 0, last = S.last;
@@ -353,9 +354,8 @@ function home() {
     <div class="homecard"><a class="letterhero lettercard newscard" href="#news"><span class="lhi lhe" aria-hidden="true">📰</span><span class="lht"><small class="nhk">${esc(t("nh_kicker"))}</small><b>${esc(t("nh_title"))}</b></span><span class="lhgo" aria-hidden="true">→</span></a>
     <details class="nhmore"><summary>${esc(t("nh_more"))}</summary><p class="nhx">${esc(t("nh_text"))}</p><p class="nhask">${esc(t("nl_ask"))}</p><p class="nhlegal">${esc(t("nl_legal"))}</p></details></div>
     <a class="letterhero lettercard cgcard" href="#congress"><span class="lhi lhe" aria-hidden="true">🏛️</span><span class="lht"><b>${esc(t("cg_card_t"))}</b><small>${esc(t("cg_card_s"))}</small></span><span class="lhgo" aria-hidden="true">→</span></a>
-    <div class="emblem">${I.scales(64)}</div><h1>${t("hero_title")}</h1>
-    <h2 class="pick">${t("pick_title")}</h2><p class="muted small pickhint">${t("pick_hint")}</p>
-    <div class="chips big">${order.map(slug => [slug, cats[slug]]).map(([slug, label], i, all) => `<button class="chip ${slug === DET ? "det" : ""} ${i === all.length - 1 && all.filter(([k]) => k !== DET).length % 2 ? "wide" : ""}" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}"><span class="ci" aria-hidden="true">${CAT_ICON[slug] || ""}</span>${esc(label)}${t("cat_sub")[slug] ? `<small>${esc(t("cat_sub")[slug])}</small>` : ""}</button>`).join("")}</div>
+    <details class="lawyercard" ${HOME_LAWYERS_OPEN ? "open" : ""}><summary class="letterhero lettercard"><span class="lhi lhe" aria-hidden="true">⚖️</span><span class="lht"><b>${t("hero_title")}</b><small>${t("pick_title")}</small></span><span class="lhgo" aria-hidden="true">→</span></summary>
+    <div class="chips big">${order.map(slug => [slug, cats[slug]]).map(([slug, label], i, all) => `<button class="chip ${slug === DET ? "det" : ""} ${i === all.length - 1 && all.filter(([k]) => k !== DET).length % 2 ? "wide" : ""}" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}"><span class="ci" aria-hidden="true">${CAT_ICON[slug] || ""}</span>${esc(label)}${t("cat_sub")[slug] ? `<small>${esc(t("cat_sub")[slug])}</small>` : ""}</button>`).join("")}</div></details>
     <div class="immsep"><a class="chip immlink" href="#imm">${I.column(18)} ${esc(t("imm_home"))}</a></div>
     <div class="immsep rvsep"><a class="chip immlink" href="#review-new"><span aria-hidden="true">⭐</span><span>${esc(t("rv_write"))}</span><span class="small muted">${esc(t("rv_title"))}</span></a></div></section>`;
   $("#app").innerHTML = `${pick}${started && S.state && !picking ? `<div class="stcorner"><button type="button" class="linkbtn chst" id="chst">📍 ${esc(stName(S.state))} · ${esc(t("st_change"))}</button></div>` : ""}${started ? `<section class="chat" aria-live="polite">${S.hist.map(m => m.r === "u" ? `<div class="bub u"><p>${esc(m.t)}</p></div>` : `<div class="bub a">${I.scales(20)}<div>${m.parts.map(p => `<p>${md(renderPart(p))}</p>`).join("")}</div></div>`).join("")}
@@ -375,6 +375,7 @@ function home() {
   ${S.spec === DET ? `<p class="small warnbox">${esc(t("det_note"))}</p>` : S.spec && !S.results.some(id => D.att.find(a => a.id === id).practice_areas.includes(S.spec)) ? `<p class="small warnbox">${esc(t("related_note", { spec: specLabel(S.spec) }))}</p>` : ""}<div class="grid">${S.results.map(card).join("")}</div>${freeChat()}${CMP.length >= 2 ? `<a class="btn fab" href="#compare">${t("compare_n", { n: CMP.length })}</a>` : ""}` : ""}`;
   const sq = $("#stq");
   if (sq) sq.oninput = () => { const v = sq.value.trim().toLowerCase(); document.querySelectorAll("#stgrid .chip").forEach(b => b.hidden = v && !b.dataset.find.includes(v)); };
+  const lc = document.querySelector(".lawyercard"); if (lc) lc.ontoggle = () => { HOME_LAWYERS_OPEN = lc.open; };
   document.querySelectorAll(".chst").forEach(b => b.onclick = () => {   // pick another state: back to the list of all states
     S.state = null; S.city = null; S.zip = null; S.noted = null; S.ny = null; S.results = []; S.picking = true;
     delete S.ans.location; delete S.ans.city;
