@@ -369,6 +369,7 @@ function home() {
   ${last && !last.ready && last.q === "location" ? statePicker() : ""}${choices.length ? `<div class="chips big">${choices.map(([id, label]) => `<button class="chip" data-choice="${esc(id)}" data-say="${esc(label)}">${esc(label)}</button>`).join("")}</div>` : ""}</section>
   ${picking ? "" : `<form class="comp" id="cf"><textarea id="msg" rows="${started ? 1 : 2}" aria-label="${t("input_label")}" placeholder="${esc(last && last.q === "city" ? t("ph_city") : started ? t("ph_next") : t("ph_first"))}"></textarea><button class="btn">${t("send")}</button>${started ? `<button type="button" class="btn gh" id="restart" title="${t("restart")}" aria-label="${t("restart")}">↺</button>` : ""}</form>`}` : ""}
   ${started && S.spec === DET ? detBlock() : ""}${started && S.spec === "immigration" ? `<section class="rs immq"><h2 class="ptitle">${I.column(22)} ${esc(t("imm_title"))}</h2>${immList(false)}</section>` : ""}${started && S.spec === DET ? immBlock(false) : ""}
+  ${started && S.state && S.state !== "NY" && !picking && (S.spec === "immigration" || S.spec === DET) ? nyFedBlock() : ""}
   ${started && S.state && !picking && !(S.last && S.last.ready) && !S.results.length ? freeChat(true) : ""}
   <p class="disc">${t("disclaimer")}</p>
   ${started && S.state && !picking ? `<p class="stbottom"><button type="button" class="btn gh chst">📍 ${esc(stName(S.state))} · ${esc(t("st_change"))}</button></p>` : ""}
@@ -381,6 +382,7 @@ function home() {
   ${S.spec === DET ? `<p class="small warnbox">${esc(t("det_note"))}</p>` : S.spec && !S.results.some(id => D.att.find(a => a.id === id).practice_areas.includes(S.spec)) ? `<p class="small warnbox">${esc(t("related_note", { spec: specLabel(S.spec) }))}</p>` : ""}<div class="grid">${S.results.map(card).join("")}</div>${freeChat()}${CMP.length >= 2 ? `<a class="btn fab" href="#compare">${t("compare_n", { n: CMP.length })}</a>` : ""}` : ""}`;
   const sq = $("#stq");
   if (sq) sq.oninput = () => { const v = sq.value.trim().toLowerCase(); document.querySelectorAll("#stgrid .chip").forEach(b => b.hidden = v && !b.dataset.find.includes(v)); };
+  const nfa = $("#nyfall"); if (nfa) nfa.onclick = () => { NYF_ALL = true; home(); document.querySelector(".nyfed")?.scrollIntoView({ block: "start" }); };
   const lb = $("#lawbtn"), lp = $("#lawpanel");
   if (lb && lp) lb.onclick = () => { HOME_LAWYERS_OPEN = lp.hidden; lp.hidden = !HOME_LAWYERS_OPEN; lb.setAttribute("aria-expanded", HOME_LAWYERS_OPEN); if (HOME_LAWYERS_OPEN) lp.scrollIntoView({ behavior: "smooth", block: "start" }); };
   document.querySelectorAll(".chst").forEach(b => b.onclick = () => {   // pick another state: back to the list of all states
@@ -1074,24 +1076,40 @@ async function nyMatch() {
   } catch { S.ny = { error: true }; }
   if (!CUR || CUR === "home") { home(); document.querySelector(".nyres")?.scrollIntoView({ behavior: "smooth", block: "start" }); }
 }
+function nyCard(r, words, lic) {
+    const name = titleCase([r.first_name, r.middle_name, r.last_name].filter(Boolean).join(" ")) + (r.suffix ? " " + titleCase(r.suffix) : "");
+    const firm = titleCase(r.company_name), hitw = (words || []).find(w => (r.company_name || "").toUpperCase().includes(w));
+    const yrs = r.year_admitted ? YEAR - +r.year_admitted : null;
+    return `<article class="card"><div class="chd"><div class="cid"><div class="mono">${esc((r.first_name || " ")[0] + (r.last_name || " ")[0])}</div><div><span class="name">${esc(name)}</span><div class="muted small">${esc([firm, titleCase(r.city)].filter(Boolean).join(" · "))}</div></div></div>
+      <div><span class="badge b-ok">${I.shield(12)} ${esc(t("nym_official"))}</span>${lic ? ` <span class="badge b-demo">${esc(t("nyf_lic"))}</span>` : ""}</div></div>
+      <p class="trustline ok">${I.shield(16)} <b>${t("s_license")}:</b> ${esc(statusLabel(nyStatus(r.status)))}<span class="muted"> · NY Courts ${esc(t("checked_on", { date: lic ? nyfDate() : new Date().toLocaleDateString(LANG) }))}</span></p>
+      ${yrs != null ? `<p class="small muted">${esc(t("r_years", { n: yrs }))}</p>` : ""}
+      ${hitw ? `<p class="small" style="color:var(--warn)">⚠ ${esc(t("nym_hint", { w: hitw.toLowerCase() }))}</p>` : ""}
+      <p class="small muted">NY #${esc(r.registration_number)} · ${esc(t("nym_lang"))}</p>
+      <div class="cft"><a class="btn big" href="${NY_OFFICIAL}" target="_blank" rel="noopener">${esc(t("ny_official"))}</a></div></article>`;
+}
+/* Immigration law is federal: until each state's own lawyer lists are available, every state shows the New York
+ * attorneys whose firm name says immigration (official NY data has no practice-area field), marked as licensed in New York. */
+let NYF_ALL = false;
+const nyfDate = () => { try { return new Date((window.NY_LAWYERS_UPDATED || "") + "T12:00:00").toLocaleDateString(LANG); } catch { return window.NY_LAWYERS_UPDATED || ""; } };
+function nyFedBlock() {
+  const rows = nyLocal(null, ["IMMIGRATION"]);
+  if (!rows.length) return "";
+  const shown = NYF_ALL ? rows : rows.slice(0, 12);
+  return `${divider()}<h2 class="ptitle nyfed">${I.gavel(30)} ${esc(t("nyf_title"))}</h2>
+    <div class="rs nyfnote"><p><b>${esc(t("nyf_notice_h"))}</b></p>${t("nyf_notice").map(x => `<p class="small">${esc(x)}</p>`).join("")}</div>
+    <div class="rs"><p class="small">${esc(t("nyf_note"))}</p></div>
+    <div class="grid">${shown.map(r => nyCard(r, ["IMMIGRATION"], true)).join("")}</div>
+    ${rows.length > shown.length ? `<p><button type="button" class="btn gh big" id="nyfall">${esc(t("nyf_more", { n: rows.length }))}</button></p>` : ""}
+    <p class="small muted">${esc(t("nyf_src", { date: nyfDate() }))}</p>`;
+}
 function nyBlock() {
   const n = S.ny, title = `${divider()}<h2 class="ptitle nyres">${I.gavel(30)} ${esc(t("nym_title", { city: S.city || "New York" }))}</h2>`;
   if (n.loading) return title + `<p class="muted">${esc(t("ny_searching"))}</p>`;
   if (n.error) return title + `<div class="rs"><p>${esc(t("ny_unavailable"))}</p><p class="cft"><a class="btn" href="${PUBLIC_SITE}#ny" target="_blank" rel="noopener">${esc(t("ny_site"))}</a><a class="btn gh" href="${NY_OFFICIAL}" target="_blank" rel="noopener">${esc(t("ny_official"))}</a></p></div>`;
   const note = `<div class="rs"><p class="small">${esc(t("nym_note"))}</p>${n.wider ? `<p class="small" style="color:var(--hi)">${esc(t("nym_wider", { city: S.city || "New York" }))}</p>` : ""}</div>`;
   if (!n.rows.length) return title + note + `<p>${esc(t("nym_none"))}</p><p><a class="btn gh" href="#ny">${esc(t("nav_ny"))}</a></p>`;
-  const cards = n.rows.map(r => {
-    const name = titleCase([r.first_name, r.middle_name, r.last_name].filter(Boolean).join(" ")) + (r.suffix ? " " + titleCase(r.suffix) : "");
-    const firm = titleCase(r.company_name), hitw = (n.words || []).find(w => (r.company_name || "").toUpperCase().includes(w));
-    const yrs = r.year_admitted ? YEAR - +r.year_admitted : null;
-    return `<article class="card"><div class="chd"><div class="cid"><div class="mono">${esc((r.first_name || " ")[0] + (r.last_name || " ")[0])}</div><div><span class="name">${esc(name)}</span><div class="muted small">${esc([firm, titleCase(r.city)].filter(Boolean).join(" · "))}</div></div></div>
-      <div><span class="badge b-ok">${I.shield(12)} ${esc(t("nym_official"))}</span></div></div>
-      <p class="trustline ok">${I.shield(16)} <b>${t("s_license")}:</b> ${esc(statusLabel(nyStatus(r.status)))}<span class="muted"> · NY Courts ${esc(t("checked_on", { date: new Date().toLocaleDateString(LANG) }))}</span></p>
-      ${yrs != null ? `<p class="small muted">${esc(t("r_years", { n: yrs }))}</p>` : ""}
-      ${hitw ? `<p class="small" style="color:var(--warn)">⚠ ${esc(t("nym_hint", { w: hitw.toLowerCase() }))}</p>` : ""}
-      <p class="small muted">NY #${esc(r.registration_number)} · ${esc(t("nym_lang"))}</p>
-      <div class="cft"><a class="btn big" href="${NY_OFFICIAL}" target="_blank" rel="noopener">${esc(t("ny_official"))}</a></div></article>`;
-  }).join("");
+  const cards = n.rows.map(r => nyCard(r, n.words)).join("");
   return title + note + `<div class="grid">${cards}</div><p class="small muted">${esc(t("ny_source", { date: new Date().toLocaleDateString(LANG) }))}</p>`;
 }
 
