@@ -14,9 +14,10 @@ a{color:#e6c87a}
 <h1>Статистика посещений</h1>
 <div id="st">
 <div class="big"><div>Сегодня<b id="t-v">…</b><span class="muted" id="t-u"></span></div><div>За 7 дней<b id="w-v">…</b><span class="muted" id="w-u"></span></div></div>
+<div id="me" class="box"></div>
 <h2>По дням</h2><div id="days" class="box"></div>
 <h2>Страницы на этой неделе</h2><div id="pages" class="box"><p class="muted">Загружаю…</p></div>
-<p class="muted">Просмотры: сколько раз открывали страницы. Посетители: сколько разных устройств заходило за день. Время по Нью-Йорку. Посещения с этого устройства не считаются. Данные без cookie и без личных данных посетителей.</p>
+<p class="muted">Просмотры: сколько раз открывали страницы. Посетители: сколько разных устройств заходило за день. Время по Нью-Йорку. Данные без cookie и без личных данных посетителей.</p>
 </div></div>
 <script>
 (function () {
@@ -32,7 +33,6 @@ a{color:#e6c87a}
       .then(function () { setTimeout(function () { busy = false; pump(); }, 360); }); }
   function el(id) { return document.getElementById(id); }
   async function show() {
-    try { localStorage.setItem("sln-nocount", "1"); } catch (e) {}
     var days = [], i; for (i = 0; i < 7; i++) days.push(nyDate(i));
     var v = await Promise.all(days.map(function (d) { return get("v-" + d); })), u = await Promise.all(days.map(function (d) { return get("u-" + d); }));
     el("t-v").textContent = v[0]; el("t-u").textContent = "посетителей: " + u[0];
@@ -45,6 +45,14 @@ a{color:#e6c87a}
     var pm = rows.length ? rows[0][1] : 1;
     el("pages").innerHTML = rows.length ? rows.map(function (r) { return '<div class="row"><span>' + r[0] + '</span><div class="bar" style="width:' + Math.round(r[1] / pm * 45) + '%"></div><em>' + r[1] + '</em></div>'; }).join("") : '<p class="muted">На этой неделе пока нет просмотров.</p>';
   }
+  function meBox() {   // this device in or out of the stats; ?ignore=1 and ?count=1 do the same from a link
+    var off = false; try { off = localStorage.getItem("sln-nocount") === "1"; } catch (e) {}
+    el("me").innerHTML = off ? '<p><b>✓ Это устройство не считается в статистике.</b></p><p><button id="metog" type="button">Снова считать это устройство</button></p>'
+      : '<p><b>Это устройство считается в статистике.</b> Если это ваш телефон или компьютер, нажмите кнопку, и ваши заходы перестанут попадать в цифры.</p><p><button id="metog" type="button">Не считать это устройство</button></p>';
+    el("metog").onclick = function () { try { if (off) localStorage.removeItem("sln-nocount"); else localStorage.setItem("sln-nocount", "1"); } catch (e) {} meBox(); };
+  }
+  try { var q = new URLSearchParams(location.search); if (q.get("ignore") === "1") localStorage.setItem("sln-nocount", "1"); if (q.get("count") === "1") localStorage.removeItem("sln-nocount"); } catch (e) {}
+  meBox();
   try { localStorage.removeItem("sln-stats-ok"); } catch (e) {}
   show();
 })();
