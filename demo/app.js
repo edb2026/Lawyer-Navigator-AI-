@@ -299,7 +299,7 @@ function chrome() {
   document.documentElement.lang = LANG;
   document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
   document.title = "Smart Lawyer Navigator";
-  $("#navlinks").innerHTML = `<a href="#home" class="homebtn">${I.home(18)}<span>${t("nav_home")}</span></a><a href="#ny">${t("nav_check")}</a><a href="#free">${t("nav_free")}</a><a href="#news">${t("nav_newsshort")}</a><a href="#reviews">${t("nav_reviews")}</a>${CMP.length ? `<a href="#compare">${t("nav_compare")} (${CMP.length})</a>` : ""}
+  $("#navlinks").innerHTML = `<a href="#home" class="homebtn">${I.home(18)}<span>${t("nav_home")}</span></a><a href="#ny">${t("nav_check")}</a><a href="#free">${t("nav_free")}</a><a href="#congress">${t("cg_nav")}</a><a href="#news">${t("nav_newsshort")}</a><a href="#reviews">${t("nav_reviews")}</a>${CMP.length ? `<a href="#compare">${t("nav_compare")} (${CMP.length})</a>` : ""}
     <select id="langsel" class="langsel" aria-label="${t("lang_label")}">${LANG_LIST.map(l => `<option value="${l.code}" ${l.code === LANG ? "selected" : ""}>${esc(l.label)}</option>`).join("")}</select>`;
   $("#langsel").onchange = e => { LANG = e.target.value; try { localStorage.setItem("ln-lang", LANG); } catch {} route(CUR); };
   stripText();
@@ -354,6 +354,7 @@ function home() {
     <h2 class="pick">${t("pick_title")}</h2><p class="muted small pickhint">${t("pick_hint")}</p>
     <div class="chips big">${order.map(slug => [slug, cats[slug]]).map(([slug, label], i, all) => `<button class="chip ${slug === DET ? "det" : ""} ${i === all.length - 1 && all.filter(([k]) => k !== DET).length % 2 ? "wide" : ""}" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}"><span class="ci" aria-hidden="true">${CAT_ICON[slug] || ""}</span>${esc(label)}${t("cat_sub")[slug] ? `<small>${esc(t("cat_sub")[slug])}</small>` : ""}</button>`).join("")}</div>
     <div class="immsep"><a class="chip immlink" href="#imm">${I.column(18)} ${esc(t("imm_home"))}</a></div>
+    <div class="immsep cgsep"><a class="chip immlink" href="#congress"><span aria-hidden="true">🏛️</span> ${esc(t("cg_home"))}</a></div>
     <div class="immsep rvsep"><a class="chip immlink" href="#review-new"><span aria-hidden="true">⭐</span><span>${esc(t("rv_write"))}</span><span class="small muted">${esc(t("rv_title"))}</span></a></div></section>`;
   $("#app").innerHTML = `${pick}${started && S.state && !picking ? `<div class="stcorner"><button type="button" class="linkbtn chst" id="chst">📍 ${esc(stName(S.state))} · ${esc(t("st_change"))}</button></div>` : ""}${started ? `<section class="chat" aria-live="polite">${S.hist.map(m => m.r === "u" ? `<div class="bub u"><p>${esc(m.t)}</p></div>` : `<div class="bub a">${I.scales(20)}<div>${m.parts.map(p => `<p>${md(renderPart(p))}</p>`).join("")}</div></div>`).join("")}
   ${last && last.res.length ? `<div class="emg">${last.res.map(k => { const [n, c, x] = t("em." + k); return `<div><b>${esc(n)}:</b> ${c.startsWith("http") ? `<a href="${c}" target="_blank" rel="noopener">${c}</a>` : esc(c)} — ${esc(x)}</div>`; }).join("")}</div>` : ""}
@@ -1226,11 +1227,125 @@ function method() {
  * go() records the screen and draws it directly; the hash is kept in step for the Back button when allowed. */
 let CUR = location.hash.slice(1);
 function go(h) { CUR = h; try { history.pushState(null, "", "#" + h); } catch {} route(h); }
+/* ---------- Congressional Help Assistant: ZIP -> Representative and Senators, papers to attach, sample letter in two languages ---------- */
+const CG = { zip: "", dist: null, type: "", desc: "", letter: null, busy: false };
+const CG_TYPES = ["ead", "gc", "n400", "uscis", "visa", "passport", "ssa", "va", "irs", "medicare", "other"];
+const CG_HOUSE = "https://www.house.gov/representatives/find-your-representative";
+const cgSenate = st => `https://www.senate.gov/senators/senators-contact.htm?State=${st}`;
+let CG_ZIP = null, cgLoading = null;
+function cgLoad() {   // the ZIP table is large, so it loads only on this page
+  if (window.CONGRESS) return Promise.resolve(window.CONGRESS);
+  if (!cgLoading) cgLoading = new Promise(res => { const s = document.createElement("script"); s.src = "congress.js?v=" + (document.querySelector('script[src*="app.js"]')?.src.split("v=")[1] || "1"); s.onload = () => res(window.CONGRESS || null); s.onerror = () => res(null); document.head.appendChild(s); });
+  return cgLoading;
+}
+function cgZipIndex() {
+  if (CG_ZIP || !window.CONGRESS) return CG_ZIP;
+  CG_ZIP = {};
+  for (const [d, list] of Object.entries(window.CONGRESS.zips)) for (const z of list.split(" ")) (CG_ZIP[z] = CG_ZIP[z] || []).push(d);
+  return CG_ZIP;
+}
+function cgPerson(rec, kind) {
+  const [name, party, url, phone, addr, form] = rec;
+  return `<div class="rs cgp"><p class="small muted">${esc(kind)}</p><p class="fsname">${esc(name)}${party ? ` <span class="small muted">(${esc(party)})</span>` : ""}</p>
+    <p class="cft">${url ? ext(url, "big", `🌐 ${esc(t("cg_site"))}`) : ""}${form ? ext(form, "gh", `✉️ ${esc(t("cg_contact"))}`) : ""}</p>
+    ${phone ? `<p class="small">${esc(t("cg_phone"))}: <a href="tel:${esc(phone.replace(/[^\d+]/g, ""))}">${esc(phone)}</a></p>` : ""}
+    ${addr ? `<p class="small muted">${esc(t("cg_office"))}: ${esc(addr)}</p>` : ""}</div>`;
+}
+function cgMembers() {
+  const C = window.CONGRESS; if (!C || !CG.zip) return "";
+  const ds = cgZipIndex()[CG.zip];
+  if (!ds) return `<p class="warnbox">${esc(t("cg_zip_none"))}</p><p class="cft">${ext(CG_HOUSE, "gh", esc(t("cg_check_house")))}</p>`;
+  if (ds.length > 1 && !CG.dist) return `<p>${esc(t("cg_multi"))}</p><div class="chips">${ds.map(d => { const r = C.reps[d]; return `<button class="chip" data-cgdist="${d}">${esc(stName(d.split("-")[0]))} ${esc(d.split("-")[1] === "0" ? "" : "#" + d.split("-")[1])}${r ? " · " + esc(r[0]) : ""}</button>`; }).join("")}</div><p class="cft">${ext(CG_HOUSE, "gh", esc(t("cg_check_house")))}</p>`;
+  const d = CG.dist && ds.includes(CG.dist) ? CG.dist : ds[0], st = d.split("-")[0];
+  const rep = C.reps[d], sens = C.sens[st] || [];
+  return `${rep ? cgPerson(rep, t("cg_rep") + (d.split("-")[1] !== "0" ? ` · ${stName(st)} #${d.split("-")[1]}` : ` · ${stName(st)}`)) : `<p class="warnbox">${esc(t("cg_vacant"))}</p>`}
+    ${sens.length ? `<h3 class="cgh">${esc(t("cg_sen"))}</h3>${sens.map(s => cgPerson(s, t("cg_sen1") + " · " + stName(st))).join("")}` : ""}
+    <p class="small">${esc(t("cg_form_tip"))}</p><p class="small"><b>${esc(t("cg_one"))}</b></p>
+    <p class="cft">${ext(CG_HOUSE, "gh", esc(t("cg_check_house")))}${sens.length ? ext(cgSenate(st), "gh", esc(t("cg_check_senate"))) : ""}</p>
+    <p class="small muted">${esc(t("cg_src", { date: C.checked }))}</p>`;
+}
+function cgTemplate(lang) {   // the letter without AI: the same template in English and in the visitor's language
+  const L = window.I18N[lang] || window.I18N.en, E = window.I18N.en;
+  const tt = (k, v) => { let s = (L[k] != null ? L[k] : E[k]); if (typeof s === "string" && v) s = s.replace(/\{(\w+)\}/g, (m, x) => v[x] != null ? v[x] : m); return s; };
+  const agency = (E.cg_agency || {})[CG.type] || "";
+  const issue = (L.cg_issue || E.cg_issue || {})[CG.type] || "";
+  const desc = CG.desc.trim() ? (lang === "en" && LANG !== "en" ? tt("cg_desc_tr") : CG.desc.trim()) : tt("cg_desc_blank");
+  return [tt("cg_t_dear"), "", tt("cg_t_open", { agency }), "", issue, "", tt("cg_t_nums"), "", desc, "", tt("cg_t_ask", { agency }), "", tt("cg_t_thanks"), "", tt("cg_t_sign")].join("\n");
+}
+async function cgMake() {
+  if (!CG.type) return;
+  CG.busy = true; CG.letter = null; congressPage();
+  let out = null;
+  const native = LANG === "en" ? null : (LANG_LIST.find(l => l.code === LANG) || {}).label || LANG;
+  try {
+    const sample = SAMPLE === undefined ? await sampleReady : SAMPLE;
+    if (sample && CG.desc.trim()) {
+      const agency = (window.I18N.en.cg_agency || {})[CG.type] || "the federal agency";
+      const prompt = `Write a short, polite casework request letter from a constituent to their member of the U.S. Congress, asking the office to contact ${agency} about a delayed or stuck case.
+Problem type: ${window.I18N.en.cg_types[CG.type]}.
+The constituent's own description (may be in any language): """${CG.desc.slice(0, 2000)}"""
+Rules: use only facts from the description; never invent dates, numbers, names or events; put every missing fact in square brackets, e.g. [receipt number], [date you applied], [your full name], [address], [phone], [email]; start with "Dear [Representative or Senator name],"; say that a signed privacy release form and copies of documents are attached; no legal advice; under 250 words.
+Return JSON {"en": "the letter in English"${native ? `, "native": "the same letter in ${native}, keeping the same square-bracket placeholders but translated"` : ""}}.`;
+      const r = await sample.json(prompt, { modelTier: "default" });
+      if (r && typeof r.en === "string" && r.en.length > 80) out = { en: r.en, native: native ? (typeof r.native === "string" ? r.native : null) : null, ai: true };
+    }
+  } catch { out = null; }
+  if (!out) out = { en: cgTemplate("en"), native: native ? cgTemplate(LANG) : null, ai: false };
+  CG.letter = out; CG.letterLang = LANG; CG.busy = false; congressPage();
+  document.getElementById("cgletter")?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function congressPage() {
+  if (CG.letter && !CG.letter.ai && CG.letterLang !== LANG) { CG.letter = { en: cgTemplate("en"), native: LANG === "en" ? null : cgTemplate(LANG), ai: false }; CG.letterLang = LANG; }
+  if (CG.letter && CG.letter.ai && CG.letterLang !== LANG) {   // the AI letter: translate the English version into the newly chosen language
+    const want = LANG, en = CG.letter.en; CG.letterLang = LANG; CG.letter = { ...CG.letter, native: want === "en" ? null : t("cg_making") };
+    if (want !== "en" && SAMPLE) {
+      const label = (LANG_LIST.find(l => l.code === want) || {}).label || want;
+      SAMPLE.json(`Translate this letter into ${label}. Keep the square-bracket placeholders (translated), names, numbers and dates unchanged. Return JSON {"text": "..."}.\n\n${en}`, { modelTier: "default" })
+        .then(r => { if (CG.letterLang === want && CG.letter) { CG.letter.native = r && typeof r.text === "string" ? r.text : null; if (CUR === "congress") congressPage(); } })
+        .catch(() => { if (CG.letterLang === want && CG.letter) { CG.letter.native = null; if (CUR === "congress") congressPage(); } });
+    }
+  }
+  const docs = CG.type ? [...t("cg_docs.common"), ...(t("cg_docs." + CG.type) || [])] : [];
+  const types = t("cg_types");
+  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage cgpage"><h1 class="ptitle">${I.column(30)} ${esc(t("cg_title"))}</h1>
+    <p>${esc(t("cg_intro"))}</p><p class="nllegal">${esc(t("nl_legal"))}</p>
+    <h2 class="cgh">${esc(t("cg_s1"))}</h2>
+    <form id="cgzf" class="chkf"><input type="text" id="cgzip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="${esc(t("cg_zip_ph"))}" aria-label="${esc(t("cg_zip_ph"))}" value="${esc(CG.zip)}"><button class="btn big">${esc(t("cg_find"))}</button></form>
+    <div id="cgmem">${CG.zip && !window.CONGRESS ? `<p class="small muted">…</p>` : cgMembers()}</div>
+    <h2 class="cgh">${esc(t("cg_s2"))}</h2>
+    <select id="cgtype" class="freesel" aria-label="${esc(t("cg_s2"))}"><option value="">${esc(t("cg_pick"))}</option>${CG_TYPES.map(k => `<option value="${k}" ${CG.type === k ? "selected" : ""}>${esc(types[k])}</option>`).join("")}</select>
+    ${CG.type ? `<h2 class="cgh">${esc(t("cg_s3"))}</h2><ul class="cgdocs">${docs.map(x => `<li>☐ ${esc(x)}</li>`).join("")}</ul>
+    <h2 class="cgh">${esc(t("cg_s4"))}</h2>
+    <textarea id="cgdesc" rows="5" class="cgdesc" placeholder="${esc(t("cg_desc_ph"))}" aria-label="${esc(t("cg_s4"))}">${esc(CG.desc)}</textarea>
+    <p><button type="button" class="btn big" id="cgmake" ${CG.busy ? "disabled" : ""}>${esc(CG.busy ? t("cg_making") : t("cg_make"))}</button></p>` : ""}
+    ${CG.letter ? `<div id="cgletter"><h2 class="cgh">${esc(t("cg_letter"))}</h2>
+      ${CG.letter.ai ? "" : `<p class="small muted">${esc(t(SAMPLE ? "cg_tpl_note" : "cg_tpl_note_web"))}</p>`}
+      <div class="cgtwo">${CG.letter.native ? `<div class="rs"><p class="small muted">${esc(t("cg_l_native"))}</p><pre class="cgtext">${esc(CG.letter.native)}</pre></div>` : ""}
+      <div class="rs"><p class="small muted"><b>${esc(t("cg_l_en"))}</b></p><pre class="cgtext" id="cgen" lang="en" dir="ltr">${esc(CG.letter.en)}</pre><p><button type="button" class="btn gh" id="cgcopy">${esc(t("cg_copy"))}</button></p></div></div>
+      <div class="rs cgrules"><h3>${esc(t("cg_rules_t"))}</h3><ol>${t("cg_rules").map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+      <p class="small"><b>${esc(t("cg_docs_list"))}</b></p><ul class="cgdocs">${docs.map(x => `<li>☐ ${esc(x)}</li>`).join("")}</ul></div>
+      <p class="nllegal">${esc(t("nl_legal"))}</p></div>` : ""}
+  </section>`;
+  $("#cgzf").onsubmit = async e => {
+    e.preventDefault(); const z = $("#cgzip").value.replace(/\D/g, "");
+    if (z.length !== 5) { $("#cgmem").innerHTML = `<p class="warnbox">${esc(t("cg_zip_bad"))}</p>`; return; }
+    CG.zip = z; CG.dist = null; CG.desc = $("#cgdesc")?.value || CG.desc;
+    if (!window.CONGRESS) { $("#cgmem").innerHTML = `<p class="small muted">…</p>`; await cgLoad(); if (!window.CONGRESS) { $("#cgmem").innerHTML = `<p class="warnbox">${esc(t("cg_zip_none"))}</p><p class="cft">${ext(CG_HOUSE, "gh", esc(t("cg_check_house")))}</p>`; return; } }
+    congressPage(); $("#cgmem")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  document.querySelectorAll("[data-cgdist]").forEach(b => b.onclick = () => { CG.dist = b.dataset.cgdist; CG.desc = $("#cgdesc")?.value || CG.desc; congressPage(); });
+  $("#cgtype").onchange = e => { CG.type = e.target.value; CG.desc = $("#cgdesc")?.value || CG.desc; CG.letter = null; congressPage(); };
+  if ($("#cgdesc")) $("#cgdesc").oninput = e => { CG.desc = e.target.value; };
+  if ($("#cgmake")) $("#cgmake").onclick = () => { CG.desc = $("#cgdesc").value; cgMake(); };
+  if ($("#cgcopy")) $("#cgcopy").onclick = async () => { try { await navigator.clipboard.writeText(CG.letter.en); $("#cgcopy").textContent = t("cg_copied"); } catch { const r = document.createRange(); r.selectNodeContents($("#cgen")); getSelection().removeAllRanges(); getSelection().addRange(r); } };
+  if (CG.zip && !window.CONGRESS) cgLoad().then(() => { if (CUR === "congress") congressPage(); });
+}
 function route(h) {
   if (h == null) h = CUR = location.hash.slice(1);
   chrome();
   if (h !== "letter") wipePhoto();
   if (h === "ny") { checkPage(); scrollTo(0, 0); return; }
+  if (h === "congress") { congressPage(); scrollTo(0, 0); return; }
   if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else if (h === "free") freePage(); else if (h === "states") statesPage(); else if (h.startsWith("st-")) statePage(h.slice(3)); else if (h === "letter") letterPage(); else if (h === "imm") immPage(); else if (h === "news") newsPage(); else if (h === "reviews") reviewsPage(); else if (h === "countries") countriesPage(); else if (h === "review-new") reviewForm(); else home();
   scrollTo(0, 0);
 }
