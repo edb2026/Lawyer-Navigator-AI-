@@ -1236,7 +1236,7 @@ const cgSenate = st => `https://www.senate.gov/senators/senators-contact.htm?Sta
 let CG_ZIP = null, cgLoading = null;
 function cgLoad() {   // the ZIP table is large, so it loads only on this page
   if (window.CONGRESS) return Promise.resolve(window.CONGRESS);
-  if (!cgLoading) cgLoading = new Promise(res => { const s = document.createElement("script"); s.src = "congress.js?v=" + (document.querySelector('script[src*="app.js"]')?.src.split("v=")[1] || "1"); s.onload = () => res(window.CONGRESS || null); s.onerror = () => res(null); document.head.appendChild(s); });
+  if (!cgLoading) cgLoading = new Promise(res => { const s = document.createElement("script"); s.src = "congress.js?v=" + (document.querySelector('script[src*="app.js"]')?.src.split("v=")[1] || "1"); s.onload = () => res(window.CONGRESS || null); s.onerror = () => { cgLoading = null; res(null); }; document.head.appendChild(s); });
   return cgLoading;
 }
 function cgZipIndex() {
@@ -1246,20 +1246,32 @@ function cgZipIndex() {
   return CG_ZIP;
 }
 function cgPerson(rec, kind) {
-  const [name, party, url, phone, addr, form] = rec;
-  return `<div class="rs cgp"><p class="small muted">${esc(kind)}</p><p class="fsname">${esc(name)}${party ? ` <span class="small muted">(${esc(party)})</span>` : ""}</p>
+  const [name, party, url, phone, addr, form, bio] = rec;
+  const photo = /^[A-Z]\d{6}$/.test(bio || "") ? `<img class="cgph" src="https://www.congress.gov/img/member/${bio.toLowerCase()}_200.jpg" alt="" loading="lazy" onerror="this.remove()">` : "";
+  return `<div class="rs cgp">${photo}<p class="small muted">${esc(kind)}</p><p class="fsname">${esc(name)}${party ? ` <span class="small muted">(${esc(party)})</span>` : ""}</p>
     <p class="cft">${url ? ext(url, "big", `🌐 ${esc(t("cg_site"))}`) : ""}${form ? ext(form, "gh", `✉️ ${esc(t("cg_contact"))}`) : ""}</p>
     ${phone ? `<p class="small">${esc(t("cg_phone"))}: <a href="tel:${esc(phone.replace(/[^\d+]/g, ""))}">${esc(phone)}</a></p>` : ""}
     ${addr ? `<p class="small muted">${esc(t("cg_office"))}: ${esc(addr)}</p>` : ""}</div>`;
 }
 function cgMembers() {
   const C = window.CONGRESS; if (!C || !CG.zip) return "";
-  const ds = cgZipIndex()[CG.zip];
+  let ds = cgZipIndex()[CG.zip], near = false;
+  if (!ds) {
+    const pre = CG.zip.slice(0, 3), n = +CG.zip, cand = Object.keys(CG_ZIP).filter(z => z.startsWith(pre)).sort((a, b) => Math.abs(+a - n) - Math.abs(+b - n)).slice(0, 4);
+    if (cand.length) { ds = [...new Set(cand.flatMap(z => CG_ZIP[z]))]; near = true; }
+  }
   if (!ds) return `<p class="warnbox">${esc(t("cg_zip_none"))}</p><p class="cft">${ext(CG_HOUSE, "gh", esc(t("cg_check_house")))}</p>`;
-  if (ds.length > 1 && !CG.dist) return `<p>${esc(t("cg_multi"))}</p><div class="chips">${ds.map(d => { const r = C.reps[d]; return `<button class="chip" data-cgdist="${d}">${esc(stName(d.split("-")[0]))} ${esc(d.split("-")[1] === "0" ? "" : "#" + d.split("-")[1])}${r ? " · " + esc(r[0]) : ""}</button>`; }).join("")}</div><p class="cft">${ext(CG_HOUSE, "gh", esc(t("cg_check_house")))}</p>`;
+  const nearNote = near ? `<p class="small warnbox">${esc(t("cg_near"))}</p>` : "";
+  if (ds.length > 1 && !CG.dist) {   // ZIP split between districts: show every possible Representative right away, then the Senators
+    const sts = [...new Set(ds.map(d => d.split("-")[0]))];
+    return `${nearNote}<p class="small warnbox">${esc(t("cg_multi"))}</p>${ds.map(d => { const r = C.reps[d], st = d.split("-")[0], n = d.split("-")[1]; return r ? cgPerson(r, t("cg_rep") + ` · ${stName(st)}` + (n !== "0" ? ` #${n}` : "")) : `<p class="warnbox">${esc(t("cg_vacant"))}</p>`; }).join("")}
+      ${sts.map(st => (C.sens[st] || []).length ? `<h3 class="cgh">${esc(t("cg_sen"))}</h3>${C.sens[st].map(x => cgPerson(x, t("cg_sen1") + " · " + stName(st))).join("")}` : "").join("")}
+      <p class="small">${esc(t("cg_form_tip"))}</p><p class="small"><b>${esc(t("cg_one"))}</b></p>
+      <p class="cft">${ext(CG_HOUSE, "gh", esc(t("cg_check_house")))}</p><p class="small muted">${esc(t("cg_src", { date: C.checked }))}</p>`;
+  }
   const d = CG.dist && ds.includes(CG.dist) ? CG.dist : ds[0], st = d.split("-")[0];
   const rep = C.reps[d], sens = C.sens[st] || [];
-  return `${rep ? cgPerson(rep, t("cg_rep") + (d.split("-")[1] !== "0" ? ` · ${stName(st)} #${d.split("-")[1]}` : ` · ${stName(st)}`)) : `<p class="warnbox">${esc(t("cg_vacant"))}</p>`}
+  return `${nearNote}${rep ? cgPerson(rep, t("cg_rep") + (d.split("-")[1] !== "0" ? ` · ${stName(st)} #${d.split("-")[1]}` : ` · ${stName(st)}`)) : `<p class="warnbox">${esc(t("cg_vacant"))}</p>`}
     ${sens.length ? `<h3 class="cgh">${esc(t("cg_sen"))}</h3>${sens.map(s => cgPerson(s, t("cg_sen1") + " · " + stName(st))).join("")}` : ""}
     <p class="small">${esc(t("cg_form_tip"))}</p><p class="small"><b>${esc(t("cg_one"))}</b></p>
     <p class="cft">${ext(CG_HOUSE, "gh", esc(t("cg_check_house")))}${sens.length ? ext(cgSenate(st), "gh", esc(t("cg_check_senate"))) : ""}</p>
@@ -1327,12 +1339,17 @@ function congressPage() {
       <p class="small"><b>${esc(t("cg_docs_list"))}</b></p><ul class="cgdocs">${docs.map(x => `<li>☐ ${esc(x)}</li>`).join("")}</ul></div>
       <p class="nllegal">${esc(t("nl_legal"))}</p></div>` : ""}
   </section>`;
-  $("#cgzf").onsubmit = async e => {
-    e.preventDefault(); const z = $("#cgzip").value.replace(/\D/g, "");
+  const cgFind = async () => {
+    const z = $("#cgzip").value.replace(/\D/g, "");
     if (z.length !== 5) { $("#cgmem").innerHTML = `<p class="warnbox">${esc(t("cg_zip_bad"))}</p>`; return; }
     CG.zip = z; CG.dist = null; CG.desc = $("#cgdesc")?.value || CG.desc;
     if (!window.CONGRESS) { $("#cgmem").innerHTML = `<p class="small muted">…</p>`; await cgLoad(); if (!window.CONGRESS) { $("#cgmem").innerHTML = `<p class="warnbox">${esc(t("cg_zip_none"))}</p><p class="cft">${ext(CG_HOUSE, "gh", esc(t("cg_check_house")))}</p>`; return; } }
     congressPage(); $("#cgmem")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  $("#cgzf").onsubmit = e => { e.preventDefault(); cgFind(); };
+  $("#cgzip").oninput = e => {   // 5 digits typed: show the Representative and Senators at once, no button needed
+    const z = e.target.value.replace(/\D/g, "");
+    if (z.length === 5 && z !== CG.zip) cgFind();
   };
   document.querySelectorAll("[data-cgdist]").forEach(b => b.onclick = () => { CG.dist = b.dataset.cgdist; CG.desc = $("#cgdesc")?.value || CG.desc; congressPage(); });
   $("#cgtype").onchange = e => { CG.type = e.target.value; CG.desc = $("#cgdesc")?.value || CG.desc; CG.letter = null; congressPage(); };
@@ -1340,6 +1357,7 @@ function congressPage() {
   if ($("#cgmake")) $("#cgmake").onclick = () => { CG.desc = $("#cgdesc").value; cgMake(); };
   if ($("#cgcopy")) $("#cgcopy").onclick = async () => { try { await navigator.clipboard.writeText(CG.letter.en); $("#cgcopy").textContent = t("cg_copied"); } catch { const r = document.createRange(); r.selectNodeContents($("#cgen")); getSelection().removeAllRanges(); getSelection().addRange(r); } };
   if (CG.zip && !window.CONGRESS) cgLoad().then(() => { if (CUR === "congress") congressPage(); });
+  else if (!window.CONGRESS) cgLoad();   // load the ZIP table now, so the answer is instant
 }
 function route(h) {
   if (h == null) h = CUR = location.hash.slice(1);

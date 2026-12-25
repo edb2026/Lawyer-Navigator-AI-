@@ -29,3 +29,35 @@ Object.assign(window.I18N["ht"], {"nh_more": "Plis", "cg_card_t": "Dosye ou blok
 Object.assign(window.I18N["uk"], {"nh_more": "Докладніше", "cg_card_t": "Справа застрягла у федеральному відомстві? Допомога конгресмена", "cg_card_s": "Знайдемо вашого конгресмена за ZIP-кодом, підкажемо, які документи додати, і складемо лист двома мовами."});
 Object.assign(window.I18N["pt"], {"nh_more": "Mais", "cg_card_t": "Caso parado em uma agência federal? Ajuda do seu congressista", "cg_card_s": "Encontramos seu congressista pelo CEP, dizemos quais documentos anexar e preparamos uma carta em dois idiomas."});
 Object.assign(window.I18N["bn"], {"nh_more": "আরও", "cg_card_t": "ফেডারেল সংস্থায় কেস আটকে আছে? কংগ্রেস সদস্যের সাহায্য", "cg_card_s": "ZIP কোড দিয়ে আপনার কংগ্রেস সদস্য খুঁজে দিই, কী কাগজ দিতে হবে বলি, আর দুই ভাষায় চিঠি তৈরি করি।"});
+
+/* ZIP codes outside the Census table (25 Dec 2026) */
+Object.assign(window.I18N["en"], {"cg_near": "This ZIP code is a post office box or a special ZIP code, so we show the members for the nearest area. Check your street address on house.gov."});
+Object.assign(window.I18N["es"], {"cg_near": "Este código postal es de apartado postal o especial, así que mostramos a los congresistas de la zona más cercana. Revise su dirección en house.gov."});
+Object.assign(window.I18N["ru"], {"cg_near": "Это ZIP-код абонентского ящика или особый ZIP-код, поэтому показываем конгрессменов ближайшего района. Проверьте свой адрес на house.gov."});
+Object.assign(window.I18N["zh"], {"cg_near": "这个邮政编码是邮政信箱或特殊编码，所以我们显示最近区域的议员。请在 house.gov 上用街道地址核对。"});
+Object.assign(window.I18N["ar"], {"cg_near": "هذا الرمز البريدي لصندوق بريد أو رمز خاص، لذلك نعرض ممثلي أقرب منطقة. تحقق من عنوانك على house.gov."});
+Object.assign(window.I18N["hi"], {"cg_near": "यह ZIP कोड पोस्ट ऑफ़िस बॉक्स या विशेष ZIP कोड है, इसलिए हम सबसे नज़दीकी इलाक़े के सदस्य दिखा रहे हैं। house.gov पर अपना पता जाँचें।"});
+Object.assign(window.I18N["pl"], {"cg_near": "To kod ZIP skrytki pocztowej lub kod specjalny, więc pokazujemy członków Kongresu z najbliższego obszaru. Sprawdź swój adres na house.gov."});
+Object.assign(window.I18N["tl"], {"cg_near": "Ang ZIP code na ito ay para sa PO box o espesyal na ZIP, kaya ipinapakita namin ang mga miyembro para sa pinakamalapit na lugar. Tingnan ang address mo sa house.gov."});
+Object.assign(window.I18N["vi"], {"cg_near": "Mã ZIP này là hộp thư bưu điện hoặc mã đặc biệt, nên chúng tôi hiển thị dân biểu của khu vực gần nhất. Hãy kiểm tra địa chỉ trên house.gov."});
+Object.assign(window.I18N["ko"], {"cg_near": "이 우편번호는 사서함이나 특수 우편번호라서 가장 가까운 지역의 의원을 보여 드립니다. house.gov에서 주소로 확인하세요."});
+Object.assign(window.I18N["ht"], {"cg_near": "Kòd ZIP sa a se pou yon bwat postal oswa yon kòd espesyal, kidonk nou montre manm zòn ki pi pre a. Verifye adrès ou sou house.gov."});
+Object.assign(window.I18N["uk"], {"cg_near": "Це ZIP-код абонентської скриньки або особливий ZIP-код, тому показуємо конгресменів найближчого району. Перевірте свою адресу на house.gov."});
+Object.assign(window.I18N["pt"], {"cg_near": "Este CEP é de caixa postal ou especial, então mostramos os congressistas da área mais próxima. Confira seu endereço em house.gov."});
+Object.assign(window.I18N["bn"], {"cg_near": "এই ZIP কোডটি পোস্ট অফিস বক্স বা বিশেষ ZIP, তাই কাছের এলাকার সদস্যদের দেখাচ্ছি। house.gov-এ আপনার ঠিকানা মিলিয়ে নিন।"});
+
+/* split ZIP codes: show every Representative (25 Dec 2026) */
+Object.assign(window.I18N["en"], {"cg_multi": "This ZIP code is split between districts, so here are all the Representatives for it. Yours is the one for your street address: check it on house.gov if you are not sure."});
+Object.assign(window.I18N["es"], {"cg_multi": "Este código postal está dividido entre distritos, así que mostramos a todos sus representantes. El suyo es el de su dirección: revíselo en house.gov si no está seguro."});
+Object.assign(window.I18N["ru"], {"cg_multi": "Этот ZIP-код делится между округами, поэтому показываем всех его конгрессменов. Ваш тот, чей округ включает ваш адрес: если не уверены, проверьте на house.gov."});
+Object.assign(window.I18N["zh"], {"cg_multi": "这个邮政编码跨越多个选区，所以列出该编码的所有众议员。您的众议员取决于您的街道地址，如不确定请在 house.gov 上核对。"});
+Object.assign(window.I18N["ar"], {"cg_multi": "هذا الرمز البريدي مقسّم بين عدة دوائر، لذلك نعرض كل ممثليه. ممثلك هو صاحب الدائرة التي يقع فيها عنوانك: تحقق على house.gov إن لم تكن متأكدًا."});
+Object.assign(window.I18N["hi"], {"cg_multi": "यह ZIP कोड कई ज़िलों में बँटा है, इसलिए इसके सभी प्रतिनिधि दिखा रहे हैं। आपका प्रतिनिधि आपके पते के हिसाब से है: पक्का न हो तो house.gov पर जाँचें।"});
+Object.assign(window.I18N["pl"], {"cg_multi": "Ten kod ZIP leży w kilku okręgach, więc pokazujemy wszystkich jego przedstawicieli. Twój to ten z okręgu twojego adresu: jeśli nie masz pewności, sprawdź na house.gov."});
+Object.assign(window.I18N["tl"], {"cg_multi": "Hati ang ZIP code na ito sa ilang distrito, kaya ipinapakita namin ang lahat ng kinatawan nito. Ang sa iyo ay ayon sa address mo: tingnan sa house.gov kung hindi sigurado."});
+Object.assign(window.I18N["vi"], {"cg_multi": "Mã ZIP này thuộc nhiều khu vực, nên chúng tôi hiển thị tất cả dân biểu của mã này. Dân biểu của bạn tùy theo địa chỉ nhà: nếu không chắc, hãy kiểm tra trên house.gov."});
+Object.assign(window.I18N["ko"], {"cg_multi": "이 우편번호는 여러 선거구에 걸쳐 있어 해당 하원의원을 모두 보여 드립니다. 내 의원은 주소에 따라 정해지니, 확실하지 않으면 house.gov에서 확인하세요."});
+Object.assign(window.I18N["ht"], {"cg_multi": "Kòd ZIP sa a separe ant plizyè distri, kidonk nou montre tout reprezantan li yo. Pa w la depann de adrès ou: si w pa sèten, verifye sou house.gov."});
+Object.assign(window.I18N["uk"], {"cg_multi": "Цей ZIP-код ділиться між округами, тому показуємо всіх його конгресменів. Ваш той, чий округ включає вашу адресу: якщо не впевнені, перевірте на house.gov."});
+Object.assign(window.I18N["pt"], {"cg_multi": "Este CEP fica em mais de um distrito, então mostramos todos os representantes dele. O seu é o do seu endereço: confira em house.gov se tiver dúvida."});
+Object.assign(window.I18N["bn"], {"cg_multi": "এই ZIP কোড একাধিক এলাকায় ভাগ করা, তাই এর সব প্রতিনিধিকে দেখাচ্ছি। আপনার প্রতিনিধি আপনার ঠিকানা অনুযায়ী: নিশ্চিত না হলে house.gov-এ দেখে নিন।"});

@@ -56,7 +56,7 @@ for p in leg:
     t = p["terms"][-1]
     name = p["name"].get("official_full") or (p["name"]["first"] + " " + p["name"]["last"])
     party = (t.get("party") or "")[:1]
-    rec = [name, party, https(t.get("url")), t.get("phone", ""), t.get("address", ""), https(t.get("contact_form"))]
+    rec = [name, party, https(t.get("url")), t.get("phone", ""), t.get("address", ""), https(t.get("contact_form")), p["id"].get("bioguide", "")]
     if t["type"] == "rep":
         reps[f'{t["state"]}-{int(t.get("district") or 0)}'] = rec
     elif t["type"] == "sen":
