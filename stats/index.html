@@ -12,9 +12,7 @@ a{color:#e6c87a}
 </style></head><body><div class="w">
 <p><a href="/demo/">← Smart Lawyer Navigator</a></p>
 <h1>Статистика посещений</h1>
-<div id="gate" class="box"><p>Введите код, чтобы увидеть статистику. На этом устройстве его спросят один раз.</p>
-<form id="gf"><input id="gc" inputmode="numeric" autocomplete="off" placeholder="Код" aria-label="Код"> <button>Открыть</button></form><p id="gm" class="muted"></p></div>
-<div id="st" hidden>
+<div id="st">
 <div class="big"><div>Сегодня<b id="t-v">…</b><span class="muted" id="t-u"></span></div><div>За 7 дней<b id="w-v">…</b><span class="muted" id="w-u"></span></div></div>
 <h2>По дням</h2><div id="days" class="box"></div>
 <h2>Страницы на этой неделе</h2><div id="pages" class="box"><p class="muted">Загружаю…</p></div>
@@ -22,7 +20,7 @@ a{color:#e6c87a}
 </div></div>
 <script>
 (function () {
-  var NS = "smartlawyernavigator.com", GET = "https://abacus.jasoncameron.dev/get/" + NS + "/", HASH = "98ccc93407c9f21f64364135b78d705a5afa07efea23ad704016206025e6ecd8";
+  var NS = "smartlawyernavigator.com", GET = "https://abacus.jasoncameron.dev/get/" + NS + "/";
   var GROUPS = [["app-home","Главная"],["app-letter","Разобраться с письмом"],["app-free","Бесплатная помощь"],["app-news","Новости (в приложении)"],["app-reviews","Отзывы"],["app-review","Оставить отзыв"],["app-imm","Иммиграция: официальные сайты"],["app-countries","Доклады по странам"],["app-states","16 штатов"],["app-ny","Проверить адвоката"],["app-method","Методика"],["app-compare","Сравнение"],["app-profile","Карточка адвоката"],["city-new-york","Страницы: Нью-Йорк"],["city-long-island","Страницы: Лонг-Айленд"],["city-miami","Страницы: Майами"],["city-los-angeles","Страницы: Лос-Анджелес"],["city-seattle","Страницы: Сиэтл"],["city-hub","Страницы: список городов"],["news-pages","Страницы новостей"]];
   function nyDate(off) { var d = new Date(Date.now() - (off || 0) * 864e5); return d.toLocaleDateString("en-CA", { timeZone: "America/New_York" }); }
   function isoWeek(ds) { var d = new Date(ds + "T12:00:00Z"), day = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - day + 3);
@@ -33,9 +31,7 @@ a{color:#e6c87a}
     fetch(GET + j[0], { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : { value: 0 }; }).then(function (x) { j[1](+(x && x.value) || 0); }, function () { j[1](0); })
       .then(function () { setTimeout(function () { busy = false; pump(); }, 360); }); }
   function el(id) { return document.getElementById(id); }
-  async function sha(s) { var b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, "0"); }).join(""); }
   async function show() {
-    el("gate").hidden = true; el("st").hidden = false;
     try { localStorage.setItem("sln-nocount", "1"); } catch (e) {}
     var days = [], i; for (i = 0; i < 7; i++) days.push(nyDate(i));
     var v = await Promise.all(days.map(function (d) { return get("v-" + d); })), u = await Promise.all(days.map(function (d) { return get("u-" + d); }));
@@ -49,8 +45,7 @@ a{color:#e6c87a}
     var pm = rows.length ? rows[0][1] : 1;
     el("pages").innerHTML = rows.length ? rows.map(function (r) { return '<div class="row"><span>' + r[0] + '</span><div class="bar" style="width:' + Math.round(r[1] / pm * 45) + '%"></div><em>' + r[1] + '</em></div>'; }).join("") : '<p class="muted">На этой неделе пока нет просмотров.</p>';
   }
-  try { if (localStorage.getItem("sln-stats-ok") === HASH) return show(); } catch (e) {}
-  el("gf").onsubmit = async function (e) { e.preventDefault(); var h = await sha("sln-stats:" + el("gc").value.trim());
-    if (h === HASH) { try { localStorage.setItem("sln-stats-ok", HASH); } catch (x) {} show(); } else el("gm").textContent = "Код не подходит."; };
+  try { localStorage.removeItem("sln-stats-ok"); } catch (e) {}
+  show();
 })();
 </script></body></html>
