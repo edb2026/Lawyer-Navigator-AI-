@@ -1,0 +1,37 @@
+name: Congress data
+
+# Refreshes demo/congress.js: ZIP code -> congressional district, current members, senators' contact forms.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 9 5 * *"     # monthly
+  push:
+    branches: [main]
+    paths: ["tools/congress_data.py", ".github/workflows/congress-data.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-commits
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download official data and write demo/congress.js
+        run: python tools/congress_data.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git add demo/congress.js
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Congress data: refresh"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done
+          exit 1
