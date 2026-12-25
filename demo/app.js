@@ -352,7 +352,7 @@ function home() {
     ${taglineHtml()}
     <a class="letterhero lettercard" href="#letter"><span class="lhi" aria-hidden="true"><svg class="envico" viewBox="0 0 124 104" width="64" height="54" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#2a2522" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 46 58 14q4-2.6 8 0l46 32v46H12Z" fill="#ec9a2f"/><g transform="rotate(4 62 44)"><rect x="28" y="18" width="62" height="54" rx="3" fill="#fff"/><path d="M38 32h40M38 42h40M38 52h40" stroke="#ebbfa6" stroke-width="3.4"/></g><path d="M12 46 62 74l50-28v46H12Z" fill="#f4b04a"/><path d="M12 92 55 62q7-5 14 0l43 30Z" fill="#f3ae47"/><circle cx="104" cy="22" r="16" fill="#d9534f"/><path d="M100 17l6-4v20" stroke="#fff" stroke-width="4.2"/></svg></span><span class="lht"><b>${esc(t("letter_btn"))}</b><small>${esc(t("letter_sub"))}</small></span><span class="lhgo" aria-hidden="true">→</span></a>
     <div class="homecard"><a class="letterhero lettercard newscard" href="#news"><span class="lhi lhe" aria-hidden="true">📰</span><span class="lht"><small class="nhk">${esc(t("nh_kicker"))}</small><b>${esc(t("nh_title"))}</b></span><span class="lhgo" aria-hidden="true">→</span></a>
-    <details class="nhmore"><summary>${esc(t("nh_more"))}</summary><p class="nhx">${esc(t("nh_text"))}</p><p class="nhask">${esc(t("nl_ask"))}</p><p class="nhlegal">${esc(t("nl_legal"))}</p></details></div>
+</div>
     <a class="letterhero lettercard cgcard" href="#congress"><span class="lhi lhe" aria-hidden="true">🏛️</span><span class="lht"><b>${esc(t("cg_card_t"))}</b><small>${esc(t("cg_card_s"))}</small></span><span class="lhgo" aria-hidden="true">→</span></a>
     <details class="lawyercard" ${HOME_LAWYERS_OPEN ? "open" : ""}><summary class="letterhero lettercard"><span class="lhi lhe" aria-hidden="true">⚖️</span><span class="lht"><b>${t("hero_title")}</b><small>${t("pick_title")}</small></span><span class="lhgo" aria-hidden="true">→</span></summary>
     <div class="chips big">${order.map(slug => [slug, cats[slug]]).map(([slug, label], i, all) => `<button class="chip ${slug === DET ? "det" : ""} ${i === all.length - 1 && all.filter(([k]) => k !== DET).length % 2 ? "wide" : ""}" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}"><span class="ci" aria-hidden="true">${CAT_ICON[slug] || ""}</span>${esc(label)}${t("cat_sub")[slug] ? `<small>${esc(t("cat_sub")[slug])}</small>` : ""}</button>`).join("")}</div></details>
@@ -707,6 +707,7 @@ function newsRender() {
   const pending = LANG !== "en" && list.some(i => !newsTr(i));
   $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage newspage">
     <h1 class="ptitle">${I.column(30)} ${esc(t("news_title"))}</h1><p class="muted">${esc(t("news_intro"))}</p>
+    <div class="rs nhexplain"><p class="nhk">${esc(t("nh_kicker"))}</p><p>${esc(t("nh_text"))}</p></div>
     ${NEWS.updated ? `<p class="small muted">${esc(t("news_updated").replace("{date}", NEWS.updated))}</p>` : ""}
     ${NEWS.busy ? `<p class="banner">${esc(t("news_tr_doing"))}</p>` : pending && NEWS.none ? `<p class="small muted">${esc(t("news_tr_none"))}</p>` : ""}
     ${nlBox()}
