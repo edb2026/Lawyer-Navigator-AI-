@@ -1085,24 +1085,45 @@ function nyCard(r, words, lic) {
       <p class="trustline ok">${I.shield(16)} <b>${t("s_license")}:</b> ${esc(statusLabel(nyStatus(r.status)))}<span class="muted"> · NY Courts ${esc(t("checked_on", { date: lic ? nyfDate() : new Date().toLocaleDateString(LANG) }))}</span></p>
       ${yrs != null ? `<p class="small muted">${esc(t("r_years", { n: yrs }))}</p>` : ""}
       ${hitw ? `<p class="small" style="color:var(--warn)">⚠ ${esc(t("nym_hint", { w: hitw.toLowerCase() }))}</p>` : ""}
-      <p class="small muted">NY #${esc(r.registration_number)} · ${esc(t("nym_lang"))}</p>
+      ${lic && nyLangs(r) ? `<p class="small"><b>${esc(t("nyf_langs"))}:</b> ${esc(nyLangs(r).langs.map(isoLangName).join(", "))} · <a href="${esc(nyLangs(r).src)}" target="_blank" rel="noopener">${esc(t("nyf_bysite"))} ↗</a></p><p class="small muted">NY #${esc(r.registration_number)}</p>` : `<p class="small muted">NY #${esc(r.registration_number)} · ${esc(t("nym_lang"))}</p>`}
       <div class="cft"><a class="btn big" href="${NY_OFFICIAL}" target="_blank" rel="noopener">${esc(t("ny_official"))}</a></div></article>`;
 }
 /* Immigration law is federal: until each state's own lawyer lists are available, every state shows the New York
  * attorneys whose firm name says immigration (official NY data has no practice-area field), marked as licensed in New York. */
+/* Languages that a firm itself states on its own website (checked 2026-12-25). Firms not listed state none, or no site was found. */
+const NY_IMM_LANGS = {
+  "MERRICK IMMIGRATION LAW PLLC": { langs: ["es", "pt", "it", "fr", "ru"], src: "https://merrickimmigration.com/about/" },
+  "BECK IMMIGRATION LAW, PLLC": { langs: ["es"], src: "https://www.beckimmigrationlaw.com/about" },
+  "JRADA IMMIGRATION, P.C.": { langs: ["ar", "he"], src: "https://www.jradaimmigration.com/about" },
+  "IMMIGRATION LEGAL SERVICES OF L.I.": { langs: ["es", "fr"], src: "https://www.ilsoli.org/en/about-us" },
+  "ANAYA S WAY IMMIGRATION - NEW YORK": { langs: ["es"], src: "https://anayasway-newyork.org/" }
+};
+const LANG_EN = { es: "Spanish", pt: "Portuguese", it: "Italian", fr: "French", ru: "Russian", ar: "Arabic", he: "Hebrew", zh: "Chinese", hi: "Hindi", pl: "Polish", tl: "Tagalog", vi: "Vietnamese", ko: "Korean", ht: "Haitian Creole", uk: "Ukrainian", bn: "Bengali", en: "English" };
+function isoLangName(code) { try { const n = new Intl.DisplayNames([LANG], { type: "language" }).of(code); if (n && n !== code) return n; } catch {} return LANG_EN[code] || code; }
+const nyLangs = r => NY_IMM_LANGS[(r.company_name || "").toUpperCase().trim()] || null;
 let NYF_ALL = false;
 const nyfDate = () => { try { return new Date((window.NY_LAWYERS_UPDATED || "") + "T12:00:00").toLocaleDateString(LANG); } catch { return window.NY_LAWYERS_UPDATED || ""; } };
 function nyFedBlock() {
-  const rows = nyLocal(null, ["IMMIGRATION"]);
-  if (!rows.length) return "";
-  const shown = NYF_ALL ? rows : rows.slice(0, 12);
+  const all = nyLocal(null, ["IMMIGRATION"]);
+  if (!all.length) return "";
+  const card = r => nyCard(r, ["IMMIGRATION"], true);
+  let body;
+  if (LANG === "en") {
+    const shown = NYF_ALL ? all : all.slice(0, 12);
+    body = `<div class="grid">${shown.map(card).join("")}</div>${all.length > shown.length ? nyfMore(all.length) : ""}`;
+  } else {
+    const speaks = all.filter(r => (nyLangs(r)?.langs || []).includes(LANG)), rest = all.filter(r => !speaks.includes(r));
+    const ln = isoLangName(LANG), restShown = NYF_ALL ? rest : rest.slice(0, Math.max(12 - speaks.length, 6));
+    body = (speaks.length ? `<h3 class="nyfg">${esc(t("nyf_g1", { n: speaks.length, lang: ln }))}</h3><div class="grid">${speaks.map(card).join("")}</div>` : `<p class="nyfg">${esc(t("nyf_g0", { lang: ln }))}</p>`)
+      + `<h3 class="nyfg">${esc(t("nyf_g2", { lang: ln }))}</h3><div class="grid">${restShown.map(card).join("")}</div>${rest.length > restShown.length ? nyfMore(all.length) : ""}`;
+  }
   return `${divider()}<h2 class="ptitle nyfed">${I.gavel(30)} ${esc(t("nyf_title"))}</h2>
     <div class="rs nyfnote"><p><b>${esc(t("nyf_notice_h"))}</b></p>${t("nyf_notice").map(x => `<p class="small">${esc(x)}</p>`).join("")}</div>
     <div class="rs"><p class="small">${esc(t("nyf_note"))}</p></div>
-    <div class="grid">${shown.map(r => nyCard(r, ["IMMIGRATION"], true)).join("")}</div>
-    ${rows.length > shown.length ? `<p><button type="button" class="btn gh big" id="nyfall">${esc(t("nyf_more", { n: rows.length }))}</button></p>` : ""}
+    ${body}
     <p class="small muted">${esc(t("nyf_src", { date: nyfDate() }))}</p>`;
 }
+const nyfMore = n => `<p><button type="button" class="btn gh big" id="nyfall">${esc(t("nyf_more", { n }))}</button></p>`;
 function nyBlock() {
   const n = S.ny, title = `${divider()}<h2 class="ptitle nyres">${I.gavel(30)} ${esc(t("nym_title", { city: S.city || "New York" }))}</h2>`;
   if (n.loading) return title + `<p class="muted">${esc(t("ny_searching"))}</p>`;
