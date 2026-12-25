@@ -332,7 +332,7 @@ function card(id) {
 function taglineHtml() {
   const lines = t("tagline"); if (!Array.isArray(lines)) return "";
   const sub = t("tagline_sub");   // the green line sits next to the last word of the title, or under it when there is no room
-  return `<p class="tagline">${lines.map((l, i) => `<span>${esc(l)}${i === lines.length - 1 && sub && sub !== "tagline_sub" ? ` <em class="tgsub">${esc(sub)}</em>` : ""}</span>`).join("")}</p>`;
+  return `<p class="tagline">${lines.map((l, i) => `<span>${esc(l)}${i === lines.length - 1 && sub && sub !== "tagline_sub" ? ` <em class="tgsub">${(Array.isArray(sub) ? sub : [sub]).map(x => `<span>${esc(x)}</span>`).join("")}</em>` : ""}</span>`).join("")}</p>`;
 }
 function stripText() {   // shared pages name no state; the fictional-Washington note shows only once Washington is chosen
   const el = $("#strip"); if (!el) return;

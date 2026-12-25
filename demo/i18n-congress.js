@@ -77,3 +77,19 @@ Object.assign(window.I18N["ht"], {"tagline_sub": "Gid ou pou lavi Ozetazini ak i
 Object.assign(window.I18N["uk"], {"tagline_sub": "Ваш гід із життя в Америці та імміграції"});
 Object.assign(window.I18N["pt"], {"tagline_sub": "Seu guia para a vida nos Estados Unidos e a imigração"});
 Object.assign(window.I18N["bn"], {"tagline_sub": "আমেরিকায় জীবন ও অভিবাসনের জন্য আপনার গাইড"});
+
+/* home headline green line: lines broken by meaning (25 Dec 2026) */
+Object.assign(window.I18N["en"], {"tagline_sub": ["Your Guide to", "Life in America", "and Immigration"]});
+Object.assign(window.I18N["es"], {"tagline_sub": ["Su guía para", "la vida en EE. UU.", "y la inmigración"]});
+Object.assign(window.I18N["ru"], {"tagline_sub": ["Ваш гид по жизни", "в Америке", "и иммиграции"]});
+Object.assign(window.I18N["zh"], {"tagline_sub": ["您的美国生活", "与移民指南"]});
+Object.assign(window.I18N["ar"], {"tagline_sub": ["دليلك للحياة", "في أمريكا", "والهجرة"]});
+Object.assign(window.I18N["hi"], {"tagline_sub": ["अमेरिका में जीवन", "और इमिग्रेशन के लिए", "आपकी गाइड"]});
+Object.assign(window.I18N["pl"], {"tagline_sub": ["Twój przewodnik", "po życiu w Ameryce", "i imigracji"]});
+Object.assign(window.I18N["tl"], {"tagline_sub": ["Ang gabay mo", "sa buhay sa Amerika", "at imigrasyon"]});
+Object.assign(window.I18N["vi"], {"tagline_sub": ["Hướng dẫn của bạn", "về cuộc sống ở Mỹ", "và nhập cư"]});
+Object.assign(window.I18N["ko"], {"tagline_sub": ["미국 생활과 이민을", "위한 안내서"]});
+Object.assign(window.I18N["ht"], {"tagline_sub": ["Gid ou pou", "lavi Ozetazini", "ak imigrasyon"]});
+Object.assign(window.I18N["uk"], {"tagline_sub": ["Ваш гід із життя", "в Америці", "та імміграції"]});
+Object.assign(window.I18N["pt"], {"tagline_sub": ["Seu guia para", "a vida nos EUA", "e a imigração"]});
+Object.assign(window.I18N["bn"], {"tagline_sub": ["আমেরিকায় জীবন", "ও অভিবাসনের জন্য", "আপনার গাইড"]});
