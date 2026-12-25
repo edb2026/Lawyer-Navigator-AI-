@@ -350,13 +350,17 @@ function home() {
   const order = [...URGENCY.filter(k => k in cats), ...Object.keys(cats).filter(k => !URGENCY.includes(k))];
   const pick = started ? "" : `<section class="hero pickhero">${courthouse()}
     ${taglineHtml()}
-    <a class="letterhero lettercard" href="#letter"><span class="lhi" aria-hidden="true"><svg class="envico" viewBox="0 0 124 104" width="64" height="54" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#2a2522" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 46 58 14q4-2.6 8 0l46 32v46H12Z" fill="#ec9a2f"/><g transform="rotate(4 62 44)"><rect x="28" y="18" width="62" height="54" rx="3" fill="#fff"/><path d="M38 32h40M38 42h40M38 52h40" stroke="#ebbfa6" stroke-width="3.4"/></g><path d="M12 46 62 74l50-28v46H12Z" fill="#f4b04a"/><path d="M12 92 55 62q7-5 14 0l43 30Z" fill="#f3ae47"/><circle cx="104" cy="22" r="16" fill="#d9534f"/><path d="M100 17l6-4v20" stroke="#fff" stroke-width="4.2"/></svg></span><span class="lht"><b>${esc(t("letter_btn"))}</b><small>${esc(t("letter_sub"))}</small></span><span class="lhgo" aria-hidden="true">→</span></a>
-    <div class="homecard"><a class="letterhero lettercard newscard" href="#news"><span class="lhi lhe" aria-hidden="true">📰</span><span class="lht"><b>${esc(t("nh_kicker"))}</b><small>${esc(t("nh_title"))}</small></span><span class="lhgo" aria-hidden="true">→</span></a>
-</div>
-    <a class="letterhero lettercard cgcard" href="#congress"><span class="lhi lhe" aria-hidden="true">🏛️</span><span class="lht"><b>${esc(t("cg_card_t"))}</b><small>${esc(t("cg_card_s"))}</small></span><span class="lhgo" aria-hidden="true">→</span></a>
-    <details class="lawyercard" ${HOME_LAWYERS_OPEN ? "open" : ""}><summary class="letterhero lettercard"><span class="lhi lhe" aria-hidden="true">⚖️</span><span class="lht"><b>${t("hero_title")}</b><small>${t("pick_title")}</small></span><span class="lhgo" aria-hidden="true">→</span></summary>
-    <div class="chips big">${order.map(slug => [slug, cats[slug]]).map(([slug, label], i, all) => `<button class="chip ${slug === DET ? "det" : ""} ${i === all.length - 1 && all.filter(([k]) => k !== DET).length % 2 ? "wide" : ""}" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}"><span class="ci" aria-hidden="true">${CAT_ICON[slug] || ""}</span>${esc(label)}${t("cat_sub")[slug] ? `<small>${esc(t("cat_sub")[slug])}</small>` : ""}</button>`).join("")}</div></details>
-    <div class="immsep"><a class="chip immlink" href="#imm">${I.column(18)} ${esc(t("imm_home"))}</a></div>
+    <nav class="appgrid">
+      <a class="appic" href="#letter"><span class="aimg aletter"><svg class="envico" viewBox="-14 -20 152 152" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#2a2522" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 46 58 14q4-2.6 8 0l46 32v46H12Z" fill="#ec9a2f"/><g transform="rotate(4 62 44)"><rect x="28" y="18" width="62" height="54" rx="3" fill="#fff"/><path d="M38 32h40M38 42h40M38 52h40" stroke="#ebbfa6" stroke-width="3.4"/></g><path d="M12 46 62 74l50-28v46H12Z" fill="#f4b04a"/><path d="M12 92 55 62q7-5 14 0l43 30Z" fill="#f3ae47"/><circle cx="104" cy="22" r="16" fill="#d9534f"/><path d="M100 17l6-4v20" stroke="#fff" stroke-width="4.2"/></svg></span><span class="alab">${esc(t("letter_title"))}</span></a>
+      <a class="appic" href="#news"><img class="aimg" src="icons/news.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_news"))}</span></a>
+      <button type="button" class="appic" id="lawbtn" aria-expanded="${HOME_LAWYERS_OPEN}" aria-controls="lawpanel"><img class="aimg" src="icons/lawyer.webp" alt="" width="180" height="180"><span class="alab">${t("hero_title")}</span></button>
+      <a class="appic" href="#congress"><img class="aimg" src="icons/congress.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_cg"))}</span></a>
+      <a class="appic" href="#billally"><img class="aimg" src="icons/bill.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_bill"))}</span></a>
+      <a class="appic" href="#imm"><img class="aimg" src="icons/status.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_status"))}</span></a>
+    </nav>
+    <div id="lawpanel" class="lawpanel" ${HOME_LAWYERS_OPEN ? "" : "hidden"}><h2 class="pick">${t("pick_title")}</h2>
+    <div class="chips big">${order.map(slug => [slug, cats[slug]]).map(([slug, label], i, all) => `<button class="chip ${slug === DET ? "det" : ""} ${i === all.length - 1 && all.filter(([k]) => k !== DET).length % 2 ? "wide" : ""}" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}"><span class="ci" aria-hidden="true">${CAT_ICON[slug] || ""}</span>${esc(label)}${t("cat_sub")[slug] ? `<small>${esc(t("cat_sub")[slug])}</small>` : ""}</button>`).join("")}</div>
+    </div>
     <div class="immsep rvsep"><a class="chip immlink" href="#review-new"><span aria-hidden="true">⭐</span><span>${esc(t("rv_write"))}</span><span class="small muted">${esc(t("rv_title"))}</span></a></div></section>`;
   $("#app").innerHTML = `${pick}${started && S.state && !picking ? `<div class="stcorner"><button type="button" class="linkbtn chst" id="chst">📍 ${esc(stName(S.state))} · ${esc(t("st_change"))}</button></div>` : ""}${started ? `<section class="chat" aria-live="polite">${S.hist.map(m => m.r === "u" ? `<div class="bub u"><p>${esc(m.t)}</p></div>` : `<div class="bub a">${I.scales(20)}<div>${m.parts.map(p => `<p>${md(renderPart(p))}</p>`).join("")}</div></div>`).join("")}
   ${last && last.res.length ? `<div class="emg">${last.res.map(k => { const [n, c, x] = t("em." + k); return `<div><b>${esc(n)}:</b> ${c.startsWith("http") ? `<a href="${c}" target="_blank" rel="noopener">${c}</a>` : esc(c)} — ${esc(x)}</div>`; }).join("")}</div>` : ""}
@@ -375,7 +379,8 @@ function home() {
   ${S.spec === DET ? `<p class="small warnbox">${esc(t("det_note"))}</p>` : S.spec && !S.results.some(id => D.att.find(a => a.id === id).practice_areas.includes(S.spec)) ? `<p class="small warnbox">${esc(t("related_note", { spec: specLabel(S.spec) }))}</p>` : ""}<div class="grid">${S.results.map(card).join("")}</div>${freeChat()}${CMP.length >= 2 ? `<a class="btn fab" href="#compare">${t("compare_n", { n: CMP.length })}</a>` : ""}` : ""}`;
   const sq = $("#stq");
   if (sq) sq.oninput = () => { const v = sq.value.trim().toLowerCase(); document.querySelectorAll("#stgrid .chip").forEach(b => b.hidden = v && !b.dataset.find.includes(v)); };
-  const lc = document.querySelector(".lawyercard"); if (lc) lc.ontoggle = () => { HOME_LAWYERS_OPEN = lc.open; };
+  const lb = $("#lawbtn"), lp = $("#lawpanel");
+  if (lb && lp) lb.onclick = () => { HOME_LAWYERS_OPEN = lp.hidden; lp.hidden = !HOME_LAWYERS_OPEN; lb.setAttribute("aria-expanded", HOME_LAWYERS_OPEN); if (HOME_LAWYERS_OPEN) lp.scrollIntoView({ behavior: "smooth", block: "start" }); };
   document.querySelectorAll(".chst").forEach(b => b.onclick = () => {   // pick another state: back to the list of all states
     S.state = null; S.city = null; S.zip = null; S.noted = null; S.ny = null; S.results = []; S.picking = true;
     delete S.ans.location; delete S.ans.city;
@@ -431,6 +436,7 @@ function letterPage() {
   if (LT.img) return letterEdit();
   const del = LT.deleted ? `<p class="okb">${esc(t("letter_deleted"))}</p>` : ""; LT.deleted = false;
   $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle">${I.doc(30)} ${t("letter_title")}</h1>${del}
+    <p class="lsub">${esc(t("letter_sub"))}</p><p class="small">${esc(t("letter_kinds"))}</p>
     <p class="warnbox">${I.shield(18)} ${esc(t("letter_privacy"))}</p>
     <div class="pickgrid">
       <label class="btn big filebtn">📷 ${esc(t("letter_one"))}<input type="file" class="lfile" accept="image/*,application/pdf,.pdf,.heic,.heif" hidden></label>
@@ -707,7 +713,7 @@ function newsRender() {
   const pending = LANG !== "en" && list.some(i => !newsTr(i));
   $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage newspage">
     <h1 class="ptitle">${I.column(30)} ${esc(t("news_title"))}</h1><p class="muted">${esc(t("news_intro"))}</p>
-    <div class="rs nhexplain"><p class="nhk">${esc(t("nh_kicker"))}</p><p>${esc(t("nh_text"))}</p></div>
+    <div class="rs nhexplain"><p class="nhk">${esc(t("nh_kicker"))}</p><p class="nhask">${esc(t("nh_title"))}</p><p>${esc(t("nh_text"))}</p></div>
     ${NEWS.updated ? `<p class="small muted">${esc(t("news_updated").replace("{date}", NEWS.updated))}</p>` : ""}
     ${NEWS.busy ? `<p class="banner">${esc(t("news_tr_doing"))}</p>` : pending && NEWS.none ? `<p class="small muted">${esc(t("news_tr_none"))}</p>` : ""}
     ${nlBox()}
@@ -1123,9 +1129,11 @@ function freePage() {
     <div class="rs benef"><p><b>${esc(t("bf_title"))}</b></p><p class="small">${esc(t("bf_sub"))}</p><p>${ext(BENEFIT_FINDER, "big", "🧭 " + esc(t("bf_btn")) + " ↗")}</p></div>
     <h2 class="pick">${t("free_pick")}</h2>
     <select id="freesel" class="freesel" aria-label="${esc(t("free_pick"))}"><option value="">${esc(t("fs_pick"))}</option>${states.map(c => `<option value="${c}" ${c === FREE_ST ? "selected" : ""}>${esc(stName(c))}</option>`).join("")}</select>
+    ${FREE_ST ? "" : `<div class="chips big frst">${states.map(c => `<button class="chip" data-freest="${c}">${esc(stName(c))}</button>`).join("")}</div>`}
     ${FREE_ST ? `${list.length ? `<div class="grid" style="margin-top:14px">${list.map(freeCard).join("")}</div>` : ""}${freeStateBlock(FREE_ST, false)}
     ${list.length ? `<details class="fold"><summary>${t("free_more")}</summary><p class="small">${esc(t("free_sub", { date: FREE_HELP.verified }))}</p><p class="small">${esc(t("free_note"))}</p></details>` : ""}` : ""}`;
   const sel = $("#freesel"); if (sel) sel.onchange = () => { FREE_ST = sel.value || null; if (FREE_ST) saveState(FREE_ST); freePage(); };
+  document.querySelectorAll("[data-freest]").forEach(b => b.onclick = () => { FREE_ST = b.dataset.freest; saveState(FREE_ST); freePage(); scrollTo(0, 0); });
 }
 function freeChat(full) {
   const st = S.state; if (!FREE_HELP[st] && !(window.FREE_STATES && FREE_STATES[st])) return "";
@@ -1310,6 +1318,10 @@ Return JSON {"en": "the letter in English"${native ? `, "native": "the same lett
   CG.letter = out; CG.letterLang = LANG; CG.busy = false; congressPage();
   document.getElementById("cgletter")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
+function billPage() {
+  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle"><img src="icons/bill.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("ic_bill"))}</h1>
+    <p>${esc(t("bill_soon"))}</p><p class="nllegal">${esc(t("nl_legal"))}</p></section>`;
+}
 function congressPage() {
   if (CG.letter && !CG.letter.ai && CG.letterLang !== LANG) { CG.letter = { en: cgTemplate("en"), native: LANG === "en" ? null : cgTemplate(LANG), ai: false }; CG.letterLang = LANG; }
   if (CG.letter && CG.letter.ai && CG.letterLang !== LANG) {   // the AI letter: translate the English version into the newly chosen language
@@ -1324,7 +1336,7 @@ function congressPage() {
   const docs = CG.type ? [...t("cg_docs.common"), ...(t("cg_docs." + CG.type) || [])] : [];
   const types = t("cg_types");
   $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage cgpage"><h1 class="ptitle">${I.column(30)} ${esc(t("cg_title"))}</h1>
-    <p>${esc(t("cg_intro"))}</p><p class="nllegal">${esc(t("nl_legal"))}</p>
+    <p class="lsub">${esc(t("cg_card_s"))}</p><p>${esc(t("cg_intro"))}</p><p class="nllegal">${esc(t("nl_legal"))}</p>
     <h2 class="cgh">${esc(t("cg_s1"))}</h2>
     <form id="cgzf" class="chkf"><input type="text" id="cgzip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="${esc(t("cg_zip_ph"))}" aria-label="${esc(t("cg_zip_ph"))}" value="${esc(CG.zip)}"><button class="btn big">${esc(t("cg_find"))}</button></form>
     <div id="cgmem">${CG.zip && !window.CONGRESS ? `<p class="small muted">…</p>` : cgMembers()}</div>
@@ -1367,7 +1379,7 @@ function route(h) {
   chrome();
   if (h !== "letter") wipePhoto();
   if (h === "ny") { checkPage(); scrollTo(0, 0); return; }
-  if (h === "congress") { congressPage(); scrollTo(0, 0); return; }
+  if (h === "congress") { congressPage(); scrollTo(0, 0); return; } if (h === "billally") { billPage(); scrollTo(0, 0); return; }
   if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else if (h === "free") freePage(); else if (h === "states") statesPage(); else if (h.startsWith("st-")) statePage(h.slice(3)); else if (h === "letter") letterPage(); else if (h === "imm") immPage(); else if (h === "news") newsPage(); else if (h === "reviews") reviewsPage(); else if (h === "countries") countriesPage(); else if (h === "review-new") reviewForm(); else home();
   scrollTo(0, 0);
 }
