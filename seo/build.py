@@ -414,7 +414,7 @@ def imm_pick(c, named, byfirm_recs=None):
         act = [r for r in named if ok(r)]
         if mid and len(act) > 1:
             act = [r for r in act if imm_norm(r.get("middle_name")).startswith(mid[0])] or act
-        withown = firm | own
+        withown = firm - own   # the surname alone in a company name ("Law Office of David Roman") is not the same firm
         if len(act) == 1 and (len(named) == 1 or fits(act[0], withown)):
             return act[0], "name+firm" if fits(act[0], withown) else "unique name"
         byfirm = [r for r in act if fits(r, withown)]
