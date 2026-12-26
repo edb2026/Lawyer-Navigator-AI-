@@ -38,7 +38,7 @@ try {
   let p = await page("");
   ok(p.d.querySelectorAll(".card").length === 4, "4 plans shown");
   ok(p.d.getElementById("title").textContent === "Тарифы" && /Уровень 2/.test(p.d.getElementById("grid").textContent), "Russian texts");
-  ok([...p.d.querySelectorAll(".price")].map(x => x.textContent).join("|") === "Бесплатно|Цена скоро|Цена скоро|Цена скоро", "no prices, 'Цена скоро'");
+  ok([...p.d.querySelectorAll(".price")].map(x => x.textContent).join("|") === "$0 в месяц|Цена скоро|Цена скоро|Цена скоро", "no prices, 'Цена скоро'");
   ok(!/составление/i.test(p.d.body.textContent), "unfinished 'составление' left out");
   ok(/Мы не даём юридических консультаций/.test(p.d.getElementById("legal").textContent), "legal line shown");
   ok(!p.d.getElementById("banner").hidden, "test banner shown");

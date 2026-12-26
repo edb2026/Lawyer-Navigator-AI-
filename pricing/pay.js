@@ -41,7 +41,7 @@
     const cur = ST.me ? ST.me.tier : null;
     grid.innerHTML = TIERS.map(([k, nk, paid, items]) => {
       const li = items.map(x => Array.isArray(x) ? `<li>${esc(t(x[0]))}<ul>${x[1].map(y => `<li>${esc(t(y))}</li>`).join("")}</ul></li>` : `<li>${esc(t(x))}</li>`).join("");
-      const price = paid ? `${esc(t("price_soon"))}` : esc(t("price_free"));
+      const price = paid ? esc(t("price_soon")) : `$0 <small>${esc(t("per_month"))}</small>`;
       let btn = "";
       if (cur === k) btn = paid ? `<button class="btn ghost" data-manage="1">${esc(t("manage"))}</button>` : `<button class="btn ghost" disabled>${esc(t("current"))}</button>`;
       else if (paid) btn = `<button class="btn" data-tier="${k}"${ST.busy ? " disabled" : ""}>${esc(t("choose"))}</button>`;
@@ -81,9 +81,10 @@
     grid.querySelectorAll("[data-tier]").forEach(b => b.onclick = () => buy(b.dataset.tier));
     document.querySelectorAll("[data-manage]").forEach(b => b.onclick = manage);
   }
+  const toAcct = () => { const a = $("acct"); if (a.scrollIntoView) a.scrollIntoView({ behavior: "smooth", block: "center" }); };
   async function buy(tier) {
-    if (!API) { say(t("no_api")); render(); return; }
-    if (!ST.me) { ST.want = tier; ST.step = "email"; say(""); render(); $("acct").scrollIntoView({ behavior: "smooth", block: "center" }); $("em").focus(); return; }
+    if (!API) { say(t("no_api")); render(); toAcct(); return; }
+    if (!ST.me) { ST.want = tier; ST.step = "email"; say(""); render(); toAcct(); $("em").focus(); return; }
     ST.want = null; ST.busy = true; render();
     const r = await call("POST", "/api/checkout", { tier, lang }).catch(() => ({ status: 0, data: {} })); ST.busy = false;
     if (r.status === 200 && r.data.url) { location.href = r.data.url; return; }
