@@ -63,6 +63,11 @@
    "why": "not found"
   },
   {
+   "name": "Mike Gursoy",
+   "firm": "Gursoy Law Firm, P.C.",
+   "why": "not found"
+  },
+  {
    "name": "Jana Al-Akhras",
    "firm": "Ureña & Associates",
    "why": "not found"
@@ -75,11 +80,6 @@
   {
    "name": "Lyndall Bervar",
    "firm": "Ureña & Associates",
-   "why": "not found"
-  },
-  {
-   "name": "Marc Taylor",
-   "firm": "Taylor & Associates Law, P.C.",
    "why": "not found"
   },
   {
@@ -113,6 +113,11 @@
    "why": "not found"
   },
   {
+   "name": "Navjot Khinda",
+   "firm": "Wildes & Weinberg, P.C.",
+   "why": "not found"
+  },
+  {
    "name": "Raquel Wildes Genet",
    "firm": "Wildes & Weinberg, P.C.",
    "why": "not found"
@@ -123,23 +128,18 @@
    "why": "not found"
   },
   {
-   "name": "Helen Yu",
-   "firm": "Wildes & Weinberg, P.C.",
-   "why": "not found"
-  },
-  {
    "name": "Zachary Goldfarb",
-   "firm": "Pryor Cashman LLP",
-   "why": "not found"
-  },
-  {
-   "name": "Scott Schaefer",
    "firm": "Pryor Cashman LLP",
    "why": "not found"
   },
   {
    "name": "Elina Shakhnevich",
    "firm": "Pryor Cashman LLP",
+   "why": "not found"
+  },
+  {
+   "name": "Sophie Glickstein",
+   "firm": "Kauff McGuire & Margolis LLP",
    "why": "not found"
   },
   {
@@ -158,9 +158,9 @@
    "why": "not found"
   },
   {
-   "name": "Ruby Li",
+   "name": "David Johnson",
    "firm": "Gibney, Anthony & Flaherty, LLP",
-   "why": "not found"
+   "why": "11 active registrations with this name"
   },
   {
    "name": "Ellen Poreda",
@@ -198,6 +198,11 @@
    "why": "not found"
   },
   {
+   "name": "Jennifer Pernas",
+   "firm": "Law Offices of Spar & Bernstein",
+   "why": "not found"
+  },
+  {
    "name": "Kodwo Ewusi",
    "firm": "Fibi Law Firm",
    "why": "not found"
@@ -206,11 +211,6 @@
    "name": "Chloe Cheng",
    "firm": "The Law Office of Theodore N. Cox",
    "why": "no active registration"
-  },
-  {
-   "name": "Judy Chang",
-   "firm": "Judy Chang Law Firm, LLC",
-   "why": "not found"
   },
   {
    "name": "Reshma Parmar",
@@ -225,7 +225,7 @@
   {
    "name": "Tina Miller",
    "firm": "Miller & Choe P.C.",
-   "why": "not found"
+   "why": "2 active registrations with this name"
   },
   {
    "name": "Kwangho Yoo",
@@ -233,9 +233,9 @@
    "why": "not found"
   },
   {
-   "name": "Shinwha Kim",
+   "name": "David Kim",
    "firm": "Chongwon Law Group (Kim, Song & Associates, PLLC)",
-   "why": "not found"
+   "why": "2 active registrations with this name"
   },
   {
    "name": "Abadir Barre",
@@ -248,6 +248,16 @@
    "why": "not found"
   },
   {
+   "name": "Kishen Barot",
+   "firm": "Barre Law",
+   "why": "not found"
+  },
+  {
+   "name": "Donald Thompson",
+   "firm": "Kenepaske & Scott, PLLC",
+   "why": "2 active registrations with this name"
+  },
+  {
    "name": "John Zhang",
    "firm": "Zhang & Associates, LLC",
    "why": "not found"
@@ -255,7 +265,7 @@
   {
    "name": "Mort Horowitz",
    "firm": "Zhang & Associates, LLC",
-   "why": "not found"
+   "why": "no active registration"
   },
   {
    "name": "Louis Cammarosano",
@@ -313,6 +323,11 @@
    "why": "not found"
   },
   {
+   "name": "Irma Negron",
+   "firm": "The Romero Firm LLC",
+   "why": "not found"
+  },
+  {
    "name": "Andrew Russell",
    "firm": "The Romero Firm LLC",
    "why": "3 active registrations with this name"
@@ -338,18 +353,8 @@
    "why": "not found"
   },
   {
-   "name": "Eileen Martin",
+   "name": "Nisha Fontaine",
    "firm": "Lippes Mathias LLP",
-   "why": "not found"
-  },
-  {
-   "name": "Andrew Wilson",
-   "firm": "Lippes Mathias LLP",
-   "why": "5 active registrations with this name"
-  },
-  {
-   "name": "Lizabeth Martin",
-   "firm": "Apa, Martin & Buscaglia PLLC",
    "why": "not found"
   },
   {
@@ -368,20 +373,15 @@
    "why": "not found"
   },
   {
-   "name": "Brian Wang",
-   "firm": "Whiteman Osterman & Hanna LLP",
-   "why": "not found"
-  },
-  {
    "name": "Marcos Grael Jr.",
    "firm": "Whiteman Osterman & Hanna LLP",
    "why": "not found"
   }
  ],
  "by_match": {
-  "last name+firm": 10,
-  "name+firm": 226,
-  "unique name": 37
+  "last name+firm": 2,
+  "name+firm": 237,
+  "unique name": 34
  },
  "built": "2026-12-26"
 }
