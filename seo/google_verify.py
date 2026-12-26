@@ -95,10 +95,8 @@ def by_name(name, firm):
     same = [r for r in act if firm.get("county") and r.get("county") == firm["county"] and fits(r.get("company_name"), firm, r) is not False]
     if len(same) == 1:
         return same[0], "name+county"
-    if len(act) == 1 and fits(act[0].get("company_name"), firm, act[0]) is None:
-        return act[0], "name"
-    if len(act) == 1:
-        return None, "registry shows this name at another firm"
+    if len(act) == 1:   # the only active attorney in NY with this name: the registry's company is often out of date
+        return act[0], "name" if fits(act[0].get("company_name"), firm, act[0]) is None else "unique name, other firm in registry"
     return None, f"{len(act)} active with this name"
 
 
