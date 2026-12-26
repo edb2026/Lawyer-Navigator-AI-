@@ -1,0 +1,416 @@
+{
+ "checked": 769,
+ "kept": 692,
+ "not_kept": [
+  {
+   "name": "Erin Mullen Sala",
+   "firm": "Morelli Law Firm",
+   "why": "not found"
+  },
+  {
+   "name": "Thomas Riley",
+   "firm": "Morelli Law Firm",
+   "why": "1 active registrations with this name"
+  },
+  {
+   "name": "Erin Brown",
+   "firm": "Union Law Firm (formerly Hach & Rose)",
+   "why": "4 active registrations with this name"
+  },
+  {
+   "name": "Michael Abel",
+   "firm": "Raphaelson & Levine Law Firm",
+   "why": "2 active registrations with this name"
+  },
+  {
+   "name": "Enrique Hernandez Jr.",
+   "firm": "Raphaelson & Levine Law Firm",
+   "why": "not found"
+  },
+  {
+   "name": "Mark Epstein",
+   "firm": "Pazer, Epstein, Jaffe & Fein",
+   "why": "1 active registrations with this name"
+  },
+  {
+   "name": "Nick Elefterakis",
+   "firm": "Elefterakis, Elefterakis & Panek",
+   "why": "not found"
+  },
+  {
+   "name": "Michael Reich",
+   "firm": "Oresky & Associates",
+   "why": "2 active registrations with this name"
+  },
+  {
+   "name": "Raul Velez III",
+   "firm": "Oresky & Associates",
+   "why": "not found"
+  },
+  {
+   "name": "Jeffrey Fried",
+   "firm": "Pulvers, Pulvers & Thompson",
+   "why": "4 active registrations with this name"
+  },
+  {
+   "name": "Jennifer Golden",
+   "firm": "Pulvers, Pulvers & Thompson",
+   "why": "not found"
+  },
+  {
+   "name": "Melanie Muhlstock",
+   "firm": "Parker Waichman LLP",
+   "why": "not found"
+  },
+  {
+   "name": "Francisco Albites",
+   "firm": "Parker Waichman LLP",
+   "why": "not found"
+  },
+  {
+   "name": "Carrie Guest",
+   "firm": "Parker Waichman LLP",
+   "why": "not found"
+  },
+  {
+   "name": "Cheri Finz",
+   "firm": "Finz & Finz",
+   "why": "not found"
+  },
+  {
+   "name": "Samuel Davis",
+   "firm": "Davis, Saperstein & Salomon",
+   "why": "1 active registrations with this name"
+  },
+  {
+   "name": "Steven Benvenisti",
+   "firm": "Davis, Saperstein & Salomon",
+   "why": "not found"
+  },
+  {
+   "name": "Paul Garfield",
+   "firm": "Davis, Saperstein & Salomon",
+   "why": "not found"
+  },
+  {
+   "name": "Patricia Boguslawski",
+   "firm": "Davis, Saperstein & Salomon",
+   "why": "not found"
+  },
+  {
+   "name": "Daniel Kim",
+   "firm": "Sanders & Kim, PLLC",
+   "why": "13 active registrations with this name"
+  },
+  {
+   "name": "Richard Barnes",
+   "firm": "The Barnes Firm",
+   "why": "1 active registrations with this name"
+  },
+  {
+   "name": "John Murrett Jr.",
+   "firm": "The Barnes Firm",
+   "why": "not found"
+  },
+  {
+   "name": "Michael Edelman",
+   "firm": "Worby Vecchio Eckhardt",
+   "why": "1 active registrations with this name"
+  },
+  {
+   "name": "Andrew Finkelstein",
+   "firm": "Finkelstein & Partners, LLP",
+   "why": "2 active registrations with this name"
+  },
+  {
+   "name": "Michael Duffy",
+   "firm": "Duffy & Duffy, PLLC",
+   "why": "1 active registrations with this name"
+  },
+  {
+   "name": "Sean Duffy",
+   "firm": "Duffy & Duffy, PLLC",
+   "why": "1 active registrations with this name"
+  },
+  {
+   "name": "Edward Smith III",
+   "firm": "Dolce Panepinto",
+   "why": "not found"
+  },
+  {
+   "name": "Ross Cellino",
+   "firm": "Cellino Law",
+   "why": "2 active registrations with this name"
+  },
+  {
+   "name": "Richard Weisbeck Jr.",
+   "firm": "Lipsitz Green Scime Cambria LLP",
+   "why": "not found"
+  },
+  {
+   "name": "Kevin Walsh",
+   "firm": "Pasternack Tilker Ziegler Walsh Stanton & Romano LLP",
+   "why": "2 active registrations with this name"
+  },
+  {
+   "name": "Crystal Clarke",
+   "firm": "Pasternack Tilker Ziegler Walsh Stanton & Romano LLP",
+   "why": "not found"
+  },
+  {
+   "name": "Mary Ellen Duffy",
+   "firm": "Duffy & Duffy, PLLC",
+   "why": "1 active registrations with this name"
+  },
+  {
+   "name": "Robert Grey",
+   "firm": "Grey & Grey, LLP",
+   "why": "3 active registrations with this name"
+  },
+  {
+   "name": "Thomas McManus",
+   "firm": "Sullivan Papain Block McManus Coffinas & Cannavo P.C.",
+   "why": "1 active registrations with this name"
+  },
+  {
+   "name": "Daniel Sawers",
+   "firm": "Sawers & Sackel PLLC",
+   "why": "no active registration"
+  },
+  {
+   "name": "Scott Bottoni",
+   "firm": "Sawers & Sackel PLLC",
+   "why": "not found"
+  },
+  {
+   "name": "Marjorie Fruscione",
+   "firm": "Sawers & Sackel PLLC",
+   "why": "not found"
+  },
+  {
+   "name": "Jay Boardway",
+   "firm": "Losi & Gangi Attorneys at Law",
+   "why": "not found"
+  },
+  {
+   "name": "Michael Roitman",
+   "firm": "Kucher Law Group",
+   "why": "2 active registrations with this name"
+  },
+  {
+   "name": "Jai-Hong Park",
+   "firm": "J. Park Law Firm",
+   "why": "2 active registrations with this name"
+  },
+  {
+   "name": "David Mejia Colgan",
+   "firm": "Law Office of David Mejia Colgan",
+   "why": "not found"
+  },
+  {
+   "name": "Daniel DuBois",
+   "firm": "DuBois Law",
+   "why": "2 active registrations with this name"
+  },
+  {
+   "name": "Jeffrey Hersh",
+   "firm": "Hersh Law, P.C.",
+   "why": "1 active registrations with this name"
+  },
+  {
+   "name": "John Pappalardo",
+   "firm": "Pappalardo & Pappalardo, LLP",
+   "why": "1 active registrations with this name"
+  },
+  {
+   "name": "John Pappalardo Jr.",
+   "firm": "Pappalardo & Pappalardo, LLP",
+   "why": "not found"
+  },
+  {
+   "name": "John Dunn",
+   "firm": "The Law Office of Dehai Zhang",
+   "why": "2 active registrations with this name"
+  },
+  {
+   "name": "Tara Jones Willecke",
+   "firm": "Ziegler Law Group, LLC",
+   "why": "not found"
+  },
+  {
+   "name": "Kelvin Wu",
+   "firm": "Kelvin Wu Law Office (凯文律师楼)",
+   "why": "not found"
+  },
+  {
+   "name": "Ellen Werfel Martineau",
+   "firm": "Berkman Bottger Newman & Schein LLP",
+   "why": "not found"
+  },
+  {
+   "name": "Katharine D'Alessandro",
+   "firm": "The Law Offices of Seidner & Associates, PC",
+   "why": "not found"
+  },
+  {
+   "name": "Bryan Gordon",
+   "firm": "Gordon Law, P.C.",
+   "why": "2 active registrations with this name"
+  },
+  {
+   "name": "William Phillips",
+   "firm": "Phillips & Associates",
+   "why": "1 active registrations with this name"
+  },
+  {
+   "name": "Gregory Calliste Jr.",
+   "firm": "Phillips & Associates",
+   "why": "not found"
+  },
+  {
+   "name": "James O'Donnell",
+   "firm": "Helen F. Dalton & Associates, P.C.",
+   "why": "2 active registrations with this name"
+  },
+  {
+   "name": "Kristi Fanelli Reppel",
+   "firm": "Olinsky Law Group",
+   "why": "not found"
+  },
+  {
+   "name": "D. Maimon Kirschenbaum",
+   "firm": "Kirschenbaum LLP",
+   "why": "2 active registrations with this name"
+  },
+  {
+   "name": "Mike DiGiulio",
+   "firm": "Kirschenbaum LLP",
+   "why": "not found"
+  },
+  {
+   "name": "Joseph Paladino",
+   "firm": "Hiller Comerford Injury & Disability Law, PLLC",
+   "why": "not found"
+  },
+  {
+   "name": "Jack Marcheschi",
+   "firm": "Hiller Comerford Injury & Disability Law, PLLC",
+   "why": "not found"
+  },
+  {
+   "name": "Daniel Minium",
+   "firm": "Hiller Comerford Injury & Disability Law, PLLC",
+   "why": "not found"
+  },
+  {
+   "name": "Won Eik Cho",
+   "firm": "Song Law Firm",
+   "why": "2 active registrations with this name"
+  },
+  {
+   "name": "Milana Dostanitch",
+   "firm": "Lipsky Lowe LLP",
+   "why": "no active registration"
+  },
+  {
+   "name": "Michael Borrelli",
+   "firm": "Borrelli & Associates, P.L.L.C.",
+   "why": "2 active registrations with this name"
+  },
+  {
+   "name": "Shannon Doan",
+   "firm": "Stanley Law Offices",
+   "why": "not found"
+  },
+  {
+   "name": "Arthur Luger",
+   "firm": "Waltzer Law Group",
+   "why": "no active registration"
+  },
+  {
+   "name": "Abraham Kleinman",
+   "firm": "Kleinman LLC",
+   "why": "2 active registrations with this name"
+  },
+  {
+   "name": "Ahmad Keshavarz",
+   "firm": "The Law Office of Ahmad Keshavarz",
+   "why": "not found"
+  },
+  {
+   "name": "Thomas Frank",
+   "firm": "The Frank Firm, P.C.",
+   "why": "2 active registrations with this name"
+  },
+  {
+   "name": "Uri Horowitz",
+   "firm": "Horowitz Law PLLC",
+   "why": "2 active registrations with this name"
+  },
+  {
+   "name": "Vincent Russo",
+   "firm": "Russo Law Group, P.C.",
+   "why": "1 active registrations with this name"
+  },
+  {
+   "name": "Kim Smith",
+   "firm": "Davidow, Davidow, Siegel & Stern, LLP",
+   "why": "6 active registrations with this name"
+  },
+  {
+   "name": "Heng Chen",
+   "firm": "Chen Chen & Associates PLLC",
+   "why": "2 active registrations with this name"
+  },
+  {
+   "name": "Magda Cruz",
+   "firm": "Belkin Burden Goldman, LLP",
+   "why": "not found"
+  },
+  {
+   "name": "Michael Du Boff",
+   "firm": "Ballon Stoll P.C.",
+   "why": "not found"
+  },
+  {
+   "name": "Gregory Cavallo",
+   "firm": "Romano Law PLLC",
+   "why": "not found"
+  },
+  {
+   "name": "David Fish",
+   "firm": "Romano Law PLLC",
+   "why": "2 active registrations with this name"
+  },
+  {
+   "name": "Leah Tarantino Cintineo",
+   "firm": "Underberg & Kessler LLP",
+   "why": "not found"
+  }
+ ],
+ "by_match": {
+  "last name+firm": 13,
+  "name+firm": 559,
+  "unique name": 120
+ },
+ "built": "2026-12-26",
+ "by_cat": {
+  "bankruptcy": 40,
+  "business": 50,
+  "car-accident": 221,
+  "civil-litigation": 65,
+  "consumer-protection": 20,
+  "criminal-defense": 71,
+  "disability": 49,
+  "dui": 54,
+  "employment": 64,
+  "estate-planning": 50,
+  "family": 69,
+  "landlord-tenant": 32,
+  "medical-malpractice": 56,
+  "personal-injury": 289,
+  "real-estate": 57,
+  "traffic": 29,
+  "workers-comp": 61
+ }
+}
