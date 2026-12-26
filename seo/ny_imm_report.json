@@ -1,0 +1,387 @@
+{
+ "checked": 349,
+ "kept": 273,
+ "not_kept": [
+  {
+   "name": "Kathryn Jadeja-Cimone",
+   "firm": "Jadeja-Cimone Law, PC",
+   "why": "no active registration"
+  },
+  {
+   "name": "Sunaina Bawa",
+   "firm": "Jadeja-Cimone Law, PC",
+   "why": "not found"
+  },
+  {
+   "name": "Wendy Claros",
+   "firm": "Jadeja-Cimone Law, PC",
+   "why": "not found"
+  },
+  {
+   "name": "Brigitte Nunez",
+   "firm": "Jadeja-Cimone Law, PC",
+   "why": "not found"
+  },
+  {
+   "name": "Eric Horn",
+   "firm": "Law Office of Eric Horn, PC",
+   "why": "3 active registrations with this name"
+  },
+  {
+   "name": "Ondine Galvez-Sniffin",
+   "firm": "Law Offices of Mark E. Alter",
+   "why": "not found"
+  },
+  {
+   "name": "Hayley Hutchins",
+   "firm": "Relles Law PLLC",
+   "why": "not found"
+  },
+  {
+   "name": "Jesus Cachaya Jr.",
+   "firm": "Osorio Cachaya Law Offices, PLLC",
+   "why": "not found"
+  },
+  {
+   "name": "Safashia Khan-Semiz",
+   "firm": "Youman, Madeo & Fasano, LLP",
+   "why": "not found"
+  },
+  {
+   "name": "Rolando Ruano",
+   "firm": "Barrera Legal Group",
+   "why": "not found"
+  },
+  {
+   "name": "David Bell",
+   "firm": "Palacios Law Group",
+   "why": "2 active registrations with this name"
+  },
+  {
+   "name": "Deron Smallcomb",
+   "firm": "Modern Law Group, P.C.",
+   "why": "not found"
+  },
+  {
+   "name": "Jana Al-Akhras",
+   "firm": "Ureña & Associates",
+   "why": "not found"
+  },
+  {
+   "name": "Nadine Juweid",
+   "firm": "Ureña & Associates",
+   "why": "not found"
+  },
+  {
+   "name": "Lyndall Bervar",
+   "firm": "Ureña & Associates",
+   "why": "not found"
+  },
+  {
+   "name": "Marc Taylor",
+   "firm": "Taylor & Associates Law, P.C.",
+   "why": "not found"
+  },
+  {
+   "name": "Brian Figeroux",
+   "firm": "Figeroux & Associates",
+   "why": "no active registration"
+  },
+  {
+   "name": "Steven Weinberg",
+   "firm": "Wildes & Weinberg, P.C.",
+   "why": "4 active registrations with this name"
+  },
+  {
+   "name": "Caroline Gabela-Monteiro",
+   "firm": "Wildes & Weinberg, P.C.",
+   "why": "not found"
+  },
+  {
+   "name": "Mia Ganotice-Olis",
+   "firm": "Wildes & Weinberg, P.C.",
+   "why": "not found"
+  },
+  {
+   "name": "Joshua Mitson",
+   "firm": "Wildes & Weinberg, P.C.",
+   "why": "not found"
+  },
+  {
+   "name": "Amy Bakst",
+   "firm": "Wildes & Weinberg, P.C.",
+   "why": "not found"
+  },
+  {
+   "name": "Raquel Wildes Genet",
+   "firm": "Wildes & Weinberg, P.C.",
+   "why": "not found"
+  },
+  {
+   "name": "Ned Siegel",
+   "firm": "Wildes & Weinberg, P.C.",
+   "why": "not found"
+  },
+  {
+   "name": "Helen Yu",
+   "firm": "Wildes & Weinberg, P.C.",
+   "why": "not found"
+  },
+  {
+   "name": "Zachary Goldfarb",
+   "firm": "Pryor Cashman LLP",
+   "why": "not found"
+  },
+  {
+   "name": "Scott Schaefer",
+   "firm": "Pryor Cashman LLP",
+   "why": "not found"
+  },
+  {
+   "name": "Elina Shakhnevich",
+   "firm": "Pryor Cashman LLP",
+   "why": "not found"
+  },
+  {
+   "name": "Michael Mandel",
+   "firm": "Kauff McGuire & Margolis LLP",
+   "why": "3 active registrations with this name"
+  },
+  {
+   "name": "Nathalie Armas",
+   "firm": "Gibney, Anthony & Flaherty, LLP",
+   "why": "not found"
+  },
+  {
+   "name": "Jasveer Jabbal",
+   "firm": "Gibney, Anthony & Flaherty, LLP",
+   "why": "not found"
+  },
+  {
+   "name": "Ruby Li",
+   "firm": "Gibney, Anthony & Flaherty, LLP",
+   "why": "not found"
+  },
+  {
+   "name": "Ellen Poreda",
+   "firm": "Gibney, Anthony & Flaherty, LLP",
+   "why": "not found"
+  },
+  {
+   "name": "Vanessa Seckin",
+   "firm": "Gibney, Anthony & Flaherty, LLP",
+   "why": "not found"
+  },
+  {
+   "name": "Shannon Laguerre-Maingrette",
+   "firm": "Law Offices of Spar & Bernstein",
+   "why": "not found"
+  },
+  {
+   "name": "Bryan Johnson-Xenitelis",
+   "firm": "Law Offices of Spar & Bernstein",
+   "why": "not found"
+  },
+  {
+   "name": "Emily McKenzie",
+   "firm": "Law Offices of Spar & Bernstein",
+   "why": "not found"
+  },
+  {
+   "name": "Yvette Wang",
+   "firm": "Law Offices of Spar & Bernstein",
+   "why": "not found"
+  },
+  {
+   "name": "Wanda Boeri",
+   "firm": "Law Offices of Spar & Bernstein",
+   "why": "not found"
+  },
+  {
+   "name": "Kodwo Ewusi",
+   "firm": "Fibi Law Firm",
+   "why": "not found"
+  },
+  {
+   "name": "Chloe Cheng",
+   "firm": "The Law Office of Theodore N. Cox",
+   "why": "no active registration"
+  },
+  {
+   "name": "Judy Chang",
+   "firm": "Judy Chang Law Firm, LLC",
+   "why": "not found"
+  },
+  {
+   "name": "Reshma Parmar",
+   "firm": "Judy Chang Law Firm, LLC",
+   "why": "not found"
+  },
+  {
+   "name": "Chang Choe",
+   "firm": "Miller & Choe P.C.",
+   "why": "not found"
+  },
+  {
+   "name": "Tina Miller",
+   "firm": "Miller & Choe P.C.",
+   "why": "not found"
+  },
+  {
+   "name": "Kwangho Yoo",
+   "firm": "Yoo & Kim LLP",
+   "why": "not found"
+  },
+  {
+   "name": "Shinwha Kim",
+   "firm": "Chongwon Law Group (Kim, Song & Associates, PLLC)",
+   "why": "not found"
+  },
+  {
+   "name": "Abadir Barre",
+   "firm": "Barre Law",
+   "why": "not found"
+  },
+  {
+   "name": "Janelle Barre",
+   "firm": "Barre Law",
+   "why": "not found"
+  },
+  {
+   "name": "John Zhang",
+   "firm": "Zhang & Associates, LLC",
+   "why": "not found"
+  },
+  {
+   "name": "Mort Horowitz",
+   "firm": "Zhang & Associates, LLC",
+   "why": "not found"
+  },
+  {
+   "name": "Louis Cammarosano",
+   "firm": "Zhang & Associates, LLC",
+   "why": "1 active registrations with this name"
+  },
+  {
+   "name": "Poonam Minhas",
+   "firm": "Law Offices of P. Minhas, P.C.",
+   "why": "not found"
+  },
+  {
+   "name": "Patricia Sozio",
+   "firm": "Law Offices of P. Minhas, P.C.",
+   "why": "not found"
+  },
+  {
+   "name": "Jennifer Wysocki",
+   "firm": "Law Offices of P. Minhas, P.C.",
+   "why": "not found"
+  },
+  {
+   "name": "Alexandra Bondikov",
+   "firm": "Pollack, Pollack, Isaac & DeCicco, LLP",
+   "why": "not found"
+  },
+  {
+   "name": "Muhammad Atif",
+   "firm": "Atif Law Firm",
+   "why": "not found"
+  },
+  {
+   "name": "Cheddi Jagan II",
+   "firm": "Law Office of Cheddi B. Jagan II, Esq.",
+   "why": "not found"
+  },
+  {
+   "name": "Richard La Salle",
+   "firm": "Law Offices of Richard La Salle",
+   "why": "not found"
+  },
+  {
+   "name": "Anibal Romero",
+   "firm": "The Romero Firm LLC",
+   "why": "not found"
+  },
+  {
+   "name": "Eugenia Mendoza",
+   "firm": "The Romero Firm LLC",
+   "why": "not found"
+  },
+  {
+   "name": "Sebastian Harley",
+   "firm": "The Romero Firm LLC",
+   "why": "not found"
+  },
+  {
+   "name": "Andrew Russell",
+   "firm": "The Romero Firm LLC",
+   "why": "3 active registrations with this name"
+  },
+  {
+   "name": "Cassandre Lamarre",
+   "firm": "The Romero Firm LLC",
+   "why": "not found"
+  },
+  {
+   "name": "Denisse Gomez",
+   "firm": "Borja Law Firm P.C.",
+   "why": "not found"
+  },
+  {
+   "name": "JJ Zhang",
+   "firm": "TEZ Law Firm (Tez Law P.C.)",
+   "why": "not found"
+  },
+  {
+   "name": "Lindsey Frey",
+   "firm": "Hodgson Russ LLP",
+   "why": "not found"
+  },
+  {
+   "name": "Eileen Martin",
+   "firm": "Lippes Mathias LLP",
+   "why": "not found"
+  },
+  {
+   "name": "Andrew Wilson",
+   "firm": "Lippes Mathias LLP",
+   "why": "5 active registrations with this name"
+  },
+  {
+   "name": "Lizabeth Martin",
+   "firm": "Apa, Martin & Buscaglia PLLC",
+   "why": "not found"
+  },
+  {
+   "name": "Azin Ahmadi",
+   "firm": "Harris Beach Murtha",
+   "why": "not found"
+  },
+  {
+   "name": "Jarrod Sharp",
+   "firm": "Harris Beach Murtha",
+   "why": "not found"
+  },
+  {
+   "name": "Bilal Sultan",
+   "firm": "Harris Beach Murtha",
+   "why": "not found"
+  },
+  {
+   "name": "Brian Wang",
+   "firm": "Whiteman Osterman & Hanna LLP",
+   "why": "not found"
+  },
+  {
+   "name": "Marcos Grael Jr.",
+   "firm": "Whiteman Osterman & Hanna LLP",
+   "why": "not found"
+  }
+ ],
+ "by_match": {
+  "last name+firm": 10,
+  "name+firm": 226,
+  "unique name": 37
+ },
+ "built": "2026-12-26"
+}
