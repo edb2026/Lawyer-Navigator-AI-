@@ -1057,16 +1057,18 @@ function nyLocal(counties, words, spec) {
   return all.filter(r => (!counties || counties.includes(r.county)) && (!rx.length || rx.some(x => x.test((r.company_name || "").toUpperCase()))))
     .sort((a, b) => (a.year_admitted || "9999").localeCompare(b.year_admitted || "9999") || (a.last_name || "").localeCompare(b.last_name || ""));
 }
+/* attorneys who speak the language the site is shown in come first (languages only as their firm's site states them) */
+const nyLangFirst = rows => LANG === "en" ? rows : rows.filter(r => (nyLangs(r)?.langs || []).includes(LANG)).concat(rows.filter(r => !(nyLangs(r)?.langs || []).includes(LANG)));
 async function nyMatch() {
   const words = NY_FIRM_WORDS[S.spec] || [];
   const county = nyCounty(S.city);
   if ((window.NY_LAWYERS || []).length) {
-    let rows = county ? nyLocal([county], words, S.spec).slice(0, 12) : [], wider = false;
+    let rows = county ? nyLangFirst(nyLocal([county], words, S.spec)).slice(0, 12) : [], wider = false;
     if (rows.length < 5) {
       const area = county && NY_METRO.includes(county) ? NY_METRO : NYC;
       const seen = new Set(rows.map(r => r.registration_number));
-      const more = nyLocal(area, words, S.spec).filter(r => !seen.has(r.registration_number));
-      rows = rows.concat(more).slice(0, 12); wider = more.length > 0;
+      const more = nyLangFirst(nyLocal(area, words, S.spec).filter(r => !seen.has(r.registration_number)));
+      rows = nyLangFirst(rows.concat(more).slice(0, 12)); wider = more.length > 0;
     }
     if (rows.length) {
       S.ny = { rows, words, county, wider };
@@ -1142,7 +1144,7 @@ function nyBlock() {
   if (n.error) return title + `<div class="rs"><p>${esc(t("ny_unavailable"))}</p><p class="cft"><a class="btn" href="${PUBLIC_SITE}#ny" target="_blank" rel="noopener">${esc(t("ny_site"))}</a><a class="btn gh" href="${NY_OFFICIAL}" target="_blank" rel="noopener">${esc(t("ny_official"))}</a></p></div>`;
   const note = `<div class="rs"><p class="small">${esc(t("nym_note"))}</p>${(n.rows || []).some(r => r.src) ? `<p class="small">${esc(t("nym_site"))}</p>` : ""}${n.wider ? `<p class="small" style="color:var(--hi)">${esc(t("nym_wider", { city: S.city || "New York" }))}</p>` : ""}</div>`;
   if (!n.rows.length) return title + note + `<p>${esc(t("nym_none"))}</p><p><a class="btn gh" href="#ny">${esc(t("nav_ny"))}</a></p>`;
-  const cards = n.rows.map(r => nyCard(r, n.words)).join("");
+  const cards = nyLangFirst(n.rows).map(r => nyCard(r, n.words)).join("");
   return title + note + `<div class="grid">${cards}</div><p class="small muted">${esc(t("ny_source", { date: new Date().toLocaleDateString(LANG) }))}</p>`;
 }
 
