@@ -1121,7 +1121,7 @@ function nyCard(r, words, lic) {
       <div><span class="badge b-ok">${I.shield(12)} ${esc(t("nym_official"))}</span>${lic ? ` <span class="badge b-demo">${esc(t("nyf_lic"))}</span>` : ""}</div></div>
       <p class="trustline ok">${I.shield(16)} <b>${t("s_license")}:</b> ${esc(statusLabel(nyStatus(r.status)))}<span class="muted"> · NY Courts ${esc(t("checked_on", { date: lic ? nyfDate() : new Date().toLocaleDateString(LANG) }))}</span></p>
       ${yrs != null ? `<p class="small muted">${esc(t("r_years", { n: yrs }))}</p>` : ""}
-      ${hitw && !lic && !r.src ? `<p class="small" style="color:var(--warn)">⚠ ${esc(t("nym_hint", { w: hitw.toLowerCase() }))}</p>` : ""}
+      
       ${r.src ? `<p class="small"><a href="${esc(r.src)}" target="_blank" rel="noopener"><b>${esc(r.cats && !lic && S.spec && (r.cats || []).includes(S.spec) ? t("nyf_prac2", { cat: t("cats." + S.spec) }) : t("nyf_prac"))}</b> ↗</a></p>` : ""}
       ${nyLangs(r) && (lic || r.src) ? `<p class="small"><b>${esc(t("nyf_langs"))}:</b> ${esc(nyLangs(r).langs.map(isoLangName).join(", "))} · <a href="${esc(nyLangs(r).src)}" target="_blank" rel="noopener">${esc(t("nyf_bysite"))} ↗</a></p><p class="small muted">NY #${esc(r.registration_number)}</p>` : `<p class="small muted">NY #${esc(r.registration_number)} · ${esc(t("nym_lang"))}</p>`}
       <div class="cft"><a class="btn big" href="${NY_OFFICIAL}" target="_blank" rel="noopener">${esc(t("ny_official"))}</a></div></article>`;
@@ -1170,7 +1170,7 @@ function glCard(f) {
       ${f.rating ? `<p class="glstar"><b>★ ${esc(f.rating.toFixed(1))}</b> <a href="${esc(map)}" target="_blank" rel="noopener">${esc(t("gl_reviews", { n: f.reviews || 0 }))} ↗</a></p>` : ""}
       <p class="small"><b>${esc(t("gl_atty"))}:</b></p><ul class="glatt small">${att}</ul>
       ${(f.langs || []).length ? `<p class="small"><b>${esc(t("nyf_langs"))}:</b> ${esc(f.langs.map(isoLangName).join(", "))}</p>` : ""}
-      <div class="cft">${f.phone ? `<a class="btn big" href="${esc(telHref(f.phone))}">📞 ${esc(f.phone)}</a>` : ""}${f.web ? `<a class="btn gh" href="${esc(f.web)}" target="_blank" rel="noopener">${esc(t("gl_site"))} ↗</a>` : ""}<a class="btn gh" href="${NY_OFFICIAL}" target="_blank" rel="noopener">${esc(t("ny_official"))}</a></div></article>`;
+      <div class="cft">${f.phone ? `<a class="btn big" href="${esc(telHref(f.phone))}">📞 ${esc(f.phone)}</a>` : ""}${/^https?:\/\/[^/]+\.[a-z]/i.test(f.web || "") ? `<a class="btn gh" href="${esc(f.web)}" target="_blank" rel="noopener">${esc(t("gl_site"))} ↗</a>` : ""}<a class="btn gh" href="${NY_OFFICIAL}" target="_blank" rel="noopener">${esc(t("ny_official"))}</a></div></article>`;
 }
 const glHead = (n, wider, city) => `<h3 class="nyfg">${esc(t("gl_h1", { n }))}</h3><div class="rs"><p class="small">${esc(t("gl_note"))}</p>${wider ? `<p class="small" style="color:var(--hi)">${esc(t("nym_wider", { city: city || "New York" }))}</p>` : ""}</div>`;
 const glRegHead = () => `<h3 class="nyfg">${esc(t("gl_h2"))}</h3><div class="rs"><p class="small">${esc(t("gl_note2"))}</p></div>`;
