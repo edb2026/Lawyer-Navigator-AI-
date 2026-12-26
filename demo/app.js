@@ -532,7 +532,8 @@ async function letterRead(cv) {
   $("#lmsg").textContent = t("letter_reading");
   const sample = await sampleReady;
   try {
-    if (!sample || !(await sample.limits()).images) { LT.result = letterExample(); LT.demo = true; }
+    if ((!sample || !(await sample.limits()).images) && window.LNPay && window.LNPay.on) { if (!(await letterServer(cv))) return; }
+    else if (!sample || !(await sample.limits()).images) { LT.result = letterExample(); LT.demo = true; }
     else {
       const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", 0.85));   // black boxes are part of the pixels sent
       const lang = LETTER_LANG[LANG] || "English";
@@ -559,6 +560,27 @@ If the image is not a letter or document, or is unreadable, set readable to fals
     $("#lmsg").textContent = e && e.code === "not_granted" ? t("letter_not_granted") : t("letter_err");
     $("#lgo").disabled = false;
   } finally { LT.busy = false; }
+}
+/* on the site (outside the Claude app), when paid plans are switched on in pricing/config.js:
+ * the letter goes to our server, which checks the plan (free: 1 letter a month) and asks Claude. Returns false when it stopped with a message. */
+async function payText() {
+  if (!window.PAY_I18N) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = "../pricing/i18n.js?v=1"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  return (k, v) => { const L = window.PAY_I18N; let s = (L[LANG] && L[LANG][k]) || L.en[k] || k; if (v) s = s.replace(/\{(\w+)\}/g, (m, x) => v[x] ?? m); return s; };
+}
+async function letterServer(cv) {
+  const P = window.LNPay, pt = await payText(), plans = `../pricing/?lang=${LANG}`;
+  const stop = (msg, href, label) => { $("#lmsg").innerHTML = `<p class="warnbox">${esc(msg)}</p>${href ? `<p><a class="btn" href="${esc(href)}">${esc(label)}</a></p>` : ""}`; $("#lgo").disabled = false; return false; };
+  if (!P.token()) return stop(pt("letter_need_signin"), plans + "#signin", pt("signin"));
+  const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", 0.85));
+  const b64 = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(String(fr.result).split(",")[1] || ""); fr.readAsDataURL(blob); });
+  const r = await P.call("POST", "/api/letter", { image: b64, media_type: "image/jpeg", lang_name: LETTER_LANG[LANG] || "English", categories: CAT_SLUGS });
+  if (r.status === 401) return stop(pt("letter_need_signin"), plans + "#signin", pt("signin"));
+  if (r.status === 402) return stop(pt("letter_limit", { date: new Date(r.data.next + "T12:00:00").toLocaleDateString(LANG, { day: "numeric", month: "long" }) }), plans, pt("letter_plans"));
+  if (r.status !== 200) return stop(pt("letter_busy"));
+  const res = r.data.result;
+  LT.result = res && typeof res === "object" ? res : { readable: false }; LT.demo = false;
+  LT.lang = LANG; LT.byLang = { [LANG]: LT.result }; LT.trFail = {};
+  return true;
 }
 /* the explanation must be in the visitor's language: if it still came back in English, translate it (text fields only) */
 function letterText(r) { return [r.kind, r.summary, r.deadline_what, ...(r.actions || []), ...((r.dates || []).map(d => d && d.what))].filter(Boolean).join(" "); }

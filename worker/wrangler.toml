@@ -1,0 +1,29 @@
+# Paid plans API for smartlawyernavigator.com. Not live until deployed and pricing/config.js points to it.
+name = "ln-pay"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ln-pay"
+database_id = "REPLACE_AFTER_wrangler_d1_create"
+
+[vars]
+ALLOWED_ORIGINS = "https://smartlawyernavigator.com,https://www.smartlawyernavigator.com"
+PRICING_URL = "https://smartlawyernavigator.com/pricing/"
+MAIL_FROM = "Smart Lawyer Navigator <login@smartlawyernavigator.com>"
+# Stripe price ids (price_...) for each plan, set once the prices exist in Stripe. Empty = that plan can't be bought yet.
+PRICE_L1 = ""
+PRICE_L2 = ""
+PRICE_L3 = ""
+# MailerLite group ids for each plan
+ML_GROUP_FREE = "207891066172474409"
+ML_GROUP_L1 = "207891066608682289"
+ML_GROUP_L2 = "207891067029161280"
+ML_GROUP_L3 = "207891067501020707"
+# Model for letter explanations (needs ANTHROPIC_API_KEY)
+LETTER_MODEL = "claude-opus-5-6"
+
+# Secrets (wrangler secret put NAME), never in this file:
+# STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, RESEND_API_KEY, MAILERLITE_API_KEY, ANTHROPIC_API_KEY, CODE_PEPPER
