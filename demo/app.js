@@ -1041,7 +1041,13 @@ async function nyQuery(counties, words) {
 /* The official NY list bundled with the site (demo/ny-lawyers.js, rebuilt by the SEO job) is used first:
  * same filters as the city pages (whole words, no courts or agencies) and it works where live requests are blocked. */
 function nyLocal(counties, words) {
-  const all = window.NY_LAWYERS || [];
+  let all = window.NY_LAWYERS || [];
+  if (words.includes("IMMIGRATION") && (window.NY_IMM_EXTRA || []).length) {   // + attorneys whose firm's own site shows immigration work
+    const have = new Set(all.map(r => r.registration_number)), extra = window.NY_IMM_EXTRA.filter(r => !have.has(r.registration_number));
+    all = all.filter(r => (!counties || counties.includes(r.county)) && words.some(w => new RegExp("(^|[^A-Z])" + w + "([^A-Z]|$)").test((r.company_name || "").toUpperCase())))
+      .concat(extra.filter(r => !counties || counties.includes(r.county)));
+    return all.sort((a, b) => (a.year_admitted || "9999").localeCompare(b.year_admitted || "9999") || (a.last_name || "").localeCompare(b.last_name || ""));
+  }
   const rx = words.map(w => new RegExp("(^|[^A-Z])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^A-Z]|$)"));
   return all.filter(r => (!counties || counties.includes(r.county)) && (!rx.length || rx.some(x => x.test((r.company_name || "").toUpperCase()))))
     .sort((a, b) => (a.year_admitted || "9999").localeCompare(b.year_admitted || "9999") || (a.last_name || "").localeCompare(b.last_name || ""));
@@ -1085,7 +1091,8 @@ function nyCard(r, words, lic) {
       <p class="trustline ok">${I.shield(16)} <b>${t("s_license")}:</b> ${esc(statusLabel(nyStatus(r.status)))}<span class="muted"> · NY Courts ${esc(t("checked_on", { date: lic ? nyfDate() : new Date().toLocaleDateString(LANG) }))}</span></p>
       ${yrs != null ? `<p class="small muted">${esc(t("r_years", { n: yrs }))}</p>` : ""}
       ${hitw && !lic ? `<p class="small" style="color:var(--warn)">⚠ ${esc(t("nym_hint", { w: hitw.toLowerCase() }))}</p>` : ""}
-      ${lic && nyLangs(r) ? `<p class="small"><b>${esc(t("nyf_langs"))}:</b> ${esc(nyLangs(r).langs.map(isoLangName).join(", "))} · <a href="${esc(nyLangs(r).src)}" target="_blank" rel="noopener">${esc(t("nyf_bysite"))} ↗</a></p><p class="small muted">NY #${esc(r.registration_number)}</p>` : `<p class="small muted">NY #${esc(r.registration_number)} · ${esc(t("nym_lang"))}</p>`}
+      ${r.src ? `<p class="small"><b>${esc(t("nyf_prac"))}</b> · <a href="${esc(r.src)}" target="_blank" rel="noopener">${esc(r.site_firm || t("nyf_bysite"))} ↗</a></p>` : ""}
+      ${nyLangs(r) && (lic || r.src) ? `<p class="small"><b>${esc(t("nyf_langs"))}:</b> ${esc(nyLangs(r).langs.map(isoLangName).join(", "))} · <a href="${esc(nyLangs(r).src)}" target="_blank" rel="noopener">${esc(t("nyf_bysite"))} ↗</a></p><p class="small muted">NY #${esc(r.registration_number)}</p>` : `<p class="small muted">NY #${esc(r.registration_number)} · ${esc(t("nym_lang"))}</p>`}
       <div class="cft"><a class="btn big" href="${NY_OFFICIAL}" target="_blank" rel="noopener">${esc(t("ny_official"))}</a></div></article>`;
 }
 /* Immigration law is federal: until each state's own lawyer lists are available, every state shows the New York
@@ -1100,7 +1107,7 @@ const NY_IMM_LANGS = {
 };
 const LANG_EN = { es: "Spanish", pt: "Portuguese", it: "Italian", fr: "French", ru: "Russian", ar: "Arabic", he: "Hebrew", zh: "Chinese", hi: "Hindi", pl: "Polish", tl: "Tagalog", vi: "Vietnamese", ko: "Korean", ht: "Haitian Creole", uk: "Ukrainian", bn: "Bengali", en: "English" };
 function isoLangName(code) { try { const n = new Intl.DisplayNames([LANG], { type: "language" }).of(code); if (n && n !== code) return n; } catch {} return LANG_EN[code] || code; }
-const nyLangs = r => NY_IMM_LANGS[(r.company_name || "").toUpperCase().trim()] || null;
+const nyLangs = r => (r.langs && r.langs.length ? { langs: r.langs, src: r.langs_src || r.src } : NY_IMM_LANGS[(r.company_name || "").toUpperCase().trim()] || null);
 let NYF_ALL = false;
 const nyfDate = () => { try { return new Date((window.NY_LAWYERS_UPDATED || "") + "T12:00:00").toLocaleDateString(LANG); } catch { return window.NY_LAWYERS_UPDATED || ""; } };
 function nyFedBlock() {
