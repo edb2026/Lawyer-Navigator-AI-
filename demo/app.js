@@ -1084,14 +1084,14 @@ async function nyMatch() {
 }
 function nyCard(r, words, lic) {
     const name = titleCase([r.first_name, r.middle_name, r.last_name].filter(Boolean).join(" ")) + (r.suffix ? " " + titleCase(r.suffix) : "");
-    const firm = titleCase(r.company_name), hitw = (words || []).find(w => (r.company_name || "").toUpperCase().includes(w));
+    const firm = r.site_firm || titleCase(r.company_name), hitw = (words || []).find(w => (r.company_name || "").toUpperCase().includes(w));
     const yrs = r.year_admitted ? YEAR - +r.year_admitted : null;
     return `<article class="card"><div class="chd"><div class="cid"><div class="mono">${esc((r.first_name || " ")[0] + (r.last_name || " ")[0])}</div><div><span class="name">${esc(name)}</span><div class="muted small">${esc([firm, titleCase(r.city)].filter(Boolean).join(" · "))}</div></div></div>
       <div><span class="badge b-ok">${I.shield(12)} ${esc(t("nym_official"))}</span>${lic ? ` <span class="badge b-demo">${esc(t("nyf_lic"))}</span>` : ""}</div></div>
       <p class="trustline ok">${I.shield(16)} <b>${t("s_license")}:</b> ${esc(statusLabel(nyStatus(r.status)))}<span class="muted"> · NY Courts ${esc(t("checked_on", { date: lic ? nyfDate() : new Date().toLocaleDateString(LANG) }))}</span></p>
       ${yrs != null ? `<p class="small muted">${esc(t("r_years", { n: yrs }))}</p>` : ""}
       ${hitw && !lic ? `<p class="small" style="color:var(--warn)">⚠ ${esc(t("nym_hint", { w: hitw.toLowerCase() }))}</p>` : ""}
-      ${r.src ? `<p class="small"><b>${esc(t("nyf_prac"))}</b> · <a href="${esc(r.src)}" target="_blank" rel="noopener">${esc(r.site_firm || t("nyf_bysite"))} ↗</a></p>` : ""}
+      ${r.src ? `<p class="small"><a href="${esc(r.src)}" target="_blank" rel="noopener"><b>${esc(t("nyf_prac"))}</b> ↗</a></p>` : ""}
       ${nyLangs(r) && (lic || r.src) ? `<p class="small"><b>${esc(t("nyf_langs"))}:</b> ${esc(nyLangs(r).langs.map(isoLangName).join(", "))} · <a href="${esc(nyLangs(r).src)}" target="_blank" rel="noopener">${esc(t("nyf_bysite"))} ↗</a></p><p class="small muted">NY #${esc(r.registration_number)}</p>` : `<p class="small muted">NY #${esc(r.registration_number)} · ${esc(t("nym_lang"))}</p>`}
       <div class="cft"><a class="btn big" href="${NY_OFFICIAL}" target="_blank" rel="noopener">${esc(t("ny_official"))}</a></div></article>`;
 }

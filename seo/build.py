@@ -381,7 +381,7 @@ def imm_tokens(s):
 
 def imm_query(where):
     q = {"$select": "registration_number,first_name,middle_name,last_name,suffix,company_name,city,county,state,year_admitted,status",
-         "$where": where, "$limit": "200"}
+         "$where": where, "$limit": "1000"}
     req = urllib.request.Request(NY_API + "?" + urllib.parse.urlencode(q), headers={"Accept": "application/json", "User-Agent": "LawyerNavigatorAI-SEO-build"})
     tok = os.getenv("NY_SOCRATA_APP_TOKEN")
     if tok:
@@ -394,33 +394,41 @@ def imm_query(where):
     return None
 
 
-def imm_pick(c, recs):
-    """recs: every registration (any status) whose last name fits. Returns (record, how) or (None, reason)."""
-    first = imm_norm(c.get("first")).replace(".", " ").split()
-    f0 = first[0] if first else ""
-    mid = imm_norm(c.get("middle")).replace(".", " ").split()
-    firm = imm_tokens(c.get("firm")) | {imm_norm(c.get("last")).split()[-1]} if c.get("last") else imm_tokens(c.get("firm"))
-    named = [r for r in recs if f0 and imm_norm(r.get("first_name")).startswith(f0)]
-    def fits_firm(r):
-        return bool(firm & imm_tokens(r.get("company_name")))
+def imm_first(s):
+    w = imm_norm(s).replace(".", " ").replace("-", " ").split()
+    return w[0] if w else ""
+
+
+def imm_pick(c, named, byfirm_recs=None):
+    """named: every registration (any status) with this last name and a first name starting like the candidate's.
+    byfirm_recs: every registration with this last name (for a first name written differently, e.g. Mike / Michael).
+    Returns (record, how) or (None, reason)."""
+    mid = imm_first(c.get("middle"))
+    own = set(imm_norm(c.get("last")).replace("-", " ").split())
+    firm = imm_tokens(c.get("firm"))
+    def fits(r, toks):
+        return bool(toks & imm_tokens(r.get("company_name")))
     def ok(r):
         return r.get("status") in ACTIVE and for_hire(r.get("company_name"))
     if named:
         act = [r for r in named if ok(r)]
         if mid and len(act) > 1:
-            act = [r for r in act if imm_norm(r.get("middle_name")).startswith(mid[0][0])] or act
-        if len(act) == 1 and (len(named) == 1 or fits_firm(act[0])):
-            return act[0], "name+firm" if fits_firm(act[0]) else "unique name"
-        byfirm = [r for r in act if fits_firm(r)]
+            act = [r for r in act if imm_norm(r.get("middle_name")).startswith(mid[0])] or act
+        withown = firm | own
+        if len(act) == 1 and (len(named) == 1 or fits(act[0], withown)):
+            return act[0], "name+firm" if fits(act[0], withown) else "unique name"
+        byfirm = [r for r in act if fits(r, withown)]
         if len(byfirm) == 1:
             return byfirm[0], "name+firm"
         if not act:
-            return None, "no active registration" if named else "not found"
+            return None, "no active registration"
         return None, f"{len(act)} active registrations with this name"
-    # first name written differently (Mike / Michael): accept only one active registration at the same firm
-    byfirm = [r for r in recs if ok(r) and fits_firm(r)]
-    if len(byfirm) == 1:
-        return byfirm[0], "last name+firm"
+    # first name written differently: only one active registration whose company shares a firm word that is not the surname
+    other = firm - own
+    if byfirm_recs and other and len(byfirm_recs) < 1000:
+        hits = [r for r in byfirm_recs if ok(r) and fits(r, other)]
+        if len(hits) == 1:
+            return hits[0], "last name+firm"
     return None, "not found"
 
 
@@ -435,14 +443,19 @@ def imm_verify():
         if not last:
             continue
         variants = sorted({last, last.replace("-", " "), last.replace(" ", "-"), (c.get("last") or "").upper().strip()} - {""})
-        where = "upper(last_name) in(" + ",".join("'" + v.replace("'", "''") + "'" for v in variants) + ")"
-        recs = imm_query(where)
+        lw = "upper(last_name) in(" + ",".join("'" + v.replace("'", "''") + "'" for v in variants) + ")"
+        f0 = imm_first(c.get("first"))
+        named = imm_query(lw + f" AND upper(first_name) like '{f0}%'") if f0 else []
         time.sleep(0.3)
         report["checked"] += 1
-        if recs is None:
+        if named is None:
             report["not_kept"].append({"name": f"{c.get('first')} {c.get('last')}", "firm": c.get("firm"), "why": "data.ny.gov did not answer"})
             continue
-        r, how = imm_pick(c, recs)
+        byfirm = None
+        if not named:
+            byfirm = imm_query(lw) or []
+            time.sleep(0.3)
+        r, how = imm_pick(c, named, byfirm)
         if not r:
             report["not_kept"].append({"name": f"{c.get('first')} {c.get('last')}", "firm": c.get("firm"), "why": how})
             continue
