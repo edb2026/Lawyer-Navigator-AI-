@@ -666,8 +666,10 @@ function dvCard() {             // Green Card lottery: official State Department
   return `<div class="immsep rvsep dvsep"><a class="chip immlink" href="${DV_URL}" target="_blank" rel="noopener"><span aria-hidden="true">🎟️</span><span>${esc(t("dv_btn"))}</span><span class="small muted">${esc(t("dv_sub"))}</span></a>
     <p class="small muted dvinfo"><a href="${DV_INFO}" target="_blank" rel="noopener">${esc(t("dv_info"))}</a></p></div>`;
 }
+const MOIA_URL = "https://www.nyc.gov/site/immigrants/legal-resources/moia-immigration-legal-support-hotline.page";   // NYC official, checked 2026-12-26
 function immList(dv = true) {
   return `${dv ? dvCard() : ""}<div class="immgrid">${IMM_LINKS.map(([k, u], i) => ext(u, "big", esc(t(k)))).join("")}<a class="btn big" href="#countries">🌐 ${esc(t("cr_btn"))}</a><a class="btn big" href="#news">${esc(t("nav_news"))}</a></div>
+    ${((typeof S !== "undefined" && S.state) || savedState()) === "NY" ? `<div class="rs"><p><b>${esc(t("moia_imm"))}</b></p><p class="small">${esc(t("moia_how"))}</p><p class="small">🗣 ${esc(t("free_ownlang"))}</p><div class="cft"><a class="btn" href="tel:8003540365">☎ 800-354-0365</a>${ext(MOIA_URL, "gh", esc(t("free_site")) + " ↗")}</div></div>` : ""}
     <p class="small muted">${esc(t("imm_fee_note"))}</p><p class="small muted">${esc(t("imm_note"))}</p>`;
 }
 function immBlock(open) {
@@ -1178,6 +1180,7 @@ function freeCard(o) {
   return `<article class="card free"><div class="chd"><div><span class="name">${esc(o.name)}</span><div class="muted small">${esc(o.area)}</div></div>
     <div><span class="badge b-ok">${I.shield(12)} ${esc(t("nav_free"))}</span></div></div>
     <p class="small"><b>${esc(t("free_who." + o.who))}</b>${o.note === "125" ? " " + esc(t("free_125")) : ""}</p>
+    ${o.how ? `<p class="small">${esc(t(o.how))}</p>` : ""}${o.lang ? `<p class="small">🗣 ${esc(t("free_ownlang"))}</p>` : ""}
     <p class="small">${o.tags.map(g => `<span class="tag">${esc(t("free_tag." + g))}</span>`).join(" ")}</p>
     ${o.hours ? `<p class="small muted">${esc(t("free_hours", { h: o.hours }))}</p>` : ""}
     <div class="cft">${o.phone ? `<a class="btn" href="${telHref(o.phone)}">☎ ${esc(o.phone)}</a>` : ""}${o.phone2 ? `<span class="btn gh">☎ ${esc(o.phone2)}</span>` : ""}<a class="btn gh" href="${esc(o.url)}" target="_blank" rel="noopener">${esc(t("free_site"))}</a></div>

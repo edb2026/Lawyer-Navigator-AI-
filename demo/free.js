@@ -22,6 +22,9 @@ window.FREE_HELP = {
       tags: ["all"], who: "everyone", src: [["Washington State Office of Civil Legal Aid", "https://ocla.wa.gov/node/88"]] },
   ],
   NY: [
+    { name: "MOIA Immigration Legal Support Hotline (NYC Mayor's Office of Immigrant Affairs)", near: ["Manhattan", "Brooklyn", "Queens", "Bronx", "Staten Island"], area: "New York City — all 5 boroughs", phone: "800-354-0365", hours: "Mon–Fri 9 AM–8 PM · Sat–Sun 9 AM–5 PM",
+      url: "https://www.nyc.gov/site/immigrants/legal-resources/moia-immigration-legal-support-hotline.page", tags: ["immigration"], who: "immigrants", lang: true, how: "moia_how",
+      src: [["NYC Mayor's Office of Immigrant Affairs (official page, checked 2026-12-26)", "https://www.nyc.gov/site/immigrants/legal-resources/moia-immigration-legal-support-hotline.page"]] },
     { name: "Legal Services NYC", near: ["Manhattan", "Brooklyn", "Queens", "Bronx", "Staten Island"], area: "New York City — all 5 boroughs", phone: "917-661-4500", hours: "Mon–Fri 9:30–4",
       url: "https://www.legalservicesnyc.org/", tags: ["all", "housing", "eviction", "family", "dv", "immigration", "benefits", "consumer", "employment", "veterans", "health"],
       who: "lowincome", src: [["Legal Services NYC (official site)", "https://www.legalservicesnyc.org/"], ["NYC Office of Civil Justice provider list", "https://www.nyc.gov/assets/hra/downloads/pdf/services/civiljustice/HRA-OCJ-Tenant-Legal-Services-Providers.pdf"]] },
