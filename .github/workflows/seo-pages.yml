@@ -8,7 +8,7 @@ on:
     - cron: "0 7 1 * *"        # monthly; the dataset is updated quarterly
   push:
     branches: [main]
-    paths: ["seo/**", ".github/workflows/seo-pages.yml"]
+    paths: ["seo/**", "tools/guide_data.js", "demo/free-states.js", "demo/i18n-congress.js", "demo/i18n-reviews.js", ".github/workflows/seo-pages.yml"]
 
 permissions:
   contents: write
@@ -25,14 +25,46 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Collect checked data for the guide pages
+        run: node tools/guide_data.js
       - name: Build pages from data.ny.gov
         run: python seo/build.py --fetch
       - name: Commit pages
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
-          git add -A en es ru zh sitemap.xml robots.txt seo/last_build.json seo/ny_imm_report.json seo/ny_prac_report.json demo/ny-lawyers.js
+          git add -A en es ru zh sitemap.xml robots.txt llms.txt seo/guide_data.json seo/last_build.json seo/ny_imm_report.json seo/ny_prac_report.json demo/ny-lawyers.js
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "SEO pages: rebuild from NY open data"
           for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done
           exit 1
+      - name: Tell Bing and other IndexNow search engines about the pages
+        if: always()
+        env:
+          KEY: a09c529ff7a01fe2323f4061c907d98d
+        run: |
+          sleep 90   # let GitHub Pages publish first
+          python - <<'PY'
+          import json, os, re, urllib.request
+          key = os.environ["KEY"]
+          urls = re.findall(r"<loc>([^<]+)</loc>", open("sitemap.xml", encoding="utf-8").read())
+          body = json.dumps({"host": "smartlawyernavigator.com", "key": key,
+                              "keyLocation": f"https://smartlawyernavigator.com/{key}.txt", "urlList": urls[:10000]}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          try:
+              r = urllib.request.urlopen(req, timeout=30); print("IndexNow", r.status, len(urls), "urls")
+          except Exception as ex:
+              print("IndexNow not accepted:", ex)
+          PY
+      - name: Check that search crawlers can read the site
+        if: always()
+        run: |
+          echo "A records (GitHub Pages = 185.199.108-111.153; Cloudflare proxy would show other IPs):"; dig +short smartlawyernavigator.com A
+          for ua in "OAI-SearchBot/1.0; +https://openai.com/searchbot" "Googlebot/2.1 (+http://www.google.com/bot.html)" "bingbot/2.0; +http://www.bing.com/bingbot.htm" "GPTBot/1.1; +https://openai.com/gptbot"; do
+            for u in robots.txt sitemap.xml llms.txt demo/ en/free-immigration-legal-help/; do
+              printf "%-12s %-40s " "${ua%%/*}" "$u"
+              curl -s -o /dev/null -A "Mozilla/5.0 (compatible; $ua)" -w "%{http_code} server=%header{server}\n" -m 20 "https://smartlawyernavigator.com/$u"
+            done
+          done
+          curl -s https://smartlawyernavigator.com/robots.txt

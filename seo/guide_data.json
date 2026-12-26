@@ -1,0 +1,1471 @@
+{
+ "states": [
+  {
+   "code": "AL",
+   "name": {
+    "en": "Alabama",
+    "es": "Alabama",
+    "ru": "Алабама"
+   }
+  },
+  {
+   "code": "AK",
+   "name": {
+    "en": "Alaska",
+    "es": "Alaska",
+    "ru": "Аляска"
+   }
+  },
+  {
+   "code": "AZ",
+   "name": {
+    "en": "Arizona",
+    "es": "Arizona",
+    "ru": "Аризона"
+   }
+  },
+  {
+   "code": "AR",
+   "name": {
+    "en": "Arkansas",
+    "es": "Arkansas",
+    "ru": "Арканзас"
+   }
+  },
+  {
+   "code": "CA",
+   "name": {
+    "en": "California",
+    "es": "California",
+    "ru": "Калифорния"
+   }
+  },
+  {
+   "code": "CO",
+   "name": {
+    "en": "Colorado",
+    "es": "Colorado",
+    "ru": "Колорадо"
+   }
+  },
+  {
+   "code": "CT",
+   "name": {
+    "en": "Connecticut",
+    "es": "Connecticut",
+    "ru": "Коннектикут"
+   }
+  },
+  {
+   "code": "DE",
+   "name": {
+    "en": "Delaware",
+    "es": "Delaware",
+    "ru": "Делавэр"
+   }
+  },
+  {
+   "code": "DC",
+   "name": {
+    "en": "District of Columbia",
+    "es": "Distrito de Columbia",
+    "ru": "Округ Колумбия"
+   }
+  },
+  {
+   "code": "FL",
+   "name": {
+    "en": "Florida",
+    "es": "Florida",
+    "ru": "Флорида"
+   }
+  },
+  {
+   "code": "GA",
+   "name": {
+    "en": "Georgia",
+    "es": "Georgia",
+    "ru": "Джорджия"
+   }
+  },
+  {
+   "code": "HI",
+   "name": {
+    "en": "Hawaii",
+    "es": "Hawái",
+    "ru": "Гавайи"
+   }
+  },
+  {
+   "code": "ID",
+   "name": {
+    "en": "Idaho",
+    "es": "Idaho",
+    "ru": "Айдахо"
+   }
+  },
+  {
+   "code": "IL",
+   "name": {
+    "en": "Illinois",
+    "es": "Illinois",
+    "ru": "Иллинойс"
+   }
+  },
+  {
+   "code": "IN",
+   "name": {
+    "en": "Indiana",
+    "es": "Indiana",
+    "ru": "Индиана"
+   }
+  },
+  {
+   "code": "IA",
+   "name": {
+    "en": "Iowa",
+    "es": "Iowa",
+    "ru": "Айова"
+   }
+  },
+  {
+   "code": "KS",
+   "name": {
+    "en": "Kansas",
+    "es": "Kansas",
+    "ru": "Канзас"
+   }
+  },
+  {
+   "code": "KY",
+   "name": {
+    "en": "Kentucky",
+    "es": "Kentucky",
+    "ru": "Кентукки"
+   }
+  },
+  {
+   "code": "LA",
+   "name": {
+    "en": "Louisiana",
+    "es": "Luisiana",
+    "ru": "Луизиана"
+   }
+  },
+  {
+   "code": "ME",
+   "name": {
+    "en": "Maine",
+    "es": "Maine",
+    "ru": "Мэн"
+   }
+  },
+  {
+   "code": "MD",
+   "name": {
+    "en": "Maryland",
+    "es": "Maryland",
+    "ru": "Мэриленд"
+   }
+  },
+  {
+   "code": "MA",
+   "name": {
+    "en": "Massachusetts",
+    "es": "Massachusetts",
+    "ru": "Массачусетс"
+   }
+  },
+  {
+   "code": "MI",
+   "name": {
+    "en": "Michigan",
+    "es": "Míchigan",
+    "ru": "Мичиган"
+   }
+  },
+  {
+   "code": "MN",
+   "name": {
+    "en": "Minnesota",
+    "es": "Minnesota",
+    "ru": "Миннесота"
+   }
+  },
+  {
+   "code": "MS",
+   "name": {
+    "en": "Mississippi",
+    "es": "Misisipi",
+    "ru": "Миссисипи"
+   }
+  },
+  {
+   "code": "MO",
+   "name": {
+    "en": "Missouri",
+    "es": "Misuri",
+    "ru": "Миссури"
+   }
+  },
+  {
+   "code": "MT",
+   "name": {
+    "en": "Montana",
+    "es": "Montana",
+    "ru": "Монтана"
+   }
+  },
+  {
+   "code": "NE",
+   "name": {
+    "en": "Nebraska",
+    "es": "Nebraska",
+    "ru": "Небраска"
+   }
+  },
+  {
+   "code": "NV",
+   "name": {
+    "en": "Nevada",
+    "es": "Nevada",
+    "ru": "Невада"
+   }
+  },
+  {
+   "code": "NH",
+   "name": {
+    "en": "New Hampshire",
+    "es": "Nuevo Hampshire",
+    "ru": "Нью-Гэмпшир"
+   }
+  },
+  {
+   "code": "NJ",
+   "name": {
+    "en": "New Jersey",
+    "es": "Nueva Jersey",
+    "ru": "Нью-Джерси"
+   }
+  },
+  {
+   "code": "NM",
+   "name": {
+    "en": "New Mexico",
+    "es": "Nuevo México",
+    "ru": "Нью-Мексико"
+   }
+  },
+  {
+   "code": "NY",
+   "name": {
+    "en": "New York",
+    "es": "Nueva York",
+    "ru": "Нью-Йорк"
+   }
+  },
+  {
+   "code": "NC",
+   "name": {
+    "en": "North Carolina",
+    "es": "Carolina del Norte",
+    "ru": "Северная Каролина"
+   }
+  },
+  {
+   "code": "ND",
+   "name": {
+    "en": "North Dakota",
+    "es": "Dakota del Norte",
+    "ru": "Северная Дакота"
+   }
+  },
+  {
+   "code": "OH",
+   "name": {
+    "en": "Ohio",
+    "es": "Ohio",
+    "ru": "Огайо"
+   }
+  },
+  {
+   "code": "OK",
+   "name": {
+    "en": "Oklahoma",
+    "es": "Oklahoma",
+    "ru": "Оклахома"
+   }
+  },
+  {
+   "code": "OR",
+   "name": {
+    "en": "Oregon",
+    "es": "Oregón",
+    "ru": "Орегон"
+   }
+  },
+  {
+   "code": "PA",
+   "name": {
+    "en": "Pennsylvania",
+    "es": "Pensilvania",
+    "ru": "Пенсильвания"
+   }
+  },
+  {
+   "code": "RI",
+   "name": {
+    "en": "Rhode Island",
+    "es": "Rhode Island",
+    "ru": "Род-Айленд"
+   }
+  },
+  {
+   "code": "SC",
+   "name": {
+    "en": "South Carolina",
+    "es": "Carolina del Sur",
+    "ru": "Южная Каролина"
+   }
+  },
+  {
+   "code": "SD",
+   "name": {
+    "en": "South Dakota",
+    "es": "Dakota del Sur",
+    "ru": "Южная Дакота"
+   }
+  },
+  {
+   "code": "TN",
+   "name": {
+    "en": "Tennessee",
+    "es": "Tennessee",
+    "ru": "Теннесси"
+   }
+  },
+  {
+   "code": "TX",
+   "name": {
+    "en": "Texas",
+    "es": "Texas",
+    "ru": "Техас"
+   }
+  },
+  {
+   "code": "UT",
+   "name": {
+    "en": "Utah",
+    "es": "Utah",
+    "ru": "Юта"
+   }
+  },
+  {
+   "code": "VT",
+   "name": {
+    "en": "Vermont",
+    "es": "Vermont",
+    "ru": "Вермонт"
+   }
+  },
+  {
+   "code": "VA",
+   "name": {
+    "en": "Virginia",
+    "es": "Virginia",
+    "ru": "Вирджиния"
+   }
+  },
+  {
+   "code": "WA",
+   "name": {
+    "en": "Washington",
+    "es": "Washington",
+    "ru": "Вашингтон"
+   }
+  },
+  {
+   "code": "WV",
+   "name": {
+    "en": "West Virginia",
+    "es": "Virginia Occidental",
+    "ru": "Западная Вирджиния"
+   }
+  },
+  {
+   "code": "WI",
+   "name": {
+    "en": "Wisconsin",
+    "es": "Wisconsin",
+    "ru": "Висконсин"
+   }
+  },
+  {
+   "code": "WY",
+   "name": {
+    "en": "Wyoming",
+    "es": "Wyoming",
+    "ru": "Вайоминг"
+   }
+  }
+ ],
+ "free_states": {
+  "AK": {
+   "url": "https://alaskalawhelp.org/",
+   "name": "AlaskaLawHelp.org",
+   "by": "Alaska Legal Services Corporation",
+   "phone": "1-888-478-2572",
+   "lsc": [
+    "Alaska Legal Services Corporation"
+   ]
+  },
+  "AL": {
+   "url": "https://www.alabamalegalhelp.org/",
+   "name": "AlabamaLegalHelp.org",
+   "by": "Legal Services Alabama",
+   "phone": "1-866-456-4995",
+   "lsc": [
+    "Legal Services Alabama"
+   ]
+  },
+  "AR": {
+   "url": "https://www.arlegalaid.org/",
+   "name": "Legal Aid of Arkansas",
+   "by": "Legal Aid of Arkansas",
+   "phone": "1-800-952-9243",
+   "lsc": [
+    "Legal Aid of Arkansas, Inc."
+   ]
+  },
+  "AZ": {
+   "url": "https://www.azlawhelp.org/",
+   "name": "AZLawHelp.org",
+   "by": "Arizona legal aid programs and Arizona Bar Foundation",
+   "phone": "866-637-5341",
+   "lsc": [
+    "Community Legal Services, Inc.",
+    "DNA-Peoples Legal Services, Inc.",
+    "Southern Arizona Legal Aid, Inc."
+   ]
+  },
+  "CA": {
+   "url": "https://www.lawhelpca.org/",
+   "name": "LawHelpCA",
+   "by": "Legal Aid Association of California",
+   "lsc": [
+    "Bay Area Legal Aid",
+    "California Indian Legal Services, Inc.",
+    "California Rural Legal Assistance, Inc.",
+    "Central California Legal Services",
+    "Greater Bakersfield Legal Assistance, Inc.",
+    "Inland Counties Legal Services, Inc.",
+    "Legal Aid Foundation of Los Angeles",
+    "Community Legal Aid SoCal",
+    "Legal Aid Society of San Diego, Inc.",
+    "Legal Services of Northern California, Inc.",
+    "Neighborhood Legal Services of Los Angeles County"
+   ]
+  },
+  "CO": {
+   "url": "https://www.coloradolegalservices.org/",
+   "name": "Colorado Legal Services",
+   "by": "Colorado Legal Services",
+   "phone": "303-837-1313",
+   "lsc": [
+    "Colorado Legal Services"
+   ]
+  },
+  "CT": {
+   "url": "https://ctlawhelp.org/",
+   "name": "CTLawHelp",
+   "by": "Connecticut legal aid organizations",
+   "lsc": [
+    "Statewide Legal Services of Connecticut, Inc."
+   ]
+  },
+  "DC": {
+   "url": "https://www.lawhelp.org/dc",
+   "name": "LawHelp.org/DC",
+   "by": "D.C. Bar Pro Bono Center",
+   "lsc": [
+    "Neighborhood Legal Services Program of the District of Columbia"
+   ]
+  },
+  "DE": {
+   "url": "https://delegalhelplink.org/",
+   "name": "Delaware Legal Help Link",
+   "by": "Delaware civil legal aid providers",
+   "lsc": [
+    "Legal Services Corporation of Delaware, Inc."
+   ]
+  },
+  "FL": {
+   "url": "https://www.floridalawhelp.org/",
+   "name": "FloridaLawHelp.org",
+   "by": "Florida legal aid organizations",
+   "lsc": [
+    "Bay Area Legal Services, Inc.",
+    "Coast to Coast Legal Aid of South Florida, Inc.",
+    "Community Legal Services of Mid-Florida, Inc.",
+    "Florida Rural Legal Services, Inc.",
+    "Legal Services of Greater Miami, Inc.",
+    "Legal Services of North Florida, Inc.",
+    "Three Rivers Legal Services, Inc."
+   ]
+  },
+  "GA": {
+   "url": "https://www.georgialegalaid.org/",
+   "name": "GeorgiaLegalAid.org",
+   "by": "Atlanta Legal Aid Society and Georgia Legal Services Program",
+   "lsc": [
+    "Atlanta Legal Aid Society, Inc.",
+    "Georgia Legal Services Program"
+   ]
+  },
+  "HI": {
+   "url": "https://www.legalaidhawaii.org/",
+   "name": "Legal Aid Society of Hawaiʻi",
+   "by": "Legal Aid Society of Hawaii",
+   "phone": "808-536-4302",
+   "lsc": [
+    "Legal Aid Society of Hawaii"
+   ]
+  },
+  "IA": {
+   "url": "https://www.iowalegalaid.org/",
+   "name": "Iowa Legal Aid",
+   "by": "Iowa Legal Aid",
+   "phone": "1-800-532-1503",
+   "lsc": [
+    "Iowa Legal Aid"
+   ]
+  },
+  "ID": {
+   "url": "https://www.idaholegalaid.org/",
+   "name": "Idaho Legal Aid Services",
+   "by": "Idaho Legal Aid Services",
+   "lsc": [
+    "Idaho Legal Aid Services, Inc."
+   ]
+  },
+  "IL": {
+   "url": "https://www.illinoislegalaid.org/",
+   "name": "Illinois Legal Aid Online",
+   "by": "Illinois Legal Aid Online",
+   "lsc": [
+    "Land of Lincoln Legal Aid, Inc.",
+    "Legal Aid Chicago",
+    "Prairie State Legal Services, Inc."
+   ]
+  },
+  "IN": {
+   "url": "https://www.indianalegalhelp.org/",
+   "name": "Indiana Legal Help",
+   "by": "Indiana Bar Foundation and Indiana Supreme Court",
+   "lsc": [
+    "Indiana Legal Services, Inc."
+   ]
+  },
+  "KS": {
+   "url": "https://www.kansaslegalservices.org/",
+   "name": "Kansas Legal Services",
+   "by": "Kansas Legal Services",
+   "lsc": [
+    "Kansas Legal Services, Inc."
+   ]
+  },
+  "KY": {
+   "url": "https://www.kyjustice.org/",
+   "name": "Kentucky Justice Online",
+   "by": "Kentucky legal aid programs",
+   "lsc": [
+    "Appalachian Research and Defense Fund of Kentucky",
+    "Kentucky Legal Aid",
+    "Legal Aid of the Bluegrass",
+    "Legal Aid Society"
+   ]
+  },
+  "LA": {
+   "url": "https://louisianalawhelp.org/",
+   "name": "Louisiana Civil Legal Navigator",
+   "by": "Louisiana legal aid programs",
+   "lsc": [
+    "Acadiana Legal Service Corporation",
+    "Southeast Louisiana Legal Services Corporation"
+   ]
+  },
+  "MA": {
+   "url": "https://www.masslegalhelp.org/",
+   "name": "Massachusetts Legal Help",
+   "by": "Massachusetts Legal Assistance Corporation",
+   "lsc": [
+    "Community Legal Aid, Inc.",
+    "Northeast Legal Aid, Inc.",
+    "South Coastal Counties Legal Services",
+    "Volunteer Lawyers Project of the Boston Bar Association"
+   ]
+  },
+  "MD": {
+   "url": "https://www.peoples-law.org/",
+   "name": "Maryland People's Law Library",
+   "by": "Maryland Judiciary",
+   "phone": "410-260-1392",
+   "lsc": [
+    "Maryland Legal Aid"
+   ]
+  },
+  "ME": {
+   "url": "https://ptla.org/",
+   "name": "Pine Tree Legal Assistance",
+   "by": "Pine Tree Legal Assistance",
+   "lsc": [
+    "Pine Tree Legal Assistance, Inc."
+   ]
+  },
+  "MI": {
+   "url": "https://michiganlegalhelp.org/",
+   "name": "Michigan Legal Help",
+   "by": "Michigan State Bar Foundation and Michigan courts",
+   "lsc": [
+    "Lakeshore Legal Aid",
+    "Legal Aid of Western Michigan",
+    "Legal Services of Eastern Michigan",
+    "Legal Services of Northern Michigan, Inc.",
+    "Michigan Advocacy Program",
+    "Michigan Indian Legal Services, Inc."
+   ]
+  },
+  "MN": {
+   "url": "https://www.lawhelpmn.org/",
+   "name": "LawHelp Minnesota",
+   "by": "Minnesota Legal Services Coalition",
+   "lsc": [
+    "Anishinabe Legal Services, Inc.",
+    "Central Minnesota Legal Services, Inc.",
+    "Justice North",
+    "Southern Minnesota Regional Legal Services, Inc."
+   ]
+  },
+  "MO": {
+   "url": "https://www.lsmo.org/",
+   "name": "Missouri Legal Services",
+   "by": "Legal Services of Missouri",
+   "lsc": [
+    "Legal Aid of Western Missouri",
+    "Legal Services of Eastern Missouri, Inc.",
+    "Legal Services of Southern Missouri",
+    "Mid-Missouri Legal Services Corporation"
+   ]
+  },
+  "MS": {
+   "url": "https://www.mslegalservices.org/",
+   "name": "MSLegalServices.org",
+   "by": "Mississippi legal aid programs",
+   "phone": "1-800-519-2915",
+   "lsc": [
+    "Mississippi Center for Legal Services",
+    "North Mississippi Rural Legal Services, Inc."
+   ]
+  },
+  "MT": {
+   "url": "https://www.montanalawhelp.org/",
+   "name": "Montana Law Help",
+   "by": "Montana Legal Services Association",
+   "lsc": [
+    "Montana Legal Services Association"
+   ]
+  },
+  "NC": {
+   "url": "https://legalaidnc.org/",
+   "name": "Legal Aid of North Carolina",
+   "by": "Legal Aid of North Carolina",
+   "lsc": [
+    "Legal Aid of North Carolina, Inc."
+   ]
+  },
+  "ND": {
+   "url": "https://lsnd.org/",
+   "name": "Legal Services of North Dakota",
+   "by": "Legal Services of North Dakota",
+   "phone": "1-800-634-5263",
+   "lsc": [
+    "Legal Services of North Dakota"
+   ]
+  },
+  "NE": {
+   "url": "https://www.legalaidofnebraska.org/",
+   "name": "Legal Aid of Nebraska",
+   "by": "Legal Aid of Nebraska",
+   "lsc": [
+    "Legal Aid of Nebraska"
+   ]
+  },
+  "NH": {
+   "url": "https://www.603legalaid.org/",
+   "name": "603 Legal Aid",
+   "by": "603 Legal Aid",
+   "phone": "603-224-3333",
+   "lsc": [
+    "603 Legal Aid"
+   ]
+  },
+  "NJ": {
+   "url": "https://www.lsnjlaw.org/",
+   "name": "LSNJLAW",
+   "by": "Legal Services of New Jersey",
+   "phone": "1-888-576-5529",
+   "lsc": [
+    "Central Jersey Legal Services, Inc.",
+    "Essex-Newark Legal Services Project, Inc.",
+    "Legal Services of Northwest Jersey",
+    "Northeast New Jersey Legal Services Corporation",
+    "South Jersey Legal Services, Inc."
+   ]
+  },
+  "NM": {
+   "url": "https://www.newmexicolegalaid.org/",
+   "name": "New Mexico Legal Aid",
+   "by": "New Mexico Legal Aid",
+   "phone": "1-833-545-4357",
+   "lsc": [
+    "New Mexico Legal Aid"
+   ]
+  },
+  "NV": {
+   "url": "https://nevadalegalservices.org/",
+   "name": "Nevada Legal Services",
+   "by": "Nevada Legal Services",
+   "lsc": [
+    "Nevada Legal Services, Inc."
+   ]
+  },
+  "NY": {
+   "url": "https://www.lawhelpny.org/",
+   "name": "LawHelpNY",
+   "by": "New York legal aid programs and Pro Bono Net",
+   "lsc": [
+    "Legal Aid Society of Mid-New York, Inc.",
+    "Legal Aid Society of Northeastern New York, Inc.",
+    "Legal Assistance of Western New York, Inc.",
+    "Legal Services NYC",
+    "Legal Services of the Hudson Valley",
+    "Legal Services of Long Island, Inc.",
+    "Neighborhood Legal Services, Inc."
+   ]
+  },
+  "OH": {
+   "url": "https://www.ohiolegalhelp.org/",
+   "name": "Ohio Legal Help",
+   "by": "Ohio legal aid programs",
+   "lsc": [
+    "Community Legal Aid Services, Inc.",
+    "Legal Aid of Western Ohio, Inc.",
+    "The Legal Aid Society of Cleveland",
+    "Legal Aid Society of Greater Cincinnati",
+    "Legal Aid of Southeast and Central Ohio"
+   ]
+  },
+  "OK": {
+   "url": "https://www.legalaidok.org/",
+   "name": "Legal Aid Services of Oklahoma",
+   "by": "Legal Aid Services of Oklahoma",
+   "phone": "1-888-534-5243",
+   "lsc": [
+    "Legal Aid Services of Oklahoma, Inc.",
+    "Oklahoma Indian Legal Services, Inc."
+   ]
+  },
+  "OR": {
+   "url": "https://oregonlawhelp.org/",
+   "name": "Oregon Law Help",
+   "by": "Oregon State Bar, Oregon Judicial Department and legal aid programs",
+   "lsc": [
+    "Legal Aid Services of Oregon"
+   ]
+  },
+  "PA": {
+   "url": "https://www.palawhelp.org/",
+   "name": "PALawHELP.org",
+   "by": "Pennsylvania Legal Aid Network",
+   "lsc": [
+    "Legal Aid of Southeastern Pennsylvania",
+    "MidPenn Legal Services, Inc.",
+    "Neighborhood Legal Services Association",
+    "North Penn Legal Services, Inc.",
+    "Northwestern Legal Services",
+    "Philadelphia Legal Assistance Center",
+    "Summit Legal Aid"
+   ]
+  },
+  "RI": {
+   "url": "https://www.helprilaw.org/",
+   "name": "Help RI Law",
+   "by": "Rhode Island Legal Services",
+   "phone": "401-274-2652",
+   "lsc": [
+    "Rhode Island Legal Services, Inc."
+   ]
+  },
+  "SC": {
+   "url": "https://sclegal.org/",
+   "name": "South Carolina Legal Services",
+   "by": "South Carolina Legal Services",
+   "lsc": [
+    "South Carolina Legal Services, Inc."
+   ]
+  },
+  "SD": {
+   "url": "https://www.dpls.org/",
+   "name": "Dakota Plains Legal Services",
+   "by": "Dakota Plains Legal Services",
+   "lsc": [
+    "Dakota Plains Legal Services, Inc.",
+    "East River Legal Services"
+   ]
+  },
+  "TN": {
+   "url": "https://www.help4tn.org/",
+   "name": "Help4TN",
+   "by": "Tennessee Alliance for Legal Services",
+   "lsc": [
+    "Legal Aid of East Tennessee",
+    "Legal Aid Society of Middle Tennessee and the Cumberlands",
+    "West Tennessee Legal Services, Inc."
+   ]
+  },
+  "TX": {
+   "url": "https://texaslawhelp.org/",
+   "name": "TexasLawHelp.org",
+   "by": "Texas Legal Services Center",
+   "lsc": [
+    "Legal Aid of NorthWest Texas",
+    "Lone Star Legal Aid",
+    "Texas RioGrande Legal Aid, Inc."
+   ]
+  },
+  "UT": {
+   "url": "https://www.utahlegalservices.org/",
+   "name": "Utah Legal Services",
+   "by": "Utah Legal Services",
+   "lsc": [
+    "Utah Legal Services, Inc."
+   ]
+  },
+  "VA": {
+   "url": "https://www.virginialawhelp.org/",
+   "name": "Virginia Law Help",
+   "by": "Virginia Poverty Law Center",
+   "phone": "866-534-5243",
+   "lsc": [
+    "Blue Ridge Legal Services, Inc.",
+    "Central Virginia Legal Aid Society, Inc.",
+    "Legal Aid Society of Eastern Virginia",
+    "Legal Services of Northern Virginia, Inc.",
+    "Southwest Virginia Legal Aid Society, Inc.",
+    "Virginia Legal Aid Society, Inc."
+   ]
+  },
+  "VT": {
+   "url": "https://vtlawhelp.org/",
+   "name": "VTLawHelp.org",
+   "by": "Vermont Legal Aid and Legal Services Vermont",
+   "lsc": [
+    "Legal Services Vermont"
+   ]
+  },
+  "WA": {
+   "url": "https://www.washingtonlawhelp.org/",
+   "name": "Washington Law Help",
+   "by": "Northwest Justice Project",
+   "lsc": [
+    "Northwest Justice Project"
+   ]
+  },
+  "WI": {
+   "url": "https://www.legalaction.org/",
+   "name": "Legal Action of Wisconsin",
+   "by": "Legal Action of Wisconsin",
+   "phone": "855-947-2529",
+   "lsc": [
+    "Legal Action of Wisconsin, Inc"
+   ]
+  },
+  "WV": {
+   "url": "https://legalaidwv.org/",
+   "name": "Legal Aid WV",
+   "by": "Legal Aid of West Virginia",
+   "phone": "866-255-4370",
+   "lsc": [
+    "Legal Aid of West Virginia, Inc."
+   ]
+  },
+  "WY": {
+   "url": "https://www.lawyoming.org/",
+   "name": "Legal Aid of Wyoming",
+   "by": "Legal Aid of Wyoming",
+   "phone": "1-877-432-9955",
+   "lsc": [
+    "Legal Aid of Wyoming, Inc."
+   ]
+  }
+ },
+ "free_links": {
+  "lsc": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+  "lscList": "https://lsc.gov/lsc-programs",
+  "aba": "https://abafreelegalanswers.org/",
+  "imm": "https://www.immigrationlawhelp.org/",
+  "eoir": "https://www.justice.gov/eoir/list-pro-bono-legal-service-providers"
+ },
+ "aba_no": [
+  "CO",
+  "DE",
+  "DC",
+  "ID",
+  "KY",
+  "MI",
+  "NV",
+  "OH",
+  "RI",
+  "WA",
+  "WY"
+ ],
+ "free_checked": "2026-12-24",
+ "congress_checked": "2026-12-25",
+ "text": {
+  "en": {
+   "disclaimer": "Not legal advice. Smart Lawyer Navigator is not a law firm and does not recommend attorneys.",
+   "det_probono": "Free immigration lawyers (Department of Justice list)",
+   "imm_home": "Immigration: USCIS case status, court case, annual fee",
+   "imm_title": "Official immigration websites",
+   "imm_uscis": "Check USCIS case status",
+   "imm_court_case": "Check an immigration court case",
+   "imm_court_site": "Immigration court website (EOIR)",
+   "imm_fee_uscis": "Pay the annual asylum fee: case with USCIS",
+   "imm_fee_court": "Pay the annual asylum fee: case in immigration court",
+   "imm_fee_note": "The annual asylum fee is owed for an asylum application (Form I-589) that has been pending for a year or more. Pay it only on these official sites: they show the amount.",
+   "imm_note": "These are official U.S. government websites (.gov). Smart Lawyer Navigator isn't connected to them.",
+   "free_title": "Free legal help",
+   "free_sub": "Legal aid organizations have staff lawyers who help people with low incomes for free with civil problems: housing, family, benefits, debts, immigration and more. Every entry below was checked against an official source on {date}.",
+   "free_note": "Free legal aid has limited capacity and income rules, so call to check whether you qualify. Smart Lawyer Navigator is not affiliated with these organizations and does not receive anything from them.",
+   "free_criminal": "For a criminal charge: if you can't afford a lawyer, you can ask the court to appoint a public defender.",
+   "fs_portal": "The state's free legal help website",
+   "fs_site": "Open the website",
+   "fs_income": "Free legal aid is usually for people with low income, seniors and survivors of violence. The site explains who qualifies and how to apply.",
+   "fs_lsc_title": "Free legal aid programs in this state (funded by the federal Legal Services Corporation)",
+   "fs_lsc_find": "Find the program nearest you by address",
+   "fs_more_title": "More free help",
+   "fs_aba": "Free answers from volunteer lawyers online (ABA Free Legal Answers)",
+   "fs_aba_sub": "For people with low income: ask a question about a civil (non-criminal) matter and a volunteer lawyer answers.",
+   "fs_imm": "Immigration: find free or low-cost help by state or ZIP",
+   "fs_injury": "Car accident or injury: these lawyers usually get paid only from the money you receive, so the first consultation is often free. This is not legal aid.",
+   "fs_src": "Sources: the state's legal aid website, the Legal Services Corporation (lsc.gov), ABA Free Legal Answers. Checked {date}.",
+   "fs_pick": "Choose your state",
+   "cg_nav": "Congress help",
+   "cg_home": "Stuck with USCIS or another federal agency? Ask your member of Congress for help",
+   "cg_title": "Help from your member of Congress",
+   "cg_intro": "Your U.S. Representative and your two Senators have caseworkers who can ask a federal agency about your case, for free. For example USCIS, the State Department, Social Security, the VA, the IRS or Medicare. They cannot change the law or the decision, but they can ask the agency why your case is stuck.",
+   "cg_s1": "1. Find your Representative and Senators",
+   "cg_zip_ph": "Your ZIP code",
+   "cg_find": "Find",
+   "cg_zip_bad": "Enter a 5-digit ZIP code.",
+   "cg_zip_none": "We could not find this ZIP code. Check it on the official House site:",
+   "cg_multi": "This ZIP code is split between districts, so here are all the Representatives for it. Yours is the one for your street address: check it on house.gov if you are not sure.",
+   "cg_rep": "Your Representative (House)",
+   "cg_sen": "Your Senators",
+   "cg_sen1": "Senator",
+   "cg_vacant": "This House seat is vacant right now. You can ask one of your Senators for help.",
+   "cg_site": "Official website",
+   "cg_contact": "Contact form",
+   "cg_phone": "Phone (Washington office)",
+   "cg_office": "Washington office",
+   "cg_form_tip": "On the official website, look for \"Help with a federal agency\", \"Casework\" or \"Privacy Release Form\". The form and the nearest local office are there.",
+   "cg_one": "Send your case to one office only: your Representative or one of your Senators.",
+   "cg_check_house": "Check on house.gov",
+   "cg_check_senate": "Senators on senate.gov",
+   "cg_src": "Sources: US Census Bureau (ZIP codes and 119th Congress districts), House and Senate records, senate.gov. Updated {date}. A ZIP code can cross district lines, so if you are not sure, check your street address on house.gov.",
+   "cg_s2": "2. What is the problem?",
+   "cg_pick": "Choose the problem",
+   "cg_types": {
+    "ead": "Work permit (EAD) is delayed",
+    "gc": "Green card (I-485) is delayed",
+    "n400": "Citizenship (N-400) is delayed",
+    "uscis": "Another USCIS case is delayed",
+    "visa": "Visa or consulate problem",
+    "passport": "Passport is delayed",
+    "ssa": "Social Security problem",
+    "va": "Veterans benefits (VA)",
+    "irs": "IRS or tax refund problem",
+    "medicare": "Medicare problem",
+    "other": "Another federal agency"
+   },
+   "cg_s3": "3. Papers to attach (copies only, never originals)",
+   "cg_docs": {
+    "common": [
+     "The office's privacy release form, filled in and signed by you",
+     "A copy of your photo ID",
+     "Copies of letters from the agency and of your replies"
+    ],
+    "ead": [
+     "Copy of the I-765 receipt notice (with the receipt number)",
+     "Copy of your current or expired work permit card",
+     "Biometrics appointment notice, if you had one",
+     "Proof of harm from the delay, for example a letter from your employer"
+    ],
+    "gc": [
+     "Copy of the I-485 receipt notice",
+     "Copies of biometrics or interview notices",
+     "Copy of the approved I-130 or I-140 notice, if you have it"
+    ],
+    "n400": [
+     "Copy of the N-400 receipt notice",
+     "Copies of biometrics or interview notices",
+     "Copy of your green card (both sides)"
+    ],
+    "uscis": [
+     "Copy of the receipt notice (with the receipt number)",
+     "Screenshot of your case status on the USCIS website",
+     "Copies of any request for evidence and your answer"
+    ],
+    "visa": [
+     "Copy of the DS-260 or DS-160 confirmation page",
+     "Copy of the approved petition notice (I-797), if any",
+     "Case number from the National Visa Center",
+     "Letters from the embassy or consulate"
+    ],
+    "passport": [
+     "Passport application locator number or receipt",
+     "Proof of your travel date, for example a ticket"
+    ],
+    "ssa": [
+     "Copies of letters from Social Security",
+     "Copy of your application or appeal"
+    ],
+    "va": [
+     "Your VA claim or file number",
+     "Copies of VA decision letters",
+     "Copy of your DD-214, if you have it"
+    ],
+    "irs": [
+     "Copy of the tax return in question",
+     "Copies of IRS notices (with the notice number)",
+     "Proof that you already contacted the IRS"
+    ],
+    "medicare": [
+     "Copy of your Medicare card",
+     "Copies of Medicare notices or bills",
+     "Copies of letters from your plan"
+    ],
+    "other": [
+     "The agency's case or file number",
+     "Copies of all letters from the agency"
+    ]
+   },
+   "cg_s4": "4. Describe your problem",
+   "cg_desc_ph": "In a few sentences: what you applied for, when, and what happened since. Example: I applied to renew my work permit on March 3, my card expired on June 1, and my employer says I cannot work.",
+   "cg_make": "Make a sample letter",
+   "cg_making": "Writing the letter…",
+   "cg_letter": "Sample letter",
+   "cg_l_native": "In your language, so you can check what it says",
+   "cg_l_en": "In English: this is the one you send",
+   "cg_copy": "Copy the English letter",
+   "cg_copied": "Copied",
+   "cg_tpl_note": "Write a few sentences about your problem above, and AI will put them into the letter.",
+   "cg_tpl_note_web": "This letter is made from a template. In the English letter, replace the line in brackets with your description in English.",
+   "cg_rules_t": "Before you send",
+   "cg_rules": [
+    "Read the letter and fix anything that is not right.",
+    "Put in the real dates, receipt or case numbers and your contact details in place of the [brackets].",
+    "Send the English version.",
+    "Fill in and sign the office's privacy release form yourself. Without it, the office cannot ask the agency about you.",
+    "Send it yourself, from your own email or through the office's web form. We do not send anything for you.",
+    "Attach copies of all the papers on the list. Never send originals."
+   ],
+   "cg_docs_list": "Papers to attach:",
+   "cg_agency": {
+    "ead": "U.S. Citizenship and Immigration Services (USCIS)",
+    "gc": "U.S. Citizenship and Immigration Services (USCIS)",
+    "n400": "U.S. Citizenship and Immigration Services (USCIS)",
+    "uscis": "U.S. Citizenship and Immigration Services (USCIS)",
+    "visa": "the U.S. Department of State (National Visa Center or the U.S. embassy or consulate)",
+    "passport": "the U.S. Department of State passport office",
+    "ssa": "the Social Security Administration",
+    "va": "the U.S. Department of Veterans Affairs",
+    "irs": "the Internal Revenue Service (IRS)",
+    "medicare": "Medicare (Centers for Medicare & Medicaid Services)",
+    "other": "[name of the agency]"
+   },
+   "cg_issue": {
+    "ead": "My application for a work permit (Form I-765) has been pending longer than the normal processing time.",
+    "gc": "My application for a green card (Form I-485) has been pending longer than the normal processing time.",
+    "n400": "My application for citizenship (Form N-400) has been pending longer than the normal processing time.",
+    "uscis": "My case with USCIS has been pending longer than the normal processing time.",
+    "visa": "My visa case has been delayed and I have not received a clear answer.",
+    "passport": "My passport application has been delayed.",
+    "ssa": "I have a problem with my Social Security case that has not been solved.",
+    "va": "My claim for veterans benefits has been delayed.",
+    "irs": "I have a problem with the IRS, and my tax refund or case has not been resolved.",
+    "medicare": "I have a Medicare problem that has not been solved.",
+    "other": "My case with a federal agency has been delayed and I have not received a clear answer."
+   },
+   "cg_t_dear": "Dear [Representative or Senator name],",
+   "cg_t_open": "I live at [your street address, city, state, ZIP] and I am asking your office for help with my case at {agency}.",
+   "cg_t_nums": "Receipt or case number: [number]\nDate I applied: [date]",
+   "cg_desc_blank": "[In two or three sentences, what happened and how the delay affects you.]",
+   "cg_desc_tr": "[Your description, translated into English.]",
+   "cg_t_ask": "I would be grateful if your office could contact {agency} about my case and ask about its status. I have attached a signed privacy release form and copies of my documents.",
+   "cg_t_thanks": "Thank you for your help.",
+   "cg_t_sign": "Sincerely,\n[Your full name]\n[Date of birth]\n[Phone]\n[Email]",
+   "cg_card_t": "Case stuck at a federal agency? Get help from your member of Congress",
+   "cg_card_s": "We find your member of Congress by ZIP code, list the papers to attach and draft a letter in two languages.",
+   "cg_near": "This ZIP code is a post office box or a special ZIP code, so we show the members for the nearest area. Check your street address on house.gov."
+  },
+  "es": {
+   "disclaimer": "No es asesoría legal. Smart Lawyer Navigator no es un bufete y no recomienda abogados.",
+   "det_probono": "Abogados de inmigración gratuitos (lista del Departamento de Justicia)",
+   "imm_home": "Inmigración: estado del caso en USCIS, caso en la corte, cuota anual",
+   "imm_title": "Sitios oficiales de inmigración",
+   "imm_uscis": "Ver el estado del caso en USCIS",
+   "imm_court_case": "Ver un caso en la corte de inmigración",
+   "imm_court_site": "Sitio de la corte de inmigración (EOIR)",
+   "imm_fee_uscis": "Pagar la cuota anual de asilo: caso en USCIS",
+   "imm_fee_court": "Pagar la cuota anual de asilo: caso en la corte de inmigración",
+   "imm_fee_note": "La cuota anual de asilo se debe por una solicitud de asilo (Formulario I-589) pendiente desde hace un año o más. Páguela solo en estos sitios oficiales: ahí aparece el monto.",
+   "imm_note": "Son sitios oficiales del gobierno de EE. UU. (.gov). Smart Lawyer Navigator no tiene relación con ellos.",
+   "free_title": "Ayuda legal gratuita",
+   "free_sub": "Las organizaciones de asistencia legal tienen abogados que ayudan gratis a personas de bajos ingresos con asuntos civiles: vivienda, familia, beneficios, deudas, inmigración y más. Cada entrada se verificó con una fuente oficial el {date}.",
+   "free_note": "La asistencia legal gratuita tiene capacidad limitada y requisitos de ingresos: llame para saber si califica. Smart Lawyer Navigator no está afiliado a estas organizaciones ni recibe nada de ellas.",
+   "free_criminal": "Si enfrenta cargos penales y no puede pagar un abogado, puede pedir al tribunal que le asigne un defensor público.",
+   "fs_portal": "Sitio web de ayuda legal gratuita del estado",
+   "fs_site": "Abrir el sitio",
+   "fs_income": "La ayuda legal gratuita suele ser para personas de bajos ingresos, mayores y víctimas de violencia. El sitio explica quién califica y cómo solicitarla.",
+   "fs_lsc_title": "Programas de ayuda legal gratuita en este estado (financiados por la Legal Services Corporation federal)",
+   "fs_lsc_find": "Buscar el programa más cercano por dirección",
+   "fs_more_title": "Más ayuda gratuita",
+   "fs_aba": "Respuestas gratis de abogados voluntarios en línea (ABA Free Legal Answers)",
+   "fs_aba_sub": "Para personas de bajos ingresos: haga una pregunta sobre un asunto civil (no penal) y un abogado voluntario responde.",
+   "fs_imm": "Inmigración: buscar ayuda gratuita o de bajo costo por estado o código postal",
+   "fs_injury": "Accidente de auto o lesión: estos abogados suelen cobrar solo del dinero que usted recibe, por eso la primera consulta a menudo es gratis. Esto no es ayuda legal gratuita.",
+   "fs_src": "Fuentes: sitio de ayuda legal del estado, Legal Services Corporation (lsc.gov), ABA Free Legal Answers. Revisado el {date}.",
+   "fs_pick": "Elija su estado",
+   "cg_nav": "Ayuda del Congreso",
+   "cg_home": "¿Su caso está detenido en USCIS u otra agencia federal? Pida ayuda a su congresista",
+   "cg_title": "Ayuda de su congresista",
+   "cg_intro": "Su representante en la Cámara y sus dos senadores tienen personal que puede preguntar gratis a una agencia federal por su caso. Por ejemplo USCIS, el Departamento de Estado, el Seguro Social, VA, el IRS o Medicare. No pueden cambiar la ley ni la decisión, pero sí pueden preguntar a la agencia por qué su caso está detenido.",
+   "cg_s1": "1. Encuentre a su representante y a sus senadores",
+   "cg_zip_ph": "Su código postal (ZIP)",
+   "cg_find": "Buscar",
+   "cg_zip_bad": "Escriba un código postal de 5 dígitos.",
+   "cg_zip_none": "No encontramos este código postal. Revíselo en el sitio oficial de la Cámara:",
+   "cg_multi": "Este código postal está dividido entre distritos, así que mostramos a todos sus representantes. El suyo es el de su dirección: revíselo en house.gov si no está seguro.",
+   "cg_rep": "Su representante (Cámara)",
+   "cg_sen": "Sus senadores",
+   "cg_sen1": "Senador",
+   "cg_vacant": "Este escaño de la Cámara está vacante ahora. Puede pedir ayuda a uno de sus senadores.",
+   "cg_site": "Sitio oficial",
+   "cg_contact": "Formulario de contacto",
+   "cg_phone": "Teléfono (oficina en Washington, D.C.)",
+   "cg_office": "Oficina en Washington, D.C.",
+   "cg_form_tip": "En el sitio oficial busque \"Help with a federal agency\", \"Casework\" o \"Privacy Release Form\". Ahí están el formulario y la oficina local más cercana.",
+   "cg_one": "Envíe su caso a una sola oficina: su representante o uno de sus senadores.",
+   "cg_check_house": "Revisar en house.gov",
+   "cg_check_senate": "Senadores en senate.gov",
+   "cg_src": "Fuentes: Oficina del Censo de EE. UU. (códigos postales y distritos del 119.º Congreso), registros de la Cámara y del Senado, senate.gov. Actualizado {date}. Un código postal puede cruzar distritos; si no está seguro, revise su dirección en house.gov.",
+   "cg_s2": "2. ¿Cuál es el problema?",
+   "cg_pick": "Elija el problema",
+   "cg_types": {
+    "ead": "Se retrasa el permiso de trabajo (EAD)",
+    "gc": "Se retrasa la green card (I-485)",
+    "n400": "Se retrasa la ciudadanía (N-400)",
+    "uscis": "Se retrasa otro caso de USCIS",
+    "visa": "Problema con la visa o el consulado",
+    "passport": "Se retrasa el pasaporte",
+    "ssa": "Problema con el Seguro Social",
+    "va": "Beneficios para veteranos (VA)",
+    "irs": "Problema con el IRS o el reembolso de impuestos",
+    "medicare": "Problema con Medicare",
+    "other": "Otra agencia federal"
+   },
+   "cg_s3": "3. Documentos para adjuntar (solo copias, nunca originales)",
+   "cg_docs": {
+    "common": [
+     "El formulario de autorización de privacidad (privacy release form) de la oficina, llenado y firmado por usted",
+     "Copia de su identificación con foto",
+     "Copias de las cartas de la agencia y de sus respuestas"
+    ],
+    "ead": [
+     "Copia del aviso de recibo del I-765 (con el número de recibo)",
+     "Copia de su permiso de trabajo actual o vencido",
+     "Aviso de cita de biometría, si la tuvo",
+     "Prueba del daño por el retraso, por ejemplo una carta de su empleador"
+    ],
+    "gc": [
+     "Copia del aviso de recibo del I-485",
+     "Copias de avisos de biometría o entrevista",
+     "Copia de la aprobación del I-130 o I-140, si la tiene"
+    ],
+    "n400": [
+     "Copia del aviso de recibo del N-400",
+     "Copias de avisos de biometría o entrevista",
+     "Copia de su green card (ambos lados)"
+    ],
+    "uscis": [
+     "Copia del aviso de recibo (con el número de recibo)",
+     "Captura del estado del caso en el sitio de USCIS",
+     "Copias de cualquier solicitud de evidencia y su respuesta"
+    ],
+    "visa": [
+     "Copia de la página de confirmación del DS-260 o DS-160",
+     "Copia del aviso de aprobación de la petición (I-797), si lo hay",
+     "Número de caso del National Visa Center",
+     "Cartas de la embajada o el consulado"
+    ],
+    "passport": [
+     "Número de localizador de la solicitud de pasaporte o recibo",
+     "Prueba de la fecha de su viaje, por ejemplo el boleto"
+    ],
+    "ssa": [
+     "Copias de cartas del Seguro Social",
+     "Copia de su solicitud o apelación"
+    ],
+    "va": [
+     "Su número de reclamo o expediente de VA",
+     "Copias de las cartas de decisión de VA",
+     "Copia de su DD-214, si lo tiene"
+    ],
+    "irs": [
+     "Copia de la declaración de impuestos en cuestión",
+     "Copias de los avisos del IRS (con el número de aviso)",
+     "Prueba de que ya contactó al IRS"
+    ],
+    "medicare": [
+     "Copia de su tarjeta de Medicare",
+     "Copias de avisos o facturas de Medicare",
+     "Copias de cartas de su plan"
+    ],
+    "other": [
+     "El número de caso o expediente de la agencia",
+     "Copias de todas las cartas de la agencia"
+    ]
+   },
+   "cg_s4": "4. Describa su problema",
+   "cg_desc_ph": "En pocas frases: qué solicitó, cuándo y qué ha pasado desde entonces. Ejemplo: El 3 de marzo solicité renovar mi permiso de trabajo, la tarjeta venció el 1 de junio y mi empleador dice que no puedo trabajar.",
+   "cg_make": "Hacer una carta de ejemplo",
+   "cg_making": "Escribiendo la carta…",
+   "cg_letter": "Carta de ejemplo",
+   "cg_l_native": "En su idioma, para que revise lo que dice",
+   "cg_l_en": "En inglés: esta es la que usted envía",
+   "cg_copy": "Copiar la carta en inglés",
+   "cg_copied": "Copiada",
+   "cg_tpl_note": "Escriba arriba unas frases sobre su problema y la IA las pondrá en la carta.",
+   "cg_tpl_note_web": "Esta carta sale de una plantilla. En la carta en inglés, cambie la línea entre corchetes por su descripción en inglés.",
+   "cg_rules_t": "Antes de enviar",
+   "cg_rules": [
+    "Lea la carta y corrija lo que no esté bien.",
+    "Ponga las fechas reales, los números de recibo o de caso y sus datos de contacto en lugar de los [corchetes].",
+    "Envíe la versión en inglés.",
+    "Llene y firme usted mismo el formulario de autorización de privacidad de la oficina. Sin él, la oficina no puede preguntar a la agencia por usted.",
+    "Envíela usted mismo, desde su propio correo o con el formulario web de la oficina. Nosotros no enviamos nada por usted.",
+    "Adjunte copias de todos los documentos de la lista. Nunca envíe originales."
+   ],
+   "cg_docs_list": "Documentos para adjuntar:",
+   "cg_issue": {
+    "ead": "Mi solicitud de permiso de trabajo (formulario I-765) lleva más tiempo que el plazo normal.",
+    "gc": "Mi solicitud de green card (formulario I-485) lleva más tiempo que el plazo normal.",
+    "n400": "Mi solicitud de ciudadanía (formulario N-400) lleva más tiempo que el plazo normal.",
+    "uscis": "Mi caso en USCIS lleva más tiempo que el plazo normal.",
+    "visa": "Mi caso de visa está retrasado y no he recibido una respuesta clara.",
+    "passport": "Mi solicitud de pasaporte está retrasada.",
+    "ssa": "Tengo un problema con mi caso del Seguro Social que no se ha resuelto.",
+    "va": "Mi reclamo de beneficios para veteranos está retrasado.",
+    "irs": "Tengo un problema con el IRS y mi reembolso o caso no se ha resuelto.",
+    "medicare": "Tengo un problema con Medicare que no se ha resuelto.",
+    "other": "Mi caso con una agencia federal está retrasado y no he recibido una respuesta clara."
+   },
+   "cg_t_dear": "Estimado(a) [nombre del representante o senador]:",
+   "cg_t_open": "Vivo en [calle, ciudad, estado, código postal] y pido a su oficina ayuda con mi caso en {agency}.",
+   "cg_t_nums": "Número de recibo o de caso: [número]\nFecha de solicitud: [fecha]",
+   "cg_desc_blank": "[En dos o tres frases: qué pasó y cómo le afecta el retraso.]",
+   "cg_desc_tr": "[Su descripción, traducida al inglés.]",
+   "cg_t_ask": "Le agradecería que su oficina se comunicara con {agency} sobre mi caso y preguntara por su estado. Adjunto un formulario de autorización de privacidad firmado y copias de mis documentos.",
+   "cg_t_thanks": "Gracias por su ayuda.",
+   "cg_t_sign": "Atentamente,\n[Su nombre completo]\n[Fecha de nacimiento]\n[Teléfono]\n[Correo electrónico]",
+   "cg_card_t": "¿Su caso está detenido en una agencia federal? Pida ayuda a su congresista",
+   "cg_card_s": "Encontramos a su congresista por código postal, le decimos qué documentos adjuntar y preparamos una carta en dos idiomas.",
+   "cg_near": "Este código postal es de apartado postal o especial, así que mostramos a los congresistas de la zona más cercana. Revise su dirección en house.gov."
+  },
+  "ru": {
+   "disclaimer": "Это не юридическая консультация. Smart Lawyer Navigator — не юридическая фирма и не рекомендует адвокатов.",
+   "det_probono": "Бесплатные иммиграционные адвокаты (список Минюста США)",
+   "imm_home": "Иммиграция: статус дела USCIS, дело в суде, ежегодный сбор",
+   "imm_title": "Официальные сайты по иммиграции",
+   "imm_uscis": "Проверить статус дела в USCIS",
+   "imm_court_case": "Проверить дело в иммиграционном суде",
+   "imm_court_site": "Сайт иммиграционного суда (EOIR)",
+   "imm_fee_uscis": "Оплатить ежегодный сбор за убежище: дело в USCIS",
+   "imm_fee_court": "Оплатить ежегодный сбор за убежище: дело в суде",
+   "imm_fee_note": "Ежегодный сбор платят за заявление на убежище (форма I-589), которое ждёт решения год или дольше. Платите только на этих официальных сайтах: сумму они покажут сами.",
+   "imm_note": "Это официальные сайты правительства США (.gov). Smart Lawyer Navigator с ними не связан.",
+   "free_title": "Бесплатная юридическая помощь",
+   "free_sub": "В организациях бесплатной юридической помощи работают штатные юристы. Они бесплатно помогают людям с низким доходом по гражданским делам: жильё, семья, пособия, долги, иммиграция и другое. Каждая запись ниже проверена по официальному источнику {date}.",
+   "free_note": "У бесплатной помощи ограниченные возможности и требования к доходу, поэтому позвоните и уточните, подходите ли вы. Smart Lawyer Navigator не связан с этими организациями и ничего от них не получает.",
+   "free_criminal": "По уголовному делу: если у вас нет денег на адвоката, вы можете попросить суд назначить государственного защитника.",
+   "fs_portal": "Сайт бесплатной юридической помощи штата",
+   "fs_site": "Открыть сайт",
+   "fs_income": "Бесплатная юридическая помощь обычно для людей с невысоким доходом, пожилых людей и пострадавших от насилия. На сайте написано, кто может её получить и как подать заявку.",
+   "fs_lsc_title": "Организации бесплатной юридической помощи в этом штате (их финансирует федеральная Legal Services Corporation)",
+   "fs_lsc_find": "Найти ближайшую по адресу",
+   "fs_more_title": "Ещё бесплатная помощь",
+   "fs_aba": "Бесплатные ответы юристов-волонтёров онлайн (ABA Free Legal Answers)",
+   "fs_aba_sub": "Для людей с невысоким доходом: задайте вопрос по гражданскому (не уголовному) делу, ответит юрист-волонтёр.",
+   "fs_imm": "Иммиграция: бесплатная или недорогая помощь по штату или ZIP",
+   "fs_injury": "ДТП или травма: такие адвокаты обычно берут оплату только из суммы, которую вы получите, поэтому первая консультация часто бесплатная. Это не бесплатная юридическая помощь.",
+   "fs_src": "Источники: сайт юридической помощи штата, Legal Services Corporation (lsc.gov), ABA Free Legal Answers. Проверено {date}.",
+   "fs_pick": "Выберите штат",
+   "cg_nav": "Помощь конгрессмена",
+   "cg_home": "Застряло дело в USCIS или другом федеральном ведомстве? Попросите помощи у своего конгрессмена",
+   "cg_title": "Помощь вашего конгрессмена",
+   "cg_intro": "У вашего члена Палаты представителей и двух сенаторов есть сотрудники, которые бесплатно запрашивают федеральное ведомство о вашем деле. Например, USCIS, Госдепартамент, Social Security, VA, IRS или Medicare. Они не могут изменить закон или решение, но могут выяснить у ведомства, почему ваше дело стоит.",
+   "cg_s1": "1. Найдите своего конгрессмена и сенаторов",
+   "cg_zip_ph": "Ваш ZIP-код",
+   "cg_find": "Найти",
+   "cg_zip_bad": "Введите ZIP-код из 5 цифр.",
+   "cg_zip_none": "Не нашли такой ZIP-код. Проверьте на официальном сайте Палаты представителей:",
+   "cg_multi": "Этот ZIP-код делится между округами, поэтому показываем всех его конгрессменов. Ваш тот, чей округ включает ваш адрес: если не уверены, проверьте на house.gov.",
+   "cg_rep": "Ваш член Палаты представителей",
+   "cg_sen": "Ваши сенаторы",
+   "cg_sen1": "Сенатор",
+   "cg_vacant": "Это место в Палате представителей сейчас свободно. Можно обратиться к одному из ваших сенаторов.",
+   "cg_site": "Официальный сайт",
+   "cg_contact": "Форма для обращения",
+   "cg_phone": "Телефон (офис в Вашингтоне, округ Колумбия)",
+   "cg_office": "Офис в Вашингтоне, округ Колумбия",
+   "cg_form_tip": "На официальном сайте найдите раздел «Help with a federal agency», «Casework» или «Privacy Release Form». Там форма и адрес ближайшего местного офиса.",
+   "cg_one": "Отправляйте дело только в один офис: члену Палаты представителей или одному из сенаторов.",
+   "cg_check_house": "Проверить на house.gov",
+   "cg_check_senate": "Сенаторы на senate.gov",
+   "cg_src": "Источники: Бюро переписи США (ZIP-коды и округа 119-го Конгресса), данные Палаты представителей и Сената, senate.gov. Обновлено {date}. ZIP-код может попадать в несколько округов, поэтому если сомневаетесь, проверьте свой адрес на house.gov.",
+   "cg_s2": "2. В чём проблема?",
+   "cg_pick": "Выберите проблему",
+   "cg_types": {
+    "ead": "Задерживается разрешение на работу (EAD)",
+    "gc": "Задерживается грин-карта (I-485)",
+    "n400": "Задерживается гражданство (N-400)",
+    "uscis": "Задерживается другое дело в USCIS",
+    "visa": "Проблема с визой или консульством",
+    "passport": "Задерживается паспорт",
+    "ssa": "Проблема с Social Security",
+    "va": "Льготы для ветеранов (VA)",
+    "irs": "Проблема с IRS или возвратом налога",
+    "medicare": "Проблема с Medicare",
+    "other": "Другое федеральное ведомство"
+   },
+   "cg_s3": "3. Что приложить (только копии, никогда не оригиналы)",
+   "cg_docs": {
+    "common": [
+     "Форма согласия на раскрытие информации (privacy release form) этого офиса, заполненная и подписанная вами",
+     "Копия документа с фото",
+     "Копии писем от ведомства и ваших ответов"
+    ],
+    "ead": [
+     "Копия уведомления о приёме I-765 (с номером дела)",
+     "Копия текущей или просроченной карты разрешения на работу",
+     "Уведомление о сдаче биометрии, если было",
+     "Подтверждение вреда от задержки, например письмо работодателя"
+    ],
+    "gc": [
+     "Копия уведомления о приёме I-485",
+     "Копии уведомлений о биометрии или интервью",
+     "Копия одобрения I-130 или I-140, если есть"
+    ],
+    "n400": [
+     "Копия уведомления о приёме N-400",
+     "Копии уведомлений о биометрии или интервью",
+     "Копия грин-карты (обе стороны)"
+    ],
+    "uscis": [
+     "Копия уведомления о приёме (с номером дела)",
+     "Скриншот статуса дела на сайте USCIS",
+     "Копии запроса доказательств и вашего ответа, если были"
+    ],
+    "visa": [
+     "Копия страницы подтверждения DS-260 или DS-160",
+     "Копия одобрения петиции (I-797), если есть",
+     "Номер дела в National Visa Center",
+     "Письма из посольства или консульства"
+    ],
+    "passport": [
+     "Номер заявления на паспорт или квитанция",
+     "Подтверждение даты поездки, например билет"
+    ],
+    "ssa": [
+     "Копии писем от Social Security",
+     "Копия заявления или апелляции"
+    ],
+    "va": [
+     "Номер вашего дела или заявления в VA",
+     "Копии решений VA",
+     "Копия DD-214, если есть"
+    ],
+    "irs": [
+     "Копия нужной налоговой декларации",
+     "Копии уведомлений IRS (с номером уведомления)",
+     "Подтверждение, что вы уже обращались в IRS"
+    ],
+    "medicare": [
+     "Копия карты Medicare",
+     "Копии уведомлений или счетов Medicare",
+     "Копии писем от вашего плана"
+    ],
+    "other": [
+     "Номер дела в ведомстве",
+     "Копии всех писем от ведомства"
+    ]
+   },
+   "cg_s4": "4. Опишите свою проблему",
+   "cg_desc_ph": "Несколько предложений: что вы подали, когда и что произошло потом. Например: 3 марта я подал на продление разрешения на работу, 1 июня карта истекла, и работодатель говорит, что я не могу работать.",
+   "cg_make": "Составить образец письма",
+   "cg_making": "Составляю письмо…",
+   "cg_letter": "Образец письма",
+   "cg_l_native": "На вашем языке, чтобы вы проверили, что там написано",
+   "cg_l_en": "На английском: именно его вы отправляете",
+   "cg_copy": "Скопировать английское письмо",
+   "cg_copied": "Скопировано",
+   "cg_tpl_note": "Напишите выше несколько предложений о своей проблеме, и ИИ вставит их в письмо.",
+   "cg_tpl_note_web": "Это письмо собрано по шаблону. В английском письме замените строку в квадратных скобках своим описанием на английском.",
+   "cg_rules_t": "Перед отправкой",
+   "cg_rules": [
+    "Прочитайте письмо и исправьте всё, что не так.",
+    "Вместо [квадратных скобок] впишите настоящие даты, номера дела и свои контакты.",
+    "Отправляйте английскую версию.",
+    "Сами заполните и подпишите форму согласия (privacy release form) этого офиса. Без неё офис не может запрашивать ведомство о вас.",
+    "Отправьте сами, со своей почты или через форму на сайте офиса. Мы ничего не отправляем за вас.",
+    "Приложите копии всех документов из списка. Оригиналы никогда не отправляйте."
+   ],
+   "cg_docs_list": "Что приложить:",
+   "cg_issue": {
+    "ead": "Моё заявление на разрешение на работу (форма I-765) рассматривается дольше обычного срока.",
+    "gc": "Моё заявление на грин-карту (форма I-485) рассматривается дольше обычного срока.",
+    "n400": "Моё заявление на гражданство (форма N-400) рассматривается дольше обычного срока.",
+    "uscis": "Моё дело в USCIS рассматривается дольше обычного срока.",
+    "visa": "Моё визовое дело задерживается, и я не получил понятного ответа.",
+    "passport": "Моё заявление на паспорт задерживается.",
+    "ssa": "У меня проблема с делом в Social Security, которую не решают.",
+    "va": "Моё заявление на льготы для ветеранов задерживается.",
+    "irs": "У меня проблема с IRS: возврат налога или дело не решены.",
+    "medicare": "У меня проблема с Medicare, которую не решают.",
+    "other": "Моё дело в федеральном ведомстве задерживается, и я не получил понятного ответа."
+   },
+   "cg_t_dear": "Уважаемый(ая) [имя члена Конгресса или сенатора],",
+   "cg_t_open": "Я живу по адресу [улица, город, штат, ZIP] и прошу ваш офис помочь с моим делом в {agency}.",
+   "cg_t_nums": "Номер дела: [номер]\nДата подачи: [дата]",
+   "cg_desc_blank": "[В двух-трёх предложениях: что произошло и как задержка влияет на вас.]",
+   "cg_desc_tr": "[Ваше описание, переведённое на английский.]",
+   "cg_t_ask": "Буду благодарен(на), если ваш офис свяжется с {agency} по моему делу и узнает его статус. Прилагаю подписанную форму согласия и копии документов.",
+   "cg_t_thanks": "Спасибо за помощь.",
+   "cg_t_sign": "С уважением,\n[Ваше полное имя]\n[Дата рождения]\n[Телефон]\n[Email]",
+   "cg_card_t": "Дело застряло в федеральном ведомстве? Помощь конгрессмена",
+   "cg_card_s": "Найдём вашего конгрессмена по ZIP-коду, подскажем, какие документы приложить, и составим письмо на двух языках.",
+   "cg_near": "Это ZIP-код абонентского ящика или особый ZIP-код, поэтому показываем конгрессменов ближайшего района. Проверьте свой адрес на house.gov."
+  }
+ }
+}

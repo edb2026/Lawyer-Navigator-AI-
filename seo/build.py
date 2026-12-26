@@ -257,6 +257,11 @@ def build_metro(m, rows, today, written, report):
                  "lawyers_per_page": {f"{a}/{c}": n for (a, c), n in sorted(counts.items())} if not guide else None}
 
 
+def guides_links(lang):
+    import guides
+    return guides.links_block(lang)
+
+
 def top(lang, today):
     T = TOP[lang]
     items = ""
@@ -271,8 +276,29 @@ def top(lang, today):
     return shell(lang, T["title"] + " | Smart Lawyer Navigator", T["intro"], BASE + f"{lang}/", alts, ld, f'''
 <nav class="muted"><a href="../demo/">Smart Lawyer Navigator</a></nav>
 <h1>{e(T["title"])}</h1><p>{e(T["intro"])}</p><p><a class="cta" href="../demo/">{e(L0["cta"])}</a></p>
-<ul>{items}</ul><p class="muted">{e(L0["disclaimer"])}</p>
+<ul>{items}</ul>{guides_links(lang)}<p class="muted">{e(L0["disclaimer"])}</p>
 <p class="muted">{" · ".join(f'<a href="{BASE}{x}/" hreflang="{x}">{e(ALL[METROS[0]][0]["lang_names"][x])}</a>' for x in LANGS if x != lang)}</p>''')
+
+
+# Every crawler may read the site. OAI-SearchBot (ChatGPT search), Googlebot and Bingbot are named
+# so the rule is explicit; GPTBot (OpenAI model training) follows "*" until the owner decides otherwise.
+ROBOTS = f"""User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: {BASE}sitemap.xml
+"""
 
 
 def build(rows):
@@ -284,13 +310,15 @@ def build(rows):
         p = f"{lang}/"
         open(os.path.join(ROOT, p, "index.html"), "w", encoding="utf-8").write(top(lang, today))
         written.append(p)
+    import guides                                       # plain-HTML guide pages (seo/guides.py)
+    guides.build_guides(today, written)
     ui = os.path.join(ROOT, "news", "ui.json")          # news pages are written by news/build_news.py
     if os.path.exists(ui):
         written += [f"{l}/immigration-news/" for l in json.load(open(ui, encoding="utf-8"))]
     written.append("demo/")                             # the main app page
     sm = "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{today}</lastmod></url>" for p in sorted(written))
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
-    open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
+    open(os.path.join(ROOT, "robots.txt"), "w").write(ROBOTS)
     out = {"built": today, "pages": sum(r["pages"] for r in report.values()), "urls_in_sitemap": len(written), "metros": report}
     open(os.path.join(SEO, "last_build.json"), "w").write(json.dumps(out, indent=1) + "\n")
     print(json.dumps({k: v for k, v in out.items() if k != "metros"} | {m: r["pages"] for m, r in report.items()}, indent=1))

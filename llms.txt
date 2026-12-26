@@ -1,0 +1,20 @@
+# Smart Lawyer Navigator
+
+> Free US guide for immigrants and anyone who needs a lawyer: find and check a lawyer (license status from official state registries), free legal aid in every state, free immigration help, help from your member of Congress with a stuck USCIS case, and plain-language immigration news. Not a law firm; does not give legal advice. Languages: English, Spanish, Russian, Chinese and 10 more in the app.
+
+## Guides
+- [Free immigration legal help in the US](https://smartlawyernavigator.com/en/free-immigration-legal-help/): Where immigrants can get free or low-cost legal help: nonprofit directories, the Justice Department's pro bono list for immigration court, state legal aid and official case status sites.
+- [Immigration and asylum lawyers: how to find and check one](https://smartlawyernavigator.com/en/immigration-lawyers/): Who can represent you in immigration matters, immigration lawyers in New York from official registry data, free asylum help, the one-year asylum rule and how to check a lawyer.
+- [Ask your member of Congress about a delayed USCIS case](https://smartlawyernavigator.com/en/contact-congress-immigration-case/): How to ask your U.S. Representative or Senator for help when a USCIS case (work permit, green card, citizenship) is stuck: who to contact, papers to attach, a sample letter.
+- [Free legal help in every US state](https://smartlawyernavigator.com/en/free-legal-help/): Free legal aid websites and programs in all 50 states and DC, nationwide free legal answers and free immigration help, with links to official sources.
+
+## Lawyers by city
+- [Lawyers by city and type of case](https://smartlawyernavigator.com/en/): New York (official registry data), Long Island, Miami, Los Angeles, Seattle
+
+## News
+- [Immigration news](https://smartlawyernavigator.com/en/immigration-news/): official changes with links to the source
+
+## App
+- [Smart Lawyer Navigator](https://smartlawyernavigator.com/demo/): interactive app in 14 languages
+
+Updated 2026-12-26.
