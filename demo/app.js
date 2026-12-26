@@ -1040,8 +1040,13 @@ async function nyQuery(counties, words) {
 }
 /* The official NY list bundled with the site (demo/ny-lawyers.js, rebuilt by the SEO job) is used first:
  * same filters as the city pages (whole words, no courts or agencies) and it works where live requests are blocked. */
-function nyLocal(counties, words) {
+function nyLocal(counties, words, spec) {
   let all = window.NY_LAWYERS || [];
+  const prac = spec ? (window.NY_PRAC_EXTRA || []).filter(r => (r.cats || []).includes(spec) && (!counties || counties.includes(r.county))) : [];
+  if (prac.length && !words.includes("IMMIGRATION")) {   // attorneys whose firm's own site shows this practice area come first
+    const have = new Set(prac.map(r => r.registration_number)), byYear = (a, b) => (a.year_admitted || "9999").localeCompare(b.year_admitted || "9999") || (a.last_name || "").localeCompare(b.last_name || "");
+    return prac.sort(byYear).concat(nyLocal(counties, words).filter(r => !have.has(r.registration_number)));
+  }
   if (words.includes("IMMIGRATION") && (window.NY_IMM_EXTRA || []).length) {   // + attorneys whose firm's own site shows immigration work
     const have = new Set(all.map(r => r.registration_number)), extra = window.NY_IMM_EXTRA.filter(r => !have.has(r.registration_number));
     all = all.filter(r => (!counties || counties.includes(r.county)) && words.some(w => new RegExp("(^|[^A-Z])" + w + "([^A-Z]|$)").test((r.company_name || "").toUpperCase())))
@@ -1056,11 +1061,11 @@ async function nyMatch() {
   const words = NY_FIRM_WORDS[S.spec] || [];
   const county = nyCounty(S.city);
   if ((window.NY_LAWYERS || []).length) {
-    let rows = county ? nyLocal([county], words).slice(0, 12) : [], wider = false;
+    let rows = county ? nyLocal([county], words, S.spec).slice(0, 12) : [], wider = false;
     if (rows.length < 5) {
       const area = county && NY_METRO.includes(county) ? NY_METRO : NYC;
       const seen = new Set(rows.map(r => r.registration_number));
-      const more = nyLocal(area, words).filter(r => !seen.has(r.registration_number));
+      const more = nyLocal(area, words, S.spec).filter(r => !seen.has(r.registration_number));
       rows = rows.concat(more).slice(0, 12); wider = more.length > 0;
     }
     if (rows.length) {
@@ -1090,8 +1095,8 @@ function nyCard(r, words, lic) {
       <div><span class="badge b-ok">${I.shield(12)} ${esc(t("nym_official"))}</span>${lic ? ` <span class="badge b-demo">${esc(t("nyf_lic"))}</span>` : ""}</div></div>
       <p class="trustline ok">${I.shield(16)} <b>${t("s_license")}:</b> ${esc(statusLabel(nyStatus(r.status)))}<span class="muted"> · NY Courts ${esc(t("checked_on", { date: lic ? nyfDate() : new Date().toLocaleDateString(LANG) }))}</span></p>
       ${yrs != null ? `<p class="small muted">${esc(t("r_years", { n: yrs }))}</p>` : ""}
-      ${hitw && !lic ? `<p class="small" style="color:var(--warn)">⚠ ${esc(t("nym_hint", { w: hitw.toLowerCase() }))}</p>` : ""}
-      ${r.src ? `<p class="small"><a href="${esc(r.src)}" target="_blank" rel="noopener"><b>${esc(t("nyf_prac"))}</b> ↗</a></p>` : ""}
+      ${hitw && !lic && !r.src ? `<p class="small" style="color:var(--warn)">⚠ ${esc(t("nym_hint", { w: hitw.toLowerCase() }))}</p>` : ""}
+      ${r.src ? `<p class="small"><a href="${esc(r.src)}" target="_blank" rel="noopener"><b>${esc(r.cats && !lic && S.spec && (r.cats || []).includes(S.spec) ? t("nyf_prac2", { cat: t("cats." + S.spec) }) : t("nyf_prac"))}</b> ↗</a></p>` : ""}
       ${nyLangs(r) && (lic || r.src) ? `<p class="small"><b>${esc(t("nyf_langs"))}:</b> ${esc(nyLangs(r).langs.map(isoLangName).join(", "))} · <a href="${esc(nyLangs(r).src)}" target="_blank" rel="noopener">${esc(t("nyf_bysite"))} ↗</a></p><p class="small muted">NY #${esc(r.registration_number)}</p>` : `<p class="small muted">NY #${esc(r.registration_number)} · ${esc(t("nym_lang"))}</p>`}
       <div class="cft"><a class="btn big" href="${NY_OFFICIAL}" target="_blank" rel="noopener">${esc(t("ny_official"))}</a></div></article>`;
 }
@@ -1135,7 +1140,7 @@ function nyBlock() {
   const n = S.ny, title = `${divider()}<h2 class="ptitle nyres">${I.gavel(30)} ${esc(t("nym_title", { city: S.city || "New York" }))}</h2>`;
   if (n.loading) return title + `<p class="muted">${esc(t("ny_searching"))}</p>`;
   if (n.error) return title + `<div class="rs"><p>${esc(t("ny_unavailable"))}</p><p class="cft"><a class="btn" href="${PUBLIC_SITE}#ny" target="_blank" rel="noopener">${esc(t("ny_site"))}</a><a class="btn gh" href="${NY_OFFICIAL}" target="_blank" rel="noopener">${esc(t("ny_official"))}</a></p></div>`;
-  const note = `<div class="rs"><p class="small">${esc(t("nym_note"))}</p>${n.wider ? `<p class="small" style="color:var(--hi)">${esc(t("nym_wider", { city: S.city || "New York" }))}</p>` : ""}</div>`;
+  const note = `<div class="rs"><p class="small">${esc(t("nym_note"))}</p>${(n.rows || []).some(r => r.src) ? `<p class="small">${esc(t("nym_site"))}</p>` : ""}${n.wider ? `<p class="small" style="color:var(--hi)">${esc(t("nym_wider", { city: S.city || "New York" }))}</p>` : ""}</div>`;
   if (!n.rows.length) return title + note + `<p>${esc(t("nym_none"))}</p><p><a class="btn gh" href="#ny">${esc(t("nav_ny"))}</a></p>`;
   const cards = n.rows.map(r => nyCard(r, n.words)).join("");
   return title + note + `<div class="grid">${cards}</div><p class="small muted">${esc(t("ny_source", { date: new Date().toLocaleDateString(LANG) }))}</p>`;

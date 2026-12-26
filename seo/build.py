@@ -339,6 +339,11 @@ def write_app_list(rows, today):
     rep["built"] = today
     open(os.path.join(SEO, "ny_imm_report.json"), "w", encoding="utf-8").write(json.dumps(rep, ensure_ascii=False, indent=1) + "\n")
     print(f"immigration attorneys from firm websites: {rep.get('kept', 0)} kept of {rep.get('checked', 0)} checked")
+    prac, prep = imm_verify("ny_prac_candidates.json")
+    prep["built"] = today
+    prep["by_cat"] = {k: sum(1 for r in prac if k in r.get("cats", [])) for k in sorted({x for r in prac for x in r.get("cats", [])})}
+    open(os.path.join(SEO, "ny_prac_report.json"), "w", encoding="utf-8").write(json.dumps(prep, ensure_ascii=False, indent=1) + "\n")
+    print(f"other practice areas from firm websites: {prep.get('kept', 0)} kept of {prep.get('checked', 0)} checked")
     keep = {}
     for county in APP_COUNTIES:
         for cat, words in APP_WORDS.items():
@@ -354,7 +359,10 @@ def write_app_list(rows, today):
           f"window.NY_LAWYERS_UPDATED = {json.dumps(today)};\nwindow.NY_LAWYERS = {json.dumps(data, ensure_ascii=False, separators=(',', ':'))};\n"
           "/* immigration attorneys whose firm's own website says they handle immigration cases, each matched to one active\n"
           " * registration in the same official data (seo/ny_imm_candidates.json, report in seo/ny_imm_report.json) */\n"
-          f"window.NY_IMM_EXTRA = {json.dumps(extra, ensure_ascii=False, separators=(',', ':'))};\n")
+          f"window.NY_IMM_EXTRA = {json.dumps(extra, ensure_ascii=False, separators=(',', ':'))};\n"
+          "/* attorneys in other practice areas (cats) whose firm's own website says they handle those cases, each matched to one\n"
+          " * active registration in the same official data (seo/ny_prac_candidates.json, report in seo/ny_prac_report.json) */\n"
+          f"window.NY_PRAC_EXTRA = {json.dumps(prac, ensure_ascii=False, separators=(',', ':'))};\n")
     open(os.path.join(ROOT, "demo", "ny-lawyers.js"), "w", encoding="utf-8").write(js)
     print(f"app list: {len(data)} lawyers")
 
@@ -432,8 +440,8 @@ def imm_pick(c, named, byfirm_recs=None):
     return None, "not found"
 
 
-def imm_verify():
-    path = os.path.join(SEO, "ny_imm_candidates.json")
+def imm_verify(name="ny_imm_candidates.json"):
+    path = os.path.join(SEO, name)
     if not os.path.exists(path):
         return [], {}
     cands = json.load(open(path, encoding="utf-8"))
@@ -465,6 +473,8 @@ def imm_verify():
         rec = {k: r.get(k) for k in ["registration_number", "first_name", "middle_name", "last_name", "suffix",
                                       "company_name", "city", "county", "year_admitted", "status"] if r.get(k)}
         rec.update({"src": c.get("url"), "site_firm": c.get("firm"), "match": how})
+        if c.get("cats"):
+            rec["cats"] = c["cats"]
         if c.get("langs"):
             rec.update({"langs": c["langs"], "langs_src": c.get("langs_url") or c.get("url")})
         out.append(rec)
