@@ -1,0 +1,887 @@
+{
+ "checked": 490,
+ "kept": 368,
+ "dropped": [
+  {
+   "id": 5,
+   "name": "Levine Law - Real Estate Closings",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Moshes Law, P.C.",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 10,
+   "name": "The Law Firm of Adam Kalish",
+   "why": [
+    "Adam Kalish: no active registration"
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Scolnick Law",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 15,
+   "name": "ReYes Law PLLC",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 16,
+   "name": "Malikouzakis Law",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 23,
+   "name": "Roman Aminov Estate Law Brooklyn Esq.",
+   "why": [
+    "Roman Aminov Estate: no active registration"
+   ]
+  },
+  {
+   "id": 29,
+   "name": "The Khaknazarov Law Firm PLLC",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 35,
+   "name": "Eviction Legally Landlord & Tenant Lawyers",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 46,
+   "name": "Law Offices of Weiss & Weiss",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 49,
+   "name": "Law Firm of Lauren M. Kesler, Esq.",
+   "why": [
+    "Lauren M. Kesler: no active registration"
+   ]
+  },
+  {
+   "id": 50,
+   "name": "Clair Gjertsen & Weathers PLLC",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 61,
+   "name": "Ribowsky Law Queens Personal Injury & Accident Lawyer",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 63,
+   "name": "Queens Personal Injury Attorney at Law, Brandon J. Broderick",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 65,
+   "name": "Grigor Law Injury & Car Accident Lawyers",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 67,
+   "name": "TopDog Law",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 74,
+   "name": "Staten Island Personal Injury Attorney at Law, Brandon J. Broderick",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 75,
+   "name": "Hansen & Rosasco, LLP",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 77,
+   "name": "Rosenberg & Gluck, LLP",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 78,
+   "name": "Carrion Accident & Injury Attorneys",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 80,
+   "name": "Billy Cooper Law",
+   "why": [
+    "Billy Cooper: no active registration"
+   ]
+  },
+  {
+   "id": 87,
+   "name": "Anthony Makarov, Personal Injury Attorney",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 91,
+   "name": "Cantaso",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 93,
+   "name": "Abogados de Confianza | Proner & Proner",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 97,
+   "name": "纽约布莱恩车祸律师事务所 法拉盛 意外伤害律师 交通事故律师 刑事辩护律师 华人律师事务所",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 103,
+   "name": "SPAHIJA LAW - Brooklyn Criminal Defense Lawyer",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 119,
+   "name": "The Gallucci Law Firm",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 122,
+   "name": "Michael Block, Attorney At Law P.C.",
+   "why": [
+    "Michael Block: 3 active with this name"
+   ]
+  },
+  {
+   "id": 124,
+   "name": "The R.M.L. Law Firm, PLLC",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 126,
+   "name": "The Claro Law Firm",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 134,
+   "name": "THE LITVAK LAW FIRM, PLLC",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 136,
+   "name": "The Tabashneck Law Firm",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 140,
+   "name": "David C Pilato",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 143,
+   "name": "King Law: Criminal Defense & Personal Injury Firm",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 147,
+   "name": "Borowski Witmer Immigration Lawyers",
+   "why": [
+    "Borowski Witmer Immigration: no active registration"
+   ]
+  },
+  {
+   "id": 153,
+   "name": "Anthony Guidice Attorney",
+   "why": [
+    "Anthony Guidice: no active registration"
+   ]
+  },
+  {
+   "id": 160,
+   "name": "Immigration Legal Services of Long Island",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 173,
+   "name": "Harb Rifat A",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 180,
+   "name": "Gordon Law, P.C. - NYC Immigration Attorney",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 181,
+   "name": "The Plaksin Law Firm, P.C.",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 182,
+   "name": "Scott Legal, P.C.",
+   "why": [
+    "Scott Legal: no active registration"
+   ]
+  },
+  {
+   "id": 183,
+   "name": "Chary Law",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 184,
+   "name": "Juan Newman",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 185,
+   "name": "Sunset Immigration, PLLC",
+   "why": [
+    "Sunset Immigration: no active registration"
+   ]
+  },
+  {
+   "id": 191,
+   "name": "Baptiste Law Group",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 192,
+   "name": "Steve Cobb, Abogado",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 204,
+   "name": "Gordon Law, P.C. - Queens Family and Divorce Lawyer",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 206,
+   "name": "Divorce Lawyer Queens Aronov Family Law NY, P.C.",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 209,
+   "name": "New York Family Law Group",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 210,
+   "name": "Bill Hoefer, Attorney at Law",
+   "why": [
+    "Bill Hoefer: no active registration"
+   ]
+  },
+  {
+   "id": 219,
+   "name": "Dow Divorce Law",
+   "why": [
+    "Dow Divorce: no active registration"
+   ]
+  },
+  {
+   "id": 221,
+   "name": "Long Island & Suffolk Divorce Lawyer: Chris Palermo",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 222,
+   "name": "Nassau Divorce & Family Law Attorneys, Solomos & Associates, Solomos & Storms PLLC",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 227,
+   "name": "Krasner Law, PLLC",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 230,
+   "name": "Karina Duvall, J.M., LL.M.",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 232,
+   "name": "Juan Luciano Divorce Lawyer - Bronx",
+   "why": [
+    "Juan Luciano Divorce: no active registration"
+   ]
+  },
+  {
+   "id": 234,
+   "name": "Desiree de Moya, Esq.",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 246,
+   "name": "Ottinger Employment Lawyers",
+   "why": [
+    "Ottinger Employment: no active registration"
+   ]
+  },
+  {
+   "id": 250,
+   "name": "Crabill PLLC",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 252,
+   "name": "Ricotta & Marks, P.C.",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 258,
+   "name": "LAWYERFORWORKERS",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 265,
+   "name": "Polsky Shouldice and Rosen PC",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 268,
+   "name": "O'Connor Law PLLC New York Workers' Compensation Lawyer",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 271,
+   "name": "The Kalra Law Firm",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 281,
+   "name": "Sawers & Sackel PLLC",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 284,
+   "name": "The Wills & Trusts Firm, LLP",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 286,
+   "name": "Morgan Legal Group P.C. - Estate Planning & Probate Attorney New York City",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 289,
+   "name": "New York Legacy Lawyers by Yana Feldman & Associates PLLC | Estate Planning Attorney",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 295,
+   "name": "The Estate Planning & Elder Law Group",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 299,
+   "name": "NY Elder Law Group",
+   "why": [
+    "NY Elder: no active registration"
+   ]
+  },
+  {
+   "id": 307,
+   "name": "Monteleone Business Lawyers",
+   "why": [
+    "Monteleone Business: no active registration"
+   ]
+  },
+  {
+   "id": 312,
+   "name": "The Ottley Law Firm, PC",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 314,
+   "name": "The Kokolakis Law Firm, PLLC",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 317,
+   "name": "Ask Quintanilla Law, PLLC",
+   "why": [
+    "Ask Quintanilla: no active registration"
+   ]
+  },
+  {
+   "id": 320,
+   "name": "Weitz & Luxenberg NYC",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 325,
+   "name": "NYC Injury Attorneys P.C.",
+   "why": [
+    "NYC Injury: no active registration"
+   ]
+  },
+  {
+   "id": 326,
+   "name": "Raphaelson & Levine Law Firm, P.C.",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 330,
+   "name": "Brandon J. Broderick, Personal Injury Attorney at Law",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 331,
+   "name": "Savino & Smollar",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 333,
+   "name": "The Barillari Law Firm, P.C.",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 340,
+   "name": "The Buffalo Injury Law Firm",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 341,
+   "name": "The Nicotra Law Firm, PC",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 344,
+   "name": "Horn Wright, LLP",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 353,
+   "name": "Abogada Orelmy Diaz PLLC",
+   "why": [
+    "Abogada Orelmy Diaz: no active registration"
+   ]
+  },
+  {
+   "id": 356,
+   "name": "ALFA - Alexandre Law Firm & Associates",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 361,
+   "name": "Myriam Sanchez Hildenbrand",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 364,
+   "name": "Alcozer Law Firm New York",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 365,
+   "name": "Abogado de Inmigracion y Penal Orochena",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 370,
+   "name": "RADERIBIGBE LAW, PLLC",
+   "why": [
+    "RADERIBIGBE LAW: no active registration"
+   ]
+  },
+  {
+   "id": 372,
+   "name": "Almashhadani Services",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 374,
+   "name": "Gordon Law, P.C. - Staten Island Immigration Attorney",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 375,
+   "name": "Staten Island Immigration Lawyer",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 376,
+   "name": "Law Office of Juan C. Bernardo",
+   "why": [
+    "Juan C. Bernardo: no active registration"
+   ]
+  },
+  {
+   "id": 379,
+   "name": "E-Z Immigration - Jeffrey M. Binder PC & Associates",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 380,
+   "name": "Infante Immigrant Connection",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 390,
+   "name": "The Law Office of Marilyn Orbach-Rosenberg",
+   "why": [
+    "Marilyn Orbach-Rosenberg: no active registration"
+   ]
+  },
+  {
+   "id": 392,
+   "name": "Cordoba Law Group. Abogada Elizabeth Cordoba",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 393,
+   "name": "Xu Law Group PLLC",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 394,
+   "name": "Wildes & Weinberg P.C Law Offices",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 398,
+   "name": "Immigration Services by Saidou",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 401,
+   "name": "Law Offices of Kim & Cha, LLP 법무법인 김&차",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 403,
+   "name": "Miller & Choi Law Firm",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 404,
+   "name": "Khairul Bashar Law Offices",
+   "why": [
+    "Khairul Bashar: no active registration"
+   ]
+  },
+  {
+   "id": 408,
+   "name": "Marcin Muszynski, Esq - Immigration Attorney",
+   "why": [
+    "Marcin Muszynski: no active registration"
+   ]
+  },
+  {
+   "id": 409,
+   "name": "Agnieszka M. Dobrzanski,",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 410,
+   "name": "Onward Immigration",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 417,
+   "name": "Patel Law Social Security Disability Attorneys",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 419,
+   "name": "American Disability Advocates, Inc.",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 423,
+   "name": "Starr & Starr, PLLC",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 450,
+   "name": "The Credit Report Law Group",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 451,
+   "name": "Consumer Law Secrets",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 453,
+   "name": "Easy Lemon",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 455,
+   "name": "Consumer Attorneys PLLC",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 461,
+   "name": "Silberstein & Miklos, P.C.",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 464,
+   "name": "Silberstein & Miklos, P.C.",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 466,
+   "name": "Cossuto DWI Defense",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 468,
+   "name": "Weiss & Associates, PC",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 479,
+   "name": "New York Traffic ticket lawyers",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 480,
+   "name": "NYC Traffic Ticket Lawyer",
+   "why": [
+    "NYC Traffic Ticket: no active registration"
+   ]
+  },
+  {
+   "id": 482,
+   "name": "New York Traffic Ticket Lawyers",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  },
+  {
+   "id": 483,
+   "name": "Traffic Court Pro PLLC",
+   "why": [
+    "Traffic Court Pro: no active registration"
+   ]
+  },
+  {
+   "id": 485,
+   "name": "NY Ticket Defenders",
+   "why": [
+    "no attorney found in the registry"
+   ]
+  }
+ ],
+ "by_how": {
+  "firm": 321,
+  "name": 324,
+  "name+firm": 20,
+  "name+county": 4
+ },
+ "built": "2026-12-26",
+ "by_cat": {
+  "real-estate": 21,
+  "landlord-tenant": 19,
+  "criminal-defense": 41,
+  "immigration": 79,
+  "bankruptcy": 28,
+  "family": 39,
+  "car-accident": 35,
+  "workers-comp": 19,
+  "personal-injury": 31,
+  "medical-malpractice": 10,
+  "dui": 17,
+  "traffic": 10,
+  "estate-planning": 18,
+  "employment": 18,
+  "business": 13,
+  "disability": 9,
+  "civil-litigation": 9,
+  "consumer-protection": 6
+ }
+}
