@@ -30,6 +30,29 @@ def ok(r):
     return r.get("status") in ACTIVE and for_hire(r.get("company_name")) and (r.get("state") in (None, "", "NY"))
 
 
+GENERIC = set("""LAW LAWS LAWYER LAWYERS FIRM FIRMS OFFICE OFFICES THE OF AND PC P C PLLC LLP LLC ESQ ESQUIRE ATTORNEY ATTORNEYS AT GROUP ASSOCIATES ASSOCIATE PARTNERS INJURY PERSONAL ACCIDENT ACCIDENTS IMMIGRATION CRIMINAL DEFENSE DIVORCE FAMILY NEW YORK NYC BROOKLYN QUEENS BRONX MANHATTAN STATEN ISLAND LONG REAL ESTATE ELDER EMPLOYMENT DISABILITY SOCIAL SECURITY BANKRUPTCY TRAFFIC TICKET TICKETS DWI DUI WORKERS COMPENSATION LANDLORD TENANT BUSINESS LITIGATION TRIAL CENTER SERVICES LEGAL CAR TRUCK MEDICAL MALPRACTICE PLANNING WILLS TRUSTS PROBATE CONSUMER EMPLOYEE EMPLOYEES LABOR AND FOR IN NY CITY INC CORP CO ABOGADO ABOGADOS DE Y E A OFFICE FLUSHING JAMAICA WHITE PLAINS BUFFALO ROCHESTER ALBANY SYRACUSE GARDEN HEMPSTEAD MINEOLA COUNTY WESTCHESTER NASSAU SUFFOLK UPSTATE MIDTOWN DOWNTOWN LAWFIRM CLOSINGS CLOSING FORECLOSURE EVICTION EVICTIONS LEGALLY TEAM SOLUTIONS ADVOCATES COUNSEL COUNSELORS HELP MR MRS MS COUNSELOR COUNSELORS C O LTD THEE""".split())
+
+
+def words(s):
+    return {w for w in re.split(r"[^A-Z]+", imm_norm(s)) if len(w) >= 3}
+
+
+def firm_words(firm):
+    from urllib.parse import urlparse
+    host = (urlparse(firm.get("web") or "").hostname or "").replace("www.", "")
+    return words(firm["name"]) | words(host.split(".")[0] if host else "") | {w for n in firm.get("names", []) for w in words(n)}
+
+
+def fits(company, firm, r=None):
+    """Every distinctive word of the registry's company name appears in the office's Google name, web address or attorney
+    names (the attorney's own names don't count against it; the registry cuts company names at 30 characters)."""
+    own = words(" ".join((r or {}).get(k) or "" for k in ("first_name", "middle_name", "last_name")))
+    cw = words(company) - GENERIC - own
+    if not cw:
+        return None   # company name says nothing either way
+    fw = firm_words(firm) | own
+    return all(w in fw or any(len(w) >= 4 and x.startswith(w) for x in fw) for w in cw)
+
 CACHE = {}
 
 
@@ -66,15 +89,16 @@ def by_name(name, firm):
         act = [r for r in act if imm_norm(r.get("middle_name")).startswith(w[1][0])] or act
     if not act:
         return None, "no active registration"
-    if len(act) == 1:
-        return act[0], "name"
-    toks = set(firm["tokens"]) - {last}
-    fits = [r for r in act if toks and all(t in imm_norm(r.get("company_name")) for t in toks)]
-    if len(fits) == 1:
-        return fits[0], "name+firm"
-    same = [r for r in act if firm.get("county") and r.get("county") == firm["county"]]
+    good = [r for r in act if fits(r.get("company_name"), firm, r)]
+    if len(good) == 1:
+        return good[0], "name+firm"
+    same = [r for r in act if firm.get("county") and r.get("county") == firm["county"] and fits(r.get("company_name"), firm, r) is not False]
     if len(same) == 1:
         return same[0], "name+county"
+    if len(act) == 1 and fits(act[0].get("company_name"), firm, act[0]) is None:
+        return act[0], "name"
+    if len(act) == 1:
+        return None, "registry shows this name at another firm"
     return None, f"{len(act)} active with this name"
 
 
@@ -87,7 +111,7 @@ def by_firm(firm):
     else:
         where = " AND ".join(f"upper(company_name) like '%{esc(t)}%'" for t in toks)
     rows = q(where + f" AND county='{esc(firm['county'])}'") or []
-    rows = [r for r in rows if ok(r)]
+    rows = [r for r in rows if ok(r) and fits(r.get("company_name"), firm, r) is not False]
     if len(rows) > 25:   # a word that many unrelated firms share: not good enough
         return []
     rows.sort(key=lambda r: (r.get("year_admitted") or "9999", r.get("last_name") or ""))
