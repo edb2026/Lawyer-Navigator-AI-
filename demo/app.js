@@ -1110,7 +1110,7 @@ async function nyMatch() {
       wider = more.length > 0;
     }
     S.ny = { rows, words, county, wider };
-  } catch { S.ny = { error: true }; }
+  } catch { S.ny = glPick(S.spec, county).firms.length ? { rows: [], words, county } : { error: true }; }
   if (!CUR || CUR === "home") { home(); document.querySelector(".nyres")?.scrollIntoView({ behavior: "smooth", block: "start" }); }
 }
 function nyCard(r, words, lic) {
@@ -1141,10 +1141,45 @@ function isoLangName(code) { try { const n = new Intl.DisplayNames([LANG], { typ
 const nyLangs = r => (r.langs && r.langs.length ? { langs: r.langs, src: r.langs_src || r.src } : NY_IMM_LANGS[(r.company_name || "").toUpperCase().trim()] || null);
 let NYF_ALL = false;
 const nyfDate = () => { try { return new Date((window.NY_LAWYERS_UPDATED || "") + "T12:00:00").toLocaleDateString(LANG); } catch { return window.NY_LAWYERS_UPDATED || ""; } };
+
+/* ---------- NY: law offices people find on Google, license checked in the NY registry (demo/ny-google.js) ----------
+ * These come first. Registry-only attorneys (no live office with reviews found) follow as a separate list, last. */
+const glCat = spec => spec === DET ? "immigration" : spec;
+const glScore = f => (f.rating || 0) * Math.log10(10 + (f.reviews || 0));
+function glFirms(spec, counties) {
+  const c = glCat(spec);
+  return (window.NY_GOOGLE || []).filter(f => (!c || (f.cats || []).includes(c)) && (!counties || counties.includes(f.county)))
+    .sort((a, b) => glScore(b) - glScore(a));
+}
+const glLangFirst = fs => LANG === "en" ? fs : fs.filter(f => (f.langs || []).includes(LANG)).concat(fs.filter(f => !(f.langs || []).includes(LANG)));
+const glRegs = fs => new Set(fs.flatMap(f => (f.atty || []).map(a => a.registration_number)));
+function glPick(spec, county) {
+  let fs = county ? glFirms(spec, [county]) : [], wider = false;
+  if (fs.length < 6) {
+    const area = county && NY_METRO.includes(county) ? NY_METRO : county ? null : NYC;
+    const have = new Set(fs.map(f => f.id)), more = glFirms(spec, area).filter(f => !have.has(f.id));
+    if (more.length) { fs = fs.concat(more); wider = true; }
+  }
+  return { firms: glLangFirst(fs), wider };
+}
+function glCard(f) {
+  const map = f.pid ? `https://www.google.com/maps/place/?q=place_id:${encodeURIComponent(f.pid)}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.name + " " + (f.addr || ""))}`;
+  const att = (f.atty || []).map(a => `<li>${esc(titleCase([a.first_name, a.middle_name, a.last_name].filter(Boolean).join(" ")) + (a.suffix ? " " + titleCase(a.suffix) : ""))} <span class="muted">· NY #${esc(a.registration_number)} · ${esc(statusLabel(nyStatus(a.status)))}</span></li>`).join("");
+  return `<article class="card gl"><div class="chd"><div><span class="name">${esc(f.name)}</span><div class="muted small">${esc(f.addr || "")}</div></div>
+      <div><span class="badge b-ok">${I.shield(12)} ${esc(t("gl_badge"))}</span></div></div>
+      ${f.rating ? `<p class="glstar"><b>★ ${esc(f.rating.toFixed(1))}</b> <a href="${esc(map)}" target="_blank" rel="noopener">${esc(t("gl_reviews", { n: f.reviews || 0 }))} ↗</a></p>` : ""}
+      <p class="small"><b>${esc(t("gl_atty"))}:</b></p><ul class="glatt small">${att}</ul>
+      ${(f.langs || []).length ? `<p class="small"><b>${esc(t("nyf_langs"))}:</b> ${esc(f.langs.map(isoLangName).join(", "))}</p>` : ""}
+      <div class="cft">${f.phone ? `<a class="btn big" href="${esc(telHref(f.phone))}">📞 ${esc(f.phone)}</a>` : ""}${f.web ? `<a class="btn gh" href="${esc(f.web)}" target="_blank" rel="noopener">${esc(t("gl_site"))} ↗</a>` : ""}<a class="btn gh" href="${NY_OFFICIAL}" target="_blank" rel="noopener">${esc(t("ny_official"))}</a></div></article>`;
+}
+const glHead = (n, wider, city) => `<h3 class="nyfg">${esc(t("gl_h1", { n }))}</h3><div class="rs"><p class="small">${esc(t("gl_note"))}</p>${wider ? `<p class="small" style="color:var(--hi)">${esc(t("nym_wider", { city: city || "New York" }))}</p>` : ""}</div>`;
+const glRegHead = () => `<h3 class="nyfg">${esc(t("gl_h2"))}</h3><div class="rs"><p class="small">${esc(t("gl_note2"))}</p></div>`;
 function nyFedBlock() {
-  const all = nyLocal(null, ["IMMIGRATION"]);
-  if (!all.length) return "";
+  const gf = glLangFirst(glFirms("immigration", null)), gshown = NYF_ALL ? gf : gf.slice(0, 12), greg = glRegs(gf);
+  const all = nyLocal(null, ["IMMIGRATION"]).filter(r => !greg.has(r.registration_number));
+  if (!all.length && !gf.length) return "";
   const card = r => nyCard(r, ["IMMIGRATION"], true);
+  const gbody = gf.length ? glHead(gf.length) + `<div class="grid">${gshown.map(glCard).join("")}</div>` + glRegHead() : "";
   let body;
   if (LANG === "en") {
     const shown = NYF_ALL ? all : all.slice(0, 12);
@@ -1157,7 +1192,7 @@ function nyFedBlock() {
   }
   return `${divider()}<h2 class="ptitle nyfed">${I.gavel(30)} ${esc(t("nyf_title"))}</h2>
     <div class="rs nyfnote"><p><b>${esc(t("nyf_notice_h"))}</b></p>${t("nyf_notice").map(x => `<p class="small">${esc(x)}</p>`).join("")}</div>
-    <div class="rs"><p class="small">${esc(t("nyf_note"))}</p></div>
+    ${gbody}<div class="rs"><p class="small">${esc(t("nyf_note"))}</p></div>
     ${body}
     <p class="small muted">${esc(t("nyf_src", { date: nyfDate() }))}</p>`;
 }
@@ -1167,9 +1202,11 @@ function nyBlock() {
   if (n.loading) return title + `<p class="muted">${esc(t("ny_searching"))}</p>`;
   if (n.error) return title + `<div class="rs"><p>${esc(t("ny_unavailable"))}</p><p class="cft"><a class="btn" href="${PUBLIC_SITE}#ny" target="_blank" rel="noopener">${esc(t("ny_site"))}</a><a class="btn gh" href="${NY_OFFICIAL}" target="_blank" rel="noopener">${esc(t("ny_official"))}</a></p></div>`;
   const note = `<div class="rs"><p class="small">${esc(t("nym_note"))}</p>${(n.rows || []).some(r => r.src) ? `<p class="small">${esc(t("nym_site"))}</p>` : ""}${n.wider ? `<p class="small" style="color:var(--hi)">${esc(t("nym_wider", { city: S.city || "New York" }))}</p>` : ""}</div>`;
-  if (!n.rows.length) return title + note + `<p>${esc(t("nym_none"))}</p><p><a class="btn gh" href="#ny">${esc(t("nav_ny"))}</a></p>`;
-  const cards = nyLangFirst(n.rows).map(r => nyCard(r, n.words)).join("");
-  return title + note + `<div class="grid">${cards}</div><p class="small muted">${esc(t("ny_source", { date: new Date().toLocaleDateString(LANG) }))}</p>`;
+  const g = glPick(S.spec, n.county), greg = glRegs(g.firms), rows = (n.rows || []).filter(r => !greg.has(r.registration_number));
+  const gtop = g.firms.length ? glHead(g.firms.length, g.wider, S.city) + `<div class="grid">${g.firms.slice(0, 15).map(glCard).join("")}</div>` + (rows.length ? glRegHead() : "") : "";
+  if (!rows.length && !g.firms.length) return title + note + `<p>${esc(t("nym_none"))}</p><p><a class="btn gh" href="#ny">${esc(t("nav_ny"))}</a></p>`;
+  const cards = nyLangFirst(rows).map(r => nyCard(r, n.words)).join("");
+  return title + gtop + (rows.length ? note + `<div class="grid">${cards}</div>` : "") + `<p class="small muted">${esc(t("ny_source", { date: new Date().toLocaleDateString(LANG) }))}</p>`;
 }
 
 /* ---------- free legal help ---------- */

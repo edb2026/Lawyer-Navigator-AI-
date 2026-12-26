@@ -30,13 +30,35 @@ def ok(r):
     return r.get("status") in ACTIVE and for_hire(r.get("company_name")) and (r.get("state") in (None, "", "NY"))
 
 
-def by_name(name, firm):
+CACHE = {}
+
+
+def split(name):
     w = imm_norm(name).replace(".", " ").split()
-    w = [x for x in w if x not in ("JR", "SR", "II", "III", "ESQ")]
+    return [x for x in w if x not in ("JR", "SR", "II", "III", "ESQ")]
+
+
+def prefetch(firms):
+    """One registry request per 15 names instead of one per name."""
+    pairs = sorted({(w[0], w[-1]) for f in firms for n in f.get("names", [])[:4] for w in [split(n)] if len(w) >= 2})
+    for i in range(0, len(pairs), 15):
+        part = pairs[i:i + 15]
+        where = " OR ".join(f"(upper(last_name)='{esc(l)}' AND upper(first_name) like '{esc(fi)}%')" for fi, l in part)
+        rows = q(where)
+        if rows is None:
+            continue
+        for fi, l in part:
+            CACHE[(fi, l)] = [r for r in rows if imm_norm(r.get("last_name")) == l and imm_norm(r.get("first_name")).startswith(fi)]
+
+
+def by_name(name, firm):
+    w = split(name)
     if len(w) < 2:
         return None, "short name"
     first, last = w[0], w[-1]
-    named = q(f"upper(last_name)='{esc(last)}' AND upper(first_name) like '{esc(first)}%'")
+    named = CACHE.get((first, last))
+    if named is None:
+        named = q(f"upper(last_name)='{esc(last)}' AND upper(first_name) like '{esc(first)}%'")
     if named is None:
         return None, "registry did not answer"
     act = [r for r in named if ok(r)]
@@ -75,9 +97,10 @@ def by_firm(firm):
 def main():
     firms = json.load(open(os.path.join(SEO, "ny_google_firms.json"), encoding="utf-8"))
     out, report = [], {"checked": len(firms), "kept": 0, "dropped": [], "by_how": {}}
+    prefetch(firms)
     for f in firms:
         att, seen, why = [], set(), []
-        for n in f.get("names", []):
+        for n in f.get("names", [])[:4]:
             r, how = by_name(n, f)
             if r and r["registration_number"] not in seen:
                 seen.add(r["registration_number"]); att.append({**{k: r.get(k) for k in FIELDS if r.get(k)}, "how": how})

@@ -12,11 +12,15 @@
   "web": "https://sishodia.com/",
   "pid": "ChIJKSeOo8ZZwokRBMJbwrkxyaw",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Natalia A. Sishodia"
+  ],
   "tokens": [
    "SISHODIA"
   ],
-  "langs": []
+  "langs": [
+   "ru"
+  ]
  },
  {
   "id": 2,
@@ -31,7 +35,13 @@
   "web": "https://www.jorgesbowers.com/",
   "pid": "ChIJbRl0b2ZZwokRyClMp6DdrUY",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Andrew C. Jorges",
+   "Nicholas E. Bowers",
+   "Paul A. Carlotto",
+   "Sharon Mauer",
+   "Judith E. Turkel"
+  ],
   "tokens": [
    "JORGES",
    "BOWERS"
@@ -51,7 +61,13 @@
   "web": "https://www.whfirm.com/",
   "pid": "ChIJndAokwJZwokRyKhrefz_TIk",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Jack Harari",
+   "Eugene Sarantis",
+   "Jeffrey Baron",
+   "Michael Zadjelovich",
+   "Barry J. Weidenbaum"
+  ],
   "tokens": [
    "WEIDENBAUM",
    "HARARI"
@@ -71,11 +87,21 @@
   "web": "https://avenuelawfirm.com/",
   "pid": "ChIJewJkmv9YwokR8E7j2Sb0YsU",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Peter Zinkovetsky",
+   "Michael J. Fichera",
+   "Anna Boudakova",
+   "Romina Cimpoes",
+   "Stanley Chovnick"
+  ],
   "tokens": [
    "AVENUE"
   ],
-  "langs": []
+  "langs": [
+   "ru",
+   "uk",
+   "ro"
+  ]
  },
  {
   "id": 5,
@@ -90,7 +116,9 @@
   "web": "https://levineclosings.com/",
   "pid": "ChIJi4AbppoKOmoRb0mtH3dIWvU",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Daniel Levine"
+  ],
   "tokens": [
    "LEVINE"
   ],
@@ -109,7 +137,13 @@
   "web": "https://www.cpllawfirm.com/manhattan/",
   "pid": "ChIJQ1X4xZI36IkRJnrgo6sGcHY",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Alan J. Perlowitz",
+   "Andrew Luftig",
+   "Michael Carlos",
+   "Lisa H. Gabler",
+   "Alison C. Gaskin"
+  ],
   "tokens": [
    "CHAVES",
    "PERLOWITZ"
@@ -129,7 +163,12 @@
   "web": "http://www.mosheslaw.com/",
   "pid": "ChIJX2qkvcFEwokR5Cp06_HZT8A",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Yuriy Moshes",
+   "Gennady Litvin",
+   "Mayya Gotlib",
+   "Leslie Sultan"
+  ],
   "tokens": [
    "MOSHES"
   ],
@@ -171,7 +210,9 @@
   "web": "https://www.lawyer4realestate.com/",
   "pid": "ChIJBU0t6mJEwokR9-tnxD0n9P4",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Irene Stein"
+  ],
   "tokens": [
    "STEIN"
   ],
@@ -234,7 +275,12 @@
   "web": "http://www.scolnicklaw.com/",
   "pid": "ChIJnQAcmKNhwokRf4zQs0SgWXw",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Marc Scolnick",
+   "Scott Scolnick",
+   "David Kaiser",
+   "Ine Young Jang"
+  ],
   "tokens": [
    "SCOLNICK"
   ],
@@ -253,11 +299,15 @@
   "web": "https://fblawyersny.com/",
   "pid": "ChIJXTUGP5hgwokRrQNAUE2EdeQ",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Rafael A. Poltielov"
+  ],
   "tokens": [
    "POLTIELOV"
   ],
-  "langs": []
+  "langs": [
+   "ru"
+  ]
  },
  {
   "id": 14,
@@ -295,7 +345,9 @@
   "web": "http://www.estateplanningreyes.com/",
   "pid": "ChIJ93dXH1hfwokRt6x2XZpHrro",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Yandy Reyes"
+  ],
   "tokens": [
    "REYES"
   ],
@@ -314,11 +366,16 @@
   "web": "http://malikouzakislaw.com/",
   "pid": "ChIJa-gutURfwokRTpwUp-n-sz4",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Elias Malikouzakis"
+  ],
   "tokens": [
    "MALIKOUZAKIS"
   ],
-  "langs": []
+  "langs": [
+   "el",
+   "es"
+  ]
  },
  {
   "id": 17,
@@ -378,7 +435,9 @@
   "web": "https://kalantarovlaw.com/",
   "pid": "ChIJVaY2FphgwokRcBP16zXx6QM",
   "county": "Nassau",
-  "names": [],
+  "names": [
+   "Sergey Kalantarov"
+  ],
   "tokens": [
    "KALANTAROV"
   ],
@@ -397,7 +456,11 @@
   "web": "http://www.ackermanlawyers.com/",
   "pid": "ChIJvXIH9dSDwokR4U5ajKS1w-g",
   "county": "Nassau",
-  "names": [],
+  "names": [
+   "Michael S. Ackerman",
+   "Justin T. Tauro",
+   "Tanya N. Yaminian"
+  ],
   "tokens": [
    "ACKERMAN"
   ],
@@ -663,7 +726,9 @@
   "web": "http://www.evictny.com/",
   "pid": "ChIJGeuVHxlawokRS3VodWNcgms",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Robert Mizrahi"
+  ],
   "tokens": [
    "MIZRAHI"
   ],
@@ -805,7 +870,11 @@
   "web": "http://starklawpllc.com/landlord-tenant-law-nyc/",
   "pid": "ChIJvWfRIcj0wokRjba24RBOTnA",
   "county": "Bronx",
-  "names": [],
+  "names": [
+   "Brian A. Stark",
+   "Vadim Goldshteyn",
+   "Jackie McIntosh"
+  ],
   "tokens": [
    "STARK"
   ],
@@ -890,7 +959,9 @@
   "web": "https://matthewktannenbaumlaw.com/",
   "pid": "ChIJS_yM9n-HwokRI1fvTTwRdxg",
   "county": "Nassau",
-  "names": [],
+  "names": [
+   "Matthew K. Tannenbaum"
+  ],
   "tokens": [
    "MATTHEW",
    "TANNENBAUM"
@@ -910,7 +981,9 @@
   "web": "https://bdslawoffice.com/",
   "pid": "ChIJC8BB8NqBwokRBaL3OiDl8JI",
   "county": "Nassau",
-  "names": [],
+  "names": [
+   "Bradley D. Schnur"
+  ],
   "tokens": [
    "BRADLEY",
    "SCHNUR"
@@ -952,7 +1025,10 @@
   "web": "https://www.weisslawnewyork.com/",
   "pid": "ChIJBXoVATaUwokRzvqedzrmoYE",
   "county": "Westchester",
-  "names": [],
+  "names": [
+   "Eric Weiss",
+   "Carolyn L. Weiss"
+  ],
   "tokens": [
    "WEISS",
    "WEISS"
@@ -1061,7 +1137,9 @@
   "web": "https://www.cohanlegal.com/",
   "pid": "ChIJC0oNnadZwokRDsmmGZ2TJBs",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Michael Cohan"
+  ],
   "tokens": [
    "COHAN"
   ],
@@ -1102,12 +1180,22 @@
   "web": "https://www.blockotoole.com/",
   "pid": "ChIJhZJ3Yq5ZwokRi8M4Q_L8cUY",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Jeffrey A. Block",
+   "Daniel P. O’Toole",
+   "Stephen J. Murphy",
+   "S. Joseph Donahue",
+   "Scott Occhiogrosso"
+  ],
   "tokens": [
    "BLOCK",
    "OTOOLE"
   ],
-  "langs": []
+  "langs": [
+   "es",
+   "ru",
+   "pl"
+  ]
  },
  {
   "id": 54,
@@ -1168,7 +1256,11 @@
   "web": "http://www.edelsteinslaw.com/",
   "pid": "ChIJKQu0LhFawokRQqjC-CS6bEw",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Paul J. Edelstein",
+   "Glenn K. Faegenburg",
+   "Arthur Blyakher"
+  ],
   "tokens": [
    "EDELSTEINS",
    "FAEGENBURG"
@@ -1280,7 +1372,10 @@
   "web": "https://www.mrinjurylawyerny.com/",
   "pid": "ChIJr4KrPKtgwokRrBa5JUKBXy0",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Michael D. Ribowsky",
+   "Mark Ribowsky"
+  ],
   "tokens": [
    "RIBOWSKY"
   ],
@@ -1300,12 +1395,19 @@
   "web": "https://mushiyevlaw.com/",
   "pid": "ChIJLwUs-zxlwokRMYmp4_5dbBE",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Yakov Mushiyev",
+   "Eduard Tamma",
+   "Gabriel Borokhov"
+  ],
   "tokens": [
    "YAKOV",
    "MUSHIYEV"
   ],
-  "langs": []
+  "langs": [
+   "ru",
+   "es"
+  ]
  },
  {
   "id": 63,
@@ -1322,7 +1424,9 @@
   "web": "https://www.brandonjbroderick.com/new-york/personal-injury-lawyer-queens",
   "pid": "ChIJJafo2n9ZwokRsy10s8oiAU8",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Brandon J. Broderick"
+  ],
   "tokens": [
    "BRANDON",
    "BRODERICK"
@@ -1342,7 +1446,13 @@
   "web": "https://carrionesq.com/queens-personal-injury-lawyer/",
   "pid": "ChIJaesjQ59ZwokRbnXi_QAXMlw",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Dennis Carrion",
+   "Robert Astrachan",
+   "Mohammad Nasereddin-Guerra",
+   "Joice Avila",
+   "Eugenio Martinez-Rodriguez"
+  ],
   "tokens": [
    "CARRION"
   ],
@@ -1361,7 +1471,13 @@
   "web": "https://grigorlaw.com/ridgewood-personal-injury-lawyer/",
   "pid": "ChIJ3YYkhylcwokRc0VouOMhH0Q",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Chrissy Grigoropoulos",
+   "Cynthia Attard",
+   "Anthony Lategano",
+   "Scott A. Kutcher",
+   "William Loyd"
+  ],
   "tokens": [
    "GRIGOR"
   ],
@@ -1381,7 +1497,9 @@
   "web": "https://bronxlawfirm.net/",
   "pid": "ChIJbUVG8Jj0wokRtzREVxFSr4U",
   "county": "Bronx",
-  "names": [],
+  "names": [
+   "Evan W. Kohn"
+  ],
   "tokens": [
    "EVAN",
    "KOHN"
@@ -1402,7 +1520,9 @@
   "web": "https://topdoglaw.com/locations/new-york-ny/personal-injury-lawyer/",
   "pid": "ChIJL3vF4LDzwokRyPDg0YAishc",
   "county": "Bronx",
-  "names": [],
+  "names": [
+   "Jason Lesnevec"
+  ],
   "tokens": [
    "TOPDOG"
   ],
@@ -1462,7 +1582,8 @@
   "id": 70,
   "name": "Macaluso & Fafinski, P.C.",
   "cats": [
-   "car-accident"
+   "car-accident",
+   "medical-malpractice"
   ],
   "rating": 4.9,
   "reviews": 235,
@@ -1471,7 +1592,12 @@
   "web": "https://lawyers24-7.com/",
   "pid": "ChIJK5Kt9X_0wokRkBYAk03C3i8",
   "county": "Bronx",
-  "names": [],
+  "names": [
+   "Joseph G. Macaluso",
+   "Donna Fafinski",
+   "Ernest N. Reece",
+   "Paul J. Campson"
+  ],
   "tokens": [
    "MACALUSO",
    "FAFINSKI"
@@ -1483,7 +1609,8 @@
   "name": "Law Office of Vincent C. Loiodice",
   "cats": [
    "car-accident",
-   "personal-injury"
+   "personal-injury",
+   "medical-malpractice"
   ],
   "rating": 5.0,
   "reviews": 63,
@@ -1531,7 +1658,8 @@
   "name": "Jonathan D'Agostino & Associates",
   "cats": [
    "car-accident",
-   "personal-injury"
+   "personal-injury",
+   "medical-malpractice"
   ],
   "rating": 4.6,
   "reviews": 460,
@@ -1540,7 +1668,13 @@
   "web": "https://daglawteam.com/",
   "pid": "ChIJK89wMKdLwokRCyHE_ecRKAY",
   "county": "Richmond",
-  "names": [],
+  "names": [
+   "Jonathan D'Agostino",
+   "Glen Devora",
+   "Jon R. D'Agostino",
+   "Jenna D'Agostino",
+   "Edward J. Pavia"
+  ],
   "tokens": [
    "JONATHAN",
    "DAGOSTINO"
@@ -1560,7 +1694,9 @@
   "web": "https://www.brandonjbroderick.com/new-york/personal-injury-lawyer-staten-island",
   "pid": "ChIJeykIW1RNwokR0ra8rAQ_F-0",
   "county": "Richmond",
-  "names": [],
+  "names": [
+   "Brandon J. Broderick"
+  ],
   "tokens": [
    "BRANDON",
    "BRODERICK"
@@ -1580,7 +1716,10 @@
   "web": "https://www.911victimlawyer.com/",
   "pid": "ChIJN-XVUW-HwokRMaRDSiMiWK0",
   "county": "Richmond",
-  "names": [],
+  "names": [
+   "Dan Hansen",
+   "Troy Rosasco"
+  ],
   "tokens": [
    "HANSEN",
    "ROSASCO"
@@ -1602,7 +1741,13 @@
   "web": "https://ask4sam.net/nassau-county-personal-injury-attorney/",
   "pid": "ChIJWdiKZH19wokRhnZtQYvZ4MM",
   "county": "Nassau",
-  "names": [],
+  "names": [
+   "Daniel P. Miklos",
+   "Joseph Miklos",
+   "Robert A. Miklos",
+   "Chelsea A. Horowitz",
+   "David Saxman"
+  ],
   "tokens": [
    "SILBERSTEIN",
    "MIKLOS"
@@ -1623,7 +1768,13 @@
   "web": "https://www.lilawyer.com/holtsville-personal-injury-lawyer/",
   "pid": "ChIJ2QrJhMdH6IkRVjVbc7syPyE",
   "county": "Nassau",
-  "names": [],
+  "names": [
+   "Ted Rosenberg",
+   "Michael Gluck",
+   "Matthew H. Bligh",
+   "Erin M. Hargis",
+   "Michael J. Famiglietti"
+  ],
   "tokens": [
    "ROSENBERG",
    "GLUCK"
@@ -1643,7 +1794,13 @@
   "web": "https://carrionesq.com/long-island-personal-injury-lawyer/",
   "pid": "ChIJjcG2QbAp6IkRDVquqyWJi6s",
   "county": "Suffolk",
-  "names": [],
+  "names": [
+   "Dennis Carrion",
+   "Robert Astrachan",
+   "Mohammad Nasereddin-Guerra",
+   "Joice Avila",
+   "Eugenio Martinez-Rodriguez"
+  ],
   "tokens": [
    "CARRION"
   ],
@@ -1782,7 +1939,12 @@
   "web": "https://www.leverecker.com/white-plains/",
   "pid": "ChIJDWhPPyWUwokR_K0kFYyBQQU",
   "county": "Westchester",
-  "names": [],
+  "names": [
+   "David B. Lever",
+   "Daniel G. Ecker",
+   "Adam C. Weiss",
+   "Katherine A. Henderson"
+  ],
   "tokens": [
    "LEVER",
    "ECKER"
@@ -1802,7 +1964,9 @@
   "web": "https://myadgarovlaw.com/",
   "pid": "ChIJATVcGAZFwokRUxwNJCXSrl0",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Mikhail Yadgarov"
+  ],
   "tokens": [
    "MIKHAIL",
    "YADGAROV"
@@ -1824,7 +1988,11 @@
   "web": "https://www.accidentaward.com/",
   "pid": "ChIJLdxUjRhawokRQSYu8vspCCQ",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Steven Shakhnevich",
+   "Martha Tabachnikova",
+   "Jaclyn Gurevich"
+  ],
   "tokens": [
    "SHAKHNEVICH"
   ],
@@ -1845,7 +2013,9 @@
   "web": "https://makarov.law/",
   "pid": "ChIJlU0u04pbwokRNu7IvQTzOeA",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Anthony Makarov"
+  ],
   "tokens": [
    "ANTHONY",
    "MAKAROV"
@@ -1923,27 +2093,6 @@
   ]
  },
  {
-  "id": 91,
-  "name": "Cantaso",
-  "cats": [
-   "car-accident"
-  ],
-  "rating": 4.9,
-  "reviews": 700,
-  "addr": "93-05 37th Ave, Jackson Heights, NY 11372",
-  "phone": "(855) 919-8716",
-  "web": "https://abogadosde1800cantaso.com/",
-  "pid": "ChIJGxpZLABfwokR5BKMgcPG-nQ",
-  "county": "Queens",
-  "names": [],
-  "tokens": [
-   "CANTASO"
-  ],
-  "langs": [
-   "es"
-  ]
- },
- {
   "id": 92,
   "name": "Law Office of Luis Guerrero, PLLC",
   "cats": [
@@ -1978,7 +2127,13 @@
   "web": "https://www.abogadosdeconfianza.com/",
   "pid": "ChIJjVjVf9RfwokRzyEckTfLoBU",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Mitchell Proner",
+   "Vanessa Angeles",
+   "Thomas G. Bernard",
+   "Daisy Koch",
+   "Oscar Matlala"
+  ],
   "tokens": [
    "CONFIANZA"
   ],
@@ -1999,7 +2154,13 @@
   "web": "https://www.kasenlawfirm.com/zh",
   "pid": "ChIJ2218KBBgwokRUvzvqS_-30M",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Robert J. Adinolfi",
+   "Fang Liu",
+   "Louis H. Klein",
+   "Aleksander B. Milch",
+   "Jia Ye Liu"
+  ],
   "tokens": [
    "KASEN"
   ],
@@ -2198,7 +2359,9 @@
   "web": "https://spahijalaw.com/",
   "pid": "ChIJGcddtm5bwokRhHovHs440Ms",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Amel Spahija"
+  ],
   "tokens": [
    "SPAHIJA"
   ],
@@ -2265,7 +2428,9 @@
   "web": "https://www.howardgreenberglaw.com/",
   "pid": "ChIJdfYUJ09awokR0JXHFovQASM",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Howard Greenberg"
+  ],
   "tokens": [
    "GREENBERG"
   ],
@@ -2436,7 +2601,9 @@
   "web": "https://davidkirschdefense.com/",
   "pid": "ChIJQw4TS9Up6IkR5rF7bzzCyRk",
   "county": "Bronx",
-  "names": [],
+  "names": [
+   "David Kirsch"
+  ],
   "tokens": [
    "DAVID",
    "KIRSCH"
@@ -2478,7 +2645,9 @@
   "web": "http://www.fedcrimlaw.net/",
   "pid": "ChIJkTcP3jL0wokROD_V39uV-c4",
   "county": "Bronx",
-  "names": [],
+  "names": [
+   "Peter J. Schaffer"
+  ],
   "tokens": [
    "PETER",
    "SCHAFFER"
@@ -2542,7 +2711,9 @@
   "web": "https://www.galluccilawfirm.com/",
   "pid": "ChIJZ1ot-0dMwokRYg2u3wMDLj4",
   "county": "Richmond",
-  "names": [],
+  "names": [
+   "Mario Gallucci"
+  ],
   "tokens": [
    "GALLUCCI"
   ],
@@ -2628,7 +2799,10 @@
   "web": "https://www.ladisbaldwinlaw.com/",
   "pid": "ChIJgaEVrYF9wokRpmQ0xvB5I3I",
   "county": "Nassau",
-  "names": [],
+  "names": [
+   "John Ladis",
+   "Haley Baldwin"
+  ],
   "tokens": [
    "LADIS",
    "BALDWIN"
@@ -2648,7 +2822,9 @@
   "web": "https://rmlnylaw.com/",
   "pid": "ChIJ14ZoxnJ9wokRHd-S9nlfuok",
   "county": "Nassau",
-  "names": [],
+  "names": [
+   "Ramy M. Louis"
+  ],
   "tokens": [],
   "langs": []
  },
@@ -2665,7 +2841,11 @@
   "web": "https://www.sckesq.com/",
   "pid": "ChIJ2-CtB_qHwokRXNhp_JjwSQM",
   "county": "Nassau",
-  "names": [],
+  "names": [
+   "Robert Schalk",
+   "Anthony A. Ciaccio",
+   "Joshua R. Kahn"
+  ],
   "tokens": [
    "SCHALK",
    "CIACCIO"
@@ -2685,7 +2865,9 @@
   "web": "https://www.lawredress.com/",
   "pid": "ChIJdXhN7zaUwokRoN_jJgOu7ow",
   "county": "Westchester",
-  "names": [],
+  "names": [
+   "Elisa Claro"
+  ],
   "tokens": [
    "CLARO"
   ],
@@ -2705,7 +2887,12 @@
   "web": "https://www.tilemlawfirm.com/",
   "pid": "ChIJW9acvDCUwokRAHg_XbXIaUU",
   "county": "Westchester",
-  "names": [],
+  "names": [
+   "Peter Howard Tilem",
+   "Cindy N. Brown",
+   "Robert M. Schechter",
+   "Nicole Walker"
+  ],
   "tokens": [
    "TILEM"
   ],
@@ -2841,11 +3028,19 @@
   "web": "https://www.sharovalaw.com/",
   "pid": "ChIJHYpuRqFFwokRwezyO0Yzyic",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Yelena Sharova",
+   "Dominique Myers"
+  ],
   "tokens": [
    "SHAROVA"
   ],
-  "langs": []
+  "langs": [
+   "ru",
+   "es",
+   "ko",
+   "he"
+  ]
  },
  {
   "id": 134,
@@ -2901,7 +3096,9 @@
   "web": "http://tabashnecklaw.com/",
   "pid": "ChIJ81Ls6RbF0IkR4a6ysAZUDkY",
   "county": "Erie",
-  "names": [],
+  "names": [
+   "Andrew Tabashneck"
+  ],
   "tokens": [
    "TABASHNECK"
   ],
@@ -2943,7 +3140,9 @@
   "web": "https://anthonyjlanalaw.com/",
   "pid": "ChIJvdHb11AS04kR-0_PtgRvFYQ",
   "county": "Erie",
-  "names": [],
+  "names": [
+   "Anthony J. Lana"
+  ],
   "tokens": [
    "ANTHONY",
    "LANA"
@@ -2985,7 +3184,9 @@
   "web": "http://www.pilatolaw.com/",
   "pid": "ChIJ9dzQYFa01okRLOrUSpcadW4",
   "county": "Monroe",
-  "names": [],
+  "names": [
+   "David C. Pilato"
+  ],
   "tokens": [
    "DAVID",
    "PILATO"
@@ -3005,7 +3206,10 @@
   "web": "https://www.serculaw.com/",
   "pid": "ChIJg-56kVW01okR_7Cp__8c0Ew",
   "county": "Monroe",
-  "names": [],
+  "names": [
+   "Stephen Sercu",
+   "Marilee G. Sercu"
+  ],
   "tokens": [
    "SERCU"
   ],
@@ -3046,7 +3250,9 @@
   "web": "https://www.robertkinglawfirm.com/",
   "pid": "ChIJ5_IlyBu21okR04OXo7qGZ94",
   "county": "Monroe",
-  "names": [],
+  "names": [
+   "Robert King"
+  ],
   "tokens": [
    "KING"
   ],
@@ -3065,7 +3271,9 @@
   "web": "http://www.napolitanolaw.com/",
   "pid": "ChIJy3yO8VW01okRMBk4_k6T2O4",
   "county": "Monroe",
-  "names": [],
+  "names": [
+   "Lorenzo Napolitano"
+  ],
   "tokens": [
    "LORENZO",
    "NAPOLITANO"
@@ -3171,7 +3379,12 @@
   "web": "https://usavisa.net/",
   "pid": "ChIJOwCCDGl004kR2aav5bxwD0Q",
   "county": "Erie",
-  "names": [],
+  "names": [
+   "Michael B. Berger",
+   "Lee M. Sobieski",
+   "F. Alejandro Gutierrez",
+   "Aliza H. Berger"
+  ],
   "tokens": [
    "BERGER",
    "BERGER"
@@ -3236,12 +3449,17 @@
   "web": "https://greencards-law.com/",
   "pid": "ChIJNcu3_63K1okR96oRLNAuQRQ",
   "county": "Monroe",
-  "names": [],
+  "names": [
+   "Stephen M. Brent",
+   "Tracy A. Powell"
+  ],
   "tokens": [
    "BRENT",
    "POWELL"
   ],
-  "langs": []
+  "langs": [
+   "es"
+  ]
  },
  {
   "id": 153,
@@ -3278,7 +3496,13 @@
   "web": "https://www.rjimmigrationlaw.com/",
   "pid": "ChIJYVO1h3ty04kRkTCgl-8eErg",
   "county": "Erie",
-  "names": [],
+  "names": [
+   "Jeremy L. Richards",
+   "Christine Jurusik",
+   "Siana McLean",
+   "Rebecca Kroll",
+   "Brandon Beasley"
+  ],
   "tokens": [
    "RICHARDS",
    "JURUSIK"
@@ -3298,7 +3522,9 @@
   "web": "http://www.joseperezyourlawyer.com/",
   "pid": "ChIJqfqcDrnz2YkRly1NZ3nv3uM",
   "county": "Onondaga",
-  "names": [],
+  "names": [
+   "Jose Perez"
+  ],
   "tokens": [
    "JOSE",
    "PEREZ"
@@ -3318,7 +3544,9 @@
   "web": "http://www.immigration-attorney.org/",
   "pid": "ChIJla9Apa513okReKrV0ba4SZg",
   "county": "Albany",
-  "names": [],
+  "names": [
+   "Ray Wood"
+  ],
   "tokens": [
    "WOOD"
   ],
@@ -3337,7 +3565,10 @@
   "web": "http://www.gogialaw.com/",
   "pid": "ChIJd4JqouOAwokRhzkW3y5DjL8",
   "county": "Nassau",
-  "names": [],
+  "names": [
+   "Sonal Gogia",
+   "Sneha Raj"
+  ],
   "tokens": [
    "GOGIA"
   ],
@@ -3471,7 +3702,9 @@
   "web": "http://www.visalawusa.com/",
   "pid": "ChIJ5eIHIzqUwokR5BjJQ_Re68Y",
   "county": "Westchester",
-  "names": [],
+  "names": [
+   "Joanna M. Schaffer"
+  ],
   "tokens": [
    "JOANNA",
    "SCHAFFER"
@@ -3557,7 +3790,13 @@
   "web": "https://mcbeanlaw.com/",
   "pid": "ChIJDzo7DTRawokRfRP4ud3a5is",
   "county": "Westchester",
-  "names": [],
+  "names": [
+   "LaToya McBean Pompy",
+   "Carol D'Agostino",
+   "Leticia Fantauzzi-Singer",
+   "Kimberly Anderson",
+   "Shaheen Negit"
+  ],
   "tokens": [
    "MCBEAN"
   ],
@@ -3699,7 +3938,9 @@
   "web": "http://www.rifatharb.com/",
   "pid": "ChIJeQaXfFpFwokRlLmEe-BgBt4",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Rifat A. Harb"
+  ],
   "tokens": [
    "HARB",
    "RIFAT"
@@ -3835,7 +4076,13 @@
   "web": "https://manifestlaw.com/",
   "pid": "ChIJ8Z8lH7pZwokRjRTUs9fII88",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Evan J. Law",
+   "Jeff Joseph",
+   "Haesung Kim",
+   "Matt Minor",
+   "Cheryl Kilborn"
+  ],
   "tokens": [
    "MANIFEST"
   ],
@@ -3874,11 +4121,15 @@
   "web": "http://plaksinlaw.com/",
   "pid": "ChIJt6Zl9xhawokRjEOWee8A9FY",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Andrey Plaksin"
+  ],
   "tokens": [
    "PLAKSIN"
   ],
-  "langs": []
+  "langs": [
+   "ru"
+  ]
  },
  {
   "id": 182,
@@ -4083,7 +4334,10 @@
   "web": "https://baptistelawgroup.com/",
   "pid": "ChIJxUMT_xMv3YkRKLX3abFR4Rc",
   "county": "Orange",
-  "names": [],
+  "names": [
+   "Janelle A. Baptiste",
+   "Melissa Katsoris"
+  ],
   "tokens": [
    "BAPTISTE"
   ],
@@ -4102,7 +4356,9 @@
   "web": "https://stevecobbattorney.com/",
   "pid": "ChIJpebOLPst3YkRKUQSfIkD9T4",
   "county": "Orange",
-  "names": [],
+  "names": [
+   "Steve Cobb"
+  ],
   "tokens": [
    "STEVE",
    "COBB"
@@ -4124,7 +4380,10 @@
   "web": "http://www.igunborlaw.com/",
   "pid": "ChIJYdNyfbY_3YkReK42uFFCt3w",
   "county": "Dutchess",
-  "names": [],
+  "names": [
+   "Osa Igunbor",
+   "Elton Igunbor"
+  ],
   "tokens": [
    "IGUNBOR",
    "IGUNBOR"
@@ -4144,7 +4403,9 @@
   "web": "https://www.divorcelawyersnyc.org/",
   "pid": "ChIJMVyoZuVYwokR9A3TVUYuJWU",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Paul E. Rudder"
+  ],
   "tokens": [
    "PAUL",
    "RUDDER"
@@ -4186,7 +4447,10 @@
   "web": "http://nyc-divorcelawyer.com/",
   "pid": "ChIJ4U_aZh9ZwokRban3B1ppEuU",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Val Kleyman",
+   "Elizabeth Kuiken"
+  ],
   "tokens": [
    "KLEYMAN"
   ],
@@ -4205,7 +4469,11 @@
   "web": "https://www.nyc-divorces.com/",
   "pid": "ChIJ9ZwvRxdawokRy2ZK2Nlt2oA",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Peter L. Cedeño",
+   "Sandra Spennato",
+   "Anna Feldberg"
+  ],
   "tokens": [
    "CEDE"
   ],
@@ -4248,7 +4516,10 @@
   "web": "https://www.nycdivorceatty.com/",
   "pid": "ChIJicsKEUlawokRt-PEIjhOHdc",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Curt Arnel",
+   "Lauren Arnel"
+  ],
   "tokens": [
    "ARNEL"
   ],
@@ -4267,7 +4538,9 @@
   "web": "https://brooklynfamilydivorce.lawyer/",
   "pid": "ChIJOSgI0bRbwokRIk9I9gK3-PQ",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Mary Katherine Brown"
+  ],
   "tokens": [
    "MARY",
    "KATHERINE"
@@ -4331,7 +4604,9 @@
   "web": "https://lmdivorcelawyers.com/",
   "pid": "ChIJ2Q2eacBbwokRcukokY7K7Bg",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Akram Louis"
+  ],
   "tokens": [
    "LOUIS"
   ],
@@ -4350,7 +4625,9 @@
   "web": "https://gordondivorcelawfirm.com/",
   "pid": "ChIJqbSOcTdhwokRUszFDEUBr-w",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Bryan Gordon"
+  ],
   "tokens": [
    "GORDON"
   ],
@@ -4391,7 +4668,10 @@
   "web": "https://www.aronovlawny.com/divorce-attorney-nyc/",
   "pid": "ChIJ0QrDLK1fwokRliQL_S4DQcY",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Robert Aronov",
+   "Michael Goldsmith"
+  ],
   "tokens": [
    "ARONOV"
   ],
@@ -4410,7 +4690,9 @@
   "web": "https://www.claudioandassociates.com/",
   "pid": "ChIJz9H6aUxnwokRhhHpi2Qe7H4",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Desiree Marie Claudio"
+  ],
   "tokens": [
    "CLAUDIO"
   ],
@@ -4451,7 +4733,10 @@
   "web": "https://www.newyorkfamilylawgroup.com/",
   "pid": "ChIJUT11HTP0wokRvl-H7Lt7S8M",
   "county": "Bronx",
-  "names": [],
+  "names": [
+   "Ethan Steward",
+   "Martin Mohr"
+  ],
   "tokens": [],
   "langs": []
  },
@@ -4512,7 +4797,9 @@
   "web": "https://gordondivorcelawfirm.com/bronx/",
   "pid": "ChIJU9Wz6If1wokR6NRivQwMpgI",
   "county": "Bronx",
-  "names": [],
+  "names": [
+   "Bryan Gordon"
+  ],
   "tokens": [
    "GORDON"
   ],
@@ -4574,7 +4861,9 @@
   "web": "http://www.cammaratalawpc.com/",
   "pid": "ChIJLaNyAfpMwokRU4ySvwsityA",
   "county": "Richmond",
-  "names": [],
+  "names": [
+   "Joseph Cammarata"
+  ],
   "tokens": [
    "CAMMARATA"
   ],
@@ -4700,7 +4989,10 @@
   "web": "https://cpalermolaw.com/",
   "pid": "ChIJU53V88gw6IkRF1ozNVirxm8",
   "county": "Suffolk",
-  "names": [],
+  "names": [
+   "Chris Palermo",
+   "Riley T. Perry"
+  ],
   "tokens": [],
   "langs": []
  },
@@ -4717,7 +5009,9 @@
   "web": "https://solomosstorms.com/",
   "pid": "ChIJkWlgDQd7wokRb_5RKKOk57g",
   "county": "Nassau",
-  "names": [],
+  "names": [
+   "Jimmy Solomos"
+  ],
   "tokens": [
    "SOLOMOS",
    "SOLOMOS"
@@ -4739,7 +5033,12 @@
   "web": "https://www.divorcelawyerlongisland.com/",
   "pid": "ChIJU2pOX9Ur6IkRK_hYEK8GTgY",
   "county": "Suffolk",
-  "names": [],
+  "names": [
+   "Bryan L. Salamone",
+   "Jeffrey D. Herbst",
+   "Heather McGee",
+   "Wilton W. Widman, Jr."
+  ],
   "tokens": [
    "BRYAN",
    "SALAMONE"
@@ -4759,7 +5058,9 @@
   "web": "http://www.kellyandknaplund.com/",
   "pid": "ChIJNX_B0dbqwokRsY6IUuxPGJI",
   "county": "Westchester",
-  "names": [],
+  "names": [
+   "Mary F. Kelly"
+  ],
   "tokens": [
    "KELLY",
    "KNAPLUND"
@@ -4826,7 +5127,13 @@
   "web": "https://lkrasner.com/",
   "pid": "ChIJuderrcNBMygRT7BHoKzMXu4",
   "county": "Westchester",
-  "names": [],
+  "names": [
+   "Leona S. Krasner",
+   "Brittany Dolan",
+   "Demetriana Miles",
+   "Sharifa Rowe",
+   "Julia Uriarte"
+  ],
   "tokens": [
    "KRASNER"
   ],
@@ -4845,7 +5152,9 @@
   "web": "http://www.hannondepalma.com/",
   "pid": "ChIJsTYQ8DOUwokRd7spt9lzBNk",
   "county": "Westchester",
-  "names": [],
+  "names": [
+   "Sherene De Palma"
+  ],
   "tokens": [
    "HANNON",
    "PALMA"
@@ -4865,34 +5174,15 @@
   "web": "https://prakhinlaw.com/",
   "pid": "ChIJO-BQG3FFwokRsWt4r-2lZrA",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Yuriy Prakhin",
+   "Gil Zohar"
+  ],
   "tokens": [
    "YURIY",
    "PRAKHIN"
   ],
   "langs": []
- },
- {
-  "id": 230,
-  "name": "Karina Duvall, J.M., LL.M.",
-  "cats": [
-   "family"
-  ],
-  "rating": 4.8,
-  "reviews": 379,
-  "addr": "1400 Avenue Z #502, Brooklyn, NY 11235",
-  "phone": "(718) 704-8558",
-  "web": "https://karinaduvall.com/",
-  "pid": "ChIJGRXYLk1FwokRpJuULAtbazI",
-  "county": "Kings",
-  "names": [],
-  "tokens": [
-   "KARINA",
-   "DUVALL"
-  ],
-  "langs": [
-   "ru"
-  ]
  },
  {
   "id": 231,
@@ -5084,7 +5374,9 @@
   "web": "https://www.cervilaw.com/",
   "pid": "ChIJcVFCp0kS04kRvaBhUPmR0K8",
   "county": "Erie",
-  "names": [],
+  "names": [
+   "Anthony J. Cervi"
+  ],
   "tokens": [
    "ANTHONY",
    "CERVI"
@@ -5104,7 +5396,12 @@
   "web": "https://www.dukelawfirm.net/",
   "pid": "ChIJXaDNM8zL1okR__e3KbeJ4no",
   "county": "Monroe",
-  "names": [],
+  "names": [
+   "Susan K. Duke",
+   "Katherine Fantigrossi",
+   "Isabella Hohler",
+   "Gabrielle Powell"
+  ],
   "tokens": [
    "DUKE"
   ],
@@ -5145,7 +5442,13 @@
   "web": "https://www.newyorkcity-employmentlawyer.com/",
   "pid": "ChIJq6raIgFZwokRtDCjoGFDb9E",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Greg Mansell",
+   "Carrie Dyer",
+   "Rhiannon Herbert",
+   "Evan Hasbrook",
+   "Carolyn Gutowski"
+  ],
   "tokens": [
    "MANSELL"
   ],
@@ -5190,12 +5493,21 @@
   "web": "http://www.g-s-law.com/",
   "pid": "ChIJa168WRZawokRdvFcOGOTd8E",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Alex Granovsky",
+   "Neeti Sundaresh",
+   "Benjamin Rudolph Delson",
+   "Denise Rubin Glatter",
+   "Laura B. Stuart"
+  ],
   "tokens": [
    "GRANOVSKY",
    "SUNDARESH"
   ],
-  "langs": []
+  "langs": [
+   "ru",
+   "de"
+  ]
  },
  {
   "id": 245,
@@ -5210,7 +5522,9 @@
   "web": "https://discriminationsexualharassmentattorneys.com/",
   "pid": "ChIJAQBwNxFawokRpQ2orszZ4XI",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Ismail S. Sekendiz"
+  ],
   "tokens": [
    "SEKENDIZ"
   ],
@@ -5316,7 +5630,9 @@
   "web": "https://crabilllawfirm.com/",
   "pid": "ChIJax0IO3WxYUYR8IlCwwVNnvs",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Taylor Crabill"
+  ],
   "tokens": [
    "CRABILL"
   ],
@@ -5358,7 +5674,10 @@
   "web": "https://www.queensemploymentattorney.com/",
   "pid": "ChIJmQ8rgK9fwokRJy0NFqSdq5o",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Thomas A. Ricotta",
+   "Matthew I. Marks"
+  ],
   "tokens": [
    "RICOTTA",
    "MARKS"
@@ -5444,7 +5763,11 @@
   "web": "https://www.overtimelawny.com/",
   "pid": "ChIJUcnq6KQw6IkRtDFsPHx3iVU",
   "county": "Suffolk",
-  "names": [],
+  "names": [
+   "Peter A. Romero",
+   "David D. Barnhorn",
+   "Matthew J. Farnworth"
+  ],
   "tokens": [
    "ROMERO"
   ],
@@ -5489,7 +5812,11 @@
   "web": "https://www.lawyerforworkers.com/",
   "pid": "ChIJZ-94TDdZwokR_ghcBT4nSJM",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Mohammed Gangat",
+   "Joshua Nessen",
+   "Owen Keough"
+  ],
   "tokens": [
    "LAWYERFORWORKERS"
   ],
@@ -5508,7 +5835,9 @@
   "web": "https://pechmanlaw.com/",
   "pid": "ChIJfWPAd_xYwokRcZ6Ty7EYvAE",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Lou Pechman"
+  ],
   "tokens": [
    "PECHMAN"
   ],
@@ -5527,7 +5856,13 @@
   "web": "https://employeejustice.com/",
   "pid": "ChIJJYL_9hhawokRxuObIKfenTI",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Bennitta L. Joseph",
+   "Jon L. Norinsberg",
+   "John J. Meehan",
+   "Brendan Sweeney",
+   "Caitlin Duffy"
+  ],
   "tokens": [
    "JOSEPH",
    "NORINSBERG"
@@ -5547,7 +5882,10 @@
   "web": "https://www.nyworkerscompensation.net/",
   "pid": "ChIJJYtQ_CFawokRdQrpyynJC0M",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Meir Freund",
+   "Ariella Herman"
+  ],
   "tokens": [
    "KATZ",
    "LEIDMAN"
@@ -5621,7 +5959,10 @@
   "web": "https://www.samndan.com/nyc-injury/",
   "pid": "ChIJKdH9FeNYwokR3SHr1swV3Gs",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Samuel Meirowitz",
+   "Daniel Wasserberg"
+  ],
   "tokens": [
    "MEIROWITZ",
    "WASSERBERG"
@@ -5641,7 +5982,11 @@
   "web": "https://workerscompny.com/locations/workers-compensation-attorney-in-brooklyn/",
   "pid": "ChIJSewXH0lawokRl47YRKuWKcU",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Mark Polsky",
+   "Donald Shouldice",
+   "Adam Rosen"
+  ],
   "tokens": [
    "POLSKY",
    "SHOULDICE"
@@ -5711,7 +6056,13 @@
   "web": "https://www.nyworkerslaw.com/bronx/workers-compensation-lawyer/",
   "pid": "ChIJoXy7ukeNwokRGrvRuH5b_4Q",
   "county": "Bronx",
-  "names": [],
+  "names": [
+   "Mary Ellen O'Connor",
+   "Vanessa Noel",
+   "John Talbot",
+   "Karlee Makely",
+   "Martha Dallman"
+  ],
   "tokens": [
    "OCONNOR"
   ],
@@ -5779,7 +6130,10 @@
   "web": "https://www.unionlawyer.com/",
   "pid": "ChIJedE4NgZfwokR8hAEkBxfRNo",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Neil Kalra",
+   "Mark Gertler"
+  ],
   "tokens": [
    "KALRA"
   ],
@@ -5820,7 +6174,13 @@
   "web": "https://workerscompny.com/",
   "pid": "ChIJe4O-Z0N7wokR_Q9Rq64335Y",
   "county": "Nassau",
-  "names": [],
+  "names": [
+   "Mark Polsky",
+   "Donald Shouldice",
+   "Adam Rosen",
+   "Les Jarmol",
+   "Scott Granelli"
+  ],
   "tokens": [
    "POLSKY",
    "SHOULDICE"
@@ -5867,7 +6227,13 @@
   "web": "https://licomplaw.com/",
   "pid": "ChIJN4Fp5fMy6IkRYw8kYbC_Cfw",
   "county": "Suffolk",
-  "names": [],
+  "names": [
+   "Richard Donohue",
+   "Edward McIntyre",
+   "James Accardi",
+   "Scott Salmonson",
+   "James Seganti"
+  ],
   "tokens": [
    "MCINTYRE",
    "DONOHUE"
@@ -5887,7 +6253,13 @@
   "web": "https://www.nydisabilitylaw.com/",
   "pid": "ChIJNzdrzTx9wokRHA-76Ef-F-I",
   "county": "Nassau",
-  "names": [],
+  "names": [
+   "Craig E. Rosasco",
+   "Aimee Berlin",
+   "Jaclyn Simmons",
+   "Gregory M. Osborn",
+   "Krista Elizabeth Dobbins"
+  ],
   "tokens": [
    "TURLEY",
    "REDMOND"
@@ -5932,7 +6304,12 @@
   "web": "http://www.steenberglaw.com/",
   "pid": "ChIJ4yZNMyQP04kRF-jvgVAgRG8",
   "county": "Erie",
-  "names": [],
+  "names": [
+   "Jeffrey M. Steenberg",
+   "Eric J. Vogan",
+   "Alina M. Young",
+   "Scott R. Orndoff"
+  ],
   "tokens": [
    "STEENBERG"
   ],
@@ -5943,7 +6320,8 @@
   "name": "Cellino Law Injury Attorneys",
   "cats": [
    "workers-comp",
-   "personal-injury"
+   "personal-injury",
+   "medical-malpractice"
   ],
   "rating": 4.9,
   "reviews": 716,
@@ -5964,7 +6342,8 @@
   "id": 280,
   "name": "Hurwitz Whitcher & Molloy Attorneys at Law",
   "cats": [
-   "workers-comp"
+   "workers-comp",
+   "disability"
   ],
   "rating": 4.6,
   "reviews": 74,
@@ -6018,7 +6397,9 @@
   "web": "https://nycprobatelawyer.com/",
   "pid": "ChIJI1wMZxFawokR-YO7HbSAtc4",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Kamilla Mishiyeva"
+  ],
   "tokens": [
    "MISHIYEVA"
   ],
@@ -6059,7 +6440,9 @@
   "web": "https://www.thewillsfirm.com/",
   "pid": "ChIJIzJM8_1YwokRHDoxXrHhWY4",
   "county": "New York",
-  "names": [],
+  "names": [
+   "George Bischof"
+  ],
   "tokens": [],
   "langs": []
  },
@@ -6076,7 +6459,9 @@
   "web": "http://advanced-legal.com/trust-estate-planning-wills",
   "pid": "ChIJLQZLJgZFwokRspQNfQaMBjg",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Inna Fershteyn"
+  ],
   "tokens": [
    "TRUST"
   ],
@@ -6095,7 +6480,9 @@
   "web": "https://www.morganlegalny.com/",
   "pid": "ChIJGdKdHSNZwokRW8aJ_80NqyM",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Russel Morgan"
+  ],
   "tokens": [
    "MORGAN"
   ],
@@ -6114,7 +6501,9 @@
   "web": "https://www.katznerlawgroup.com/",
   "pid": "ChIJTWBn-KpZwokRYZv14KKuxks",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Gabriel Katzner"
+  ],
   "tokens": [
    "KATZNER"
   ],
@@ -6133,7 +6522,9 @@
   "web": "https://kanzerlaw.com/",
   "pid": "ChIJ4SXcB49EwokRX8IlG5F6MiQ",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Michael F. Kanzer"
+  ],
   "tokens": [
    "MICHAEL",
    "KANZER"
@@ -6153,12 +6544,16 @@
   "web": "https://yanafeldmanlaw.com/",
   "pid": "ChIJw0mWMRRbwokRsc8EiCbstuM",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Yana Feldman"
+  ],
   "tokens": [
    "LEGACY",
    "YANA"
   ],
-  "langs": []
+  "langs": [
+   "ru"
+  ]
  },
  {
   "id": 290,
@@ -6195,7 +6590,11 @@
   "web": "http://www.kornfeldlawfirm.com/",
   "pid": "ChIJqW6p1MJEwokR9VNnDk4cVSY",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Jason Kornfeld",
+   "Sam Stein",
+   "Joseph Kornfeld"
+  ],
   "tokens": [
    "KORNFELD"
   ],
@@ -6238,7 +6637,10 @@
   "web": "https://www.polizzotto.com/",
   "pid": "ChIJF3kVQxhFwokRTlNq48kpIR4",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Alfred Polizzotto III",
+   "Jensen L. Polizzotto"
+  ],
   "tokens": [
    "POLIZZOTTO",
    "POLIZZOTTO"
@@ -6280,7 +6682,9 @@
   "web": "http://www.aljlaw.com/",
   "pid": "ChIJdz3FQ3hewokRl_X8nWPr1RM",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Andrew L. Jaloza"
+  ],
   "tokens": [],
   "langs": []
  },
@@ -6297,7 +6701,9 @@
   "web": "https://www.nycestateplans.com/",
   "pid": "ChIJEz2pXAZSbEcRRBGq5un8k1Y",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Kim McAdoo"
+  ],
   "tokens": [
    "MCADOO"
   ],
@@ -6380,7 +6786,11 @@
   "web": "https://fratello-law.com/",
   "pid": "ChIJvVKSTh-CwokRBIQIiDBfM-8",
   "county": "Suffolk",
-  "names": [],
+  "names": [
+   "Cheryl L. Fratello",
+   "Rachel S. Katz",
+   "Thomas J. Fratello"
+  ],
   "tokens": [
    "FRATELLO"
   ],
@@ -6486,7 +6896,12 @@
   "web": "https://www.fridmanlawfirm.com/",
   "pid": "ChIJW_nRvwdZwokRm9TZg3I11TM",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Neil Fridman",
+   "Carmelo Chimera",
+   "Thomas Seaman",
+   "Nicholas Price"
+  ],
   "tokens": [
    "FRIDMAN"
   ],
@@ -6506,7 +6921,13 @@
   "web": "https://www.woodslaw.com/",
   "pid": "ChIJkyDn_QBZwokR0duAwz8PKpo",
   "county": "New York",
-  "names": [],
+  "names": [
+   "James F. Woods",
+   "Annie E. Causey",
+   "Lawrence R. Lonergan",
+   "Andreas E. Christou",
+   "Andrew S. Read"
+  ],
   "tokens": [
    "WOODS",
    "LONERGAN"
@@ -6570,7 +6991,9 @@
   "web": "http://www.alismelaw.com/",
   "pid": "ChIJ-3BWBklawokR3hoaST6IKCU",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Joam Alisme"
+  ],
   "tokens": [
    "ALISME"
   ],
@@ -6589,12 +7012,18 @@
   "web": "http://www.bzlawgroup.com/",
   "pid": "ChIJ56T3AHlEwokRLQrUy2r84PY",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Viktoria Beress",
+   "Ella Zalkind",
+   "Kathrine Boyko"
+  ],
   "tokens": [
    "BERESS",
    "ZALKIND"
   ],
-  "langs": []
+  "langs": [
+   "ru"
+  ]
  },
  {
   "id": 311,
@@ -6609,7 +7038,10 @@
   "web": "https://yohananlaw.com/",
   "pid": "ChIJ8exS-KlfwokRcDkfm-5Q7ps",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Adam Yohanan",
+   "Ethan King"
+  ],
   "tokens": [
    "YOHANAN"
   ],
@@ -6647,7 +7079,9 @@
   "web": "http://www.jacobslaw-pc.com/",
   "pid": "ChIJgc1NSQhhwokRV4_RzaKq5VQ",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Eleazar Jacobs"
+  ],
   "tokens": [
    "JACOBS"
   ],
@@ -6666,7 +7100,9 @@
   "web": "http://www.kokolakislaw.com/",
   "pid": "ChIJg8xb9BlfwokR2HCNuXQVRJo",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "John Kokolakis"
+  ],
   "tokens": [
    "KOKOLAKIS"
   ],
@@ -6685,7 +7121,9 @@
   "web": "http://www.attorneymanmeet.com/",
   "pid": "ChIJXTUGP5hgwokRWxr6DO1UYFY",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Manmeet Singh"
+  ],
   "tokens": [
    "MANMEET",
    "SINGH"
@@ -6705,7 +7143,12 @@
   "web": "http://www.stockmanporopat.com/",
   "pid": "ChIJ869czaxnwokRkOERCyMNMOI",
   "county": "Nassau",
-  "names": [],
+  "names": [
+   "Travis J. Stockman",
+   "Michael J. Poropat",
+   "Anthony Famularo",
+   "Jason Powell"
+  ],
   "tokens": [
    "STOCKMAN",
    "POROPAT"
@@ -6765,7 +7208,9 @@
   "web": "http://dilendorf.com/",
   "pid": "ChIJe_1Eg-5YwokRJVg18-wx9oo",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Max Dilendorf"
+  ],
   "tokens": [
    "DILENDORF"
   ],
@@ -6784,7 +7229,11 @@
   "web": "https://www.weitzlux.com/locations/new-york-ny/",
   "pid": "ChIJyXp2y0VbwokRRgVpFp6pkfE",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Gary R. Klein",
+   "Perry Weitz",
+   "Arthur Luxenberg"
+  ],
   "tokens": [
    "WEITZ",
    "LUXENBERG"
@@ -6848,7 +7297,11 @@
   "web": "https://levyborukhlaw.com/",
   "pid": "ChIJ-1wXFYRfwokRCyTBW6xbKIo",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "David S. Levy",
+   "Moshe Borukh",
+   "Daniel M. Akilov"
+  ],
   "tokens": [
    "LEVY",
    "BORUKH"
@@ -6868,7 +7321,9 @@
   "web": "https://www.lovelacelaw.net/",
   "pid": "ChIJET_-PC5ZwokR8uibZa9Zpos",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Kawan Lovelace"
+  ],
   "tokens": [
    "LOVELACE"
   ],
@@ -6908,7 +7363,13 @@
   "web": "",
   "pid": "ChIJj1RX061ZwokRQ4BfKq3k9uo",
   "county": null,
-  "names": [],
+  "names": [
+   "Howard Raphaelson",
+   "Andrew Levine",
+   "Joseph Taylor",
+   "Samantha Guralnick",
+   "Michael Abel"
+  ],
   "tokens": [
    "RAPHAELSON",
    "LEVINE"
@@ -6928,7 +7389,9 @@
   "web": "https://redmondfirm.com/",
   "pid": "ChIJtQJ3VRZawokRPZA7UpQXn7k",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Cornelius Redmond"
+  ],
   "tokens": [
    "REDMOND"
   ],
@@ -6969,7 +7432,12 @@
   "web": "https://www.stillmanstillmanlaw.com/",
   "pid": "ChIJAbhfPrL0wokR1dIHDoHU3Xc",
   "county": "Bronx",
-  "names": [],
+  "names": [
+   "Jeffrey Stillman",
+   "Robert Birnbaum",
+   "Howard Trepp",
+   "Adam Raclaw"
+  ],
   "tokens": [
    "STILLMAN",
    "STILLMAN"
@@ -6989,7 +7457,9 @@
   "web": "https://www.brandonjbroderick.com/new-york/personal-injury-lawyer-bronx",
   "pid": "ChIJydiiKlP1wokREx31wty0wpI",
   "county": "Bronx",
-  "names": [],
+  "names": [
+   "Brandon J. Broderick"
+  ],
   "tokens": [
    "BRANDON",
    "BRODERICK"
@@ -7009,7 +7479,12 @@
   "web": "https://www.savinosmollar.com/",
   "pid": "ChIJlYGXsKRPwokRfp92j4Fg3NU",
   "county": "Richmond",
-  "names": [],
+  "names": [
+   "Daniel J. Savino",
+   "Jason Smollar",
+   "Valerie M. De Peppo-Malloy",
+   "Brett Aurrichio"
+  ],
   "tokens": [
    "SAVINO",
    "SMOLLAR"
@@ -7093,7 +7568,10 @@
   "web": "http://d2triallaw.com/",
   "pid": "ChIJfx9uVEN9wokR5UcHJQpRPV8",
   "county": "Nassau",
-  "names": [],
+  "names": [
+   "Joseph G. Dell",
+   "Christopher R. Dean"
+  ],
   "tokens": [
    "DELL",
    "DEAN"
@@ -7183,7 +7661,13 @@
   "web": "https://www.wnyinjurylawyers.com/",
   "pid": "ChIJsTgtv1AS04kRpZEUSf3S87g",
   "county": "Erie",
-  "names": [],
+  "names": [
+   "Benjamin J. Andrews",
+   "Robert J. Maranto Jr.",
+   "Robert J. Maranto III",
+   "Thomas Kotrys",
+   "Thanon Rezvi"
+  ],
   "tokens": [
    "ANDREWS",
    "BERNSTEIN"
@@ -7203,7 +7687,9 @@
   "web": "https://injurybuffalo.com/",
   "pid": "ChIJk6F3QlIT04kRB7veR2FSQfg",
   "county": "Erie",
-  "names": [],
+  "names": [
+   "Max Adler"
+  ],
   "tokens": [],
   "langs": []
  },
@@ -7265,7 +7751,10 @@
   "web": "https://www.dreyerboyajian.com/",
   "pid": "ChIJ-8E8RCYK3okR61GR9cy7tbI",
   "county": "Albany",
-  "names": [],
+  "names": [
+   "William J. Dreyer",
+   "Donald W. Boyajian"
+  ],
   "tokens": [
    "DREYER",
    "BOYAJIAN"
@@ -7285,7 +7774,13 @@
   "web": "https://www.hornwright.com/albany/",
   "pid": "ChIJ4ZpIRiEL3okRTtyRlOEY_ho",
   "county": "Albany",
-  "names": [],
+  "names": [
+   "Charles H. Horn",
+   "Ron F. Wright",
+   "Erin S. Stamper",
+   "Pablo A. Fernandez",
+   "Rich Pawelczyk"
+  ],
   "tokens": [
    "HORN",
    "WRIGHT"
@@ -7351,7 +7846,13 @@
   "web": "https://hillmoin.com/",
   "pid": "ChIJr2mbJBdawokRoBziL1ZqxWM",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Melisande Hill",
+   "Cheryl Eisberg Moin",
+   "David Zwerin",
+   "Eric Wittels",
+   "Ben Berman"
+  ],
   "tokens": [
    "HILL",
    "MOIN"
@@ -7371,7 +7872,11 @@
   "web": "http://www.injuryclaimnyclaw.com/",
   "pid": "ChIJq5hGIKxZwokRhDAeWbOhFdA",
   "county": "New York",
-  "names": [],
+  "names": [
+   "David Resnick",
+   "Philip Monier",
+   "Gary Morgenstern"
+  ],
   "tokens": [
    "DAVID",
    "RESNICK"
@@ -7461,7 +7966,10 @@
   "web": "http://okasilawny.com/",
   "pid": "ChIJrTa9dsP0wokRKR4TPBYZUVc",
   "county": "Bronx",
-  "names": [],
+  "names": [
+   "Steve N. Okasi",
+   "Brenda P. Okasi"
+  ],
   "tokens": [
    "OKASI",
    "OKASI"
@@ -7548,14 +8056,18 @@
   "web": "http://www.alexandrelaw.com/",
   "pid": "ChIJ2218KBBgwokR54hNYge2Qf4",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Felipe Alexandre"
+  ],
   "tokens": [
    "ALFA"
   ],
   "langs": [
    "es",
    "zh",
-   "pt"
+   "pt",
+   "fr",
+   "ht"
   ]
  },
  {
@@ -7592,12 +8104,19 @@
   "web": "https://demidchiklawfirm.com/zh",
   "pid": "ChIJ0RWa0hFgwokRJNFaNu8vyPo",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Anna Demidchik",
+   "Howard Cohn",
+   "James Berdelle",
+   "Chen (Leo) Zhao"
+  ],
   "tokens": [
    "DEMIDCHIK"
   ],
   "langs": [
-   "zh"
+   "zh",
+   "es",
+   "ru"
   ]
  },
  {
@@ -7659,12 +8178,18 @@
   "web": "http://www.sanchezhildenbrandlaw.com/",
   "pid": "ChIJ1UQBFxlawokRiYSV7qtT0_Y",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Myriam Sanchez Hildenbrand"
+  ],
   "tokens": [
    "MYRIAM",
    "SANCHEZ"
   ],
-  "langs": []
+  "langs": [
+   "es",
+   "fr",
+   "it"
+  ]
  },
  {
   "id": 362,
@@ -7722,7 +8247,9 @@
   "web": "https://alcozerlaw.com/alcozer-law-firm-new-york-office/",
   "pid": "ChIJyeo6ag9ZwokRXchtZ2yiBVg",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Yolanda Alcozer"
+  ],
   "tokens": [
    "ALCOZER"
   ],
@@ -7743,7 +8270,9 @@
   "web": "http://www.abogadoqueens.com/",
   "pid": "ChIJa9vfn_9YwokRwVhyDXdcvSI",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Jose X. Orochena"
+  ],
   "tokens": [
    "INMIGRACION",
    "PENAL"
@@ -7880,25 +8409,6 @@
   "tokens": [
    "STEPHEN",
    "SANTUCCI"
-  ],
-  "langs": []
- },
- {
-  "id": 372,
-  "name": "Almashhadani Services",
-  "cats": [
-   "immigration"
-  ],
-  "rating": 4.8,
-  "reviews": 56,
-  "addr": "421-419 Jersey St, Staten Island, NY 10301",
-  "phone": "(917) 292-8452",
-  "web": "http://www.almashhadaniservices.com/",
-  "pid": "ChIJkbk4M81PwokRUTo7p65xf5A",
-  "county": "Richmond",
-  "names": [],
-  "tokens": [
-   "ALMASHHADANI"
   ],
   "langs": []
  },
@@ -8048,31 +8558,13 @@
   "web": "https://e-zimmigration.com/",
   "pid": "ChIJnSzE_ziUwokRbfRHEkrDgXs",
   "county": "Westchester",
-  "names": [],
+  "names": [
+   "Jeffrey M. Binder"
+  ],
   "tokens": [],
   "langs": [
    "es"
   ]
- },
- {
-  "id": 380,
-  "name": "Infante Immigrant Connection",
-  "cats": [
-   "immigration"
-  ],
-  "rating": 4.9,
-  "reviews": 231,
-  "addr": "65 Court St #2, White Plains, NY 10601",
-  "phone": "(914) 948-3476",
-  "web": "http://infanteimmigconn.com/",
-  "pid": "ChIJgRqAMDeUwokRPEbhoOnJfAA",
-  "county": "Westchester",
-  "names": [],
-  "tokens": [
-   "INFANTE",
-   "IMMIGRANT"
-  ],
-  "langs": []
  },
  {
   "id": 381,
@@ -8087,7 +8579,13 @@
   "web": "http://cabanillaslaw.com/",
   "pid": "ChIJQdBSyjaUwokRkxmPBNrwsgw",
   "county": "Westchester",
-  "names": [],
+  "names": [
+   "Christopher R. Cabanillas",
+   "Atheeb U. Khateeb",
+   "Seth Levy",
+   "Paola D. Vera",
+   "Christopher C. Garitee"
+  ],
   "tokens": [
    "CABANILLAS"
   ],
@@ -8151,7 +8649,10 @@
   "web": "http://www.immigrationlawnewyork.com/",
   "pid": "ChIJu5iXCZhgwokRC9Ko2EJ4gpI",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Sharon Khunkhun",
+   "Ravisharon K. Khunkhun"
+  ],
   "tokens": [
    "KHUNKHUN"
   ],
@@ -8344,7 +8845,9 @@
   "web": "https://www.xulawgroup.com/",
   "pid": "ChIJ3cyH4PtZwokRFNGanS49HDo",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Toni Xu"
+  ],
   "tokens": [],
   "langs": []
  },
@@ -8361,7 +8864,10 @@
   "web": "",
   "pid": "ChIJP2CRdvtYwokRoaQaqDvWqXQ",
   "county": null,
-  "names": [],
+  "names": [
+   "Michael Wildes",
+   "Steven Weinberg"
+  ],
   "tokens": [
    "WILDES",
    "WEINBERG"
@@ -8435,25 +8941,6 @@
   "langs": []
  },
  {
-  "id": 398,
-  "name": "Immigration Services by Saidou",
-  "cats": [
-   "immigration"
-  ],
-  "rating": 4.7,
-  "reviews": 59,
-  "addr": "1133 Fulton St Apt 2, Brooklyn, NY 11238",
-  "phone": "(917) 678-1059",
-  "web": "https://immigrationservicessaidou.com/",
-  "pid": "ChIJq6p2zZlbwokRmA6KGb6v9yQ",
-  "county": "Kings",
-  "names": [],
-  "tokens": [
-   "SAIDOU"
-  ],
-  "langs": []
- },
- {
   "id": 399,
   "name": "Brooklyn Law Office of Natalie Rios PLLC",
   "cats": [
@@ -8512,7 +8999,11 @@
   "web": "http://www.kimchalaw.com/",
   "pid": "ChIJkWs_iyVgwokR-U4plu-8vjY",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Stephen H. Cha",
+   "Thomas S. Kim",
+   "Agnes J. Chang"
+  ],
   "tokens": [],
   "langs": []
  },
@@ -8553,7 +9044,12 @@
   "web": "https://millerchoelaw.com/",
   "pid": "ChIJYd2OiSVgwokR21Z7p3J4mXA",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Chang H. Choe",
+   "Tina A. Miller",
+   "Scott K. Hur",
+   "Robert Lash"
+  ],
   "tokens": [
    "MILLER",
    "CHOI"
@@ -8703,11 +9199,15 @@
   "web": "https://onwardimmigrationlaw.com/",
   "pid": null,
   "county": null,
-  "names": [],
+  "names": [
+   "Kim Felton"
+  ],
   "tokens": [
    "ONWARD"
   ],
-  "langs": []
+  "langs": [
+   "pt"
+  ]
  },
  {
   "id": 411,
@@ -8820,7 +9320,12 @@
   "web": "http://www.nycdisabilitylaw.com/",
   "pid": "ChIJSZ8w5iFawokRPsfyPpWmqbM",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Robert A. Ungaro",
+   "Nicholas Cifuni",
+   "Daniel S. Jaffe",
+   "Emily Callinan"
+  ],
   "tokens": [
    "UNGARO",
    "CIFUNI"
@@ -8863,7 +9368,9 @@
   "web": "https://www.shivpatellaw.com/",
   "pid": "ChIJKWTB1pOJwokRjliSg2uDVt8",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Shivam Patel"
+  ],
   "tokens": [
    "PATEL"
   ],
@@ -8905,7 +9412,9 @@
   "web": "https://www.americandisabilityadvocates.com/",
   "pid": "ChIJ-cToJn5ZwokRLZvlp2Uovsw",
   "county": "Westchester",
-  "names": [],
+  "names": [
+   "Eddy Pierre-Pierre"
+  ],
   "tokens": [
    "AMERICAN"
   ],
@@ -8998,7 +9507,10 @@
   "web": "https://www.starrandstarr.com/",
   "pid": "ChIJU5GUxgBZwokRbIViCjtRWVs",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Stephen Z. Starr",
+   "Vildan E. Starr"
+  ],
   "tokens": [
    "STARR",
    "STARR"
@@ -9279,7 +9791,10 @@
   "web": "https://www.bankruptcylawyerbronx.com/",
   "pid": "ChIJJYcMsKX0wokRPdE0mI0-9tg",
   "county": "Bronx",
-  "names": [],
+  "names": [
+   "John S. Park",
+   "Peter T. Nguyen"
+  ],
   "tokens": [
    "PARK",
    "NGUYEN"
@@ -9388,7 +9903,9 @@
   "web": "http://nassaubankruptcyattorney.com/",
   "pid": "ChIJEXzHQf2AwokRryz2asWqZZc",
   "county": "Nassau",
-  "names": [],
+  "names": [
+   "Scott R. Schneider"
+  ],
   "tokens": [
    "SCOTT",
    "SCHNEIDER"
@@ -9465,7 +9982,8 @@
   "id": 445,
   "name": "Law offices of Jacoby & Jacoby",
   "cats": [
-   "bankruptcy"
+   "bankruptcy",
+   "consumer-protection"
   ],
   "rating": 4.9,
   "reviews": 1119,
@@ -9474,7 +9992,13 @@
   "web": "https://longislandbankruptcycenter.com/",
   "pid": "ChIJwyloCCFG6IkRIvXyckJ_uzw",
   "county": "Suffolk",
-  "names": [],
+  "names": [
+   "Melvyn L. Jacoby",
+   "Richard A. Jacoby",
+   "Karen R. Campo",
+   "Keith R. DeBenedicits",
+   "Christine M. Schibani"
+  ],
   "tokens": [
    "JACOBY",
    "JACOBY"
@@ -9515,7 +10039,9 @@
   "web": "http://www.thelangelfirm.com/",
   "pid": "ChIJC1O_WBhawokRJO6b2_BDsTs",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Jesse Langel"
+  ],
   "tokens": [
    "LANGEL"
   ],
@@ -9556,7 +10082,13 @@
   "web": "http://www.singerlawgroup.com/",
   "pid": "ChIJkaOl03ZbwokRWLR8ezO_dns",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Jeb Singer",
+   "Stephanie Meltzer",
+   "Ira Reid",
+   "Justin Blitz",
+   "Daniel Lomba"
+  ],
   "tokens": [
    "SINGER"
   ],
@@ -9575,7 +10107,9 @@
   "web": "https://creditreportlawgroup.com/",
   "pid": "ChIJkU30oAFZwokRx1Eql4EgaX4",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Adam G. Singer"
+  ],
   "tokens": [
    "CREDIT",
    "REPORT"
@@ -9614,7 +10148,12 @@
   "web": "https://www.lemonlaw.com/new-york/",
   "pid": "ChIJ4Wnrt6tZwokRfAP9B1upBTM",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Craig Thor Kimmel",
+   "Robert M. Silverman",
+   "Jacqueline C. Herritt",
+   "Jason L. Greshes"
+  ],
   "tokens": [
    "KIMMEL",
    "SILVERMAN"
@@ -9634,7 +10173,12 @@
   "web": "https://easylemon.com/new-york-lemon-law-attorneys/",
   "pid": "ChIJidhQO-CJwokRUXx8HZR4fQg",
   "county": "Nassau",
-  "names": [],
+  "names": [
+   "Steven Nassi",
+   "Natalie Nassi",
+   "Liam Jones",
+   "Ron Kaniuk"
+  ],
   "tokens": [
    "EASY",
    "LEMON"
@@ -9654,7 +10198,9 @@
   "web": "http://www.kaselllawfirm.com/",
   "pid": "ChIJi4_roiRZwokRToJzPIT3Foo",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "David M. Kasell"
+  ],
   "tokens": [
    "KASELL"
   ],
@@ -9673,7 +10219,10 @@
   "web": "https://consumerattorneys.c",
   "pid": "ChIJjVJCbNlbwokRXK_dLMYpync",
   "county": "Queens",
-  "names": [],
+  "names": [
+   "Moshe Boroosan",
+   "Daniel Cohen"
+  ],
   "tokens": [],
   "langs": []
  },
@@ -9787,7 +10336,10 @@
   "web": "https://www.zucker-regev.com/",
   "pid": "ChIJmUYaKElawokRxBcQYrUMJCc",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Gary A. Zucker",
+   "Guy S. Regev"
+  ],
   "tokens": [
    "ZUCKER",
    "REGEV"
@@ -9807,7 +10359,13 @@
   "web": "https://ask4sam.net/brooklyn",
   "pid": "ChIJ2zFBJd9bwokR7JZJVj3Zi-E",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Daniel P. Miklos",
+   "Joseph Miklos",
+   "Robert A. Miklos",
+   "Chelsea A. Horowitz",
+   "David Saxman"
+  ],
   "tokens": [
    "SILBERSTEIN",
    "MIKLOS"
@@ -9827,7 +10385,11 @@
   "web": "https://www.friedmansanchez.com/",
   "pid": "ChIJicsKEUlawokR6g0YT9CfWZ0",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Andrew M. Friedman",
+   "Emil J. Sanchez",
+   "Fabien Robley"
+  ],
   "tokens": [
    "FRIEDMAN",
    "SANCHEZ"
@@ -9847,7 +10409,13 @@
   "web": "https://rubensteinandrynecki.com/",
   "pid": "ChIJicsKEUlawokRFJWUUKs0EDs",
   "county": "Kings",
-  "names": [],
+  "names": [
+   "Scott Rynecki",
+   "Robert Mijuca",
+   "Richard Levy",
+   "Sanford Rubenstein",
+   "Marc Battipaglia"
+  ],
   "tokens": [
    "RUBENSTEIN",
    "RYNECKI"
@@ -9867,7 +10435,13 @@
   "web": "https://ask4sam.net/suffolk-county-personal-injury-attorney/",
   "pid": "ChIJ119upcwx6IkRM9Ak6I5U1q8",
   "county": "Suffolk",
-  "names": [],
+  "names": [
+   "Daniel P. Miklos",
+   "Joseph Miklos",
+   "Robert A. Miklos",
+   "Chelsea A. Horowitz",
+   "David Saxman"
+  ],
   "tokens": [
    "SILBERSTEIN",
    "MIKLOS"
@@ -9887,7 +10461,13 @@
   "web": "https://www.lebedinkofman.com/",
   "pid": "ChIJ35OF7RZawokRveI566WhxHk",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Arthur Lebedin",
+   "Russ Kofman",
+   "Michael Leinoff",
+   "Jessica Gorman",
+   "Eric Prusan"
+  ],
   "tokens": [
    "LEBEDIN",
    "KOFMAN"
@@ -9907,7 +10487,9 @@
   "web": "https://dwinyc.com/",
   "pid": "ChIJt2zv1OpZwokRSRw_QI2irFE",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Mark S. Cossuto"
+  ],
   "tokens": [
    "COSSUTO"
   ],
@@ -9949,7 +10531,10 @@
   "web": "https://nytrafficticket.com/",
   "pid": "ChIJk5_T86dZwokR2tGGS63cZ_I",
   "county": "New York",
-  "names": [],
+  "names": [
+   "Matthew J. Weiss",
+   "John Hermanowski"
+  ],
   "tokens": [
    "WEISS"
   ],
@@ -10035,7 +10620,9 @@
   "web": "https://suffolkcountycriminallawyer.com/",
   "pid": "ChIJS-R740mR6IkRV45H884-g8Q",
   "county": "Suffolk",
-  "names": [],
+  "names": [
+   "Daniel G. Rodgers"
+  ],
   "tokens": [
    "DANIEL",
    "RODGERS"
@@ -10304,7 +10891,9 @@
   "web": "http://nyticketdefenders.com/",
   "pid": "ChIJ6aea_fmHwokRQEeVQ5z94xw",
   "county": "Nassau",
-  "names": [],
+  "names": [
+   "Wendy Bishop"
+  ],
   "tokens": [
    "DEFENDERS"
   ],
@@ -10420,6 +11009,754 @@
   "tokens": [
    "JAMES",
    "MEDOWS"
+  ],
+  "langs": []
+ },
+ {
+  "id": 491,
+  "name": "Alpert, Slobin & Rubenstein, LLP",
+  "cats": [
+   "medical-malpractice"
+  ],
+  "rating": 4.8,
+  "reviews": 12,
+  "addr": "2890 Randall Ave, Bronx, NY 10465",
+  "phone": "(646) 978-5114",
+  "web": "https://www.asrllp.com/",
+  "pid": "ChIJ55nOKTyLwokR7R5h5-NBLNk",
+  "county": "Bronx",
+  "names": [],
+  "tokens": [
+   "ALPERT",
+   "SLOBIN"
+  ],
+  "langs": []
+ },
+ {
+  "id": 492,
+  "name": "Duffy & Duffy, PLLC",
+  "cats": [
+   "medical-malpractice"
+  ],
+  "rating": 4.9,
+  "reviews": 130,
+  "addr": "388 Canal Pl Studio #404, Bronx, NY 10451",
+  "phone": "(347) 657-9665",
+  "web": "https://www.duffyduffylaw.com/the-bronx-injury/medical-malpractice-lawyer/",
+  "pid": "ChIJJYNdb1j1wokRFv6gdsYd-P8",
+  "county": "Bronx",
+  "names": [],
+  "tokens": [
+   "DUFFY",
+   "DUFFY"
+  ],
+  "langs": []
+ },
+ {
+  "id": 493,
+  "name": "Brown Chiari LLP",
+  "cats": [
+   "medical-malpractice"
+  ],
+  "rating": 4.4,
+  "reviews": 154,
+  "addr": "2470 Walden Ave, Buffalo, NY 14225",
+  "phone": "(716) 681-7190",
+  "web": "http://www.brownchiari.com/",
+  "pid": "ChIJv1pxe2AL04kRS0dxh-o99jY",
+  "county": "Erie",
+  "names": [],
+  "tokens": [
+   "BROWN",
+   "CHIARI"
+  ],
+  "langs": []
+ },
+ {
+  "id": 494,
+  "name": "TopDog Law Personal Injury Lawyers",
+  "cats": [
+   "medical-malpractice"
+  ],
+  "rating": 4.9,
+  "reviews": 193,
+  "addr": "1207 Delaware Ave Ste 12, Buffalo, NY 14209",
+  "phone": "(716) 320-8365",
+  "web": "https://topdoglaw.com/locations/buffalo-ny/personal-injury-lawyer/",
+  "pid": "ChIJ9-Ol_aUT04kRiEQo7UjDHjs",
+  "county": "Erie",
+  "names": [],
+  "tokens": [
+   "TOPDOG"
+  ],
+  "langs": []
+ },
+ {
+  "id": 495,
+  "name": "Towey Law Personal Injury Attorneys",
+  "cats": [
+   "medical-malpractice"
+  ],
+  "rating": 4.9,
+  "reviews": 95,
+  "addr": "403 Main St Ste 730, Buffalo, NY 14203",
+  "phone": "(716) 300-8232",
+  "web": "http://www.briantoweylaw.com/",
+  "pid": "ChIJkUOdpABt04kR76BOBtJf19w",
+  "county": "Erie",
+  "names": [],
+  "tokens": [
+   "TOWEY"
+  ],
+  "langs": []
+ },
+ {
+  "id": 496,
+  "name": "The Buffalo Injury Law Firm",
+  "cats": [
+   "medical-malpractice"
+  ],
+  "rating": 5.0,
+  "reviews": 75,
+  "addr": "190 Sunset Dr Ste 10, Hamburg, NY 14075",
+  "phone": "(716) 646-8412",
+  "web": "http://www.injurybuffalo.com/",
+  "pid": "ChIJ0aBQGSAb04kRdW7XPcKdQ6M",
+  "county": "Erie",
+  "names": [],
+  "tokens": [],
+  "langs": []
+ },
+ {
+  "id": 497,
+  "name": "Law Offices of Mark E Alter",
+  "cats": [
+   "civil-litigation"
+  ],
+  "rating": 5.0,
+  "reviews": 189,
+  "addr": "320 Old Country Rd, Garden City, NY 11530",
+  "phone": "(516) 747-2200",
+  "web": "http://www.alterlawfirm.com/",
+  "pid": "ChIJtziWylt9wokRxZTjV_STpl4",
+  "county": "Nassau",
+  "names": [],
+  "tokens": [
+   "MARK",
+   "ALTER"
+  ],
+  "langs": [
+   "es"
+  ]
+ },
+ {
+  "id": 498,
+  "name": "Castro & Trodden LLC",
+  "cats": [
+   "civil-litigation"
+  ],
+  "rating": 5.0,
+  "reviews": 429,
+  "addr": "50 Karl Ave #102, Smithtown, NY 11787",
+  "phone": "(631) 382-7979",
+  "web": "http://www.castrotrodden.com/",
+  "pid": "ChIJZaR8PiI66IkRX0ZpJ0v5iuk",
+  "county": "Suffolk",
+  "names": [],
+  "tokens": [
+   "CASTRO",
+   "TRODDEN"
+  ],
+  "langs": []
+ },
+ {
+  "id": 499,
+  "name": "The Disken Law Firm, P.C. - a civil litigation law firm",
+  "cats": [
+   "civil-litigation"
+  ],
+  "rating": 5.0,
+  "reviews": 18,
+  "addr": "5201 Merrick Rd, Massapequa, NY 11758",
+  "phone": "(516) 809-9990",
+  "web": "http://www.diskenlaw.com/",
+  "pid": "ChIJq-KZysN_wokROWhvcZnpWYs",
+  "county": "Nassau",
+  "names": [],
+  "tokens": [
+   "DISKEN"
+  ],
+  "langs": []
+ },
+ {
+  "id": 500,
+  "name": "Cole Sorrentino Hurley Hewner & Gambino PC - Buffalo Lawyers",
+  "cats": [
+   "civil-litigation"
+  ],
+  "rating": 4.3,
+  "reviews": 60,
+  "addr": "37 Franklin St #900, Buffalo, NY 14202",
+  "phone": "(716) 869-3011",
+  "web": "https://www.colesorrentino.com/law-firm-buffalo-ny/",
+  "pid": "ChIJeekX1TUS04kRIVHOuH8bERY",
+  "county": "Erie",
+  "names": [],
+  "tokens": [
+   "COLE",
+   "SORRENTINO"
+  ],
+  "langs": []
+ },
+ {
+  "id": 501,
+  "name": "Roach, Quinlan, Grable, McGorry, Romano & Kroetsch LLP",
+  "cats": [
+   "civil-litigation"
+  ],
+  "rating": 4.9,
+  "reviews": 35,
+  "addr": "424 Main St #1000, Buffalo, NY 14202",
+  "phone": "(716) 852-5533",
+  "web": "https://rqglaw.com/",
+  "pid": "ChIJm-srU0gS04kRgOa0xKwJWKI",
+  "county": "Erie",
+  "names": [],
+  "tokens": [
+   "ROACH",
+   "QUINLAN"
+  ],
+  "langs": []
+ },
+ {
+  "id": 502,
+  "name": "Steve Foley Law Firm",
+  "cats": [
+   "civil-litigation"
+  ],
+  "rating": 4.9,
+  "reviews": 55,
+  "addr": "1207 Delaware Ave Ste 106, Buffalo, NY 14209",
+  "phone": "(716) 325-4966",
+  "web": "https://stevefoleylaw.com/buffalo-personal-injury-attorney/",
+  "pid": "ChIJb9uXNjIT04kRm2pg6YGPQTM",
+  "county": "Erie",
+  "names": [
+   "Steve Foley"
+  ],
+  "tokens": [
+   "STEVE",
+   "FOLEY"
+  ],
+  "langs": []
+ },
+ {
+  "id": 503,
+  "name": "Ruffino Law",
+  "cats": [
+   "civil-litigation"
+  ],
+  "rating": 4.7,
+  "reviews": 33,
+  "addr": "2514 Elmwood Ave, Buffalo, NY 14217",
+  "phone": "(716) 877-2550",
+  "web": "http://ruffinolaw.com/",
+  "pid": "ChIJW2YNHRxt04kRmjZKpkUtevg",
+  "county": "Erie",
+  "names": [],
+  "tokens": [
+   "RUFFINO"
+  ],
+  "langs": []
+ },
+ {
+  "id": 504,
+  "name": "Law Office of Anthony T Ballato",
+  "cats": [
+   "consumer-protection"
+  ],
+  "rating": 4.6,
+  "reviews": 145,
+  "addr": "5476 Merrick Rd, Massapequa, NY 11758",
+  "phone": "(516) 541-9080",
+  "web": "https://www.nylawattorney.com/",
+  "pid": "ChIJf0Z6faTV6YkRk8BUFomnWbE",
+  "county": "Nassau",
+  "names": [],
+  "tokens": [
+   "ANTHONY",
+   "BALLATO"
+  ],
+  "langs": []
+ },
+ {
+  "id": 505,
+  "name": "Feldman, Kramer & Monaco, P.C.",
+  "cats": [
+   "consumer-protection"
+  ],
+  "rating": 4.7,
+  "reviews": 825,
+  "addr": "330 Motor Pkwy #400, Hauppauge, NY 11788",
+  "phone": "(631) 231-1450",
+  "web": "https://www.fkmlaw.com/",
+  "pid": "ChIJpzbDY0sw6IkRbGtY_NNajTg",
+  "county": "Suffolk",
+  "names": [],
+  "tokens": [
+   "FELDMAN",
+   "KRAMER"
+  ],
+  "langs": []
+ },
+ {
+  "id": 506,
+  "name": "Krukas & Vicario",
+  "cats": [
+   "consumer-protection"
+  ],
+  "rating": 5.0,
+  "reviews": 86,
+  "addr": "2704 Grand Ave, Bellmore, NY 11710",
+  "phone": "(516) 780-0760",
+  "web": "http://kvjustice.com/",
+  "pid": "ChIJica8Ouh-wokRuPJ8bgWvkIE",
+  "county": "Nassau",
+  "names": [],
+  "tokens": [
+   "KRUKAS",
+   "VICARIO"
+  ],
+  "langs": []
+ },
+ {
+  "id": 507,
+  "name": "Esagoff Law Group, P.C.",
+  "cats": [
+   "consumer-protection"
+  ],
+  "rating": 4.9,
+  "reviews": 103,
+  "addr": "100 Middle Neck Rd, Great Neck, NY 11021",
+  "phone": "(516) 304-5944",
+  "web": "http://www.esagofflaw.com/",
+  "pid": "ChIJG3rK0ZmJwokRBUbIV94S0JU",
+  "county": "Nassau",
+  "names": [],
+  "tokens": [
+   "ESAGOFF"
+  ],
+  "langs": []
+ },
+ {
+  "id": 508,
+  "name": "Lewis L. Schwartz, PLLC",
+  "cats": [
+   "disability"
+  ],
+  "rating": 4.6,
+  "reviews": 21,
+  "addr": "1231 Delaware Ave, Buffalo, NY 14209",
+  "phone": "(716) 393-2700",
+  "web": "",
+  "pid": "ChIJXYx3OOkS04kRxkjZ8ZieO5U",
+  "county": "Erie",
+  "names": [
+   "Lewis L. Schwartz"
+  ],
+  "tokens": [
+   "LEWIS",
+   "SCHWARTZ"
+  ],
+  "langs": []
+ },
+ {
+  "id": 509,
+  "name": "King Kristen",
+  "cats": [
+   "disability"
+  ],
+  "rating": 4.8,
+  "reviews": 40,
+  "addr": "292 Washington Ave Ext, Albany, NY 12203",
+  "phone": "(518) 456-3579",
+  "web": "https://www.kristenkinglaw.com/",
+  "pid": "ChIJpfn7_bx03okRWze4y8HrY2g",
+  "county": "Albany",
+  "names": [],
+  "tokens": [
+   "KING",
+   "KRISTEN"
+  ],
+  "langs": []
+ },
+ {
+  "id": 510,
+  "name": "New York Traffic ticket lawyers",
+  "cats": [
+   "traffic"
+  ],
+  "rating": 4.8,
+  "reviews": 76,
+  "addr": "1 Fordham Plaza #502, Bronx, NY 10458",
+  "phone": "(646) 388-4871",
+  "web": "https://trafficlawyersbronx.com/",
+  "pid": "ChIJRdXJ088rw4ARvOTNyHA4tzI",
+  "county": "Bronx",
+  "names": [],
+  "tokens": [],
+  "langs": []
+ },
+ {
+  "id": 511,
+  "name": "Law Offices of Eli Moore",
+  "cats": [
+   "traffic"
+  ],
+  "rating": 5.0,
+  "reviews": 223,
+  "addr": "29 Elmridge Dr, Scarsdale, NY 10583",
+  "phone": "(914) 523-5552",
+  "web": "http://elimooretrafficattorney.com/",
+  "pid": "ChIJLy0YUzL0wokRUIk2TB-Wn20",
+  "county": "Westchester",
+  "names": [
+   "Eli Moore"
+  ],
+  "tokens": [
+   "MOORE"
+  ],
+  "langs": []
+ },
+ {
+  "id": 512,
+  "name": "Joseph P. Villanueva, Attorneys At Law",
+  "cats": [
+   "traffic"
+  ],
+  "rating": 5.0,
+  "reviews": 1803,
+  "addr": "700 White Plains Rd #237, Scarsdale, NY 10583",
+  "phone": "(914) 723-7900",
+  "web": "https://www.villanuevalaw.com/",
+  "pid": "ChIJR1FoZAOTwokRDkzgm2Le5bY",
+  "county": "Westchester",
+  "names": [
+   "Joseph P. Villanueva"
+  ],
+  "tokens": [
+   "JOSEPH",
+   "VILLANUEVA"
+  ],
+  "langs": []
+ },
+ {
+  "id": 513,
+  "name": "Fearless Justice",
+  "cats": [
+   "employment"
+  ],
+  "rating": 4.9,
+  "reviews": 69,
+  "addr": "2975 Westchester Ave Ste 418, Purchase, NY 10577",
+  "phone": "(914) 730-2422",
+  "web": "https://fearlessjustice.com/",
+  "pid": "ChIJm8Z1DceVwokRsKIvYYqD1go",
+  "county": "Westchester",
+  "names": [],
+  "tokens": [
+   "FEARLESS",
+   "JUSTICE"
+  ],
+  "langs": []
+ },
+ {
+  "id": 514,
+  "name": "Sapir Schragin PLLC",
+  "cats": [
+   "employment"
+  ],
+  "rating": 5.0,
+  "reviews": 46,
+  "addr": "399 Knollwood Rd Ext #310, White Plains, NY 10603",
+  "phone": "(914) 328-0366",
+  "web": "https://www.sapirschragin.com/",
+  "pid": "ChIJI5s-yAOVwokRcIBNpltr-sI",
+  "county": "Westchester",
+  "names": [
+   "Sapir Schragin"
+  ],
+  "tokens": [
+   "SAPIR",
+   "SCHRAGIN"
+  ],
+  "langs": []
+ },
+ {
+  "id": 515,
+  "name": "Sanders & Sanders",
+  "cats": [
+   "employment"
+  ],
+  "rating": 4.2,
+  "reviews": 13,
+  "addr": "401 Maryvale Dr, Buffalo, NY 14225",
+  "phone": "(716) 839-1489",
+  "web": "http://www.wnyemploymentlaw.com/",
+  "pid": "ChIJg5Y_6DRz04kRzMdKB8vGwkg",
+  "county": "Erie",
+  "names": [],
+  "tokens": [
+   "SANDERS",
+   "SANDERS"
+  ],
+  "langs": []
+ },
+ {
+  "id": 516,
+  "name": "Law Office of Todd Cushner & Associates, PC",
+  "cats": [
+   "bankruptcy"
+  ],
+  "rating": 4.9,
+  "reviews": 187,
+  "addr": "399 Knollwood Rd Ext Ste 205, White Plains, NY 10603",
+  "phone": "(914) 600-5502",
+  "web": "https://cushnerlegal.com/",
+  "pid": "ChIJVVUVyQOVwokRCVRSjOuwYz8",
+  "county": "Westchester",
+  "names": [
+   "Todd Cushner"
+  ],
+  "tokens": [
+   "TODD",
+   "CUSHNER"
+  ],
+  "langs": []
+ },
+ {
+  "id": 517,
+  "name": "John D'Amato, PLLC",
+  "cats": [
+   "bankruptcy"
+  ],
+  "rating": 4.9,
+  "reviews": 28,
+  "addr": "4245 Union Rd suite 208, Cheektowaga, NY 14225",
+  "phone": "(716) 706-0000",
+  "web": "https://johndamato.com/",
+  "pid": "ChIJdzKDVlNz04kR4IWlb08qrew",
+  "county": "Erie",
+  "names": [
+   "John D'Amato"
+  ],
+  "tokens": [
+   "JOHN",
+   "DAMATO"
+  ],
+  "langs": []
+ },
+ {
+  "id": 518,
+  "name": "Law Office of Thomas Denny",
+  "cats": [
+   "bankruptcy"
+  ],
+  "rating": 4.7,
+  "reviews": 27,
+  "addr": "331 Alberta Dr #214, Amherst, NY 14226",
+  "phone": "(716) 800-1234",
+  "web": "http://www.thomasdenny.com/",
+  "pid": "ChIJoTggmWdy04kR-8K5Gp3XLA4",
+  "county": "Erie",
+  "names": [
+   "Thomas Denny"
+  ],
+  "tokens": [
+   "THOMAS",
+   "DENNY"
+  ],
+  "langs": []
+ },
+ {
+  "id": 519,
+  "name": "Law Offices of Daniel Wisher",
+  "cats": [
+   "bankruptcy"
+  ],
+  "rating": 4.5,
+  "reviews": 59,
+  "addr": "3700 Seneca St #2, West Seneca, NY 14224",
+  "phone": "(716) 800-4976",
+  "web": "http://danwisherlaw.com/",
+  "pid": "ChIJTyMaVUcP04kR14MgBF5A5Fo",
+  "county": "Erie",
+  "names": [
+   "Daniel Wisher"
+  ],
+  "tokens": [
+   "DANIEL",
+   "WISHER"
+  ],
+  "langs": []
+ },
+ {
+  "id": 520,
+  "name": "Ronald S. Goldman",
+  "cats": [
+   "bankruptcy"
+  ],
+  "rating": 4.3,
+  "reviews": 32,
+  "addr": "45 Exchange Blvd #532, Rochester, NY 14614",
+  "phone": "(585) 546-7410",
+  "web": "http://www.rongoldmanlaw.com/",
+  "pid": "ChIJ62nkXf-01okRGPdo4hM0nvQ",
+  "county": "Monroe",
+  "names": [],
+  "tokens": [
+   "RONALD",
+   "GOLDMAN"
+  ],
+  "langs": []
+ },
+ {
+  "id": 521,
+  "name": "Gleichenhaus, Marchese & Weishaar, P.C.",
+  "cats": [
+   "bankruptcy"
+  ],
+  "rating": 5.0,
+  "reviews": 24,
+  "addr": "930 Convention Tower, 43 Court St, Buffalo, NY 14202",
+  "phone": null,
+  "web": "",
+  "pid": "ChIJIR9sp0kS04kRfzME8yhrb2U",
+  "county": "Erie",
+  "names": [],
+  "tokens": [
+   "GLEICHENHAUS",
+   "MARCHESE"
+  ],
+  "langs": []
+ },
+ {
+  "id": 522,
+  "name": "Wallace Turner Law, LLP",
+  "cats": [
+   "business"
+  ],
+  "rating": 4.8,
+  "reviews": 84,
+  "addr": "134 Central Ave, Albany, NY 12206",
+  "phone": "(518) 400-0672",
+  "web": "http://www.wallaceturnerlaw.com/",
+  "pid": "ChIJtyGpY5pv3okRoGN56EA2NSc",
+  "county": "Albany",
+  "names": [
+   "Wallace Turner"
+  ],
+  "tokens": [
+   "WALLACE",
+   "TURNER"
+  ],
+  "langs": []
+ },
+ {
+  "id": 523,
+  "name": "Razzano Law, PLLC",
+  "cats": [
+   "business"
+  ],
+  "rating": 5.0,
+  "reviews": 32,
+  "addr": "215 Washington Ave Ext, Albany, NY 12205",
+  "phone": "(518) 478-8956",
+  "web": "https://razzanolaw.com/",
+  "pid": "ChIJPTZBW7V13okR1KTOloaZl1s",
+  "county": "Albany",
+  "names": [],
+  "tokens": [
+   "RAZZANO"
+  ],
+  "langs": []
+ },
+ {
+  "id": 524,
+  "name": "Cantor, Wolff, Nicastro & Hall LLC",
+  "cats": [
+   "business"
+  ],
+  "rating": 5.0,
+  "reviews": 104,
+  "addr": "41 State St Suite 604-22, Albany, NY 12207",
+  "phone": "(518) 749-3174",
+  "web": "https://www.buffalolaw.com/",
+  "pid": "ChIJvziUU9wJ3okRcPVltAzm4pY",
+  "county": "Albany",
+  "names": [],
+  "tokens": [
+   "CANTOR",
+   "WOLFF"
+  ],
+  "langs": []
+ },
+ {
+  "id": 525,
+  "name": "O'Connell and Aronowitz",
+  "cats": [
+   "business"
+  ],
+  "rating": 4.5,
+  "reviews": 63,
+  "addr": "6 Airport Park Blvd, Latham, NY 12110",
+  "phone": "(518) 462-5601",
+  "web": "https://oalaw.com/",
+  "pid": "ChIJwz6FNCEK3okRfXjgaVm6nzg",
+  "county": "Albany",
+  "names": [],
+  "tokens": [
+   "OCONNELL",
+   "ARONOWITZ"
+  ],
+  "langs": []
+ },
+ {
+  "id": 526,
+  "name": "Monaco Cooper Lamme & Carr, PLLC",
+  "cats": [
+   "business"
+  ],
+  "rating": 5.0,
+  "reviews": 23,
+  "addr": "1881 Western Ave #200, Albany, NY 12203",
+  "phone": "(518) 855-3535",
+  "web": "https://mclclaw.com/",
+  "pid": "ChIJF88cB4V13okRYm3w4lQQLVc",
+  "county": "Albany",
+  "names": [],
+  "tokens": [
+   "MONACO",
+   "COOPER"
+  ],
+  "langs": []
+ },
+ {
+  "id": 527,
+  "name": "Gold Law Firm",
+  "cats": [
+   "business"
+  ],
+  "rating": 4.8,
+  "reviews": 22,
+  "addr": "125 Wolf Rd Ste 215, Albany, NY 12205",
+  "phone": "(518) 213-2345",
+  "web": "https://www.goldlawny.com/",
+  "pid": "ChIJoQ2IcUlz3okRhQ53nQbEmTk",
+  "county": "Albany",
+  "names": [],
+  "tokens": [
+   "GOLD"
   ],
   "langs": []
  }
