@@ -1,6 +1,6 @@
 {
  "checked": 349,
- "kept": 273,
+ "kept": 270,
  "not_kept": [
   {
    "name": "Kathryn Jadeja-Cimone",
@@ -88,9 +88,9 @@
    "why": "no active registration"
   },
   {
-   "name": "Steven Weinberg",
-   "firm": "Wildes & Weinberg, P.C.",
-   "why": "4 active registrations with this name"
+   "name": "Michael Carbone",
+   "firm": "Carbone Law LLC",
+   "why": "1 active registrations with this name"
   },
   {
    "name": "Caroline Gabela-Monteiro",
@@ -141,11 +141,6 @@
    "name": "Sophie Glickstein",
    "firm": "Kauff McGuire & Margolis LLP",
    "why": "not found"
-  },
-  {
-   "name": "Michael Mandel",
-   "firm": "Kauff McGuire & Margolis LLP",
-   "why": "3 active registrations with this name"
   },
   {
    "name": "Nathalie Armas",
@@ -206,6 +201,11 @@
    "name": "Kodwo Ewusi",
    "firm": "Fibi Law Firm",
    "why": "not found"
+  },
+  {
+   "name": "Wen Luo",
+   "firm": "Luo & Associates Law Group, P.C.",
+   "why": "3 active registrations with this name"
   },
   {
    "name": "Chloe Cheng",
@@ -293,6 +293,16 @@
    "why": "not found"
   },
   {
+   "name": "Robert Shannon",
+   "firm": "Pollack, Pollack, Isaac & DeCicco, LLP",
+   "why": "2 active registrations with this name"
+  },
+  {
+   "name": "William Henderson",
+   "firm": "Gehi & Associates",
+   "why": "2 active registrations with this name"
+  },
+  {
    "name": "Muhammad Atif",
    "firm": "Atif Law Firm",
    "why": "not found"
@@ -301,6 +311,11 @@
    "name": "Cheddi Jagan II",
    "firm": "Law Office of Cheddi B. Jagan II, Esq.",
    "why": "not found"
+  },
+  {
+   "name": "Raja Singh",
+   "firm": "Singh Law Group PLLC",
+   "why": "2 active registrations with this name"
   },
   {
    "name": "Richard La Salle",
@@ -380,8 +395,8 @@
  ],
  "by_match": {
   "last name+firm": 2,
-  "name+firm": 237,
-  "unique name": 34
+  "name+firm": 181,
+  "unique name": 87
  },
  "built": "2026-12-26"
 }
