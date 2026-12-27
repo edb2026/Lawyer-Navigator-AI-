@@ -341,6 +341,20 @@ function stripText() {   // shared pages name no state; the fictional-Washington
   if (!(S && S.state === "WA")) seg.splice(0, 1);
   el.innerHTML = `<b class="demotag">${esc(t("demo_badge"))}</b> ${esc(seg.join(" · ") + (LANG !== "en" && t("auto_tr") ? " · " + t("auto_tr") : ""))}`;
 }
+/* home headline: shown for 2 seconds on opening (and again after a language change), then it slides up out of the way */
+const HERO = { lang: null, done: false, timer: 0 };
+function heroFold() {
+  const tg = document.querySelector(".pickhero .tagline"), hero = document.querySelector(".pickhero"); if (!tg) return;
+  if (HERO.lang === LANG) { if (HERO.done) { tg.classList.add("folded"); hero.classList.add("hfold"); } return; }
+  HERO.lang = LANG; HERO.done = false; clearTimeout(HERO.timer);
+  HERO.timer = setTimeout(() => {
+    HERO.done = true;
+    const t2 = document.querySelector(".pickhero .tagline"), h2 = document.querySelector(".pickhero"); if (!t2) return;
+    const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!still) { t2.style.maxHeight = t2.scrollHeight + "px"; void t2.offsetHeight; t2.classList.add("fold-anim"); }
+    t2.classList.add("folded"); h2.classList.add("hfold");
+  }, 2000);
+}
 let HOME_LAWYERS_OPEN = false;
 function home() {
   stripText();
@@ -406,6 +420,7 @@ function home() {
   if (ta) ta.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); say(ta.value); } };
   if ($("#restart")) $("#restart").onclick = () => { S = fresh(); filt = { city: "", lang: "", minYears: "", strictCity: false, inel: false }; home(); };
   if ($("#ff")) $("#ff").onsubmit = e => { e.preventDefault(); filt = { city: $("#fcity").value.trim(), lang: $("#flang").value, minYears: $("#fyrs").value, strictCity: $("#fsc").checked, inel: $("#fin").checked }; runSearch(); home(); };
+  heroFold();
 }
 function checkPage() {
   if (!CHK) { const sv = savedState(); CHK = sv && ST[sv] ? sv : "NY"; }
