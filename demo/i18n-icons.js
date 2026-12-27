@@ -185,3 +185,17 @@ Object.assign(window.I18N["ht"], {"ic_eoir": "Tcheke estati dosye ou nan tribina
 Object.assign(window.I18N["uk"], {"ic_eoir": "Перевірити статус справи в суді з імміграції"});
 Object.assign(window.I18N["pt"], {"ic_eoir": "Verificar o status do caso no tribunal de imigração"});
 Object.assign(window.I18N["bn"], {"ic_eoir": "ইমিগ্রেশন কোর্টে মামলার অবস্থা দেখুন"});
+Object.assign(window.I18N["en"], {"ic_law": "Find a Lawyer for All Legal Issues"});
+Object.assign(window.I18N["es"], {"ic_law": "Encuentre un abogado para cualquier asunto legal"});
+Object.assign(window.I18N["ru"], {"ic_law": "Найти адвоката по любому юридическому вопросу"});
+Object.assign(window.I18N["zh"], {"ic_law": "为任何法律问题找律师"});
+Object.assign(window.I18N["ar"], {"ic_law": "ابحث عن محامٍ لأي مسألة قانونية"});
+Object.assign(window.I18N["hi"], {"ic_law": "किसी भी कानूनी मामले के लिए वकील खोजें"});
+Object.assign(window.I18N["pl"], {"ic_law": "Znajdź prawnika w każdej sprawie prawnej"});
+Object.assign(window.I18N["tl"], {"ic_law": "Maghanap ng abogado para sa anumang legal na usapin"});
+Object.assign(window.I18N["vi"], {"ic_law": "Tìm luật sư cho mọi vấn đề pháp lý"});
+Object.assign(window.I18N["ko"], {"ic_law": "모든 법률 문제에 맞는 변호사 찾기"});
+Object.assign(window.I18N["ht"], {"ic_law": "Jwenn yon avoka pou nenpòt pwoblèm legal"});
+Object.assign(window.I18N["uk"], {"ic_law": "Знайти адвоката з будь-якого юридичного питання"});
+Object.assign(window.I18N["pt"], {"ic_law": "Encontre um advogado para qualquer questão jurídica"});
+Object.assign(window.I18N["bn"], {"ic_law": "যেকোনো আইনি বিষয়ে আইনজীবী খুঁজুন"});
