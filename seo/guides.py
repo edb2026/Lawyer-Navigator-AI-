@@ -167,6 +167,10 @@ T = {
 }
 
 
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "tools"))
+import site_disclaimer as _disc   # site-wide disclaimer at the bottom of every page
+
 def ext(url, label):
     return f'<a href="{e(url)}" rel="noopener">{e(label)}</a>'
 
@@ -219,6 +223,11 @@ ul,ol{{padding-left:1.2em}}li{{margin:.4em 0}}.note{{background:#fff7e6;border:1
 </body></html>
 '''
 
+
+
+_shell_raw = shell
+def shell(*a, **k):
+    return _disc.add_to(_shell_raw(*a, **k), a[0] if a else k.get("lang"))
 
 def st_name(D, code, lang):
     for s in D["states"]:

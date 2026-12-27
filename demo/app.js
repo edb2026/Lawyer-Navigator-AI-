@@ -304,6 +304,7 @@ function chrome() {
   $("#langsel").onchange = e => { LANG = e.target.value; try { localStorage.setItem("ln-lang", LANG); } catch {} route(CUR); };
   stripText();
   $("#foottext").textContent = t("footer");
+  const gd = $("#gdisc"); if (gd) gd.innerHTML = `<p><b>${esc(t("gd_t"))}</b></p><p>${esc(t("gd_1"))}</p><p>${esc(t("gd_2"))}</p>`;
   const nyc = ["es", "ru", "zh"].includes(LANG) ? LANG : "en";
   const fl = $("#footlinks"); if (fl) fl.innerHTML = `<a href="#states">${t("nav_states")}</a> · <a href="#method">${t("nav_method")}</a> · <a href="https://smartlawyernavigator.com/${nyc}/">${t("nav_nyc")}</a> · <a href="#news">${t("nav_news")}</a> <a class="statlink" href="https://smartlawyernavigator.com/stats/">stats</a>`;
 }

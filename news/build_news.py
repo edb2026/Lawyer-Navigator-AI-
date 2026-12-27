@@ -54,6 +54,10 @@ SKIP_TITLE = re.compile(r"information collection|paperwork reduction|privacy act
 e = lambda s: html.escape(str(s), quote=True)
 
 
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "tools"))
+import site_disclaimer as _disc   # site-wide disclaimer at the bottom of every page
+
 def get(url, timeout=60):
     req = urllib.request.Request(url, headers={**UA, "Accept": "application/json, application/rss+xml, application/xml, */*"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -177,6 +181,11 @@ li b{{color:#f4ecd6}}.note{{background:rgba(227,180,91,.1);border:1px solid rgba
 </body></html>
 '''
 
+
+
+_page_raw = page
+def page(*a, **k):
+    return _disc.add_to(_page_raw(*a, **k), a[0] if a else k.get("lang"))
 
 def main():
     ap = argparse.ArgumentParser()
