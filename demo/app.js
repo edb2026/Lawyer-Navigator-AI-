@@ -299,7 +299,7 @@ function chrome() {
   document.documentElement.lang = LANG;
   document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
   document.title = "Smart Lawyer Navigator";
-  $("#navlinks").innerHTML = `<a href="#home" class="homebtn">${I.home(18)}<span>${t("nav_home")}</span></a><a href="#ny">${t("nav_check")}</a><a href="#free">${t("nav_free")}</a><a href="#congress">${t("cg_nav")}</a><a href="#news">${t("nav_newsshort")}</a><a href="#reviews">${t("nav_reviews")}</a>${CMP.length ? `<a href="#compare">${t("nav_compare")} (${CMP.length})</a>` : ""}
+  $("#navlinks").innerHTML = `<a href="#home" class="homebtn" aria-label="${esc(t("nav_home"))}">${I.home(18)}<span>${t("nav_home")}</span></a>
     <select id="langsel" class="langsel" aria-label="${t("lang_label")}">${LANG_LIST.map(l => `<option value="${l.code}" ${l.code === LANG ? "selected" : ""}>${esc(l.label)}</option>`).join("")}</select>`;
   $("#langsel").onchange = e => { LANG = e.target.value; try { localStorage.setItem("ln-lang", LANG); } catch {} route(CUR); };
   stripText();
