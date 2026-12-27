@@ -31,8 +31,11 @@ a{color:#e6c87a}
   var q = [], busy = false;   // the free counter allows 30 requests per 10 seconds, so ask one at a time
   function get(key) { return new Promise(function (res) { q.push([key, res]); pump(); }); }
   function pump() { if (busy || !q.length) return; busy = true; var j = q.shift();
-    fetch(GET + j[0], { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : { value: 0 }; }).then(function (x) { j[1](+(x && x.value) || 0); }, function () { j[1](0); })
-      .then(function () { setTimeout(function () { busy = false; pump(); }, 360); }); }
+    var wait = 420;
+    fetch(GET + j[0], { cache: "no-store" }).then(function (r) {
+        if (r.status === 429 && (j[2] || 0) < 4) { j[2] = (j[2] || 0) + 1; q.unshift(j); wait = 2500; return null; }   // too fast for the free counter: wait and ask again
+        return r.ok ? r.json().then(function (x) { j[1](+(x && x.value) || 0); }) : j[1](0); }, function () { j[1](0); })
+      .then(function () { setTimeout(function () { busy = false; pump(); }, wait); }); }
   function el(id) { return document.getElementById(id); }
   async function show() {
     var days = [], i; for (i = 0; i < 7; i++) days.push(nyDate(i));
