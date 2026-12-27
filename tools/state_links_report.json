@@ -1,5 +1,5 @@
 {
- "built": "2026-12-27T03:59:41Z",
+ "built": "2026-12-27T04:05:49Z",
  "lic": {
   "AK": {
    "url": "https://alaskabar.org/for-lawyers/member-directories/",
@@ -167,15 +167,17 @@
    "title": "Welcome to the Oregon State Bar Online"
   },
   "RI": {
-   "url": "https://rijrs.courts.ri.gov/rijrs/attorney.do",
-   "status": 0,
-   "error": "HTTPSConnectionPool(host='rijrs.courts.ri.gov', port=443): Max retries exceeded with url: /rijrs/attorney.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='rijrs.courts.ri.gov', port=443) at 0x"
+   "url": "http://rijrs.courts.ri.gov/rijrs/attorney.do",
+   "status": 200,
+   "final": "http://rijrs.courts.ri.gov/rijrs/attorney.do",
+   "title": "Rhode Island Supreme Court",
+   "phone_found": true
   },
   "SC": {
    "url": "https://www.sccourts.org/attorneys/",
-   "status": 406,
+   "status": 200,
    "final": "https://www.sccourts.org/attorneys/",
-   "title": ""
+   "title": "Attorneys - South Carolina Judicial Branch"
   },
   "SD": {
    "url": "https://www.statebarofsouthdakota.com/",
@@ -235,25 +237,26 @@
   ],
   "AR": [
    {
-    "url": "https://mx.arkbar.com/Attorneys/Arkansas-Find-A-Lawyer",
-    "status": 404,
-    "final": "https://www.arkbar.com/Attorneys/Arkansas-Find-A-Lawyer",
-    "title": "404 Not Found",
-    "phone_found": false
+    "url": "https://www.arkbar.com/?pg=Arkansas-Find-a-Lawyer",
+    "status": 200,
+    "final": "https://www.arkbar.com/?pg=Arkansas-Find-a-Lawyer",
+    "title": "ARKANSASFINDALAWYER",
+    "phone_found": true
    }
   ],
   "AZ": [
    {
-    "url": "https://maricopalawyers.org/",
-    "status": 0,
-    "error": "HTTPSConnectionPool(host='maricopalawyers.org', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='maricopalawyers.org', port=443): Failed to resolve 'ma"
+    "url": "https://superiorcourt.maricopa.gov/llrc/resources",
+    "status": 200,
+    "final": "https://superiorcourt.maricopa.gov/llrc/lawyer-and-legal-service-providers/",
+    "title": "Lawyer and Legal Service Providers",
+    "phone_found": true
    },
    {
     "url": "https://tucsonlawyers.org/",
     "status": 403,
     "final": "https://tucsonlawyers.org/",
-    "title": "Just a moment...",
-    "phone_found": false
+    "title": "Just a moment..."
    }
   ],
   "CA": [
@@ -277,8 +280,7 @@
     "url": "https://members.ctbar.org/search/custom.asp?id=2968",
     "status": 403,
     "final": "https://members.ctbar.org/search/custom.asp?id=2968",
-    "title": "Just a moment...",
-    "phone_found": false
+    "title": "Just a moment..."
    }
   ],
   "DC": [
@@ -359,10 +361,10 @@
   ],
   "IN": [
    {
-    "url": "https://www.indybar.org/index.cfm?pg=LawyerReferralService",
-    "status": 404,
-    "final": "https://www.indybar.org/index.cfm?pg=LawyerReferralService",
-    "title": "Page Not Found",
+    "url": "https://www.indybar.org/?pg=LawyerReferralService-HomePage",
+    "status": 200,
+    "final": "https://www.indybar.org/?pg=LawyerReferralService-HomePage",
+    "title": "Referral Programs",
     "phone_found": true
    }
   ],
@@ -410,11 +412,10 @@
   ],
   "ME": [
    {
-    "url": "https://mainebar.community.lawyer/",
+    "url": "https://mainebar.portal.law",
     "status": 200,
-    "final": "https://mainebar.portal.law",
-    "title": "Your Portal",
-    "phone_found": false
+    "final": "https://mainebar.portal.law/",
+    "title": "Your Portal"
    }
   ],
   "MI": [
@@ -455,8 +456,7 @@
     "url": "https://www.ncbar.org/public/find-an-nc-lawyer/",
     "status": 200,
     "final": "https://www.ncbar.org/public/find-an-nc-lawyer/",
-    "title": "Lawyer Referral Service - North Carolina Bar Association",
-    "phone_found": false
+    "title": "Lawyer Referral Service - North Carolina Bar Association"
    }
   ],
   "ND": [
@@ -473,8 +473,7 @@
     "url": "https://www.nefindalawyer.com/",
     "status": 200,
     "final": "https://www.nefindalawyer.com/",
-    "title": "Nebraska Find-a-Lawyer",
-    "phone_found": false
+    "title": "Nebraska Find-a-Lawyer"
    }
   ],
   "NH": [
@@ -516,8 +515,7 @@
     "url": "https://nysba.org/new-york-state-bar-association-lawyer-referral-service/",
     "status": 200,
     "final": "https://nysba.org/new-york-state-bar-association-lawyer-referral-service/",
-    "title": "New York State Bar Association Lawyer Referral Service - New York State Bar Association",
-    "phone_found": false
+    "title": "New York State Bar Association Lawyer Referral Service - New York State Bar Association"
    },
    {
     "url": "https://www.nycbar.org/get-legal-help/",
@@ -552,11 +550,11 @@
   ],
   "PA": [
    {
-    "url": "https://www.pabar.org/site/For-the-Public/Find-a-Lawyer",
-    "status": 404,
-    "final": "https://www.pabar.org/site/For-the-Public/Find-a-Lawyer",
-    "title": "404 - File or directory not found",
-    "phone_found": false
+    "url": "https://www.pabar.org/PBA/PBA/Public-Resources/Find-a-Lawyer.aspx",
+    "status": 200,
+    "final": "https://www.pabar.org/PBA/PBA/Public-Resources/Find-a-Lawyer.aspx",
+    "title": "Find a Lawyer",
+    "phone_found": true
    }
   ],
   "RI": [
@@ -564,17 +562,15 @@
     "url": "https://ribar.com/",
     "status": 200,
     "final": "https://ribar.com/",
-    "title": "Welcome",
-    "phone_found": false
+    "title": "Welcome"
    }
   ],
   "SC": [
    {
-    "url": "https://www.scbar.org/public/get-legal-help/find-lawyer-or-mediator/find-a-lawyer/",
+    "url": "https://www.scbar.org/for-the-public/quicklinks/get-legal-help/",
     "status": 200,
     "final": "https://www.scbar.org/for-the-public/quicklinks/get-legal-help/",
-    "title": "South Carolina Bar Get Legal Help | Lawyer Referrals, Legal Aid &amp; Free Resources - South Carolina Bar",
-    "phone_found": false
+    "title": "South Carolina Bar Get Legal Help | Lawyer Referrals, Legal Aid &amp; Free Resources - South Carolina Bar"
    }
   ],
   "SD": [
@@ -634,8 +630,7 @@
     "url": "https://www.kcba.org/?pg=Lawyer-Referral-Service",
     "status": 200,
     "final": "https://www.kcba.org/?pg=Lawyer-Referral-Service",
-    "title": "LAWYER REFERRAL SERVICE",
-    "phone_found": false
+    "title": "LAWYER REFERRAL SERVICE"
    }
   ],
   "WI": [
