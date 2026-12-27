@@ -27,3 +27,17 @@ Object.assign(window.I18N["ht"], {"letter_kinds": "Nou eksplike nenpòt lèt ofi
 Object.assign(window.I18N["uk"], {"letter_kinds": "Ми пояснимо будь-який офіційний лист: від USCIS, імміграційного суду (EOIR) чи ICE, податкової IRS або податкової штату, Social Security, будь-якого суду, DMV, поліції (штрафи й тікети), орендодавця, колекторів, страхової компанії, роботодавця, лікарні чи банку.", "letter_bk_t": "Розкладемо по поличках:", "letter_bk": "Про що лист|Які в ньому строки|Що вас просять зробити і до якої дати"});
 Object.assign(window.I18N["pt"], {"letter_kinds": "Explicamos qualquer carta oficial: do USCIS, do tribunal de imigração (EOIR) ou do ICE, do IRS ou da receita do estado, da Previdência Social (Social Security), de qualquer tribunal, do DMV, da polícia (multas e notificações), do locador, de uma agência de cobrança, de uma seguradora, de um empregador, de um hospital ou de um banco.", "letter_bk_t": "Explicamos tudo com clareza:", "letter_bk": "Do que trata a carta|Quais prazos ela define|O que ela pede que você faça e até quando"});
 Object.assign(window.I18N["bn"], {"letter_kinds": "আমরা যেকোনো সরকারি বা দাপ্তরিক চিঠি ব্যাখ্যা করি: USCIS, ইমিগ্রেশন কোর্ট (EOIR) বা ICE, IRS বা রাজ্যের কর বিভাগ, সোশ্যাল সিকিউরিটি, যেকোনো আদালত, DMV, পুলিশ (টিকিট ও জরিমানা), বাড়িওয়ালা, ঋণ আদায় সংস্থা, বীমা কোম্পানি, নিয়োগকর্তা, হাসপাতাল বা ব্যাংক থেকে।", "letter_bk_t": "আমরা সহজভাবে বুঝিয়ে দিই:", "letter_bk": "চিঠিটি কী নিয়ে|এতে কী কী সময়সীমা আছে|আপনাকে কী করতে বলা হয়েছে এবং কবে নাগাদ"});
+Object.assign(window.I18N["en"], {"ic_irs": "Visit IRS Account"});
+Object.assign(window.I18N["es"], {"ic_irs": "Ir a mi cuenta del IRS"});
+Object.assign(window.I18N["ru"], {"ic_irs": "Войти в свой аккаунт IRS"});
+Object.assign(window.I18N["zh"], {"ic_irs": "访问IRS账户"});
+Object.assign(window.I18N["ar"], {"ic_irs": "الدخول إلى حساب IRS"});
+Object.assign(window.I18N["hi"], {"ic_irs": "अपने IRS खाते में जाएँ"});
+Object.assign(window.I18N["pl"], {"ic_irs": "Konto w IRS"});
+Object.assign(window.I18N["tl"], {"ic_irs": "Pumunta sa IRS Account"});
+Object.assign(window.I18N["vi"], {"ic_irs": "Vào tài khoản IRS"});
+Object.assign(window.I18N["ko"], {"ic_irs": "IRS 계정 방문"});
+Object.assign(window.I18N["ht"], {"ic_irs": "Ale nan kont IRS ou"});
+Object.assign(window.I18N["uk"], {"ic_irs": "Увійти у свій акаунт IRS"});
+Object.assign(window.I18N["pt"], {"ic_irs": "Acessar sua conta do IRS"});
+Object.assign(window.I18N["bn"], {"ic_irs": "আপনার IRS অ্যাকাউন্টে যান"});
