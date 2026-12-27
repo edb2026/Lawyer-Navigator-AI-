@@ -48,7 +48,7 @@ a{color:#e6c87a}
     var wk0 = isoWeek(days[0]), sv = await Promise.all(SOURCES.map(function (g) { return get("s-" + wk0 + "-" + g[0]); }));
     var srows = SOURCES.map(function (g, k) { return [g[1], sv[k]]; }).filter(function (r) { return r[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; });
     var sm = srows.length ? srows[0][1] : 1;
-    el("srcs").innerHTML = srows.length ? srows.map(function (r) { return '<div class="row"><span>' + r[0] + '</span><div class="bar" style="width:' + Math.round(r[1] / sm * 45) + '%"></div><em>' + r[1] + '</em></div>'; }).join("") + '<p class="muted" style="margin:8px 0 0">Считается один раз за визит. Источники считаются с 27 декабря.</p>' : '<p class="muted">Пока нет данных. Источники считаются с 27 декабря.</p>';
+    el("srcs").innerHTML = srows.length ? srows.map(function (r) { return '<div class="row"><span>' + r[0] + '</span><div class="bar" style="width:' + Math.round(r[1] / sm * 45) + '%"></div><em>' + r[1] + '</em></div>'; }).join("") + '<p class="muted" style="margin:8px 0 0">Считается один раз за визит. Источники считаются с вечера 26 декабря.</p>' : '<p class="muted">Пока нет данных. Источники считаются с вечера 26 декабря.</p>';
     var wk = isoWeek(days[0]), p = await Promise.all(GROUPS.map(function (g) { return get("p-" + wk + "-" + g[0]); }));
     var rows = GROUPS.map(function (g, k) { return [g[1], p[k]]; }).filter(function (r) { return r[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; });
     var pm = rows.length ? rows[0][1] : 1;
