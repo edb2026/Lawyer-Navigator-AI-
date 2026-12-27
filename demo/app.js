@@ -342,20 +342,42 @@ function stripText() {   // shared pages name no state; the fictional-Washington
   el.innerHTML = `<b class="demotag">${esc(t("demo_badge"))}</b> ${esc(seg.join(" · ") + (LANG !== "en" && t("auto_tr") ? " · " + t("auto_tr") : ""))}`;
 }
 /* home headline: shown for 2 seconds on opening (and again after a language change), then it slides up out of the way */
-const HERO = { lang: null, done: false, timer: 0 };
+const HERO = { lang: null, done: false, timer: 0, open: false };
+const heroStill = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+function heroCollapse() {   // slide the headline and the demo strip up under the header
+  HERO.done = true; HERO.open = false;
+  const t2 = document.querySelector(".pickhero .tagline"), h2 = document.querySelector(".pickhero"); if (!t2) return;
+  const still = heroStill(), strip = document.getElementById("strip");
+  if (!still) { t2.style.maxHeight = t2.scrollHeight + "px"; if (strip) strip.style.maxHeight = strip.scrollHeight + "px"; void t2.offsetHeight; t2.classList.add("fold-anim"); }
+  document.body.classList.remove("hnoanim");
+  t2.classList.add("folded"); h2.classList.add("hfold"); document.body.classList.add("hfold");
+  setTimeout(() => { if (strip) strip.style.maxHeight = ""; t2.style.maxHeight = ""; }, 800);
+}
+function heroReveal() {     // pulled down at the top: show the headline again for 2 seconds
+  const t2 = document.querySelector(".pickhero .tagline"), h2 = document.querySelector(".pickhero");
+  if (!t2 || !t2.classList.contains("folded") || HERO.open) return;
+  HERO.open = true; clearTimeout(HERO.timer);
+  const still = heroStill(), strip = document.getElementById("strip");
+  document.body.classList.remove("hnoanim");
+  if (!still) { t2.classList.add("fold-anim"); t2.style.maxHeight = t2.scrollHeight + "px"; if (strip) strip.style.maxHeight = strip.scrollHeight + "px"; }
+  t2.classList.remove("folded"); h2.classList.remove("hfold"); document.body.classList.remove("hfold");
+  setTimeout(() => { if (!t2.classList.contains("folded")) { t2.style.maxHeight = ""; if (strip) strip.style.maxHeight = ""; } }, 800);
+  HERO.timer = setTimeout(heroCollapse, 2000);
+}
+(() => {   // pull down at the top of the home icons (touch or mouse wheel) to see the headline again
+  const atTop = () => (window.scrollY || document.documentElement.scrollTop || 0) <= 2;
+  let y0 = null;
+  addEventListener("touchstart", e => { y0 = atTop() && document.querySelector(".pickhero .tagline.folded") ? e.touches[0].clientY : null; }, { passive: true });
+  addEventListener("touchmove", e => { if (y0 != null && e.touches[0].clientY - y0 > 45 && atTop()) { y0 = null; heroReveal(); } }, { passive: true });
+  addEventListener("touchend", () => { y0 = null; }, { passive: true });
+  addEventListener("wheel", e => { if (e.deltaY < -4 && atTop()) heroReveal(); }, { passive: true });
+  addEventListener("keydown", e => { if ((e.key === "ArrowUp" || e.key === "PageUp" || e.key === "Home") && atTop() && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "")) heroReveal(); });
+})();
 function heroFold() {
   const tg = document.querySelector(".pickhero .tagline"), hero = document.querySelector(".pickhero"); if (!tg) return;
-  if (HERO.lang === LANG) { if (HERO.done) { tg.classList.add("folded"); hero.classList.add("hfold"); document.body.classList.add("hfold", "hnoanim"); } return; }
-  HERO.lang = LANG; HERO.done = false; clearTimeout(HERO.timer);
-  HERO.timer = setTimeout(() => {
-    HERO.done = true;
-    const t2 = document.querySelector(".pickhero .tagline"), h2 = document.querySelector(".pickhero"); if (!t2) return;
-    const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!still) { t2.style.maxHeight = t2.scrollHeight + "px"; void t2.offsetHeight; t2.classList.add("fold-anim"); }
-    const strip = document.getElementById("strip"); if (strip && !still) { strip.style.maxHeight = strip.scrollHeight + "px"; void strip.offsetHeight; }
-    document.body.classList.remove("hnoanim");
-    t2.classList.add("folded"); h2.classList.add("hfold"); document.body.classList.add("hfold"); setTimeout(() => { if (strip) strip.style.maxHeight = ""; t2.style.maxHeight = ""; }, 800);
-  }, 2000);
+  if (HERO.lang === LANG) { if (HERO.done && !HERO.open) { tg.classList.add("folded"); hero.classList.add("hfold"); document.body.classList.add("hfold", "hnoanim"); } return; }
+  HERO.lang = LANG; HERO.done = false; HERO.open = false; clearTimeout(HERO.timer);
+  HERO.timer = setTimeout(heroCollapse, 2000);
 }
 let HOME_LAWYERS_OPEN = false;
 function home() {
