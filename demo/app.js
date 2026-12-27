@@ -360,6 +360,7 @@ function home() {
       <a class="appic" href="${IMM_LINKS[0][1]}" target="_blank" rel="noopener"><img class="aimg" src="icons/uscis.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_uscis"))}</span></a>
       <a class="appic" href="${IMM_LINKS[1][1]}" target="_blank" rel="noopener"><img class="aimg" src="icons/eoir.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_eoir"))}</span></a>
       <a class="appic" href="${IRS_OLA}" target="_blank" rel="noopener"><img class="aimg" src="icons/irs.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_irs"))}</span></a>
+      <a class="appic" href="${IRS_ITIN}" target="_blank" rel="noopener"><img class="aimg" src="icons/itin.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_itin"))}</span></a>
       <a class="appic" href="${IMM_LINKS[4][1]}" target="_blank" rel="noopener"><img class="aimg" src="icons/feecourt.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_feecourt"))}</span></a>
       <a class="appic" href="${IMM_LINKS[3][1]}" target="_blank" rel="noopener"><img class="aimg" src="icons/feeuscis.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_feeuscis"))}</span></a>
       <a class="appic" href="#delay-time"><img class="aimg" src="icons/delaytime.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_dtime"))}</span></a>
@@ -1478,6 +1479,7 @@ Return JSON {"en": "the letter in English"${native ? `, "native": "the same lett
   CG.letter = out; CG.letterLang = LANG; CG.busy = false; congressPage();
   document.getElementById("cgletter")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
+const IRS_ITIN = "https://www.irs.gov/tin/itin/how-to-apply-for-an-itin";   // official IRS page on applying for an ITIN (checked 2026-12-27)
 const IRS_OLA = "https://sa.www4.irs.gov/ola/";   // IRS Individual Online Account sign-in, linked from irs.gov/payments/online-account-for-individuals (checked 2026-12-27)
 /* USCIS case delay pages (facts checked on uscis.gov 2026-12-27) */
 const USCIS_PT = "https://egov.uscis.gov/processing-times/", USCIS_EREQ = "https://egov.uscis.gov/e-request/ccpt", USCIS_CC = "https://www.uscis.gov/contactcenter", USCIS_TEL = "tel:+18003755283";
