@@ -51,7 +51,7 @@ a{color:#e6c87a}
       : '<p><b>Это устройство считается в статистике.</b> Если это ваш телефон или компьютер, нажмите кнопку, и ваши заходы перестанут попадать в цифры.</p><p><button id="metog" type="button">Не считать это устройство</button></p>';
     el("metog").onclick = function () { try { if (off) localStorage.removeItem("sln-nocount"); else localStorage.setItem("sln-nocount", "1"); } catch (e) {} meBox(); };
   }
-  try { var q = new URLSearchParams(location.search); if (q.get("ignore") === "1") localStorage.setItem("sln-nocount", "1"); if (q.get("count") === "1") localStorage.removeItem("sln-nocount"); } catch (e) {}
+  try { var sp = new URLSearchParams(location.search); if (sp.get("ignore") === "1") localStorage.setItem("sln-nocount", "1"); if (sp.get("count") === "1") localStorage.removeItem("sln-nocount"); } catch (e) {}
   meBox();
   try { localStorage.removeItem("sln-stats-ok"); } catch (e) {}
   show();
