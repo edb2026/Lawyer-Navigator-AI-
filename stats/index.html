@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Статистика · Smart Lawyer Navigator</title>
 <style>
 body{margin:0;background:#0b0d12;color:#e9e4d6;font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -15,6 +15,7 @@ a{color:#e6c87a}
 <div id="st">
 <div class="big"><div>Сегодня<b id="t-v">…</b><span class="muted" id="t-u"></span></div><div>За 7 дней<b id="w-v">…</b><span class="muted" id="w-u"></span></div></div>
 <div id="me" class="box"></div>
+<p id="ld" class="muted" style="margin:10px 0 0"></p>
 <h2>По дням</h2><div id="days" class="box"></div>
 <h2>Откуда пришли на этой неделе</h2><div id="srcs" class="box"><p class="muted">Загружаю…</p></div>
 <h2>Страницы на этой неделе</h2><div id="pages" class="box"><p class="muted">Загружаю…</p></div>
@@ -28,14 +29,22 @@ a{color:#e6c87a}
   function nyDate(off) { var d = new Date(Date.now() - (off || 0) * 864e5); return d.toLocaleDateString("en-CA", { timeZone: "America/New_York" }); }
   function isoWeek(ds) { var d = new Date(ds + "T12:00:00Z"), day = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - day + 3);
     var y = d.getUTCFullYear(), w = 1 + Math.round(((d - Date.UTC(y, 0, 4)) / 864e5 - 3 + ((new Date(Date.UTC(y, 0, 4)).getUTCDay() + 6) % 7)) / 7); return y + "-w" + (w < 10 ? "0" : "") + w; }
-  var q = [], busy = false;   // the free counter allows 30 requests per 10 seconds, so ask one at a time
-  function get(key) { return new Promise(function (res) { q.push([key, res]); pump(); }); }
+  var q = [], busy = false, done = 0, asked = 0, failed = 0;   // the free counter allows 30 requests per 10 seconds, so ask one at a time
+  function get(key) { asked++; return new Promise(function (res) { q.push([key, res]); pump(); }); }
+  function note() { var s = el("ld"); if (!s) return;
+    if (failed) s.innerHTML = 'Счётчик ответил не на все вопросы (' + failed + ' из ' + asked + '), поэтому часть цифр может быть занижена. <button type="button" onclick="location.reload()">Обновить</button>';
+    else s.textContent = done < asked ? "Загружаю цифры: " + done + " из " + asked + "…" : ""; }
   function pump() { if (busy || !q.length) return; busy = true; var j = q.shift();
-    var wait = 420;
-    fetch(GET + j[0], { cache: "no-store" }).then(function (r) {
-        if (r.status === 429 && (j[2] || 0) < 4) { j[2] = (j[2] || 0) + 1; q.unshift(j); wait = 2500; return null; }   // too fast for the free counter: wait and ask again
-        return r.ok ? r.json().then(function (x) { j[1](+(x && x.value) || 0); }) : j[1](0); }, function () { j[1](0); })
-      .then(function () { setTimeout(function () { busy = false; pump(); }, wait); }); }
+    var wait = 420, settled = false, ctl = window.AbortController ? new AbortController() : null;
+    function next(ms) { if (settled) return; settled = true; clearTimeout(timer); setTimeout(function () { busy = false; pump(); }, ms); }
+    function fin(v, bad) { if (settled) return; done++; if (bad) failed++; j[1](v); note(); next(wait); }
+    var timer = setTimeout(function () { if (ctl) try { ctl.abort(); } catch (e) {} fin(0, true); }, 8000);   // never hang on a slow answer
+    fetch(GET + j[0], { cache: "no-store", signal: ctl ? ctl.signal : undefined }).then(function (r) {
+        if (settled) return;
+        if (r.status === 429 && (j[2] || 0) < 4) { j[2] = (j[2] || 0) + 1; q.unshift(j); next(2500); return; }   // too fast for the free counter: wait and ask again
+        if (r.status === 404) return fin(0);   // nothing counted yet under this name
+        return r.ok ? r.json().then(function (x) { fin(+(x && x.value) || 0); }) : fin(0, true); })
+      .catch(function () { fin(0, true); }); }
   function el(id) { return document.getElementById(id); }
   async function show() {
     var days = [], i; for (i = 0; i < 7; i++) days.push(nyDate(i));
