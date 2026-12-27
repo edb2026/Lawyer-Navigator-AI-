@@ -357,7 +357,7 @@ function home() {
       <a class="appic" href="#congress"><img class="aimg" src="icons/congress.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_cg"))}</span></a>
       <a class="appic" href="#billally"><img class="aimg" src="icons/bill.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_bill"))}</span></a>
       <a class="appic" href="#imm"><img class="aimg" src="icons/status.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_status"))}</span></a>
-      <a class="appic" href="${DV_URL}" target="_blank" rel="noopener"><img class="aimg" src="icons/greencard.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_dv"))}</span></a>
+      <a class="appic" href="${DV_URL}" target="_blank" rel="noopener"><img class="aimg" src="icons/greencard.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_dv"))}</span></a>
       <a class="appic" href="#free"><img class="aimg" src="icons/free.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_free"))}</span></a>
       <a class="appic" href="#account"><img class="aimg" src="icons/account.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_acct"))}</span></a>
     </nav>
