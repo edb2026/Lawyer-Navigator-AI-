@@ -407,7 +407,7 @@ function home() {
       <a class="appic" href="${DV_URL}" target="_blank" rel="noopener"><img class="aimg" src="icons/greencard.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_dv"))}</span></a>
       <a class="appic" href="#free"><img class="aimg" src="icons/free.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_free"))}</span></a>
       <a class="appic" href="#account"><img class="aimg" src="icons/account.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_acct"))}</span></a>
-      <a class="appic" href="#review-new"><img class="aimg" src="icons/reviews.webp" alt="" width="180" height="180"><span class="alab">${esc(LANG === "en" ? "Leave a Review" : t("rv_write"))}</span></a>
+      <a class="appic" href="#review-new"><img class="aimg" src="icons/reviews.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(LANG === "en" ? "Leave a Review" : t("rv_write"))}</span></a>
     </nav>
     <div id="lawpanel" class="lawpanel" ${HOME_LAWYERS_OPEN ? "" : "hidden"}><h2 class="pick">${t("pick_title")}</h2>
     <div class="chips big">${order.map(slug => [slug, cats[slug]]).map(([slug, label], i, all) => `<button class="chip ${slug === DET ? "det" : ""} ${i === all.length - 1 && all.filter(([k]) => k !== DET).length % 2 ? "wide" : ""}" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}"><span class="ci" aria-hidden="true">${CAT_ICON[slug] || ""}</span>${esc(label)}${t("cat_sub")[slug] ? `<small>${esc(t("cat_sub")[slug])}</small>` : ""}</button>`).join("")}</div>
