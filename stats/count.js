@@ -4,6 +4,8 @@
 (function () {
   if (location.hostname !== "smartlawyernavigator.com") return;
   try { if (localStorage.getItem("sln-nocount") === "1") return; } catch (e) {}
+  // search engines, link previews and automated browsers (including our own site checks) are not visitors
+  try { if (navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|embedly|quora link/i.test(navigator.userAgent || "")) return; } catch (e) {}
   var NS = "smartlawyernavigator.com", API = "https://abacus.jasoncameron.dev/hit/" + NS + "/";
   function nyDate() { return new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" }); }   // YYYY-MM-DD
   function isoWeek(ds) { var d = new Date(ds + "T12:00:00Z"), day = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - day + 3);
