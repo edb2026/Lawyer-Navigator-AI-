@@ -360,7 +360,7 @@ function home() {
       <a class="appic" href="${IMM_LINKS[0][1]}" target="_blank" rel="noopener"><img class="aimg" src="icons/uscis.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_uscis"))}</span></a>
       <a class="appic" href="${IMM_LINKS[1][1]}" target="_blank" rel="noopener"><img class="aimg" src="icons/eoir.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_eoir"))}</span></a>
       <a class="appic" href="${IRS_OLA}" target="_blank" rel="noopener"><img class="aimg" src="icons/irs.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_irs"))}</span></a>
-      <a class="appic" href="${IRS_ITIN}" target="_blank" rel="noopener"><img class="aimg" src="icons/itin.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_itin"))}</span></a>
+      <a class="appic" href="${IRS_ITIN.replace('irs.gov/tin/', 'irs.gov/' + ({ es: "es/", zh: "zh-hans/", ko: "ko/", ru: "ru/", vi: "vi/", ht: "ht/" }[LANG] || "") + 'tin/')}" target="_blank" rel="noopener"><img class="aimg" src="icons/itin.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_itin"))}</span></a>
       <a class="appic" href="${IMM_LINKS[4][1]}" target="_blank" rel="noopener"><img class="aimg" src="icons/feecourt.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_feecourt"))}</span></a>
       <a class="appic" href="${IMM_LINKS[3][1]}" target="_blank" rel="noopener"><img class="aimg" src="icons/feeuscis.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_feeuscis"))}</span></a>
       <a class="appic" href="#delay-time"><img class="aimg" src="icons/delaytime.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_dtime"))}</span></a>
