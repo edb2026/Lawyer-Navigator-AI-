@@ -142,3 +142,18 @@ Object.assign(window.I18N["ht"], {"lic_check": "Verifye lisans lan nan rejis eta
 Object.assign(window.I18N["uk"], {"lic_check": "Перевірити ліцензію в реєстрі штату", "lic_phone": "Або зателефонуйте, щоб перевірити ліцензію: {phone}", "lrs_title": "Офіційна служба підбору адвоката", "lrs_sub": "Її веде колегія адвокатів штату або округу. Вам підберуть адвоката з ліцензією для вашої справи; перша консультація часто недорога.", "lrs_open": "Відкрити службу підбору", "lrs_none": "У колегії адвокатів штату {state} немає служби підбору адвоката. Перевірте ліцензію за посиланням вище.", "lic_src": "Посилання ведуть на офіційні сайти колегії адвокатів і судів штату, перевірено {date}.", "lic_title": "Перевірка ліцензії адвоката — {state}", "lic_other": "Інші штати: перевірка ліцензії та підбір адвоката", "srv_none": "Відгуків на Smart Lawyer Navigator поки немає", "srv_n": "Відгуки на Smart Lawyer Navigator: {n}", "srv_write": "Залишити відгук"});
 Object.assign(window.I18N["pt"], {"lic_check": "Verificar a licença no registro do estado", "lic_phone": "Ou ligue para verificar uma licença: {phone}", "lrs_title": "Serviço oficial de indicação de advogados", "lrs_sub": "Mantido pela ordem dos advogados do estado ou do condado. Indicam um advogado licenciado para o seu tipo de caso; a primeira consulta costuma ser barata.", "lrs_open": "Abrir o serviço de indicação", "lrs_none": "A ordem dos advogados de {state} não tem serviço de indicação. Use a verificação de licença acima.", "lic_src": "Os links levam a sites oficiais da ordem dos advogados e dos tribunais do estado, verificados em {date}.", "lic_title": "Verificar a licença de um advogado — {state}", "lic_other": "Outros estados: verificação de licença e indicação de advogado", "srv_none": "Ainda não há avaliações no Smart Lawyer Navigator", "srv_n": "Avaliações no Smart Lawyer Navigator: {n}", "srv_write": "Deixar uma avaliação"});
 Object.assign(window.I18N["bn"], {"lic_check": "রাজ্যের রেজিস্টারে লাইসেন্স যাচাই করুন", "lic_phone": "অথবা লাইসেন্স যাচাই করতে ফোন করুন: {phone}", "lrs_title": "সরকারি আইনজীবী রেফারেল সেবা", "lrs_sub": "রাজ্য বা কাউন্টি বার অ্যাসোসিয়েশন এটি চালায়। আপনার মামলার জন্য লাইসেন্সপ্রাপ্ত আইনজীবীর সঙ্গে যোগাযোগ করিয়ে দেয়; প্রথম পরামর্শ প্রায়ই কম খরচের।", "lrs_open": "রেফারেল সেবা খুলুন", "lrs_none": "{state}-এর বার অ্যাসোসিয়েশনের কোনো রেফারেল সেবা নেই। ওপরের লাইসেন্স যাচাই ব্যবহার করুন।", "lic_src": "লিংকগুলো রাজ্য বার ও আদালতের সরকারি সাইটে যায়, {date} তারিখে যাচাই করা।", "lic_title": "আইনজীবীর লাইসেন্স যাচাই — {state}", "lic_other": "অন্যান্য রাজ্য: লাইসেন্স যাচাই ও আইনজীবী রেফারেল", "srv_none": "Smart Lawyer Navigator-এ এখনও কোনো রিভিউ নেই", "srv_n": "Smart Lawyer Navigator-এ রিভিউ: {n}", "srv_write": "রিভিউ লিখুন"});
+
+Object.assign(window.I18N["en"], {"ic_dv": "Green Card Lottery"});
+Object.assign(window.I18N["es"], {"ic_dv": "Lotería de la Green Card"});
+Object.assign(window.I18N["ru"], {"ic_dv": "Розыгрыш Green Card"});
+Object.assign(window.I18N["zh"], {"ic_dv": "绿卡抽签"});
+Object.assign(window.I18N["ar"], {"ic_dv": "قرعة البطاقة الخضراء"});
+Object.assign(window.I18N["hi"], {"ic_dv": "ग्रीन कार्ड लॉटरी"});
+Object.assign(window.I18N["pl"], {"ic_dv": "Loteria wizowa Green Card"});
+Object.assign(window.I18N["tl"], {"ic_dv": "Green Card Lottery"});
+Object.assign(window.I18N["vi"], {"ic_dv": "Xổ số Thẻ Xanh"});
+Object.assign(window.I18N["ko"], {"ic_dv": "영주권 추첨"});
+Object.assign(window.I18N["ht"], {"ic_dv": "Lotri Green Card"});
+Object.assign(window.I18N["uk"], {"ic_dv": "Лотерея Green Card"});
+Object.assign(window.I18N["pt"], {"ic_dv": "Loteria do Green Card"});
+Object.assign(window.I18N["bn"], {"ic_dv": "গ্রিন কার্ড লটারি"});
