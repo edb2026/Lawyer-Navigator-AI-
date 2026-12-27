@@ -13,4 +13,7 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
+User-agent: GPTBot
+Disallow: /
+
 Sitemap: https://smartlawyernavigator.com/sitemap.xml

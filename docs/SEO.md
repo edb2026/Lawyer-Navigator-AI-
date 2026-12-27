@@ -37,7 +37,7 @@ Pages are now built per metro from `seo/metros/<slug>/` (facts.json + strings_<l
   checked data (`demo/free-states.js`, `demo/i18n-congress.js`, `demo/i18n-reviews.js`, ...) via `node tools/guide_data.js`
   -> `seo/guide_data.json`; extra page texts and official source links are in guides.py. Every page says it is not legal advice.
 - robots.txt (written by build.py): everyone allowed; OAI-SearchBot (ChatGPT search), ChatGPT-User, Googlebot, Bingbot named.
-  GPTBot (OpenAI training) is left to `*` (allowed) until the owner decides.
+  GPTBot (OpenAI training) is blocked (owner decision 2026-12-27); it does not affect ChatGPT search.
 - Home (`demo/index.html`): Organization + WebSite JSON-LD and static guide links in the footer (the app itself is JavaScript).
 - The SEO Action pings IndexNow (Bing, Yandex and others) with every sitemap URL; key file `/<key>.txt` at the root.
   It also prints DNS and what crawlers get for key URLs (Cloudflare proxy would change the IPs and `server` header).

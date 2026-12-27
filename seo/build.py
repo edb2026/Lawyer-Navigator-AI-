@@ -281,7 +281,8 @@ def top(lang, today):
 
 
 # Every crawler may read the site. OAI-SearchBot (ChatGPT search), Googlebot and Bingbot are named
-# so the rule is explicit; GPTBot (OpenAI model training) follows "*" until the owner decides otherwise.
+# so the rule is explicit. GPTBot (OpenAI model training) is blocked: owner's decision, 2026-12-27.
+# Blocking GPTBot does not affect ChatGPT search, which uses OAI-SearchBot.
 ROBOTS = f"""User-agent: *
 Allow: /
 
@@ -296,6 +297,9 @@ Allow: /
 
 User-agent: Bingbot
 Allow: /
+
+User-agent: GPTBot
+Disallow: /
 
 Sitemap: {BASE}sitemap.xml
 """
