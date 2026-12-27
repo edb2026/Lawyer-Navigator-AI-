@@ -345,14 +345,16 @@ function stripText() {   // shared pages name no state; the fictional-Washington
 const HERO = { lang: null, done: false, timer: 0 };
 function heroFold() {
   const tg = document.querySelector(".pickhero .tagline"), hero = document.querySelector(".pickhero"); if (!tg) return;
-  if (HERO.lang === LANG) { if (HERO.done) { tg.classList.add("folded"); hero.classList.add("hfold"); } return; }
+  if (HERO.lang === LANG) { if (HERO.done) { tg.classList.add("folded"); hero.classList.add("hfold"); document.body.classList.add("hfold", "hnoanim"); } return; }
   HERO.lang = LANG; HERO.done = false; clearTimeout(HERO.timer);
   HERO.timer = setTimeout(() => {
     HERO.done = true;
     const t2 = document.querySelector(".pickhero .tagline"), h2 = document.querySelector(".pickhero"); if (!t2) return;
     const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!still) { t2.style.maxHeight = t2.scrollHeight + "px"; void t2.offsetHeight; t2.classList.add("fold-anim"); }
-    t2.classList.add("folded"); h2.classList.add("hfold");
+    const strip = document.getElementById("strip"); if (strip && !still) { strip.style.maxHeight = strip.scrollHeight + "px"; void strip.offsetHeight; }
+    document.body.classList.remove("hnoanim");
+    t2.classList.add("folded"); h2.classList.add("hfold"); document.body.classList.add("hfold"); setTimeout(() => { if (strip) strip.style.maxHeight = ""; t2.style.maxHeight = ""; }, 800);
   }, 2000);
 }
 let HOME_LAWYERS_OPEN = false;
@@ -1586,6 +1588,7 @@ function congressPage() {
 }
 function route(h) {
   if (h == null) h = CUR = location.hash.slice(1);
+  document.body.classList.remove("hfold");   // the slim home view (no slogan, no demo strip) is for the home icons only
   chrome();
   if (h !== "letter") wipePhoto();
   if (h === "ny") { checkPage(); scrollTo(0, 0); return; }
