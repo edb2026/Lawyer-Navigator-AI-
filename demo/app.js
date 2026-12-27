@@ -447,7 +447,7 @@ function letterPage() {
   if (LT.img) return letterEdit();
   const del = LT.deleted ? `<p class="okb">${esc(t("letter_deleted"))}</p>` : ""; LT.deleted = false;
   $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle">${I.doc(30)} ${t("letter_title")}</h1>${del}
-    <p class="lsub">${esc(t("letter_sub"))}</p><p class="small">${esc(t("letter_kinds"))}</p>
+    <p class="lsub">${esc(t("letter_kinds"))}</p><div class="rs lbk"><p><b>${esc(t("letter_bk_t"))}</b></p><ul>${t("letter_bk").split("|").map(x => `<li>${esc(x)}</li>`).join("")}</ul><p class="small muted">${esc(t("nl_legal"))}</p></div><p>${esc(t("letter_sub"))}</p>
     <p class="warnbox">${I.shield(18)} ${esc(t("letter_privacy"))}</p>
     <div class="pickgrid">
       <label class="btn big filebtn">📷 ${esc(t("letter_one"))}<input type="file" class="lfile" accept="image/*,application/pdf,.pdf,.heic,.heif" hidden></label>
