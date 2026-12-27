@@ -171,3 +171,17 @@ Object.assign(window.I18N["ht"], {"ic_uscis": "Tcheke estati dosye USCIS ou", "i
 Object.assign(window.I18N["uk"], {"ic_uscis": "Перевірити статус справи USCIS", "ic_feecourt": "Сплатити щорічний збір за притулок: справа в суді з імміграції", "ic_feeuscis": "Сплатити щорічний збір за притулок: справа в USCIS"});
 Object.assign(window.I18N["pt"], {"ic_uscis": "Verificar o status do caso no USCIS", "ic_feecourt": "Pagar a taxa anual de asilo: caso no tribunal de imigração", "ic_feeuscis": "Pagar a taxa anual de asilo: caso no USCIS"});
 Object.assign(window.I18N["bn"], {"ic_uscis": "USCIS কেসের অবস্থা দেখুন", "ic_feecourt": "বার্ষিক আশ্রয় ফি দিন: ইমিগ্রেশন কোর্টে মামলা", "ic_feeuscis": "বার্ষিক আশ্রয় ফি দিন: USCIS-এ মামলা"});
+Object.assign(window.I18N["en"], {"ic_eoir": "Check immigration court case status"});
+Object.assign(window.I18N["es"], {"ic_eoir": "Consultar el estado del caso en la corte de inmigración"});
+Object.assign(window.I18N["ru"], {"ic_eoir": "Проверить статус дела в суде по иммиграции"});
+Object.assign(window.I18N["zh"], {"ic_eoir": "查询移民法庭案件状态"});
+Object.assign(window.I18N["ar"], {"ic_eoir": "التحقق من حالة القضية في محكمة الهجرة"});
+Object.assign(window.I18N["hi"], {"ic_eoir": "इमिग्रेशन कोर्ट में केस की स्थिति देखें"});
+Object.assign(window.I18N["pl"], {"ic_eoir": "Sprawdź status sprawy w sądzie ds. imigracji"});
+Object.assign(window.I18N["tl"], {"ic_eoir": "Tingnan ang status ng kaso sa immigration court"});
+Object.assign(window.I18N["vi"], {"ic_eoir": "Kiểm tra tình trạng hồ sơ tại tòa di trú"});
+Object.assign(window.I18N["ko"], {"ic_eoir": "이민법원 사건 상태 확인"});
+Object.assign(window.I18N["ht"], {"ic_eoir": "Tcheke estati dosye ou nan tribinal imigrasyon"});
+Object.assign(window.I18N["uk"], {"ic_eoir": "Перевірити статус справи в суді з імміграції"});
+Object.assign(window.I18N["pt"], {"ic_eoir": "Verificar o status do caso no tribunal de imigração"});
+Object.assign(window.I18N["bn"], {"ic_eoir": "ইমিগ্রেশন কোর্টে মামলার অবস্থা দেখুন"});
