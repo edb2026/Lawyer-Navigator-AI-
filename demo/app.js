@@ -295,7 +295,7 @@ document.addEventListener("click", e => {
   [80, 700, 1500].forEach(ms => setTimeout(() => { const x = document.querySelector(".nlbox"); if (x && CUR === "news") x.scrollIntoView({ block: "start", behavior: "smooth" }); }, ms));
 });
 function chrome() {
-  try { nlFab(); } catch {}
+  document.getElementById("nlfab")?.remove();   // floating subscribe button removed at the owner's request; the sign-up box on #news stays
   document.documentElement.lang = LANG;
   document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
   document.title = "Smart Lawyer Navigator";
