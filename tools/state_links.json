@@ -1,92 +1,547 @@
 {
  "checked": "2026-12-27",
  "lic": {
-  "AL": ["Alabama State Bar — Member Search", "https://members.alabar.org/Member_Portal/Member_Portal/Member-Search.aspx", null],
-  "AK": ["Alaska Bar Association — Member Directory", "https://alaskabar.org/for-lawyers/member-directories/", null],
-  "AR": ["Arkansas Judiciary — Attorney Search", "https://attorneyinfo.aoc.arkansas.gov/info/attorney/attorneysearch.aspx", null],
-  "CO": ["Colorado Supreme Court, Attorney Regulation Counsel — Attorney Search", "https://www.coloradolegalregulation.com/attorney-search/", null],
-  "CT": ["Connecticut Judicial Branch — Attorney Look-up", "https://jud.ct.gov/attorneyfirminquiry/attorneyfirminquiry.aspx", null],
-  "DE": ["Supreme Court of Delaware", "https://courts.delaware.gov/supreme/", "(302) 739-4155"],
-  "DC": ["D.C. Bar — Member Directory", "https://my.dcbar.org/memberdirectory", "202-626-3475"],
-  "HI": ["Hawaii State Bar Association — Member Directory", "https://hsba.org/member-directory", null],
-  "ID": ["Idaho State Bar — Attorney Roster Search", "https://isb.idaho.gov/licensing-mcle/attorney-roster-search/", null],
-  "IN": ["Indiana Supreme Court — Roll of Attorneys", "https://courtapps.in.gov/rollofattorneys", null],
-  "IA": ["Iowa Judicial Branch — Search Iowa Attorneys", "https://www.iacourtcommissions.org/ords/f?p=106:10", null],
-  "KS": ["Kansas Supreme Court — Attorney Directory", "https://directory-kard.kscourts.gov", null],
-  "KY": ["Kentucky Bar Association — Lawyer Locator", "https://kybar.org/cv5/cgi-bin/utilities.dll/openpage?WRP=LawyerLocator.htm", null],
-  "LA": ["Louisiana Attorney Disciplinary Board — Attorney Status Search", "https://ladb.org/Search", null],
-  "ME": ["Maine Board of Overseers of the Bar — Attorney Directory", "https://apps.web.maine.gov/cgi-bin/online/maine_bar/attorney_directory.pl", null],
-  "MD": ["Maryland Judiciary — Attorney Listing", "https://www.mdcourts.gov/attysearch", null],
-  "MN": ["Minnesota Judicial Branch — Attorney Registration Search", "https://mars.courts.state.mn.us/", null],
-  "MS": ["Mississippi Supreme Court — Bar Roll", "https://courts.ms.gov/bar/barroll/barroll.php", null],
-  "MO": ["The Missouri Bar — Lawyer Search", "https://mobar.org/public/LawyerSearch.aspx", null],
-  "MT": ["State Bar of Montana — Attorney Directory", "https://www.montanabar.org/For-Attorneys/Attorney-Directory", null],
-  "NE": ["Nebraska Supreme Court — Licensed Attorneys", "https://attorneys.nejudicial.gov/member-search", null],
-  "NV": ["State Bar of Nevada — Find a Lawyer", "https://nvbar.org/for-the-public/find-a-lawyer/", null],
-  "NH": ["New Hampshire Bar Association — Member Directory", "https://member.nhbar.org/directory", "(603) 224-6942"],
-  "NM": ["State Bar of New Mexico — Online Bar Directory", "https://www.sbnm.org/For-Public/I-Need-a-Lawyer/Online-Bar-Directory", null],
-  "ND": ["North Dakota Supreme Court — Lawyer Search", "https://www.ndcourts.gov/lawyers", null],
-  "OK": ["Oklahoma Bar Association — Find a Lawyer", "https://my.okbar.org/find-a-lawyer/", null],
-  "OR": ["Oregon State Bar — Licensee Directory", "https://www.osbar.org/members/membersearch_start.asp", null],
-  "RI": ["Rhode Island Judiciary — Attorney Search", "https://rijrs.courts.ri.gov/rijrs/attorney.do", null],
-  "SC": ["South Carolina Judicial Branch — Attorney Search", "https://www.sccourts.org/attorneys/", null],
-  "SD": ["State Bar of South Dakota", "https://www.statebarofsouthdakota.com/", "(605) 224-7554"],
-  "UT": ["Utah State Bar — Attorney Directory", "https://services.utahbar.org/Member-Directory", null],
-  "VT": ["Vermont Judiciary — Attorneys in good standing", "https://www.vtcourts.gov/media/759", null],
-  "WV": ["West Virginia State Bar — Membership Directory", "https://www.mywvbar.org/membership-search-members", null],
-  "WI": ["State Bar of Wisconsin — Lawyer Search", "https://www.wisbar.org/Pages/BasicLawyerSearch.aspx", null],
-  "WY": ["Wyoming State Bar — Lawyer Search", "https://www.wyomingbar.org/for-the-public/hire-a-lawyer/lawyer-search/", null]
+  "AL": [
+   "Alabama State Bar — Member Search",
+   "https://members.alabar.org/Member_Portal/Member_Portal/Member-Search.aspx",
+   null
+  ],
+  "AK": [
+   "Alaska Bar Association — Member Directory",
+   "https://alaskabar.org/for-lawyers/member-directories/",
+   null
+  ],
+  "AR": [
+   "Arkansas Judiciary — Attorney Search",
+   "https://attorneyinfo.aoc.arkansas.gov/info/attorney/attorneysearch.aspx",
+   null
+  ],
+  "CO": [
+   "Colorado Supreme Court, Attorney Regulation Counsel — Attorney Search",
+   "https://www.coloradolegalregulation.com/attorney-search/",
+   null
+  ],
+  "CT": [
+   "Connecticut Judicial Branch — Attorney Look-up",
+   "https://jud.ct.gov/attorneyfirminquiry/attorneyfirminquiry.aspx",
+   null
+  ],
+  "DE": [
+   "Supreme Court of Delaware",
+   "https://courts.delaware.gov/supreme/",
+   "(302) 739-4155"
+  ],
+  "DC": [
+   "D.C. Bar — Member Directory",
+   "https://my.dcbar.org/memberdirectory",
+   "202-626-3475"
+  ],
+  "HI": [
+   "Hawaii State Bar Association — Member Directory",
+   "https://hsba.org/member-directory",
+   null
+  ],
+  "ID": [
+   "Idaho State Bar — Attorney Roster Search",
+   "https://isb.idaho.gov/licensing-mcle/attorney-roster-search/",
+   null
+  ],
+  "IN": [
+   "Indiana Supreme Court — Roll of Attorneys",
+   "https://courtapps.in.gov/rollofattorneys",
+   null
+  ],
+  "IA": [
+   "Iowa Judicial Branch — Search Iowa Attorneys",
+   "https://www.iacourtcommissions.org/ords/f?p=106:10",
+   null
+  ],
+  "KS": [
+   "Kansas Supreme Court — Attorney Directory",
+   "https://directory-kard.kscourts.gov",
+   null
+  ],
+  "KY": [
+   "Kentucky Bar Association — Lawyer Locator",
+   "https://kybar.org/cv5/cgi-bin/utilities.dll/openpage?WRP=LawyerLocator.htm",
+   null
+  ],
+  "LA": [
+   "Louisiana Attorney Disciplinary Board — Attorney Status Search",
+   "https://ladb.org/Search",
+   null
+  ],
+  "ME": [
+   "Maine Board of Overseers of the Bar — Attorney Directory",
+   "https://apps.web.maine.gov/cgi-bin/online/maine_bar/attorney_directory.pl",
+   null
+  ],
+  "MD": [
+   "Maryland Judiciary — Attorney Listing",
+   "https://www.mdcourts.gov/attysearch",
+   null
+  ],
+  "MN": [
+   "Minnesota Judicial Branch — Attorney Registration Search",
+   "https://mars.courts.state.mn.us/",
+   null
+  ],
+  "MS": [
+   "Mississippi Supreme Court — Bar Roll",
+   "https://courts.ms.gov/bar/barroll/barroll.php",
+   null
+  ],
+  "MO": [
+   "The Missouri Bar — Lawyer Search",
+   "https://mobar.org/public/LawyerSearch.aspx",
+   null
+  ],
+  "MT": [
+   "State Bar of Montana — Attorney Directory",
+   "https://www.montanabar.org/For-Attorneys/Attorney-Directory",
+   null
+  ],
+  "NE": [
+   "Nebraska Supreme Court — Licensed Attorneys",
+   "https://attorneys.nejudicial.gov/member-search",
+   null
+  ],
+  "NV": [
+   "State Bar of Nevada — Find a Lawyer",
+   "https://nvbar.org/for-the-public/find-a-lawyer/",
+   null
+  ],
+  "NH": [
+   "New Hampshire Bar Association — Member Directory",
+   "https://member.nhbar.org/directory",
+   "(603) 224-6942"
+  ],
+  "NM": [
+   "State Bar of New Mexico — Online Bar Directory",
+   "https://www.sbnm.org/For-Public/I-Need-a-Lawyer/Online-Bar-Directory",
+   null
+  ],
+  "ND": [
+   "North Dakota Supreme Court — Lawyer Search",
+   "https://www.ndcourts.gov/lawyers",
+   null
+  ],
+  "OK": [
+   "Oklahoma Bar Association — Find a Lawyer",
+   "https://my.okbar.org/find-a-lawyer/",
+   null
+  ],
+  "OR": [
+   "Oregon State Bar — Licensee Directory",
+   "https://www.osbar.org/members/membersearch_start.asp",
+   null
+  ],
+  "RI": [
+   "Rhode Island Judiciary — Attorney Search",
+   "http://rijrs.courts.ri.gov/rijrs/attorney.do",
+   "(401) 222-3272"
+  ],
+  "SC": [
+   "South Carolina Judicial Branch — Attorney Search",
+   "https://www.sccourts.org/attorneys/",
+   null
+  ],
+  "SD": [
+   "State Bar of South Dakota",
+   "https://www.statebarofsouthdakota.com/",
+   "(605) 224-7554"
+  ],
+  "UT": [
+   "Utah State Bar — Attorney Directory",
+   "https://services.utahbar.org/Member-Directory",
+   null
+  ],
+  "VT": [
+   "Vermont Judiciary — Attorneys in good standing",
+   "https://www.vtcourts.gov/media/759",
+   null
+  ],
+  "WV": [
+   "West Virginia State Bar — Membership Directory",
+   "https://www.mywvbar.org/membership-search-members",
+   null
+  ],
+  "WI": [
+   "State Bar of Wisconsin — Lawyer Search",
+   "https://www.wisbar.org/Pages/BasicLawyerSearch.aspx",
+   null
+  ],
+  "WY": [
+   "Wyoming State Bar — Lawyer Search",
+   "https://www.wyomingbar.org/for-the-public/hire-a-lawyer/lawyer-search/",
+   null
+  ]
  },
  "lrs": {
-  "AL": [["Alabama State Bar — Get Legal Help", "https://www.alabar.org/for-the-public/get-legal-help/", null]],
-  "AK": [["Alaska Bar Association — Lawyer Referral Service", "https://alaskabar.org/for-lawyers/lawyer-referral-service/", "1-800-770-9999"]],
-  "AZ": [["Maricopa County Bar Association — Lawyer Referral Service", "https://maricopalawyers.org/", "(602) 257-4434"], ["Pima County Bar Association — Lawyer Referral Service", "https://tucsonlawyers.org/", "(520) 623-4625"]],
-  "AR": [["Arkansas Bar Association — Find a Lawyer", "https://mx.arkbar.com/Attorneys/Arkansas-Find-A-Lawyer", "(501) 375-4606"]],
-  "CA": [["State Bar of California — Certified Lawyer Referral Services", "https://www.calbar.ca.gov/Public/Need-Legal-Help/Certified-Lawyer-Referral-Services-Directory", null]],
-  "CO": [["Colorado Bar Association — Licensed Lawyer", "https://www.cobar.org/Licensed-Lawyer", null]],
-  "CT": [["Connecticut Bar Association — Lawyer Referral Service", "https://members.ctbar.org/search/custom.asp?id=2968", "(860) 223-4400"]],
-  "DE": [["Delaware State Bar Association — Online Lawyer Referral Service", "https://www.dsba.org/online-lawyer-referral-service", null]],
-  "DC": [["Bar Association of the District of Columbia — Lawyer Referral Service", "https://www.badc.org/", null]],
-  "FL": [["The Florida Bar — Lawyer Referral Service", "https://www.floridabar.org/public/lrs/", "1-800-342-8011"]],
-  "GA": [["Atlanta Bar Association — Lawyer Referral and Information Service", "https://atlantabar.org/?pg=lrishome", "(404) 521-0777"], ["State Bar of Georgia — Find a Lawyer", "https://gabar.reliaguide.com/home", null]],
-  "HI": [["Hawaii State Bar Association — Lawyer Referral & Information Service", "https://hsba.org/find-a-lawyer/attorney-client-relations/lris", "(808) 537-9140"]],
-  "ID": [["Idaho State Bar — Lawyer Referral Service", "https://isb.idaho.gov/lawyer-referral-service/", "(208) 334-4500"]],
-  "IL": [["Illinois State Bar Association — Lawyer Referral", "https://www.isba.org/public/phonereferral", "(217) 525-5297"]],
-  "IN": [["Indianapolis Bar Association — Lawyer Referral Service", "https://www.indybar.org/index.cfm?pg=LawyerReferralService", "(317) 269-2000"]],
-  "IA": [["Iowa State Bar Association — Find-A-Lawyer", "https://www.iowabar.org/?pg=Find-A-LawyerHP", "(515) 243-3179"]],
-  "KS": [["Kansas Bar Association — Lawyer Referral Service", "https://www.ksbar.org/", "(785) 234-5696"]],
-  "KY": [["Kentucky Bar Association — Lawyer Referral Services", "https://kybar.org/For-Public/Lawyer-Referral-Services", null]],
-  "LA": [["Louisiana State Bar Association — Modest Means Directory", "https://www.lsba.org/Public/FindLegalHelp/ModestMeans.aspx", null]],
-  "ME": [["Maine State Bar Association — Lawyer Referral Service", "https://mainebar.community.lawyer/", "(800) 860-1460"]],
-  "MD": [["Maryland State Bar Association — For the Public", "https://www.msba.org/site/site/content/Resources-and-Tools-Content/For-The-Public.aspx", null]],
-  "MA": [["Massachusetts Bar Association — Lawyer Referral Service", "https://www.masslawhelp.com/", "(866) 627-7577"]],
-  "MI": [["State Bar of Michigan — Lawyer Referral Service", "https://lrs.michbar.org/LRS-Info/Lawyer-Referral-Service", "(800) 968-0738"]],
-  "MN": [["Minnesota State Bar Association — Find a Lawyer", "https://www.mnbar.org/member-directory/find-a-lawyer", null]],
-  "MO": [["The Missouri Bar — Lawyer Search", "https://mobar.org/public/LawyerSearch.aspx", null]],
-  "MT": [["State Bar of Montana — Licensed Lawyer", "https://www.licensedlawyer.org/mt", null]],
-  "NE": [["Nebraska State Bar Association — Find a Lawyer", "https://www.nefindalawyer.com/", "(800) 927-0117"]],
-  "NV": [["State Bar of Nevada — Lawyer Referral Service", "https://nvbar.org/for-the-public/find-a-lawyer/lrs/", "1-800-254-2797"]],
-  "NH": [["New Hampshire Bar Association — Lawyer Referral Service", "https://www.nhbar.org/lawyer-referral-service", null]],
-  "NJ": [["New Jersey State Bar Association — County bar lawyer referral services", "https://njsba.com/county-bar-associations-for-the-public/", null]],
-  "NM": [["State Bar of New Mexico — Modest Means Helpline", "https://www.sbnm.org/For-Public/Modest-Means-Helpline", "(505) 797-6013"]],
-  "NY": [["New York State Bar Association — Lawyer Referral Service", "https://nysba.org/new-york-state-bar-association-lawyer-referral-service/", "(800) 342-3661"], ["New York City Bar — Legal Referral Service", "https://www.nycbar.org/get-legal-help/", "(212) 626-7373"]],
-  "NC": [["North Carolina Bar Association — Lawyer Referral Service", "https://www.ncbar.org/public/find-an-nc-lawyer/", "(800) 662-7660"]],
-  "ND": [["State Bar Association of North Dakota — Lawyer Referral Service", "https://www.sband.org/", "(866) 450-9579"]],
-  "OH": [["Ohio State Bar Association — Lawyer Referral Services", "https://www.ohiobar.org/public-resources/lawyer-referral-services/", null]],
-  "OK": [["Oklahoma Bar Association — Find a Lawyer", "https://my.okbar.org/find-a-lawyer/", null]],
-  "OR": [["Oregon State Bar — Referral & Information Services", "https://www.osbar.org/public/ris/", "(503) 684-3763"]],
-  "PA": [["Pennsylvania Bar Association — Find a Lawyer", "https://www.pabar.org/site/For-the-Public/Find-a-Lawyer", "(800) 692-7375"]],
-  "RI": [["Rhode Island Bar Association — Lawyer Referral Service", "https://ribar.com/", "(401) 421-7799"]],
-  "SC": [["South Carolina Bar — Lawyer Referral Service", "https://www.scbar.org/public/get-legal-help/find-lawyer-or-mediator/find-a-lawyer/", "1-800-868-2284"]],
-  "SD": [["State Bar of South Dakota — Lawyer Referral Service", "https://findalawyerinsd.com/", null]],
-  "TN": [["Tennessee Bar Association — Find an Attorney", "https://www.tba.org/index.cfm?pg=find-an-attorney", "(615) 383-7421"]],
-  "TX": [["State Bar of Texas — Lawyer Referral & Information Service", "https://www.texasbar.com/LawyerReferral/", "1-800-252-9690"]],
-  "UT": [["Utah State Bar — Licensed Lawyer", "https://www.licensedlawyer.org/", null]],
-  "VT": [["Vermont Bar Association — Find a Lawyer", "https://www.vtbar.org/find-a-lawyer/", "(800) 639-7036"]],
-  "VA": [["Virginia State Bar — Lawyer Referral Service", "https://vsb.org/Site/Site/legal-help/vlrs.aspx", "(804) 775-0808"]],
-  "WA": [["King County Bar Association — Lawyer Referral Service", "https://www.kcba.org/?pg=Lawyer-Referral-Service", "(206) 267-7010"]],
-  "WV": [["West Virginia State Bar — Lawyer Referral Service", "https://www.wvlawyerreferral.org/", null]],
-  "WI": [["State Bar of Wisconsin — Lawyer Referral Service", "https://www.wisbar.org/forPublic/INeedaLawyer/Pages/LRS.aspx", "(800) 362-9082"]],
-  "WY": [["Wyoming State Bar — Hire a Lawyer", "https://www.wyomingbar.org/for-the-public/hire-a-lawyer/", null]]
+  "AL": [
+   [
+    "Alabama State Bar — Get Legal Help",
+    "https://www.alabar.org/for-the-public/get-legal-help/",
+    null
+   ]
+  ],
+  "AK": [
+   [
+    "Alaska Bar Association — Lawyer Referral Service",
+    "https://alaskabar.org/for-lawyers/lawyer-referral-service/",
+    "1-800-770-9999"
+   ]
+  ],
+  "AZ": [
+   [
+    "Maricopa County Bar Association — Lawyer Referral Service",
+    "https://superiorcourt.maricopa.gov/llrc/resources",
+    "(602) 257-4434"
+   ],
+   [
+    "Pima County Bar Association — Lawyer Referral Service",
+    "https://tucsonlawyers.org/",
+    null
+   ]
+  ],
+  "AR": [
+   [
+    "Arkansas Bar Association — Find a Lawyer",
+    "https://www.arkbar.com/?pg=Arkansas-Find-a-Lawyer",
+    "(501) 375-4606"
+   ]
+  ],
+  "CA": [
+   [
+    "State Bar of California — Certified Lawyer Referral Services",
+    "https://www.calbar.ca.gov/Public/Need-Legal-Help/Certified-Lawyer-Referral-Services-Directory",
+    null
+   ]
+  ],
+  "CO": [
+   [
+    "Colorado Bar Association — Licensed Lawyer",
+    "https://www.cobar.org/Licensed-Lawyer",
+    null
+   ]
+  ],
+  "CT": [
+   [
+    "Connecticut Bar Association — Find a Lawyer CT",
+    "https://members.ctbar.org/search/custom.asp?id=2968",
+    null
+   ]
+  ],
+  "DE": [
+   [
+    "Delaware State Bar Association — Online Lawyer Referral Service",
+    "https://www.dsba.org/online-lawyer-referral-service",
+    null
+   ]
+  ],
+  "DC": [
+   [
+    "Bar Association of the District of Columbia — Lawyer Referral Service",
+    "https://www.badc.org/",
+    null
+   ]
+  ],
+  "FL": [
+   [
+    "The Florida Bar — Lawyer Referral Service",
+    "https://www.floridabar.org/public/lrs/",
+    "1-800-342-8011"
+   ]
+  ],
+  "GA": [
+   [
+    "Atlanta Bar Association — Lawyer Referral and Information Service",
+    "https://atlantabar.org/?pg=lrishome",
+    "(404) 521-0777"
+   ],
+   [
+    "State Bar of Georgia — Find a Lawyer",
+    "https://gabar.reliaguide.com/home",
+    null
+   ]
+  ],
+  "HI": [
+   [
+    "Hawaii State Bar Association — Lawyer Referral & Information Service",
+    "https://hsba.org/find-a-lawyer/attorney-client-relations/lris",
+    "(808) 537-9140"
+   ]
+  ],
+  "ID": [
+   [
+    "Idaho State Bar — Lawyer Referral Service",
+    "https://isb.idaho.gov/lawyer-referral-service/",
+    "(208) 334-4500"
+   ]
+  ],
+  "IL": [
+   [
+    "Illinois State Bar Association — Lawyer Referral",
+    "https://www.isba.org/public/phonereferral",
+    "(217) 525-5297"
+   ]
+  ],
+  "IN": [
+   [
+    "Indianapolis Bar Association — Indy Lawyer Finder",
+    "https://www.indybar.org/?pg=LawyerReferralService-HomePage",
+    "(317) 269-2000"
+   ]
+  ],
+  "IA": [
+   [
+    "Iowa State Bar Association — Find-A-Lawyer",
+    "https://www.iowabar.org/?pg=Find-A-LawyerHP",
+    "(515) 243-3179"
+   ]
+  ],
+  "KS": [
+   [
+    "Kansas Bar Association — Lawyer Referral Service",
+    "https://www.ksbar.org/",
+    "(785) 234-5696"
+   ]
+  ],
+  "KY": [
+   [
+    "Kentucky Bar Association — Lawyer Referral Services",
+    "https://kybar.org/For-Public/Lawyer-Referral-Services",
+    null
+   ]
+  ],
+  "LA": [
+   [
+    "Louisiana State Bar Association — Modest Means Directory",
+    "https://www.lsba.org/Public/FindLegalHelp/ModestMeans.aspx",
+    null
+   ]
+  ],
+  "ME": [
+   [
+    "Maine State Bar Association — Lawyer Referral Service",
+    "https://mainebar.portal.law",
+    null
+   ]
+  ],
+  "MD": [
+   [
+    "Maryland State Bar Association — For the Public",
+    "https://www.msba.org/site/site/content/Resources-and-Tools-Content/For-The-Public.aspx",
+    null
+   ]
+  ],
+  "MA": [
+   [
+    "Massachusetts Bar Association — Lawyer Referral Service",
+    "https://www.masslawhelp.com/",
+    "(866) 627-7577"
+   ]
+  ],
+  "MI": [
+   [
+    "State Bar of Michigan — Lawyer Referral Service",
+    "https://lrs.michbar.org/LRS-Info/Lawyer-Referral-Service",
+    "(800) 968-0738"
+   ]
+  ],
+  "MN": [
+   [
+    "Minnesota State Bar Association — Find a Lawyer",
+    "https://www.mnbar.org/member-directory/find-a-lawyer",
+    null
+   ]
+  ],
+  "MO": [
+   [
+    "The Missouri Bar — Lawyer Search",
+    "https://mobar.org/public/LawyerSearch.aspx",
+    null
+   ]
+  ],
+  "MT": [
+   [
+    "State Bar of Montana — Licensed Lawyer",
+    "https://www.licensedlawyer.org/mt",
+    null
+   ]
+  ],
+  "NE": [
+   [
+    "Nebraska State Bar Association — Find a Lawyer",
+    "https://www.nefindalawyer.com/",
+    null
+   ]
+  ],
+  "NV": [
+   [
+    "State Bar of Nevada — Lawyer Referral Service",
+    "https://nvbar.org/for-the-public/find-a-lawyer/lrs/",
+    "1-800-254-2797"
+   ]
+  ],
+  "NH": [
+   [
+    "New Hampshire Bar Association — Lawyer Referral Service",
+    "https://www.nhbar.org/lawyer-referral-service",
+    null
+   ]
+  ],
+  "NJ": [
+   [
+    "New Jersey State Bar Association — County bar lawyer referral services",
+    "https://njsba.com/county-bar-associations-for-the-public/",
+    null
+   ]
+  ],
+  "NM": [
+   [
+    "State Bar of New Mexico — Modest Means Helpline",
+    "https://www.sbnm.org/For-Public/Modest-Means-Helpline",
+    "(505) 797-6013"
+   ]
+  ],
+  "NY": [
+   [
+    "New York State Bar Association — Lawyer Referral Service",
+    "https://nysba.org/new-york-state-bar-association-lawyer-referral-service/",
+    null
+   ],
+   [
+    "New York City Bar — Legal Referral Service",
+    "https://www.nycbar.org/get-legal-help/",
+    "212-626-7373"
+   ]
+  ],
+  "NC": [
+   [
+    "North Carolina Bar Association — Lawyer Referral Service",
+    "https://www.ncbar.org/public/find-an-nc-lawyer/",
+    null
+   ]
+  ],
+  "ND": [
+   [
+    "State Bar Association of North Dakota — Lawyer Referral Service",
+    "https://www.sband.org/",
+    "(866) 450-9579"
+   ]
+  ],
+  "OH": [
+   [
+    "Ohio State Bar Association — Lawyer Referral Services",
+    "https://www.ohiobar.org/public-resources/lawyer-referral-services/",
+    null
+   ]
+  ],
+  "OK": [
+   [
+    "Oklahoma Bar Association — Find a Lawyer",
+    "https://my.okbar.org/find-a-lawyer/",
+    null
+   ]
+  ],
+  "OR": [
+   [
+    "Oregon State Bar — Referral & Information Services",
+    "https://www.osbar.org/public/ris/",
+    "(503) 684-3763"
+   ]
+  ],
+  "PA": [
+   [
+    "Pennsylvania Bar Association — Lawyer Referral Service",
+    "https://www.pabar.org/PBA/PBA/Public-Resources/Find-a-Lawyer.aspx",
+    "800-932-0311"
+   ]
+  ],
+  "RI": [
+   [
+    "Rhode Island Bar Association — Lawyer Referral Service",
+    "https://ribar.com/",
+    null
+   ]
+  ],
+  "SC": [
+   [
+    "South Carolina Bar — Get Legal Help",
+    "https://www.scbar.org/for-the-public/quicklinks/get-legal-help/",
+    null
+   ]
+  ],
+  "SD": [
+   [
+    "State Bar of South Dakota — Lawyer Referral Service",
+    "https://findalawyerinsd.com/",
+    null
+   ]
+  ],
+  "TN": [
+   [
+    "Tennessee Bar Association — Find an Attorney",
+    "https://www.tba.org/index.cfm?pg=find-an-attorney",
+    "(615) 383-7421"
+   ]
+  ],
+  "TX": [
+   [
+    "State Bar of Texas — Lawyer Referral & Information Service",
+    "https://www.texasbar.com/LawyerReferral/",
+    "1-800-252-9690"
+   ]
+  ],
+  "UT": [
+   [
+    "Utah State Bar — Licensed Lawyer",
+    "https://www.licensedlawyer.org/",
+    null
+   ]
+  ],
+  "VT": [
+   [
+    "Vermont Bar Association — Find a Lawyer",
+    "https://www.vtbar.org/find-a-lawyer/",
+    "(800) 639-7036"
+   ]
+  ],
+  "VA": [
+   [
+    "Virginia State Bar — Lawyer Referral Service",
+    "https://vsb.org/Site/Site/legal-help/vlrs.aspx",
+    "(804) 775-0808"
+   ]
+  ],
+  "WA": [
+   [
+    "King County Bar Association — Lawyer Referral Service",
+    "https://www.kcba.org/?pg=Lawyer-Referral-Service",
+    null
+   ]
+  ],
+  "WV": [
+   [
+    "West Virginia State Bar — Lawyer Referral Service",
+    "https://www.wvlawyerreferral.org/",
+    null
+   ]
+  ],
+  "WI": [
+   [
+    "State Bar of Wisconsin — Lawyer Referral Service",
+    "https://www.wisbar.org/forPublic/INeedaLawyer/Pages/LRS.aspx",
+    "(800) 362-9082"
+   ]
+  ],
+  "WY": [
+   [
+    "Wyoming State Bar — Hire a Lawyer",
+    "https://www.wyomingbar.org/for-the-public/hire-a-lawyer/",
+    null
+   ]
+  ]
  }
 }

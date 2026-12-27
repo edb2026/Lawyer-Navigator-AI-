@@ -856,6 +856,17 @@ function countriesPage() {
 const REVIEW_ENDPOINT = "https://formsubmit.co/ajax/" + ["moc.oohay", "80krowtI"].map(x => [...x].reverse().join("")).reverse().join("@");
 const RV = { q: "", pre: {}, sent: "" };
 const rvList = () => (window.REVIEWS || []).filter(r => r && r.lawyer && r.text);
+/* reviews left on this site about one lawyer (only published, moderated reviews in reviews.js), next to Google's */
+const rvKey = x => String(x || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+function srvLine(lawyer, state, bar) {
+  const k = rvKey(lawyer), mine = rvList().filter(r => rvKey(r.lawyer) === k && (!state || !r.state || r.state === state));
+  const avg = mine.length ? (mine.reduce((a, r) => a + (+r.stars || 0), 0) / mine.length).toFixed(1) : "";
+  return `<p class="small srv">⭐ ${mine.length ? `<a href="#reviews">${esc(t("srv_n", { n: mine.length }))} · ★ ${esc(avg)}</a>` : esc(t("srv_none"))} · <a href="#review-new" data-rvl="${esc(lawyer)}" data-rvs="${esc(state || "")}" data-rvb="${esc(bar || "")}">${esc(t("srv_write"))}</a></p>`;
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("[data-rvl]"); if (!a) return;
+  RV.pre = { lawyer: a.dataset.rvl, state: a.dataset.rvs || "", bar: a.dataset.rvb || "" }; RV.sent = "";
+});
 const rvMonth = ym => { const [y, m] = String(ym || "").split("-").map(Number); if (!y || !m) return ym || ""; try { return new Intl.DateTimeFormat(LANG, { year: "numeric", month: "long" }).format(new Date(y, m - 1, 1)); } catch { return ym; } };
 const rvStars = n => `<span class="stars" aria-label="${n}/5">${"★".repeat(n)}<span class="off">${"★".repeat(5 - n)}</span></span>`;
 async function rvSend(kind, data) {
@@ -962,7 +973,19 @@ function reviewForm() {
 const ext = (href, cls, label) => `<a class="btn ${cls}" href="${esc(href)}" target="_blank" rel="noopener">${label}</a>`;
 function regLinks(s, q) {
   const main = q && s.lookupQuery ? s.lookupQuery + encodeURIComponent(q) : s.lookup;
-  return ext(main, "big", `${I.shield(16)} ${esc(t("reg_open"))}`) + (s.extra || []).map(x => ext(x.url, "gh", esc(t(x.key)))).join("");
+  return ext(main, "big", `${I.shield(16)} ${esc(t("lic_check"))}`) + (s.extra || []).map(x => ext(x.url, "gh", esc(t(x.key)))).join("");
+}
+/* every state: the official license lookup (states.js for the 16, state-links.js for the rest) and the bar's lawyer referral service */
+function licBox(code) {
+  const s = ST[code], o = (window.LIC_LINKS || {})[code];
+  if (s) return `<p class="cft">${regLinks(s)}</p><p class="small muted">${esc(s.lookupName)}</p>${regNote(s)}`;
+  if (!o) return "";
+  return `<p class="cft">${ext(o.u, "big", `${I.shield(16)} ${esc(t("lic_check"))}`)}${o.p ? `<a class="btn gh" href="${esc(telHref(o.p))}">☎ ${esc(o.p)}</a>` : ""}</p><p class="small muted">${esc(o.n)}</p>${o.p ? `<p class="small">${esc(t("lic_phone", { phone: o.p }))}</p>` : ""}`;
+}
+function lrsBox(code) {
+  const l = (window.LRS_LINKS || {})[code];
+  return `<div class="rs lrsbox"><h3>${esc(t("lrs_title"))}</h3>${l && l.length ? `<p class="small">${esc(t("lrs_sub"))}</p>${l.map(x => `<p class="lrsname"><b>${esc(x.n)}</b></p><p class="cft">${ext(x.u, "gh", esc(t("lrs_open")) + " ↗")}${x.p ? `<a class="btn gh" href="${esc(telHref(x.p))}">☎ ${esc(x.p)}</a>` : ""}</p>`).join("")}` : `<p class="small">${esc(t("lrs_none", { state: stName(code) }))}</p>`}
+    <p class="small muted">${esc(t("lic_src", { date: window.STATE_LINKS_CHECKED || "" }))}</p></div>`;
 }
 const regNote = s => s.code === "TX" ? `<p class="small">${esc(t("tx_inel_note"))}</p>` : "";
 function chkOptions() {
@@ -983,26 +1006,34 @@ function regCheck(name) {
 function regBlock() {
   const s = ST[S.state], place = S.city ? `${S.city}, ${stName(S.state)}` : stName(S.state);
   if (!s) return `${divider()}<h2 class="ptitle">${I.column(28)} ${esc(t("reg_title", { place }))}</h2>
-    <div class="rs"><p>${esc(t("reg_none", { state: stName(S.state) }))}</p><p class="cft">${window.FREE_AID_US.map(([n, u], i) => ext(u, i ? "gh" : "big", esc(n))).join("")}</p></div>
-    <p class="small"><a href="#states">${esc(t("states_all"))}</a></p>`;
+    <div class="rs"><p>${esc(t("reg_soon", { state: stName(S.state) }))}</p>${licBox(S.state)}</div>${lrsBox(S.state)}
+    <p class="small"><a href="#st-${S.state}">${esc(t("lic_title", { state: stName(S.state) }))}</a> · <a href="#states">${esc(t("states_all"))}</a></p>`;
   return `${divider()}<h2 class="ptitle">${I.column(28)} ${esc(t("reg_title", { place }))}</h2>
     <div class="rs"><p>${esc(t(s.code === "FL" ? "fl_soon" : "reg_soon", { state: stName(s.code) }))}</p><p class="small muted">${esc(s.lookupName)}</p>
-    <p class="cft">${regLinks(s)}</p>${regNote(s)}</div><p class="small"><a href="#states">${esc(t("states_all"))}</a></p>`;
+    <p class="cft">${regLinks(s)}</p>${regNote(s)}</div>${lrsBox(s.code)}<p class="small"><a href="#states">${esc(t("states_all"))}</a></p>`;
 }
 const TIER_KEY = { A: "A", B: "B", "B/C": "BC", C: "C", Q: "Q" };
 function statesPage() {
   const list = [...STATES].sort((a, b) => stName(a.code).localeCompare(stName(b.code), LANG));
   $("#app").innerHTML = `<h1 class="ptitle">${I.column(32)} ${t("states_pick")}</h1>
     <div class="chips big">${list.map(s => `<a class="chip" href="#st-${s.code}">${esc(stName(s.code))}</a>`).join("")}</div>
-    <p class="small muted">${esc(t("states_legal"))} ${esc(t("states_checked", { date: window.STATES_CHECKED }))}</p>`;
+    <p class="small muted">${esc(t("states_legal"))} ${esc(t("states_checked", { date: window.STATES_CHECKED }))}</p>
+    <h2 class="pick">${esc(t("lic_other"))}</h2>
+    <div class="chips big">${window.ALL_STATES.filter(x => !ST[x.code] && (window.LIC_LINKS || {})[x.code]).map(x => x.code).sort((a, b) => stName(a).localeCompare(stName(b), LANG)).map(c => `<a class="chip" href="#st-${c}">${esc(stName(c))}</a>`).join("")}</div>`;
 }
 function statePage(code) {
-  const s = ST[code]; if (!s) return statesPage();
+  const s = ST[code];
+  if (!s) {
+    if (!(window.LIC_LINKS || {})[code]) return statesPage();
+    $("#app").innerHTML = `${backLink("#states", t("states_back"))}<h1 class="ptitle">${I.column(32)} ${esc(t("lic_title", { state: stName(code) }))}</h1>
+      <div class="rs">${licBox(code)}</div>${lrsBox(code)}`;
+    return;
+  }
   const [cls, label] = s.data === "live" ? ["b-ok", t("st_live")] : s.data === "demo" ? ["b-demo", t("st_demo")] : ["b-ad", t("st_link")];
   const main = s.code === "NY" ? big("#ny", `${I.shield(16)} ${esc(t("nav_check"))}`) + ext(s.lookup, "gh", esc(t("reg_open"))) : regLinks(s);
   $("#app").innerHTML = `${backLink("#states", t("states_back"))}<h1 class="ptitle">${I.column(32)} ${esc(stName(s.code))} <span class="badge ${cls}">${esc(label)}</span></h1>
     <p class="muted">${esc(s.cities.join(" · "))}</p><p class="cft">${main}</p>${regNote(s)}
-    <p class="small muted">${esc(s.lookupName)} · ${esc(t("tier." + TIER_KEY[s.tier]))}</p>`;
+    <p class="small muted">${esc(s.lookupName)} · ${esc(t("tier." + TIER_KEY[s.tier]))}</p>${lrsBox(s.code)}`;
   if (code === "NY") document.querySelector('a[href="#ny"].big')?.addEventListener("click", () => { CHK = "NY"; });
 }
 
@@ -1124,6 +1155,7 @@ function nyCard(r, words, lic) {
       
       ${r.src ? `<p class="small"><a href="${esc(r.src)}" target="_blank" rel="noopener"><b>${esc(r.cats && !lic && S.spec && (r.cats || []).includes(S.spec) ? t("nyf_prac2", { cat: t("cats." + S.spec) }) : t("nyf_prac"))}</b> ↗</a></p>` : ""}
       ${nyLangs(r) && (lic || r.src) ? `<p class="small"><b>${esc(t("nyf_langs"))}:</b> ${esc(nyLangs(r).langs.map(isoLangName).join(", "))} · <a href="${esc(nyLangs(r).src)}" target="_blank" rel="noopener">${esc(t("nyf_bysite"))} ↗</a></p><p class="small muted">NY #${esc(r.registration_number)}</p>` : `<p class="small muted">NY #${esc(r.registration_number)} · ${esc(t("nym_lang"))}</p>`}
+      ${srvLine(name, "NY", r.registration_number)}
       <div class="cft"><a class="btn big" href="${NY_OFFICIAL}" target="_blank" rel="noopener">${esc(t("ny_official"))}</a></div></article>`;
 }
 /* Immigration law is federal: until each state's own lawyer lists are available, every state shows the New York
@@ -1168,6 +1200,7 @@ function glCard(f) {
   return `<article class="card gl"><div class="chd"><div><span class="name">${esc(f.name)}</span><div class="muted small">${esc(f.addr || "")}</div></div>
       <div><span class="badge b-ok">${I.shield(12)} ${esc(t("gl_badge"))}</span></div></div>
       ${f.rating ? `<p class="glstar"><b>★ ${esc(f.rating.toFixed(1))}</b> <a href="${esc(map)}" target="_blank" rel="noopener">${esc(t("gl_reviews", { n: f.reviews || 0 }))} ↗</a></p>` : ""}
+      ${srvLine(f.name, "NY", "")}
       <p class="small"><b>${esc(t("gl_atty"))}:</b></p><ul class="glatt small">${att}</ul>
       ${(f.langs || []).length ? `<p class="small"><b>${esc(t("nyf_langs"))}:</b> ${esc(f.langs.map(isoLangName).join(", "))}</p>` : ""}
       <div class="cft">${f.phone ? `<a class="btn big" href="${esc(telHref(f.phone))}">📞 ${esc(f.phone)}</a>` : ""}${/^https?:\/\/[^/]+\.[a-z]/i.test(f.web || "") ? `<a class="btn gh" href="${esc(f.web)}" target="_blank" rel="noopener">${esc(t("gl_site"))} ↗</a>` : ""}<a class="btn gh" href="${NY_OFFICIAL}" target="_blank" rel="noopener">${esc(t("ny_official"))}</a></div></article>`;
