@@ -360,6 +360,9 @@ function home() {
       <a class="appic" href="${IMM_LINKS[1][1]}" target="_blank" rel="noopener"><img class="aimg" src="icons/eoir.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_eoir"))}</span></a>
       <a class="appic" href="${IMM_LINKS[4][1]}" target="_blank" rel="noopener"><img class="aimg" src="icons/feecourt.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_feecourt"))}</span></a>
       <a class="appic" href="${IMM_LINKS[3][1]}" target="_blank" rel="noopener"><img class="aimg" src="icons/feeuscis.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_feeuscis"))}</span></a>
+      <a class="appic" href="#delay-time"><img class="aimg" src="icons/delaytime.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_dtime"))}</span></a>
+      <a class="appic" href="#delay-call"><img class="aimg" src="icons/delaycall.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_dcall"))}</span></a>
+      <a class="appic" href="#mandamus"><img class="aimg" src="icons/mandamus.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_mand"))}</span></a>
       <a class="appic" href="${DV_URL}" target="_blank" rel="noopener"><img class="aimg" src="icons/greencard.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_dv"))}</span></a>
       <a class="appic" href="#free"><img class="aimg" src="icons/free.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_free"))}</span></a>
       <a class="appic" href="#account"><img class="aimg" src="icons/account.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_acct"))}</span></a>
@@ -1473,6 +1476,34 @@ Return JSON {"en": "the letter in English"${native ? `, "native": "the same lett
   CG.letter = out; CG.letterLang = LANG; CG.busy = false; congressPage();
   document.getElementById("cgletter")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
+/* USCIS case delay pages (facts checked on uscis.gov 2026-12-27) */
+const USCIS_PT = "https://egov.uscis.gov/processing-times/", USCIS_EREQ = "https://egov.uscis.gov/e-request/ccpt", USCIS_CC = "https://www.uscis.gov/contactcenter", USCIS_TEL = "tel:+18003755283";
+function delayHead(icon, key) { return `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle"><img src="icons/${icon}" alt="" width="40" height="40" class="ptico"> ${esc(t(key))}</h1>`; }
+function delayTimePage() {
+  $("#app").innerHTML = `${delayHead("delaytime.webp", "ic_dtime")}
+    <p>${esc(t("dt_1"))}</p><p>${esc(t("dt_2"))}</p><p class="small muted">${esc(t("dt_3"))}</p>
+    <p class="cft">${ext(USCIS_PT, "big", esc(t("dt_pt")) + " ↗")}${ext(USCIS_EREQ, "big", esc(t("dt_er")) + " ↗")}</p>
+    <p class="small">${esc(t("dt_cg"))} <a href="#congress">${esc(t("ic_cg"))} →</a></p>
+    <p class="nllegal">${esc(t("nl_legal"))}</p></section>`;
+}
+function delayCallPage() {
+  $("#app").innerHTML = `${delayHead("delaycall.webp", "ic_dcall")}
+    <p class="cft"><a class="btn big" href="${USCIS_TEL}">📞 ${esc(t("dc_call"))}</a></p>
+    <p class="small muted">${esc(t("dc_tty"))}</p><p>${esc(t("dc_hours"))}</p>
+    <div class="rs"><p>${esc(t("dc_ready"))}</p><p>${esc(t("dc_tier"))}</p><p>${esc(t("dc_srv"))}</p></div>
+    <p class="cft">${ext(USCIS_CC, "", esc(t("dc_off")) + " ↗")}</p>
+    <p class="nllegal">${esc(t("nl_legal"))}</p></section>`;
+}
+function mandamusPage() {
+  const cat = t("cats").immigration;
+  $("#app").innerHTML = `${delayHead("mandamus.webp", "ic_mand")}
+    <p>${esc(t("m_what"))}</p><p>${esc(t("m_when"))}</p>
+    <div class="rs"><h3>${esc(t("m_docs_t"))}</h3><ul>${t("m_docs").split("|").map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+    <p>${esc(t("m_cost"))}</p>
+    <p class="cft"><button class="btn big mdlaw" data-spec="immigration" data-say="${esc(t("cat_msg", { cat }))}">⚖ ${esc(t("m_find"))}</button></p>
+    <p class="nllegal">${esc(t("nl_legal"))}</p></section>`;
+  document.querySelector(".mdlaw")?.addEventListener("click", () => { S = fresh(); });
+}
 function accountPage() {
   $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle"><img src="icons/account.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("ic_acct"))}</h1>
     <p>${esc(t("acct_soon"))}</p></section>`;
@@ -1538,7 +1569,7 @@ function route(h) {
   chrome();
   if (h !== "letter") wipePhoto();
   if (h === "ny") { checkPage(); scrollTo(0, 0); return; }
-  if (h === "congress") { congressPage(); scrollTo(0, 0); return; } if (h === "billally") { billPage(); scrollTo(0, 0); return; } if (h === "account") { accountPage(); scrollTo(0, 0); return; }
+  if (h === "congress") { congressPage(); scrollTo(0, 0); return; } if (h === "billally") { billPage(); scrollTo(0, 0); return; } if (h === "account") { accountPage(); scrollTo(0, 0); return; } if (h === "delay-time") { delayTimePage(); scrollTo(0, 0); return; } if (h === "delay-call") { delayCallPage(); scrollTo(0, 0); return; } if (h === "mandamus") { mandamusPage(); scrollTo(0, 0); return; }
   if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else if (h === "free") freePage(); else if (h === "states") statesPage(); else if (h.startsWith("st-")) statePage(h.slice(3)); else if (h === "letter") letterPage(); else if (h === "imm") immPage(); else if (h === "news") newsPage(); else if (h === "reviews") reviewsPage(); else if (h === "countries") countriesPage(); else if (h === "review-new") reviewForm(); else home();
   scrollTo(0, 0);
 }
