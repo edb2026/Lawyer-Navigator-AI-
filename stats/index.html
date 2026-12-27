@@ -16,12 +16,14 @@ a{color:#e6c87a}
 <div class="big"><div>Сегодня<b id="t-v">…</b><span class="muted" id="t-u"></span></div><div>За 7 дней<b id="w-v">…</b><span class="muted" id="w-u"></span></div></div>
 <div id="me" class="box"></div>
 <h2>По дням</h2><div id="days" class="box"></div>
+<h2>Откуда пришли на этой неделе</h2><div id="srcs" class="box"><p class="muted">Загружаю…</p></div>
 <h2>Страницы на этой неделе</h2><div id="pages" class="box"><p class="muted">Загружаю…</p></div>
 <p class="muted">Просмотры: сколько раз открывали страницы. Посетители: сколько разных устройств заходило за день. Время по Нью-Йорку. Данные без cookie и без личных данных посетителей.</p>
 </div></div>
 <script>
 (function () {
   var NS = "smartlawyernavigator.com", GET = "https://abacus.jasoncameron.dev/get/" + NS + "/";
+  var SOURCES = [["direct","Напрямую (ввели адрес, закладка, мессенджер)"],["google","Google"],["bing","Bing"],["chatgpt","ChatGPT"],["perplexity","Perplexity"],["claude","Claude"],["gemini","Gemini"],["copilot","Copilot"],["yahoo","Yahoo"],["duckduckgo","DuckDuckGo"],["yandex","Яндекс"],["facebook","Facebook"],["instagram","Instagram"],["telegram","Telegram"],["whatsapp","WhatsApp"],["x","X (Twitter)"],["linkedin","LinkedIn"],["reddit","Reddit"],["youtube","YouTube"],["tiktok","TikTok"],["other","Другие сайты"]];
   var GROUPS = [["app-home","Главная"],["app-letter","Разобраться с письмом"],["app-free","Бесплатная помощь"],["app-news","Новости (в приложении)"],["app-reviews","Отзывы"],["app-review","Оставить отзыв"],["app-imm","Иммиграция: официальные сайты"],["app-countries","Доклады по странам"],["app-states","16 штатов"],["app-ny","Проверить адвоката"],["app-method","Методика"],["app-compare","Сравнение"],["app-profile","Карточка адвоката"],["city-new-york","Страницы: Нью-Йорк"],["city-long-island","Страницы: Лонг-Айленд"],["city-miami","Страницы: Майами"],["city-los-angeles","Страницы: Лос-Анджелес"],["city-seattle","Страницы: Сиэтл"],["city-hub","Страницы: список городов"],["news-pages","Страницы новостей"]];
   function nyDate(off) { var d = new Date(Date.now() - (off || 0) * 864e5); return d.toLocaleDateString("en-CA", { timeZone: "America/New_York" }); }
   function isoWeek(ds) { var d = new Date(ds + "T12:00:00Z"), day = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - day + 3);
@@ -40,6 +42,10 @@ a{color:#e6c87a}
     var mx = Math.max.apply(null, v.concat([1]));
     el("days").innerHTML = days.map(function (d, k) { var dt = new Date(d + "T12:00:00Z").toLocaleDateString("ru-RU", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
       return '<div class="row"><span>' + dt + '</span><div class="bar" style="width:' + Math.round(v[k] / mx * 45) + '%"></div><em>' + v[k] + ' · ' + u[k] + ' чел.</em></div>'; }).join("");
+    var wk0 = isoWeek(days[0]), sv = await Promise.all(SOURCES.map(function (g) { return get("s-" + wk0 + "-" + g[0]); }));
+    var srows = SOURCES.map(function (g, k) { return [g[1], sv[k]]; }).filter(function (r) { return r[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; });
+    var sm = srows.length ? srows[0][1] : 1;
+    el("srcs").innerHTML = srows.length ? srows.map(function (r) { return '<div class="row"><span>' + r[0] + '</span><div class="bar" style="width:' + Math.round(r[1] / sm * 45) + '%"></div><em>' + r[1] + '</em></div>'; }).join("") + '<p class="muted" style="margin:8px 0 0">Считается один раз за визит. Источники считаются с 27 декабря.</p>' : '<p class="muted">Пока нет данных. Источники считаются с 27 декабря.</p>';
     var wk = isoWeek(days[0]), p = await Promise.all(GROUPS.map(function (g) { return get("p-" + wk + "-" + g[0]); }));
     var rows = GROUPS.map(function (g, k) { return [g[1], p[k]]; }).filter(function (r) { return r[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; });
     var pm = rows.length ? rows[0][1] : 1;

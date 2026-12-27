@@ -31,6 +31,21 @@
     hit("v-" + d); hit("p-" + w + "-" + g);
     try { if (localStorage.getItem("sln-seen") !== d) { localStorage.setItem("sln-seen", d); hit("u-" + d); } } catch (e) {}
   }
+  // where the visit came from: once per visit (browser tab session), only the kind of site, never the full address
+  function source() {
+    var u = ""; try { u = (new URLSearchParams(location.search).get("utm_source") || "").toLowerCase(); } catch (e) {}
+    var h = ""; try { h = document.referrer ? new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, "") : ""; } catch (e) {}
+    if (h === "smartlawyernavigator.com" || /\.github\.io$/.test(h)) return null;   // moving inside the site
+    var t = u || h;
+    if (!t) return "direct";
+    var map = [["google", /google\./], ["bing", /bing\.com|^bing$/], ["chatgpt", /chatgpt|openai/], ["perplexity", /perplexity/], ["claude", /claude\.ai|^claude$/],
+      ["gemini", /gemini/], ["copilot", /copilot/], ["yahoo", /yahoo/], ["duckduckgo", /duckduckgo/], ["yandex", /yandex/],
+      ["facebook", /facebook|^fb$|fb\.com/], ["instagram", /instagram/], ["telegram", /telegram|^t\.me$/], ["whatsapp", /whatsapp/],
+      ["x", /^t\.co$|twitter|^x\.com$|^x$/], ["linkedin", /linkedin|lnkd/], ["reddit", /reddit/], ["youtube", /youtube|youtu\.be/], ["tiktok", /tiktok/]];
+    for (var i = 0; i < map.length; i++) if (map[i][1].test(t)) return map[i][0];
+    return "other";
+  }
+  try { if (!sessionStorage.getItem("sln-src")) { var s0 = source(); sessionStorage.setItem("sln-src", "1"); if (s0) hit("s-" + isoWeek(nyDate()) + "-" + s0); } } catch (e) {}
   count();
   addEventListener("hashchange", count);
 })();
