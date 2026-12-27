@@ -1,0 +1,765 @@
+{
+ "built": "2026-12-27T03:59:41Z",
+ "lic": {
+  "AK": {
+   "url": "https://alaskabar.org/for-lawyers/member-directories/",
+   "status": 200,
+   "final": "https://alaskabar.org/for-lawyers/member-directories/",
+   "title": "Member Directories &#8211; Alaska Bar Association"
+  },
+  "AL": {
+   "url": "https://members.alabar.org/Member_Portal/Member_Portal/Member-Search.aspx",
+   "status": 200,
+   "final": "https://members.alabar.org/Member_Portal/Member_Portal/Member-Search.aspx",
+   "title": "Member Search"
+  },
+  "AR": {
+   "url": "https://attorneyinfo.aoc.arkansas.gov/info/attorney/attorneysearch.aspx",
+   "status": 200,
+   "final": "https://attorneyinfo.aoc.arkansas.gov/info/attorney/attorneysearch.aspx",
+   "title": "Attorney Search"
+  },
+  "CO": {
+   "url": "https://www.coloradolegalregulation.com/attorney-search/",
+   "status": 200,
+   "final": "https://www.coloradolegalregulation.com/attorney-search/",
+   "title": "Attorney / LLP Search &amp; Disciplinary History - Colorado Supreme Court"
+  },
+  "CT": {
+   "url": "https://jud.ct.gov/attorneyfirminquiry/attorneyfirminquiry.aspx",
+   "status": 200,
+   "final": "https://lookup.jud.ct.gov/AttorneyFirm",
+   "title": "Attorney Firm Look-up- Connecticut Judicial Branch"
+  },
+  "DC": {
+   "url": "https://my.dcbar.org/memberdirectory",
+   "status": 200,
+   "final": "https://my.dcbar.org/memberdirectory",
+   "title": "D.C. Bar - MemberDirectory",
+   "phone_found": false
+  },
+  "DE": {
+   "url": "https://courts.delaware.gov/supreme/",
+   "status": 200,
+   "final": "https://courts.delaware.gov/supreme/",
+   "title": "Supreme Court - Delaware Courts - State of Delaware",
+   "phone_found": false
+  },
+  "HI": {
+   "url": "https://hsba.org/member-directory",
+   "status": 200,
+   "final": "https://hsba.org/member-directory",
+   "title": "Member Directory | HSBA"
+  },
+  "IA": {
+   "url": "https://www.iacourtcommissions.org/ords/f?p=106:10",
+   "status": 403,
+   "final": "https://www.iacourtcommissions.org/ords/f?p=106:10",
+   "title": "Just a moment..."
+  },
+  "ID": {
+   "url": "https://isb.idaho.gov/licensing-mcle/attorney-roster-search/",
+   "status": 200,
+   "final": "https://isb.idaho.gov/licensing-mcle/attorney-roster-search/",
+   "title": "Attorney Roster Search - Idaho State Bar"
+  },
+  "IN": {
+   "url": "https://courtapps.in.gov/rollofattorneys",
+   "status": 200,
+   "final": "https://courtapps.in.gov/rollofattorneys/",
+   "title": ""
+  },
+  "KS": {
+   "url": "https://directory-kard.kscourts.gov",
+   "status": 200,
+   "final": "https://directory-kard.kscourts.gov/",
+   "title": "Kansas Supreme Court - Attorney Registration System"
+  },
+  "KY": {
+   "url": "https://kybar.org/cv5/cgi-bin/utilities.dll/openpage?WRP=LawyerLocator.htm",
+   "status": 200,
+   "final": "https://kybar.org/cv5/cgi-bin/utilities.dll/openpage?WRP=LawyerLocator.htm",
+   "title": "KBA"
+  },
+  "LA": {
+   "url": "https://ladb.org/Search",
+   "status": 200,
+   "final": "https://www.ladb.org/Search/",
+   "title": "LADB :: Attorney Status Search"
+  },
+  "MD": {
+   "url": "https://www.mdcourts.gov/attysearch",
+   "status": 403,
+   "final": "https://www.mdcourts.gov/attysearch",
+   "title": "mdcourts.gov"
+  },
+  "ME": {
+   "url": "https://apps.web.maine.gov/cgi-bin/online/maine_bar/attorney_directory.pl",
+   "status": 200,
+   "final": "https://apps.web.maine.gov/cgi-bin/online/maine_bar/attorney_directory.pl",
+   "title": "Attorney Search | Maine Board of Overseers of the Bar"
+  },
+  "MN": {
+   "url": "https://mars.courts.state.mn.us/",
+   "status": 200,
+   "final": "https://mars.courts.state.mn.us/",
+   "title": "Attorney Search"
+  },
+  "MO": {
+   "url": "https://mobar.org/public/LawyerSearch.aspx",
+   "status": 200,
+   "final": "https://mobar.org/public/LawyerSearch.aspx",
+   "title": "Page Title Goes Here"
+  },
+  "MS": {
+   "url": "https://courts.ms.gov/bar/barroll/barroll.php",
+   "status": 403,
+   "final": "https://courts.ms.gov/bar/barroll/barroll.php",
+   "title": "Just a moment..."
+  },
+  "MT": {
+   "url": "https://www.montanabar.org/For-Attorneys/Attorney-Directory",
+   "status": 200,
+   "final": "https://www.montanabar.org/For-Attorneys/Attorney-Directory",
+   "title": "Attorney Directory"
+  },
+  "ND": {
+   "url": "https://www.ndcourts.gov/lawyers",
+   "status": 200,
+   "final": "https://www.ndcourts.gov/lawyers",
+   "title": "North Dakota Court System"
+  },
+  "NE": {
+   "url": "https://attorneys.nejudicial.gov/member-search",
+   "status": 200,
+   "final": "https://attorneys.nejudicial.gov/member-search",
+   "title": "NESC"
+  },
+  "NH": {
+   "url": "https://member.nhbar.org/directory",
+   "status": 200,
+   "final": "https://member.nhbar.org/login?r=%2fdirectory",
+   "title": "Login",
+   "phone_found": true
+  },
+  "NM": {
+   "url": "https://www.sbnm.org/For-Public/I-Need-a-Lawyer/Online-Bar-Directory",
+   "status": 200,
+   "final": "https://www.sbnm.org/For-Public/I-Need-a-Lawyer/Online-Bar-Directory",
+   "title": "Online Bar Directory"
+  },
+  "NV": {
+   "url": "https://nvbar.org/for-the-public/find-a-lawyer/",
+   "status": 200,
+   "final": "https://nvbar.org/for-the-public/find-a-lawyer/",
+   "title": "Find a Lawyer &#8211; State Bar of Nevada"
+  },
+  "OK": {
+   "url": "https://my.okbar.org/find-a-lawyer/",
+   "status": 200,
+   "final": "https://my.okbar.org/find-a-lawyer/",
+   "title": "Find A Lawyer &#8211; Oklahoma Bar Association"
+  },
+  "OR": {
+   "url": "https://www.osbar.org/members/membersearch_start.asp",
+   "status": 200,
+   "final": "https://www.osbar.org/members/membersearch_start.asp",
+   "title": "Welcome to the Oregon State Bar Online"
+  },
+  "RI": {
+   "url": "https://rijrs.courts.ri.gov/rijrs/attorney.do",
+   "status": 0,
+   "error": "HTTPSConnectionPool(host='rijrs.courts.ri.gov', port=443): Max retries exceeded with url: /rijrs/attorney.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='rijrs.courts.ri.gov', port=443) at 0x"
+  },
+  "SC": {
+   "url": "https://www.sccourts.org/attorneys/",
+   "status": 406,
+   "final": "https://www.sccourts.org/attorneys/",
+   "title": ""
+  },
+  "SD": {
+   "url": "https://www.statebarofsouthdakota.com/",
+   "status": 200,
+   "final": "https://www.statebarofsouthdakota.com/",
+   "title": "Home - State Bar of South Dakota",
+   "phone_found": true
+  },
+  "UT": {
+   "url": "https://services.utahbar.org/Member-Directory",
+   "status": 200,
+   "final": "https://services.utahbar.org/Licensee-Directory",
+   "title": "Utah State Bar Licensee Directory"
+  },
+  "VT": {
+   "url": "https://www.vtcourts.gov/media/759",
+   "status": 200,
+   "final": "https://www.vtcourts.gov/sites/default/files/documents/AttorneyGoodStanding_54.pdf",
+   "title": ""
+  },
+  "WI": {
+   "url": "https://www.wisbar.org/Pages/BasicLawyerSearch.aspx",
+   "status": 200,
+   "final": "https://www.wisbar.org/Pages/BasicLawyerSearch.aspx",
+   "title": "Home"
+  },
+  "WV": {
+   "url": "https://www.mywvbar.org/membership-search-members",
+   "status": 200,
+   "final": "https://mywvbar.org/membership-search-members",
+   "title": "Membership Directory Search | The West Virginia State Bar Membership Portal"
+  },
+  "WY": {
+   "url": "https://www.wyomingbar.org/for-the-public/hire-a-lawyer/lawyer-search/",
+   "status": 200,
+   "final": "https://www.wyomingbar.org/for-the-public/hire-a-lawyer/lawyer-search/",
+   "title": "Lawyer Search and Referral &#8211; Wyoming State Bar"
+  }
+ },
+ "lrs": {
+  "AK": [
+   {
+    "url": "https://alaskabar.org/for-lawyers/lawyer-referral-service/",
+    "status": 200,
+    "final": "https://alaskabar.org/for-lawyers/lawyer-referral-service/",
+    "title": "Lawyer Referral Service &#8211; Alaska Bar Association",
+    "phone_found": true
+   }
+  ],
+  "AL": [
+   {
+    "url": "https://www.alabar.org/for-the-public/get-legal-help/",
+    "status": 200,
+    "final": "https://www.alabar.org/for-the-public/get-legal-help/",
+    "title": "Get Legal Help - Alabama State Bar"
+   }
+  ],
+  "AR": [
+   {
+    "url": "https://mx.arkbar.com/Attorneys/Arkansas-Find-A-Lawyer",
+    "status": 404,
+    "final": "https://www.arkbar.com/Attorneys/Arkansas-Find-A-Lawyer",
+    "title": "404 Not Found",
+    "phone_found": false
+   }
+  ],
+  "AZ": [
+   {
+    "url": "https://maricopalawyers.org/",
+    "status": 0,
+    "error": "HTTPSConnectionPool(host='maricopalawyers.org', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='maricopalawyers.org', port=443): Failed to resolve 'ma"
+   },
+   {
+    "url": "https://tucsonlawyers.org/",
+    "status": 403,
+    "final": "https://tucsonlawyers.org/",
+    "title": "Just a moment...",
+    "phone_found": false
+   }
+  ],
+  "CA": [
+   {
+    "url": "https://www.calbar.ca.gov/Public/Need-Legal-Help/Certified-Lawyer-Referral-Services-Directory",
+    "status": 200,
+    "final": "https://www.calbar.ca.gov/public/find-legal-professionals/find-lawyer-referral-service",
+    "title": "Find a Lawyer Referral Service | The State Bar of California"
+   }
+  ],
+  "CO": [
+   {
+    "url": "https://www.cobar.org/Licensed-Lawyer",
+    "status": 200,
+    "final": "https://www.cobar.org/Licensed-Lawyer",
+    "title": "Find-A-Lawyer"
+   }
+  ],
+  "CT": [
+   {
+    "url": "https://members.ctbar.org/search/custom.asp?id=2968",
+    "status": 403,
+    "final": "https://members.ctbar.org/search/custom.asp?id=2968",
+    "title": "Just a moment...",
+    "phone_found": false
+   }
+  ],
+  "DC": [
+   {
+    "url": "https://www.badc.org/",
+    "status": 200,
+    "final": "https://www.badc.org/",
+    "title": "Home - Bar Association of the District of Columbia"
+   }
+  ],
+  "DE": [
+   {
+    "url": "https://www.dsba.org/online-lawyer-referral-service",
+    "status": 200,
+    "final": "https://www.dsba.org/online-lawyer-referral-service/",
+    "title": "Online Lawyer Referral Service &#8211; Delaware State Bar Association"
+   }
+  ],
+  "FL": [
+   {
+    "url": "https://www.floridabar.org/public/lrs/",
+    "status": 200,
+    "final": "https://www.floridabar.org/public/lrs/",
+    "title": "The Florida Bar Lawyer Referral Service",
+    "phone_found": true
+   }
+  ],
+  "GA": [
+   {
+    "url": "https://atlantabar.org/?pg=lrishome",
+    "status": 200,
+    "final": "https://atlantabar.org/?pg=lrishome",
+    "title": "Lawyer Referral",
+    "phone_found": true
+   },
+   {
+    "url": "https://gabar.reliaguide.com/home",
+    "status": 200,
+    "final": "https://gabar.reliaguide.com/home",
+    "title": ""
+   }
+  ],
+  "HI": [
+   {
+    "url": "https://hsba.org/find-a-lawyer/attorney-client-relations/lris",
+    "status": 200,
+    "final": "https://hsba.org/find-a-lawyer/attorney-client-relations/lris",
+    "title": "LRIS | HSBA",
+    "phone_found": true
+   }
+  ],
+  "IA": [
+   {
+    "url": "https://www.iowabar.org/?pg=Find-A-LawyerHP",
+    "status": 200,
+    "final": "https://www.iowabar.org/?pg=Find-A-LawyerHP",
+    "title": "Iowa Find-A-Lawyer",
+    "phone_found": true
+   }
+  ],
+  "ID": [
+   {
+    "url": "https://isb.idaho.gov/lawyer-referral-service/",
+    "status": 200,
+    "final": "https://isb.idaho.gov/lawyer-referral-service/",
+    "title": "Lawyer Referral Service - Idaho State Bar",
+    "phone_found": true
+   }
+  ],
+  "IL": [
+   {
+    "url": "https://www.isba.org/public/phonereferral",
+    "status": 200,
+    "final": "https://www.isba.org/public/phonereferral",
+    "title": "IllinoisLawyerFinder Phone Referral Service | Illinois State Bar Association",
+    "phone_found": true
+   }
+  ],
+  "IN": [
+   {
+    "url": "https://www.indybar.org/index.cfm?pg=LawyerReferralService",
+    "status": 404,
+    "final": "https://www.indybar.org/index.cfm?pg=LawyerReferralService",
+    "title": "Page Not Found",
+    "phone_found": true
+   }
+  ],
+  "KS": [
+   {
+    "url": "https://www.ksbar.org/",
+    "status": 200,
+    "final": "https://ksbar.org/",
+    "title": "Kansas Bar Association",
+    "phone_found": true
+   }
+  ],
+  "KY": [
+   {
+    "url": "https://kybar.org/For-Public/Lawyer-Referral-Services",
+    "status": 200,
+    "final": "https://kybar.org/For-Public/Lawyer-Referral-Services",
+    "title": "Kentucky Bar Association > For Public > Lawyer Referral Services"
+   }
+  ],
+  "LA": [
+   {
+    "url": "https://www.lsba.org/Public/FindLegalHelp/ModestMeans.aspx",
+    "status": 200,
+    "final": "https://www.lsba.org/Public/FindLegalHelp/ModestMeans.aspx",
+    "title": "Modest Means Online Legal Directory"
+   }
+  ],
+  "MA": [
+   {
+    "url": "https://www.masslawhelp.com/",
+    "status": 200,
+    "final": "https://www.masslawhelp.com/",
+    "title": "Massachusetts Bar Association Lawyer Referral Service",
+    "phone_found": true
+   }
+  ],
+  "MD": [
+   {
+    "url": "https://www.msba.org/site/site/content/Resources-and-Tools-Content/For-The-Public.aspx",
+    "status": 200,
+    "final": "https://www.msba.org/site/site/content/Resources-and-Tools-Content/For-The-Public.aspx",
+    "title": "For The Public | Maryland State Bar Association"
+   }
+  ],
+  "ME": [
+   {
+    "url": "https://mainebar.community.lawyer/",
+    "status": 200,
+    "final": "https://mainebar.portal.law",
+    "title": "Your Portal",
+    "phone_found": false
+   }
+  ],
+  "MI": [
+   {
+    "url": "https://lrs.michbar.org/LRS-Info/Lawyer-Referral-Service",
+    "status": 200,
+    "final": "https://lrs.michbar.org/LRS-Info/Lawyer-Referral-Service",
+    "title": "State Bar of Michigan Legal Resource & Referral Center > LRS Info > Lawyer Referral Service",
+    "phone_found": true
+   }
+  ],
+  "MN": [
+   {
+    "url": "https://www.mnbar.org/member-directory/find-a-lawyer",
+    "status": 200,
+    "final": "https://mnbars.org/?pg=FindALawyer",
+    "title": "Find a Lawyer"
+   }
+  ],
+  "MO": [
+   {
+    "url": "https://mobar.org/public/LawyerSearch.aspx",
+    "status": 200,
+    "final": "https://mobar.org/public/LawyerSearch.aspx",
+    "title": "Page Title Goes Here"
+   }
+  ],
+  "MT": [
+   {
+    "url": "https://www.licensedlawyer.org/mt",
+    "status": 200,
+    "final": "https://www.licensedlawyer.org/mt",
+    "title": "State Bar of Montana Licensed Lawyer"
+   }
+  ],
+  "NC": [
+   {
+    "url": "https://www.ncbar.org/public/find-an-nc-lawyer/",
+    "status": 200,
+    "final": "https://www.ncbar.org/public/find-an-nc-lawyer/",
+    "title": "Lawyer Referral Service - North Carolina Bar Association",
+    "phone_found": false
+   }
+  ],
+  "ND": [
+   {
+    "url": "https://www.sband.org/",
+    "status": 200,
+    "final": "https://www.sband.org/home",
+    "title": "Home - SBAND",
+    "phone_found": false
+   }
+  ],
+  "NE": [
+   {
+    "url": "https://www.nefindalawyer.com/",
+    "status": 200,
+    "final": "https://www.nefindalawyer.com/",
+    "title": "Nebraska Find-a-Lawyer",
+    "phone_found": false
+   }
+  ],
+  "NH": [
+   {
+    "url": "https://www.nhbar.org/lawyer-referral-service",
+    "status": 200,
+    "final": "https://www.nhbar.org/lawyer-referral-service",
+    "title": "NH Lawyer Referral Service - A trusted Source for Lawyer Referral"
+   }
+  ],
+  "NJ": [
+   {
+    "url": "https://njsba.com/county-bar-associations-for-the-public/",
+    "status": 200,
+    "final": "https://njsba.com/county-bar-associations-for-the-public/",
+    "title": "County Bar Associations - NJSBA"
+   }
+  ],
+  "NM": [
+   {
+    "url": "https://www.sbnm.org/For-Public/Modest-Means-Helpline",
+    "status": 200,
+    "final": "https://www.sbnm.org/For-Public/Modest-Means-Helpline",
+    "title": "Modest Means Helpline",
+    "phone_found": true
+   }
+  ],
+  "NV": [
+   {
+    "url": "https://nvbar.org/for-the-public/find-a-lawyer/lrs/",
+    "status": 200,
+    "final": "https://nvbar.org/for-the-public/find-a-lawyer/lrs/",
+    "title": "Lawyer Referral Service &#8211; State Bar of Nevada",
+    "phone_found": true
+   }
+  ],
+  "NY": [
+   {
+    "url": "https://nysba.org/new-york-state-bar-association-lawyer-referral-service/",
+    "status": 200,
+    "final": "https://nysba.org/new-york-state-bar-association-lawyer-referral-service/",
+    "title": "New York State Bar Association Lawyer Referral Service - New York State Bar Association",
+    "phone_found": false
+   },
+   {
+    "url": "https://www.nycbar.org/get-legal-help/",
+    "status": 0,
+    "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+   }
+  ],
+  "OH": [
+   {
+    "url": "https://www.ohiobar.org/public-resources/lawyer-referral-services/",
+    "status": 200,
+    "final": "https://www.ohiobar.org/public-resources/lawyer-referral-services/",
+    "title": "Lawyer Referral Services - Ohio Attorneys | OSBA"
+   }
+  ],
+  "OK": [
+   {
+    "url": "https://my.okbar.org/find-a-lawyer/",
+    "status": 200,
+    "final": "https://my.okbar.org/find-a-lawyer/",
+    "title": "Find A Lawyer &#8211; Oklahoma Bar Association"
+   }
+  ],
+  "OR": [
+   {
+    "url": "https://www.osbar.org/public/ris/",
+    "status": 200,
+    "final": "https://www.osbar.org/public/ris/",
+    "title": "Programs to Help you Find the Right Lawyer",
+    "phone_found": true
+   }
+  ],
+  "PA": [
+   {
+    "url": "https://www.pabar.org/site/For-the-Public/Find-a-Lawyer",
+    "status": 404,
+    "final": "https://www.pabar.org/site/For-the-Public/Find-a-Lawyer",
+    "title": "404 - File or directory not found",
+    "phone_found": false
+   }
+  ],
+  "RI": [
+   {
+    "url": "https://ribar.com/",
+    "status": 200,
+    "final": "https://ribar.com/",
+    "title": "Welcome",
+    "phone_found": false
+   }
+  ],
+  "SC": [
+   {
+    "url": "https://www.scbar.org/public/get-legal-help/find-lawyer-or-mediator/find-a-lawyer/",
+    "status": 200,
+    "final": "https://www.scbar.org/for-the-public/quicklinks/get-legal-help/",
+    "title": "South Carolina Bar Get Legal Help | Lawyer Referrals, Legal Aid &amp; Free Resources - South Carolina Bar",
+    "phone_found": false
+   }
+  ],
+  "SD": [
+   {
+    "url": "https://findalawyerinsd.com/",
+    "status": 200,
+    "final": "https://findalawyerinsd.com/",
+    "title": "Find trusted lawyers in South Dakota | State Bar of South Dakota"
+   }
+  ],
+  "TN": [
+   {
+    "url": "https://www.tba.org/index.cfm?pg=find-an-attorney",
+    "status": 200,
+    "final": "https://www.tba.org/index.cfm?pg=find-an-attorney",
+    "title": "Find an Attorney",
+    "phone_found": true
+   }
+  ],
+  "TX": [
+   {
+    "url": "https://www.texasbar.com/LawyerReferral/",
+    "status": 200,
+    "final": "https://www.texasbar.com/AM/Template.cfm?Section=LRIS_Online_Referral_Form",
+    "title": "State Bar of Texas |&nbsp;LRIS Online Attorney Referral",
+    "phone_found": true
+   }
+  ],
+  "UT": [
+   {
+    "url": "https://www.licensedlawyer.org/",
+    "status": 200,
+    "final": "https://www.licensedlawyer.org/",
+    "title": "Licensed Lawyer Home"
+   }
+  ],
+  "VA": [
+   {
+    "url": "https://vsb.org/Site/Site/legal-help/vlrs.aspx",
+    "status": 200,
+    "final": "https://vsb.org/Site/Site/legal-help/vlrs.aspx",
+    "title": "Virginia Lawyer Referral Service",
+    "phone_found": true
+   }
+  ],
+  "VT": [
+   {
+    "url": "https://www.vtbar.org/find-a-lawyer/",
+    "status": 200,
+    "final": "https://www.vtbar.org/find-a-lawyer/",
+    "title": "Find a Lawyer &#8211; Vermont Bar Association",
+    "phone_found": true
+   }
+  ],
+  "WA": [
+   {
+    "url": "https://www.kcba.org/?pg=Lawyer-Referral-Service",
+    "status": 200,
+    "final": "https://www.kcba.org/?pg=Lawyer-Referral-Service",
+    "title": "LAWYER REFERRAL SERVICE",
+    "phone_found": false
+   }
+  ],
+  "WI": [
+   {
+    "url": "https://www.wisbar.org/forPublic/INeedaLawyer/Pages/LRS.aspx",
+    "status": 200,
+    "final": "https://www.wisbar.org/forPublic/INeedaLawyer/Pages/LRS.aspx",
+    "title": "I Need a Lawyer",
+    "phone_found": true
+   }
+  ],
+  "WV": [
+   {
+    "url": "https://www.wvlawyerreferral.org/",
+    "status": 200,
+    "final": "https://wvlawyerreferral.org/",
+    "title": "Find trusted lawyers in West Virginia | The West Virginia State Bar"
+   }
+  ],
+  "WY": [
+   {
+    "url": "https://www.wyomingbar.org/for-the-public/hire-a-lawyer/",
+    "status": 200,
+    "final": "https://www.wyomingbar.org/for-the-public/hire-a-lawyer/",
+    "title": "Need Help Finding a Lawyer? &#8211; Wyoming State Bar"
+   }
+  ]
+ },
+ "old": {
+  "CA": {
+   "url": "https://apps.calbar.ca.gov/attorney/LicenseeSearch/QuickSearch",
+   "status": 200,
+   "final": "https://apps.calbar.ca.gov/attorney/LicenseeSearch/QuickSearch",
+   "title": "Attorney Search - The State Bar of California"
+  },
+  "TX": {
+   "url": "https://www.texasbar.com/AM/Template.cfm?Section=Find_A_Lawyer&Template=/CustomSource/MemberDirectory/Search_Form_Client_Main.cfm&Find=0",
+   "status": 200,
+   "final": "https://www.texasbar.com/AM/Template.cfm?Section=Find_A_Lawyer&Template=/CustomSource/MemberDirectory/Search_Form_Client_Main.cfm&Find=0",
+   "title": "State Bar of Texas |&nbsp;Find A Lawyer"
+  },
+  "FL": {
+   "url": "https://www.floridabar.org/directories/find-mbr/",
+   "status": 200,
+   "final": "https://www.floridabar.org/directories/find-mbr/",
+   "title": "Find a Florida Bar Lawyer"
+  },
+  "NY": {
+   "url": "https://iapps.courts.state.ny.us/attorneyservices/search",
+   "status": 403,
+   "final": "https://iapps.courts.state.ny.us/attorneyservices/search",
+   "title": "Just a moment..."
+  },
+  "PA": {
+   "url": "https://www.padisciplinaryboard.org/for-the-public/find-attorney",
+   "status": 200,
+   "final": "https://www.padisciplinaryboard.org/for-the-public/find-attorney",
+   "title": "Look Up Attorney"
+  },
+  "IL": {
+   "url": "https://iardc.org/Lawyer/Search",
+   "status": 200,
+   "final": "https://iardc.org/Lawyer/Search",
+   "title": "Lawyer Search"
+  },
+  "OH": {
+   "url": "https://www.supremecourt.ohio.gov/AttorneySearch/#/search",
+   "status": 200,
+   "final": "https://www.supremecourt.ohio.gov/AttorneySearch/#/search",
+   "title": "Attorney Search"
+  },
+  "GA": {
+   "url": "https://www.gabar.org/public/find-a-lawyer",
+   "status": 200,
+   "final": "https://www.gabar.org/public/find-a-lawyer",
+   "title": "Find a Lawyer"
+  },
+  "NC": {
+   "url": "https://portal.ncbar.gov/Verification/search.aspx",
+   "status": 200,
+   "final": "https://portal.ncbar.gov/Verification/search.aspx",
+   "title": "Membership Directory | North Carolina State Bar"
+  },
+  "MI": {
+   "url": "https://www.michbar.org/memberdirectory",
+   "status": 200,
+   "final": "https://dir.michbar.org/",
+   "title": "Member Directory > Classic"
+  },
+  "NJ": {
+   "url": "https://www.njcourts.gov/attorneys",
+   "status": 200,
+   "final": "https://www.njcourts.gov/attorneys",
+   "title": "Attorneys | NJ Courts"
+  },
+  "VA": {
+   "url": "https://vsb.org/Shared_Content/Directory/va-lawyer-directory.aspx",
+   "status": 200,
+   "final": "https://vsb.org/Shared_Content/Directory/va-lawyer-directory.aspx",
+   "title": "Virginia Lawyer Directory"
+  },
+  "WA": {
+   "url": "https://www.mywsba.org/PersonifyEbusiness/LegalDirectory.aspx",
+   "status": 200,
+   "final": "https://www.mywsba.org/PersonifyEbusiness/Default.aspx?TabID=1536",
+   "title": "Legal Directory"
+  },
+  "AZ": {
+   "url": "https://www.azbar.org/search-for-a-legal-professional",
+   "status": 200,
+   "final": "https://www.azbar.org/for-legal-professionals/practice-tools-management/member-directory/",
+   "title": "Arizona State Bar Member Directory"
+  },
+  "MA": {
+   "url": "https://www.massbbo.org/",
+   "status": 200,
+   "final": "https://www.massbbo.org/s/",
+   "title": "Registration"
+  },
+  "TN": {
+   "url": "https://www.tbpr.org/find-a-lawyer",
+   "status": 202,
+   "final": "https://www.tbpr.org/find-a-lawyer",
+   "title": ""
+  }
+ }
+}
