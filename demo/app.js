@@ -356,7 +356,9 @@ function home() {
       <button type="button" class="appic" id="lawbtn" aria-expanded="${HOME_LAWYERS_OPEN}" aria-controls="lawpanel"><img class="aimg" src="icons/lawyer.webp" alt="" width="180" height="180"><span class="alab">${t("hero_title")}</span></button>
       <a class="appic" href="#congress"><img class="aimg" src="icons/congress.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_cg"))}</span></a>
       <a class="appic" href="#billally"><img class="aimg" src="icons/bill.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_bill"))}</span></a>
-      <a class="appic" href="#imm"><img class="aimg" src="icons/status.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_status"))}</span></a>
+      <a class="appic" href="${IMM_LINKS[0][1]}" target="_blank" rel="noopener"><img class="aimg" src="icons/uscis.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_uscis"))}</span></a>
+      <a class="appic" href="${IMM_LINKS[4][1]}" target="_blank" rel="noopener"><img class="aimg" src="icons/feecourt.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_feecourt"))}</span></a>
+      <a class="appic" href="${IMM_LINKS[3][1]}" target="_blank" rel="noopener"><img class="aimg" src="icons/feeuscis.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_feeuscis"))}</span></a>
       <a class="appic" href="${DV_URL}" target="_blank" rel="noopener"><img class="aimg" src="icons/greencard.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_dv"))}</span></a>
       <a class="appic" href="#free"><img class="aimg" src="icons/free.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_free"))}</span></a>
       <a class="appic" href="#account"><img class="aimg" src="icons/account.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_acct"))}</span></a>
