@@ -106,13 +106,14 @@ textarea{min-height:110px;resize:vertical}
 <div id="report">
   <div class="demo" id="demonote"></div>
   <div class="pdfrow"><a class="btn" id="pdf1" href="#" download></a><a class="btn ghost" id="pdf2" href="#" download></a></div>
+  <div class="card" id="srcpdf"></div>
   <div class="card rep" id="repbody"></div>
 </div>
 
 <p class="foot" data-t="foot">Smart Lawyer Navigator · Это не юридическая консультация. Сайт не является юридической фирмой.</p>
 </div>
 <script src="/demo/countries.js"></script>
-<script src="cc-i18n.js?v=5"></script>
+<script src="cc-i18n.js?v=6"></script>
 <script src="sample-ukraine-religion.js?v=2"></script>
 <script>
 (function(){
@@ -159,6 +160,9 @@ function renderReport(){
   h+='<h2>'+esc(t.s2_h)+'</h2>'+t.s2.map(function(s){return '<h3>'+esc(s[0])+'</h3><ul>'+s[1].map(function(p){return '<li>'+esc(p[0])+' '+srcLinks(p[1])+'</li>'}).join("")+'</ul>'}).join("");
   h+='<h2>'+esc(t.gaps_h)+'</h2><ul>'+t.gaps.map(function(g){return '<li>'+esc(g)+'</li>'}).join("")+'</ul>';
   h+='<h2>'+esc(t.q_h)+'</h2><ol>'+t.questions.map(function(q){return '<li>'+esc(q)+'</li>'}).join("")+'</ol>';
+  var GOV=["usc","usc26","ukho","usdos"],sp=document.getElementById("srcpdf");
+  function li(i){var x=S.sources[i][r],isPdf=/\.pdf$/i.test(x.url);return '<li><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.org)+': '+esc(x.title)+'</a> <span class="src">('+(isPdf?"PDF":esc(u.sp_page))+', '+esc(x.date)+')</span></li>'}
+  sp.innerHTML='<h3 style="margin-top:0">'+esc(u.sp_h)+'</h3><p class="hint">'+esc(u.sp_intro)+'</p><h3>'+esc(u.sp_gov)+'</h3><ul>'+GOV.map(li).join("")+'</ul><h3>'+esc(u.sp_oth)+'</h3><ul>'+Object.keys(S.sources).filter(function(i){return GOV.indexOf(i)<0}).map(li).join("")+'</ul><p class="hint">'+esc(u.sp_tip)+'</p>';
   var rb=document.getElementById("repbody");rb.innerHTML=h;rb.lang=rl();rb.dir="ltr";
 }
 document.getElementById("langsel").onchange=function(e){lang=e.target.value;try{localStorage.setItem("ln-lang",lang)}catch(x){}fillForm()};
