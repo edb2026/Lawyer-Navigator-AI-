@@ -52,6 +52,8 @@ def main():
             u = row[i + 1]
             if u:
                 jobs.append((st, key, u, key in ("site", "file", "annual")))
+        for key, u in (row[6] if len(row) > 6 else {}).items():
+            jobs.append((st, key, u, False))
     for k, u in data.get("extra", {}).items():
         jobs.append(("extra", k, u, False))
     with ThreadPoolExecutor(12) as ex:
