@@ -77,6 +77,9 @@ textarea{min-height:110px;resize:vertical}
   <label class="f" for="country" data-t="q_country">1. Страна</label>
   <select id="country"></select>
 
+  <label class="f" data-t="q_grounds">2. Основание (можно выбрать одно или несколько)</label>
+  <div class="chips" id="grounds"></div>
+
   <label class="f" data-t="q_prob">2. Что произошло или чего вы опасаетесь</label>
   <div class="chips" id="probs"></div>
 
@@ -110,7 +113,7 @@ textarea{min-height:110px;resize:vertical}
 <p class="foot" data-t="foot">Smart Lawyer Navigator · Это не юридическая консультация. Сайт не является юридической фирмой.</p>
 </div>
 <script src="/demo/countries.js"></script>
-<script src="cc-i18n.js?v=2"></script>
+<script src="cc-i18n.js?v=3"></script>
 <script src="sample-ukraine-religion.js?v=2"></script>
 <script>
 (function(){
@@ -125,6 +128,8 @@ function fillForm(){
   var ls=document.getElementById("langsel");ls.setAttribute("aria-label",u.lang_label);ls.innerHTML=LANGS.map(function(l){return '<option value="'+l.code+'"'+(l.code===lang?" selected":"")+'>'+esc(l.label)+'</option>'}).join("");
   document.querySelectorAll("[data-t]").forEach(function(el){if(u[el.dataset.t])el.textContent=u[el.dataset.t]});
   document.querySelectorAll("[data-tp]").forEach(function(el){el.placeholder=u[el.dataset.tp]});
+  var gr=document.getElementById("grounds"),gw=[].map.call(gr.querySelectorAll("input"),function(i){return i.checked});
+  gr.innerHTML=u.grounds.map(function(p,i){var on=gw.length?gw[i]:i===1;return '<label class="chip"><input type="checkbox" value="'+i+'"'+(on?" checked":"")+'>'+esc(p)+'</label>'}).join("");
   var probs=document.getElementById("probs"),was=[].map.call(probs.querySelectorAll("input"),function(i){return i.checked});
   probs.innerHTML=u.probs.map(function(p,i){var on=was.length?was[i]:i===0;return '<label class="chip"><input type="checkbox" value="'+i+'"'+(on?" checked":"")+'>'+esc(p)+'</label>'}).join("");
   var per=document.getElementById("period"),pv=per.value||"2";
