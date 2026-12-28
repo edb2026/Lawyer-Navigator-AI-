@@ -83,3 +83,17 @@ Object.assign(window.I18N["ht"], {"ic_aapm": "Manyèl Pwosedi Azil Afimatif (AAP
 Object.assign(window.I18N["uk"], {"ic_aapm": "Посібник із процедур надання притулку (AAPM)"});
 Object.assign(window.I18N["pt"], {"ic_aapm": "Manual de Procedimentos de Asilo Afirmativo (AAPM)"});
 Object.assign(window.I18N["bn"], {"ic_aapm": "অ্যাফার্মেটিভ আশ্রয় প্রক্রিয়া ম্যানুয়াল (AAPM)"});
+Object.assign(window.I18N["en"], {"ic_hrr": "Human Rights Report"});
+Object.assign(window.I18N["es"], {"ic_hrr": "Informe de Derechos Humanos"});
+Object.assign(window.I18N["ru"], {"ic_hrr": "Доклад о правах человека"});
+Object.assign(window.I18N["zh"], {"ic_hrr": "人权报告"});
+Object.assign(window.I18N["ar"], {"ic_hrr": "تقرير حقوق الإنسان"});
+Object.assign(window.I18N["hi"], {"ic_hrr": "मानवाधिकार रिपोर्ट"});
+Object.assign(window.I18N["pl"], {"ic_hrr": "Raport o prawach człowieka"});
+Object.assign(window.I18N["tl"], {"ic_hrr": "Ulat sa Karapatang Pantao"});
+Object.assign(window.I18N["vi"], {"ic_hrr": "Báo cáo Nhân quyền"});
+Object.assign(window.I18N["ko"], {"ic_hrr": "인권 보고서"});
+Object.assign(window.I18N["ht"], {"ic_hrr": "Rapò sou Dwa Moun"});
+Object.assign(window.I18N["uk"], {"ic_hrr": "Доповідь про права людини"});
+Object.assign(window.I18N["pt"], {"ic_hrr": "Relatório de Direitos Humanos"});
+Object.assign(window.I18N["bn"], {"ic_hrr": "মানবাধিকার প্রতিবেদন"});
