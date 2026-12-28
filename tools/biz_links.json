@@ -16,16 +16,16 @@ null,
 "https://www.commerce.alaska.gov/web/cbpl/Corporations.aspx",
 "https://www.commerce.alaska.gov/web/cbpl/Corporations/CreateFileNewEntity",
 "https://www.commerce.alaska.gov/cbp/main/search/entities",
-"https://www.commerce.alaska.gov/web/cbpl/Corporations/BiennialReports.aspx",
+"https://www.commerce.alaska.gov/web/cbpl/Corporations/OnlineFilingInstructionsBR",
 null
 ],
 "AZ": [
 "Arizona Corporation Commission \u2014 Corporations Division",
-"https://azcc.gov/corporations",
-"https://azcc.gov/corporations/forms/corporation-forms",
-"https://ecorp.azcc.gov/EntitySearch/Index",
-"https://azcc.gov/corporations/forms/corporation-forms",
-"https://azsos.gov/business/trade-names-trademarks"
+"https://www.azcc.gov/corporations/home",
+"https://ArizonaBusinessCenter.azcc.gov/",
+"https://ArizonaBusinessCenter.azcc.gov/businesssearch",
+"https://ArizonaBusinessCenter.azcc.gov/",
+"https://azsos.gov/business/tntm"
 ],
 "AR": [
 "Arkansas Secretary of State \u2014 Business & Commercial Services",
@@ -113,12 +113,13 @@ null
 "IL": [
 "Illinois Secretary of State \u2014 Business Services",
 "https://www.ilsos.gov/departments/business-services.html",
-"https://www.ilsos.gov/departments/business-services/limited-liability-companies.html",
-"https://www.ilsos.gov/departments/business-services/business-searches.html",
+"https://www.ilsos.gov/departments/business-services/incorporation.html",
+"https://apps.ilsos.gov/businessentitysearch/",
 "https://www.ilsos.gov/departments/business-services/annual-reports.html",
 null,
 {
-"corp": "https://www.ilsos.gov/departments/business-services/business-not-for-profit.html"
+"corp": "https://www.ilsos.gov/departments/business-services/business-not-for-profit.html",
+"llc": "https://www.ilsos.gov/departments/business-services/limited-liability-companies.html"
 }
 ],
 "IN": [
@@ -132,7 +133,7 @@ null
 "IA": [
 "Iowa Secretary of State \u2014 Business Services",
 "https://sos.iowa.gov/businesses/business-entity-forms-and-fees",
-"https://fast.sos.iowa.gov/",
+"https://filings.sos.iowa.gov/",
 "https://sos.iowa.gov/search/business/search.aspx",
 "https://help.sos.iowa.gov/how-do-i-file-biennial-report",
 null
@@ -180,10 +181,14 @@ null
 "MA": [
 "Massachusetts Secretary of the Commonwealth \u2014 Corporations Division",
 "https://www.sec.state.ma.us/divisions/corporations/corporations.htm",
-"https://corp.sec.state.ma.us/corpweb/",
+"https://corp.sec.state.ma.us/corpweb/loginsystem/externallogin.aspx",
 "https://corp.sec.state.ma.us/corpweb/CorpSearch/CorpSearch.aspx",
-"https://www.sec.state.ma.us/divisions/corporations/filing-annual-reports.htm",
-null
+"https://corp.sec.state.ma.us/corpweb/loginsystem/externallogin.aspx",
+null,
+{
+"llc": "https://www.sec.state.ma.us/divisions/corporations/filing-by-subject/limited-liability/corporations-limited-liability-company.htm",
+"corp": "https://www.sec.state.ma.us/divisions/corporations/filing-by-subject/corporations/corporations-domestic.htm"
+}
 ],
 "MI": [
 "Michigan LARA \u2014 Corporations Division",
@@ -274,7 +279,11 @@ null
 "https://filing.dos.ny.gov/",
 "https://apps.dos.ny.gov/publicInquiry/",
 "https://dos.ny.gov/biennial-statements-business-corporations-and-limited-liability-companies",
-null
+null,
+{
+"llc": "https://dos.ny.gov/node/35506",
+"corp": "https://dos.ny.gov/certificate-incorporation-domestic-business-corporation"
+}
 ],
 "NC": [
 "North Carolina Secretary of State \u2014 Business Registration",
