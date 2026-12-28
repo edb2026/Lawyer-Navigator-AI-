@@ -62,6 +62,30 @@ button,input,select,textarea{font:inherit}:focus-visible{outline:2px solid var(-
 </style>
 <style id="compact-header">nav{flex-wrap:nowrap!important;padding:6px 10px!important;gap:8px!important}.links{width:auto!important;gap:8px!important;flex-wrap:nowrap!important;justify-content:flex-end!important;flex-shrink:0}.logo{min-width:0;gap:6px}.logo svg{width:24px;height:24px;flex-shrink:0}.logo b{overflow:hidden;text-overflow:ellipsis}.homebtn{min-height:32px;padding:3px 8px!important}.links a.homebtn{padding:3px 8px!important}.langsel{min-height:32px;padding:2px 6px;max-width:120px}@media (max-width:600px){.logo b{font-size:.95rem}.logo i{display:none}.langsel{max-width:98px}}@media (max-width:400px){.homebtn span{display:none}}</style>
 <style id="hero-fold">.pickhero .tagline.fold-anim{overflow:hidden;transition:max-height .7s ease,opacity .45s ease,margin .7s ease}.pickhero .tagline.folded{max-height:0!important;opacity:0;margin-top:0!important;margin-bottom:0!important;overflow:hidden;pointer-events:none}.pickhero{transition:padding .7s ease}.pickhero.hfold{padding-top:6px}.pickhero .ct{transition:opacity .6s ease}.pickhero.hfold .ct{opacity:0}@media (prefers-reduced-motion:reduce){.pickhero,.pickhero .ct{transition:none}}</style>
+<style id="about-pop">html.abopen,html.abopen body{overflow:hidden}
+.aboutov{position:fixed;inset:0;z-index:9999;background:rgba(5,7,12,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:14px;cursor:pointer;animation:abfade .18s ease}
+.aboutcard{width:100%;max-width:520px;max-height:calc(100dvh - 28px);max-height:calc(100vh - 28px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#fbfaf6;color:#1d2230;border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.5);padding:18px 18px 12px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.4;text-align:left;outline:none;animation:abpop .2s ease}
+@supports (height:100dvh){.aboutcard{max-height:calc(100dvh - 28px)}}
+.aboutcard .abtitle{display:flex;align-items:center;gap:10px;margin:2px 0 8px;font-size:21px;font-weight:700;color:#14306e}
+.aboutcard .abtitle img{width:44px;height:44px;border-radius:22.5%;flex:none}
+.aboutcard .ablead{margin:0 0 12px}
+.aboutcard .abh{margin:14px 0 8px;font-size:16px;font-weight:700;color:#14306e}
+.aboutcard .ablist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.aboutcard .ablist li{display:flex;gap:10px;align-items:flex-start}
+.aboutcard .abico{width:40px;height:40px;border-radius:22.5%;flex:none;display:block;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.aboutcard .abico.aletter{background:linear-gradient(160deg,#fffdf7,#f3e4c4);overflow:hidden}.aboutcard .abico.aletter svg{width:100%;height:100%;display:block}
+.aboutcard .ablist b{display:block;font-weight:650}
+.aboutcard .ablist span{display:block;color:#4a5160;font-size:14px}
+.aboutcard .abfree{margin:12px 0 0;font-weight:600;color:#1f6b45}
+.aboutcard .abprem{margin-top:14px;background:linear-gradient(160deg,#fff6dc,#fbe8b4);border:1px solid #e3c470;border-radius:14px;padding:4px 14px 10px}
+.aboutcard .abprem em{font-style:normal;font-size:12px;font-weight:600;background:#14306e;color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.aboutcard .abprem ul{margin:0;padding-left:20px;display:grid;gap:5px;font-size:14px}
+.aboutcard .abnote{margin:8px 0 0;font-size:13px;color:#6b5a2a}
+.aboutcard .abdisc{margin:12px 0 0;font-size:13px;color:#5d6472}
+.aboutcard .abclose{margin:0 0 6px;text-align:center;font-size:12px;color:#7a8190}
+.aboutcard .abclose:last-child{margin:12px 0 0}
+@keyframes abfade{from{opacity:0}}@keyframes abpop{from{transform:scale(.96);opacity:0}}
+@media (prefers-reduced-motion:reduce){.aboutov,.aboutcard{animation:none}}</style>
 <style id="hero-fold2">.demo-strip{overflow:hidden;transition:max-height .7s ease,padding .7s ease,opacity .45s ease,border-width .7s ease}body.hfold .demo-strip{max-height:0!important;padding-top:0;padding-bottom:0;opacity:0;border-bottom-width:0}body.hfold #app{padding-top:4px;transition:padding .7s ease}body.hfold .pickhero.hfold{padding-top:0}body.hfold .pickhero .appgrid{margin-top:4px}body.hnoanim .demo-strip,body.hnoanim #app{transition:none}@media (prefers-reduced-motion:reduce){.demo-strip,#app{transition:none}}</style>
 <style id="hero-slow">.pickhero .tagline.fold-anim{transition:max-height 1.6s cubic-bezier(.45,0,.2,1),opacity 1.2s ease,margin 1.6s cubic-bezier(.45,0,.2,1)}.pickhero{transition:padding 1.6s cubic-bezier(.45,0,.2,1)}.pickhero .ct{transition:opacity 1.4s ease}.demo-strip{transition:max-height 1.6s cubic-bezier(.45,0,.2,1),padding 1.6s ease,opacity 1.2s ease,border-width 1.6s ease}body.hfold #app{transition:padding 1.6s cubic-bezier(.45,0,.2,1)}body.hnoanim .demo-strip,body.hnoanim #app{transition:none}@media (prefers-reduced-motion:reduce){.pickhero,.pickhero .ct,.pickhero .tagline.fold-anim,.demo-strip,#app{transition:none}}</style>
 </head>
@@ -150,6 +174,6 @@ footer{max-width:1000px;margin:0 auto;padding:26px 16px 40px;color:var(--muted);
 <script src="i18n-delay.js?v=130"></script><script src="free-states.js?v=130"></script><script src="free.js?v=130"></script><script src="state-links.js?v=130"></script><script src="biz-reg.js?v=132"></script>
 <script src="states.js?v=130"></script>
 <script src="../pricing/config.js?v=130"></script><script src="../pricing/pay.js?v=130"></script>
-<script src="app.js?v=132"></script>
+<script src="app.js?v=133"></script>
 </body>
 </html>

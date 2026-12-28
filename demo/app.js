@@ -390,6 +390,67 @@ function heroFold() {
   HERO.lang = LANG; HERO.done = false; HERO.open = false; clearTimeout(HERO.timer);
   HERO.timer = setTimeout(heroCollapse, 3000);
 }
+/* "About this site" pop-up: the first home icon (it must always stay first in the grid). English only, at the owner's request.
+   Tap anywhere (inside or outside the card) or press Esc to close. Keep this list in the same order as the home icons. */
+const ABOUT_ITEMS = [
+  [null, "Understand a legal letter", "Take a photo of a letter or document. We explain it in plain words and show the deadline."],
+  ["news.webp", "News without confusion", "New immigration updates from official U.S. government sources: USCIS, the immigration courts (EOIR), ICE and the Federal Register. Each item links to the official original."],
+  ["lawyer.webp", "Find a Lawyer for All Legal Issues", "Choose the kind of legal help you need and your state. Check a lawyer's license against official state records."],
+  ["congress.webp", "Get help from your member of Congress", "Case stuck with USCIS or another federal agency? Find your representative and senators by ZIP code and make a sample letter asking their office for help."],
+  ["bill.webp", "Get help paying your medical bill", "Coming soon: help to understand a medical bill and find ways to pay it."],
+  ["uscis.webp?v=2", "Check USCIS case status", "Opens the official USCIS case status page."],
+  ["eoir.webp", "Check immigration court case status", "Opens the official immigration court (EOIR) case information page."],
+  ["irs.webp?v=2", "Visit the Official IRS Website", "Opens the sign-in to your IRS online account on the official IRS website."],
+  ["itin.webp", "ITIN: Visit the Official IRS Website", "The official IRS page on how to apply for an ITIN, in your language where the IRS offers it."],
+  ["feecourt.webp", "Pay the annual asylum fee: case in immigration court", "Opens the official EOIR payment portal."],
+  ["feeuscis.webp?v=2", "Pay the annual asylum fee: case with USCIS", "Opens the official USCIS page for paying the annual asylum fee."],
+  ["aapm.webp", "Affirmative Asylum Procedures Manual (AAPM)", "The official USCIS manual on how affirmative asylum cases are handled (PDF)."],
+  ["hrreport.webp", "Human Rights Report: U.S. State Department", "Official State Department human rights reports for every country, often used in asylum cases."],
+  ["hrrintl.webp", "Human Rights Reports International", "Country reports from six independent organizations: Human Rights Watch, Amnesty International, Forum 18, USCIRF, Freedom House and Reporters Without Borders."],
+  ["bizreg.webp", "Business Registration – All 50 States", "Official state websites to register an LLC, corporation, nonprofit or business name in all 50 states and Washington, DC, with a short guide for each state."],
+  ["delaytime.webp", "Case delayed? Check processing time", "How to compare your case with USCIS processing times and send an inquiry (e-Request) when it is outside normal time."],
+  ["delaycall.webp", "Call USCIS", "The USCIS Contact Center number, hours and what to have ready for the call."],
+  ["mandamus.webp", "Mandamus lawsuit for a delayed case", "What a Mandamus lawsuit is, when lawyers consider it and which documents you need, with a quick way to find an immigration lawyer."],
+  ["greencard.webp?v=2", "Green Card Lottery", "Links only to the official DV program website of the State Department."],
+  ["free.webp", "Free legal & other assistance", "Free legal aid in every state, help in your language, and official government benefits."],
+  ["account.webp", "My Account", "Coming soon."],
+  ["reviews.webp?v=2", "Leave a Review", "Share your experience with a lawyer. We check every review before it appears."],
+];
+const ABOUT_PREMIUM = [
+  "Unlimited letter explanations",
+  "Immigration news by email, only on the topics you choose",
+  "A breakdown of every news item: is it law yet or only a plan, when it takes effect, who it applies to, what it means and does not mean, which steps to take and which dates may matter",
+  "5 questions to ask a lawyer about each news item, for your situation",
+  "A sample letter about a medical bill",
+  "Unlimited letters to your member of Congress",
+  "Country conditions: a collection of sources and a report (PDF) on any country, for asylum cases",
+  "A personal live assistant to help prepare a letter to any office (immigration, insurance, medical) where a lawyer's signature is not required",
+];
+function aboutOpen() {
+  if (document.getElementById("aboutov")) return;
+  const letterIco = document.querySelector(".appic .aletter")?.outerHTML.replace('class="aimg aletter"', 'class="abico aletter"') || "";
+  const ov = document.createElement("div");
+  ov.id = "aboutov"; ov.className = "aboutov"; ov.lang = "en"; ov.dir = "ltr";
+  ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "About Smart Lawyer Navigator");
+  ov.innerHTML = `<div class="aboutcard" tabindex="-1">
+    <p class="abclose">Tap anywhere to close</p>
+    <h2 class="abtitle"><img src="icons/about.webp" alt="" width="44" height="44"> Smart Lawyer Navigator</h2>
+    <p class="ablead">A free guide for immigrants and anyone in the U.S. who needs legal help. In one place you can understand a legal letter, find and check a lawyer, reach official government services for immigration, taxes and business, and find free help, in 14 languages.</p>
+    <h3 class="abh">What you will find here</h3>
+    <ol class="ablist">${ABOUT_ITEMS.map(([ic, name, d]) => `<li>${ic ? `<img class="abico" src="icons/${ic}" alt="" width="40" height="40" loading="lazy">` : letterIco}<div><b>${esc(name)}</b><span>${esc(d)}</span></div></li>`).join("")}</ol>
+    <p class="abfree">Everything above is free to use today.</p>
+    <div class="abprem"><h3 class="abh">Premium subscription <em>coming soon</em></h3>
+    <ul>${ABOUT_PREMIUM.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    <p class="abnote">Premium is not available yet. The features and the price are preliminary and may change.</p></div>
+    <p class="abdisc">Smart Lawyer Navigator is not a law firm and not a government agency. General information, not legal advice.</p>
+    <p class="abclose">Tap anywhere to close</p></div>`;
+  const close = () => { ov.remove(); document.documentElement.classList.remove("abopen"); removeEventListener("keydown", esck); document.getElementById("aboutbtn")?.focus(); };
+  const esck = e => { if (e.key === "Escape") close(); };
+  ov.addEventListener("click", close);
+  addEventListener("keydown", esck);
+  document.body.appendChild(ov); document.documentElement.classList.add("abopen");
+  ov.querySelector(".aboutcard").focus({ preventScroll: true });
+}
 let HOME_LAWYERS_OPEN = false;
 function home() {
   stripText();
@@ -401,6 +462,7 @@ function home() {
   const pick = started ? "" : `<section class="hero pickhero">${courthouse()}
     ${taglineHtml()}
     <nav class="appgrid">
+      <button type="button" class="appic" id="aboutbtn" aria-haspopup="dialog"><img class="aimg" src="icons/about.webp" alt="" width="180" height="180"><span class="alab" lang="en">About us: what we offer</span></button>
       <a class="appic" href="#letter"><span class="aimg aletter"><svg class="envico" viewBox="-14 -20 152 152" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#2a2522" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 46 58 14q4-2.6 8 0l46 32v46H12Z" fill="#ec9a2f"/><g transform="rotate(4 62 44)"><rect x="28" y="18" width="62" height="54" rx="3" fill="#fff"/><path d="M38 32h40M38 42h40M38 52h40" stroke="#ebbfa6" stroke-width="3.4"/></g><path d="M12 46 62 74l50-28v46H12Z" fill="#f4b04a"/><path d="M12 92 55 62q7-5 14 0l43 30Z" fill="#f3ae47"/><circle cx="104" cy="22" r="16" fill="#d9534f"/><path d="M100 17l6-4v20" stroke="#fff" stroke-width="4.2"/></svg></span><span class="alab">${esc(t("letter_title"))}</span></a>
       <a class="appic" href="#news"><img class="aimg" src="icons/news.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_news"))}</span></a>
       <button type="button" class="appic" id="lawbtn" aria-expanded="${HOME_LAWYERS_OPEN}" aria-controls="lawpanel"><img class="aimg" src="icons/lawyer.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_law"))}</span></button>
@@ -447,6 +509,7 @@ function home() {
   const sq = $("#stq");
   if (sq) sq.oninput = () => { const v = sq.value.trim().toLowerCase(); document.querySelectorAll("#stgrid .chip").forEach(b => b.hidden = v && !b.dataset.find.includes(v)); };
   const nfa = $("#nyfall"); if (nfa) nfa.onclick = () => { NYF_ALL = true; home(); document.querySelector(".nyfed")?.scrollIntoView({ block: "start" }); };
+  const ab = $("#aboutbtn"); if (ab) ab.onclick = aboutOpen;
   const lb = $("#lawbtn"), lp = $("#lawpanel");
   if (lb && lp) lb.onclick = () => { HOME_LAWYERS_OPEN = lp.hidden; lp.hidden = !HOME_LAWYERS_OPEN; lb.setAttribute("aria-expanded", HOME_LAWYERS_OPEN); if (HOME_LAWYERS_OPEN) lp.scrollIntoView({ behavior: "smooth", block: "start" }); };
   document.querySelectorAll(".chst").forEach(b => b.onclick = () => {   // pick another state: back to the list of all states
