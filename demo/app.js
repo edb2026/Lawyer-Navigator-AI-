@@ -901,7 +901,7 @@ function hrIntlPage() {
   const go = (u, cls, inner) => `<a${cls ? ` class="${cls}"` : ""} href="${esc(u)}" target="_blank" rel="noopener">${inner}</a>`;
   $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle"><img src="icons/hrrintl.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("ic_hrri"))}</h1>
     <p class="muted">${esc(t("hri_intro"))}</p>
-    <ol class="hrilist">${HRI_SRC.map(([name, ic, d, u, l], i) => `<li class="hrirow">${go(u, "hrilogo", `<img src="icons/hri/${ic}.webp" alt="${esc(name)}" width="64" height="64">`)}<div class="hritxt"><h2 class="hriname">${go(u, "", `${i + 1}. <span lang="en">${esc(name)}</span>`)}</h2><p>${esc(t(d))}</p>${go(u, "hrilink", esc(t(l)) + " ↗")}</div></li>`).join("")}</ol>
+    <ol class="hrilist">${HRI_SRC.map(([name, ic, d, u, l], i) => `<li class="hrirow">${go(u, "hrilogo", `<img src="icons/hri/${ic}.webp?v=2" alt="${esc(name)}" width="64" height="64">`)}<div class="hritxt"><h2 class="hriname">${go(u, "", `${i + 1}. <span lang="en">${esc(name)}</span>`)}</h2><p>${esc(t(d))}</p>${go(u, "hrilink", esc(t(l)) + " ↗")}</div></li>`).join("")}</ol>
     <p class="small muted">${esc(t("hri_note"))}</p></section>`;
 }
 /* ---------- country reports: US State Department human rights reports (list in demo/countries.js) ---------- */
