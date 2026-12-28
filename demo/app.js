@@ -1,6 +1,9 @@
 /* Smart Lawyer Navigator — browser demo. Port of backend/app/core (triage, matching, scoring, reports). */
 {
 const D = window.D, I18N = window.I18N, LANG_LIST = window.LANG_LIST;
+/* AAPM caption kept here too, so a stale cached translations file can never show the raw key */
+{ const AAPM = {en: "Affirmative Asylum Procedures Manual (AAPM)", es: "Manual de Procedimientos de Asilo Afirmativo (AAPM)", ru: "Руководство по процедурам убежища (AAPM)", zh: "主动庇护程序手册 (AAPM)", ar: "دليل إجراءات اللجوء الإيجابي (AAPM)", hi: "सकारात्मक शरण प्रक्रिया मैनुअल (AAPM)", pl: "Podręcznik procedur azylowych (AAPM)", tl: "Manwal ng mga Pamamaraan sa Affirmative Asylum (AAPM)", vi: "Sổ tay Thủ tục Tị nạn Chủ động (AAPM)", ko: "적극적 망명 절차 매뉴얼 (AAPM)", ht: "Manyèl Pwosedi Azil Afimatif (AAPM)", uk: "Посібник із процедур надання притулку (AAPM)", pt: "Manual de Procedimentos de Asilo Afirmativo (AAPM)", bn: "অ্যাফার্মেটিভ আশ্রয় প্রক্রিয়া ম্যানুয়াল (AAPM)"};
+  for (const l in AAPM) if (I18N[l] && !I18N[l].ic_aapm) I18N[l].ic_aapm = AAPM[l]; }
 const YEAR = new Date().getFullYear();
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
