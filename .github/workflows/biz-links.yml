@@ -1,0 +1,36 @@
+name: Check state business registration links
+
+# Opens every official link in tools/biz_links.json and writes tools/biz_links_report.json.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/biz_links.json", "tools/check_biz_links.py", ".github/workflows/biz-links.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-commits
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Check links
+        run: python tools/check_biz_links.py
+      - name: Commit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git add tools/biz_links_report.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Business registration links: check report"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done
+          exit 1

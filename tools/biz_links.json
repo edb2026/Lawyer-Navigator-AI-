@@ -1,0 +1,421 @@
+{
+"states": {
+"AL": [
+"Alabama Secretary of State \u2014 Business Entities",
+"https://www.sos.alabama.gov/business-entities",
+"https://www.sos.alabama.gov/business-entities/online-services",
+"https://arc-sos.state.al.us/CGI/CORPNAME.MBR/INPUT",
+"https://www.revenue.alabama.gov/business-privilege-tax/",
+null
+],
+"AK": [
+"Alaska Division of Corporations, Business and Professional Licensing",
+"https://www.commerce.alaska.gov/web/cbpl/Corporations.aspx",
+"https://www.commerce.alaska.gov/web/cbpl/Corporations/CreateFileNewEntity.aspx",
+"https://www.commerce.alaska.gov/cbp/main/search/entities",
+"https://www.commerce.alaska.gov/web/cbpl/Corporations/BiennialReports.aspx",
+null
+],
+"AZ": [
+"Arizona Corporation Commission \u2014 Corporations Division",
+"https://azcc.gov/divisions/corporations",
+"https://ecorp.azcc.gov/",
+"https://ecorp.azcc.gov/EntitySearch/Index",
+"https://azcc.gov/corporations/annual-reports",
+"https://azsos.gov/business/trade-names-trademarks"
+],
+"AR": [
+"Arkansas Secretary of State \u2014 Business & Commercial Services",
+"https://www.sos.arkansas.gov/business-commercial-services-bcs",
+"https://www.sos.arkansas.gov/corps/incorp/",
+"https://www.ark.org/corp-search/",
+"https://www.ark.org/sos/franchisetax/",
+null
+],
+"CA": [
+"California Secretary of State \u2014 Business Programs",
+"https://www.sos.ca.gov/business-programs/business-entities",
+"https://bizfileonline.sos.ca.gov/",
+"https://bizfileonline.sos.ca.gov/search/business",
+"https://www.sos.ca.gov/business-programs/business-entities/statements",
+null
+],
+"CO": [
+"Colorado Secretary of State \u2014 Business",
+"https://www.coloradosos.gov/pubs/business/main.htm",
+"https://www.coloradosos.gov/pubs/business/fileDocument.html",
+"https://www.coloradosos.gov/biz/BusinessEntityCriteriaExt.do",
+"https://www.coloradosos.gov/pubs/business/periodicReport.html",
+null
+],
+"CT": [
+"Connecticut Secretary of the State \u2014 Business Services",
+"https://portal.ct.gov/sots/business-services",
+"https://business.ct.gov/",
+"https://service.ct.gov/business/s/onlinebusinesssearch",
+"https://portal.ct.gov/sots/business-services/annual-reports",
+null
+],
+"DE": [
+"Delaware Division of Corporations",
+"https://corp.delaware.gov/",
+"https://corp.delaware.gov/howtoform/",
+"https://icis.corp.delaware.gov/ecorp/entitysearch/namesearch.aspx",
+"https://corp.delaware.gov/paytaxes/",
+null
+],
+"DC": [
+"DC Department of Licensing and Consumer Protection \u2014 Corporations",
+"https://dlcp.dc.gov/service/corporate-registration",
+"https://corponline.dlcp.dc.gov/",
+"https://corponline.dlcp.dc.gov/",
+"https://dlcp.dc.gov/service/file-biennial-report",
+null
+],
+"FL": [
+"Florida Department of State \u2014 Division of Corporations (Sunbiz)",
+"https://dos.fl.gov/sunbiz/",
+"https://dos.fl.gov/sunbiz/start-business/efile/",
+"https://search.sunbiz.org/Inquiry/CorporationSearch/ByName",
+"https://dos.fl.gov/sunbiz/manage-business/efile/annual-report/",
+"https://dos.fl.gov/sunbiz/start-business/efile/fl-fictitious-name-registration/"
+],
+"GA": [
+"Georgia Secretary of State \u2014 Corporations Division",
+"https://sos.ga.gov/corporations-division-georgia-secretary-states-office",
+"https://ecorp.sos.ga.gov/",
+"https://ecorp.sos.ga.gov/BusinessSearch",
+"https://ecorp.sos.ga.gov/AnnualRegistration",
+null
+],
+"HI": [
+"Hawaii Business Registration Division (DCCA)",
+"https://cca.hawaii.gov/breg/",
+"https://hbe.ehawaii.gov/BizEx/home.eb",
+"https://hbe.ehawaii.gov/documents/search.html",
+"https://hbe.ehawaii.gov/annuals/welcome.html",
+"https://cca.hawaii.gov/breg/registration/tradename/"
+],
+"ID": [
+"Idaho Secretary of State \u2014 Business Services",
+"https://sos.idaho.gov/business-services/",
+"https://sosbiz.idaho.gov/",
+"https://sosbiz.idaho.gov/search/business",
+"https://sosbiz.idaho.gov/",
+null
+],
+"IL": [
+"Illinois Secretary of State \u2014 Business Services",
+"https://www.ilsos.gov/departments/business_services/home.html",
+"https://www.ilsos.gov/departments/business_services/organization/home.html",
+"https://apps.ilsos.gov/businessentitysearch/",
+"https://www.ilsos.gov/departments/business_services/annual_reports.html",
+null
+],
+"IN": [
+"Indiana Secretary of State \u2014 INBiz",
+"https://inbiz.in.gov/",
+"https://inbiz.in.gov/start-business",
+"https://bsd.sos.in.gov/publicbusinesssearch",
+"https://inbiz.in.gov/manage-business/business-entity-report",
+null
+],
+"IA": [
+"Iowa Secretary of State \u2014 Business Services",
+"https://sos.iowa.gov/business/",
+"https://fast.sos.iowa.gov/",
+"https://sos.iowa.gov/search/business/search.aspx",
+"https://sos.iowa.gov/business/BiennialReport.html",
+null
+],
+"KS": [
+"Kansas Secretary of State \u2014 Business Services",
+"https://sos.ks.gov/business/business.html",
+"https://www.kansas.gov/businesscenter/",
+"https://www.sos.ks.gov/eforms/BusinessEntity/Search.aspx",
+"https://sos.ks.gov/business/annual-reports.html",
+null
+],
+"KY": [
+"Kentucky Secretary of State \u2014 Business Filings",
+"https://www.sos.ky.gov/bus/business-filings/Pages/default.aspx",
+"https://web.sos.ky.gov/fasttrack/",
+"https://web.sos.ky.gov/bussearchnprofile/search.aspx",
+"https://www.sos.ky.gov/bus/business-filings/Pages/Annual-Reports.aspx",
+null
+],
+"LA": [
+"Louisiana Secretary of State \u2014 Commercial Division",
+"https://www.sos.la.gov/BusinessServices/Pages/default.aspx",
+"https://geauxbiz.sos.la.gov/",
+"https://coraweb.sos.la.gov/commercialsearch/commercialsearch.aspx",
+"https://www.sos.la.gov/BusinessServices/FileBusinessDocuments/FileAnnualReports/Pages/default.aspx",
+null
+],
+"ME": [
+"Maine Secretary of State \u2014 Corporations",
+"https://www.maine.gov/sos/cec/corp/",
+"https://www.maine.gov/sos/cec/corp/corp.html",
+"https://apps3.web.maine.gov/nei-sos-icrs/ICRS?MainPage=x",
+"https://www.maine.gov/sos/cec/corp/annualrpt.html",
+null
+],
+"MD": [
+"Maryland State Department of Assessments and Taxation (SDAT)",
+"https://dat.maryland.gov/businesses/Pages/default.aspx",
+"https://businessexpress.maryland.gov/",
+"https://egov.maryland.gov/BusinessExpress/EntitySearch",
+"https://dat.maryland.gov/businesses/Pages/Annual-Report-Personal-Property-Return.aspx",
+null
+],
+"MA": [
+"Massachusetts Secretary of the Commonwealth \u2014 Corporations Division",
+"https://www.sec.state.ma.us/divisions/corporations/corporations.htm",
+"https://corp.sec.state.ma.us/corpweb/",
+"https://corp.sec.state.ma.us/corpweb/CorpSearch/CorpSearch.aspx",
+"https://www.sec.state.ma.us/divisions/corporations/filing-annual-reports.htm",
+null
+],
+"MI": [
+"Michigan LARA \u2014 Corporations Division",
+"https://www.michigan.gov/lara/bureau-list/cscl/corps",
+"https://mibusinessregistry.lara.state.mi.us/",
+"https://mibusinessregistry.lara.state.mi.us/search/business",
+"https://www.michigan.gov/lara/bureau-list/cscl/corps/annual-reports",
+null
+],
+"MN": [
+"Minnesota Secretary of State \u2014 Business",
+"https://www.sos.state.mn.us/business-liens/",
+"https://mblsportal.sos.mn.gov/",
+"https://mblsportal.sos.mn.gov/Business/Search",
+"https://www.sos.state.mn.us/business-liens/annual-renewals/",
+null
+],
+"MS": [
+"Mississippi Secretary of State \u2014 Business Services",
+"https://www.sos.ms.gov/business-services",
+"https://corp.sos.ms.gov/corp/portal/c/portal.aspx",
+"https://corp.sos.ms.gov/corpreporting/Corp/BusinessSearch3",
+"https://www.sos.ms.gov/business-services/annual-reports",
+null
+],
+"MO": [
+"Missouri Secretary of State \u2014 Business Services",
+"https://www.sos.mo.gov/business",
+"https://bsd.sos.mo.gov/",
+"https://bsd.sos.mo.gov/BusinessEntity/BESearch.aspx?SearchType=0",
+"https://www.sos.mo.gov/business/corporations/annualreports",
+null
+],
+"MT": [
+"Montana Secretary of State \u2014 Business Services",
+"https://sosmt.gov/business/",
+"https://biz.sosmt.gov/",
+"https://biz.sosmt.gov/search/business",
+"https://sosmt.gov/business/annual-reports/",
+null
+],
+"NE": [
+"Nebraska Secretary of State \u2014 Business Services",
+"https://sos.nebraska.gov/business-services",
+"https://www.nebraska.gov/apps-sos-edocs/",
+"https://www.nebraska.gov/sos/corp/corpsearch.cgi",
+"https://www.nebraska.gov/apps-sos-corp-annual/",
+null
+],
+"NV": [
+"Nevada Secretary of State \u2014 Business Entities",
+"https://www.nvsos.gov/sos/businesses",
+"https://www.nvsilverflume.gov/",
+"https://esos.nv.gov/EntitySearch/OnlineEntitySearch",
+"https://www.nvsos.gov/sos/businesses/commercial-recordings/annual-list",
+null
+],
+"NH": [
+"New Hampshire Secretary of State \u2014 Corporation Division",
+"https://www.sos.nh.gov/corporation-ucc-securities",
+"https://quickstart.sos.nh.gov/online/",
+"https://quickstart.sos.nh.gov/online/BusinessInquire/",
+"https://www.sos.nh.gov/corporation-ucc-securities/corporation/annual-reports",
+null
+],
+"NJ": [
+"New Jersey Division of Revenue and Enterprise Services",
+"https://business.nj.gov/",
+"https://www.njportal.com/DOR/BusinessFormation/",
+"https://www.njportal.com/DOR/BusinessNameSearch/",
+"https://www.njportal.com/DOR/AnnualReports/",
+null
+],
+"NM": [
+"New Mexico Secretary of State \u2014 Business Services",
+"https://www.sos.nm.gov/business-services/",
+"https://enterprise.sos.nm.gov/",
+"https://enterprise.sos.nm.gov/search/business",
+"https://www.sos.nm.gov/business-services/annual-reports/",
+null
+],
+"NY": [
+"New York Department of State \u2014 Division of Corporations",
+"https://dos.ny.gov/division-corporations-state-records-and-uniform-commercial-code",
+"https://filing.dos.ny.gov/",
+"https://apps.dos.ny.gov/publicInquiry/",
+"https://dos.ny.gov/biennial-statements-business-corporations",
+null
+],
+"NC": [
+"North Carolina Secretary of State \u2014 Business Registration",
+"https://www.sosnc.gov/divisions/business_registration",
+"https://www.sosnc.gov/online_services/business_registration/",
+"https://www.sosnc.gov/online_services/search/by_title/_Business_Registration",
+"https://www.sosnc.gov/divisions/business_registration/annual_reports",
+null
+],
+"ND": [
+"North Dakota Secretary of State \u2014 Business",
+"https://www.sos.nd.gov/business/",
+"https://firststop.sos.nd.gov/",
+"https://firststop.sos.nd.gov/search/business",
+"https://www.sos.nd.gov/business/annual-reports/",
+null
+],
+"OH": [
+"Ohio Secretary of State \u2014 Business Services",
+"https://www.ohiosos.gov/businesses/",
+"https://www.ohiobusinesscentral.gov/",
+"https://businesssearch.ohiosos.gov/",
+"https://www.ohiosos.gov/businesses/",
+null
+],
+"OK": [
+"Oklahoma Secretary of State \u2014 Business",
+"https://www.sos.ok.gov/business/",
+"https://www.sos.ok.gov/corp/filing.aspx",
+"https://www.sos.ok.gov/corp/corpinquiryfind.aspx",
+"https://www.sos.ok.gov/business/annual-certificate.aspx",
+null
+],
+"OR": [
+"Oregon Secretary of State \u2014 Corporation Division",
+"https://sos.oregon.gov/business/Pages/default.aspx",
+"https://sos.oregon.gov/business/Pages/register.aspx",
+"https://sos.oregon.gov/business/pages/find.aspx",
+"https://sos.oregon.gov/business/Pages/renew.aspx",
+null
+],
+"PA": [
+"Pennsylvania Department of State \u2014 Bureau of Corporations",
+"https://www.pa.gov/agencies/dos/programs/business",
+"https://file.dos.pa.gov/",
+"https://file.dos.pa.gov/search/business",
+"https://www.pa.gov/agencies/dos/programs/business/annual-reports",
+null
+],
+"RI": [
+"Rhode Island Secretary of State \u2014 Business Services",
+"https://www.sos.ri.gov/divisions/business-services",
+"https://business.sos.ri.gov/",
+"https://business.sos.ri.gov/CorpWeb/CorpSearch/CorpSearch.aspx",
+"https://www.sos.ri.gov/divisions/business-services/annual-reports",
+null
+],
+"SC": [
+"South Carolina Secretary of State \u2014 Business Filings",
+"https://sos.sc.gov/online-filings",
+"https://businessfilings.sc.gov/",
+"https://businessfilings.sc.gov/BusinessFiling/Entity/Search",
+"https://dor.sc.gov/tax/corporate",
+null
+],
+"SD": [
+"South Dakota Secretary of State \u2014 Business Services",
+"https://sdsos.gov/business-services/default.aspx",
+"https://sosenterprise.sd.gov/BusinessServices/",
+"https://sosenterprise.sd.gov/BusinessServices/Business/FilingSearch.aspx",
+"https://sdsos.gov/business-services/corporations/annual-report.aspx",
+null
+],
+"TN": [
+"Tennessee Secretary of State \u2014 Business Services",
+"https://sos.tn.gov/businesses",
+"https://tnbear.tn.gov/",
+"https://tncab.tnsos.gov/business-entity-search",
+"https://sos.tn.gov/businesses/guides/annual-reports",
+null
+],
+"TX": [
+"Texas Secretary of State \u2014 Corporations Section",
+"https://www.sos.state.tx.us/corp/index.shtml",
+"https://www.sos.state.tx.us/corp/sosda/index.shtml",
+"https://comptroller.texas.gov/taxes/franchise/account-status/search",
+"https://comptroller.texas.gov/taxes/franchise/",
+null
+],
+"UT": [
+"Utah Division of Corporations and Commercial Code",
+"https://corporations.utah.gov/",
+"https://businessregistration.utah.gov/",
+"https://businessregistration.utah.gov/EntitySearch/OnlineEntitySearch",
+"https://corporations.utah.gov/business-entity-renewals/",
+null
+],
+"VT": [
+"Vermont Secretary of State \u2014 Corporations Division",
+"https://sos.vermont.gov/corporations/",
+"https://bizfilings.vermont.gov/",
+"https://bizfilings.vermont.gov/online/BusinessInquire/",
+"https://sos.vermont.gov/corporations/annual-reports/",
+null
+],
+"VA": [
+"Virginia State Corporation Commission \u2014 Clerk's Office",
+"https://www.scc.virginia.gov/pages/Clerk-s-Office",
+"https://cis.scc.virginia.gov/",
+"https://cis.scc.virginia.gov/EntitySearch/Index",
+"https://cis.scc.virginia.gov/",
+null
+],
+"WA": [
+"Washington Secretary of State \u2014 Corporations and Charities",
+"https://www.sos.wa.gov/corporations-charities",
+"https://ccfs.sos.wa.gov/",
+"https://ccfs.sos.wa.gov/#/BusinessSearch",
+"https://dor.wa.gov/manage-business/renew-update-your-business-license",
+null
+],
+"WV": [
+"West Virginia Secretary of State \u2014 Business",
+"https://sos.wv.gov/business/Pages/default.aspx",
+"https://onestop.wv.gov/",
+"https://apps.sos.wv.gov/business/corporations/",
+"https://sos.wv.gov/business/Pages/AnnualReport.aspx",
+null
+],
+"WI": [
+"Wisconsin Department of Financial Institutions \u2014 Corporations",
+"https://www.wdfi.org/corporations/",
+"https://www.wdfi.org/apps/CorpFormation/",
+"https://apps.dfi.wi.gov/apps/corpsearch/search.aspx",
+"https://www.wdfi.org/apps/AnnualReports/",
+null
+],
+"WY": [
+"Wyoming Secretary of State \u2014 Business Division",
+"https://sos.wyo.gov/Business/Default.aspx",
+"https://wyobiz.wyo.gov/Business/RegistrationInstr.aspx",
+"https://wyobiz.wyo.gov/Business/FilingSearch.aspx",
+"https://wyobiz.wyo.gov/Business/AnnualReport.aspx",
+null
+]
+},
+"extra": {
+"sba_register": "https://www.sba.gov/business-guide/launch-your-business/register-your-business",
+"sba_licenses": "https://www.sba.gov/business-guide/launch-your-business/apply-licenses-permits",
+"irs_ein": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+"irs_charities": "https://www.irs.gov/charities-non-profits",
+"irs_churches": "https://www.irs.gov/charities-non-profits/churches-religious-organizations",
+"wa_dor_license": "https://dor.wa.gov/open-business/apply-business-license",
+"wa_tradename": "https://dor.wa.gov/open-business/register-trade-name"
+}
+}
