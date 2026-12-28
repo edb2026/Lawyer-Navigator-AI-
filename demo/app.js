@@ -401,6 +401,7 @@ function home() {
       <a class="appic" href="${IRS_ITIN.replace('irs.gov/tin/', 'irs.gov/' + ({ es: "es/", zh: "zh-hans/", ko: "ko/", ru: "ru/", vi: "vi/", ht: "ht/" }[LANG] || "") + 'tin/')}" target="_blank" rel="noopener"><img class="aimg" src="icons/itin.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_itin"))}</span></a>
       <a class="appic" href="${IMM_LINKS[4][1]}" target="_blank" rel="noopener"><img class="aimg" src="icons/feecourt.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_feecourt"))}</span></a>
       <a class="appic" href="${IMM_LINKS[3][1]}" target="_blank" rel="noopener"><img class="aimg" src="icons/feeuscis.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_feeuscis"))}</span></a>
+      <a class="appic" href="${USCIS_AAPM}" target="_blank" rel="noopener"><img class="aimg" src="icons/aapm.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_aapm"))}</span></a>
       <a class="appic" href="#delay-time"><img class="aimg" src="icons/delaytime.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_dtime"))}</span></a>
       <a class="appic" href="#delay-call"><img class="aimg" src="icons/delaycall.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_dcall"))}</span></a>
       <a class="appic" href="#mandamus"><img class="aimg" src="icons/mandamus.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_mand"))}</span></a>
@@ -1520,6 +1521,7 @@ Return JSON {"en": "the letter in English"${native ? `, "native": "the same lett
   document.getElementById("cgletter")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 const IRS_ITIN = "https://www.irs.gov/tin/itin/how-to-apply-for-an-itin";   // official IRS page on applying for an ITIN (checked 2026-12-27)
+const USCIS_AAPM = "https://www.uscis.gov/sites/default/files/document/guides/AAPM.pdf";   // USCIS Affirmative Asylum Procedures Manual (official PDF)
 const IRS_OLA = "https://sa.www4.irs.gov/ola/";   // IRS Individual Online Account sign-in, linked from irs.gov/payments/online-account-for-individuals (checked 2026-12-27)
 /* USCIS case delay pages (facts checked on uscis.gov 2026-12-27) */
 const USCIS_PT = "https://egov.uscis.gov/processing-times/", USCIS_EREQ = "https://egov.uscis.gov/e-request/ccpt", USCIS_CC = "https://www.uscis.gov/contactcenter", USCIS_TEL = "tel:+18003755283";

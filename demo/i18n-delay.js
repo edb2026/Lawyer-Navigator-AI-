@@ -69,3 +69,17 @@ Object.assign(window.I18N["ht"], {"ic_itin": "ITIN: Ale sou sit ofisyèl IRS la"
 Object.assign(window.I18N["uk"], {"ic_itin": "ITIN: перейти на офіційний сайт IRS"});
 Object.assign(window.I18N["pt"], {"ic_itin": "ITIN: visite o site oficial do IRS"});
 Object.assign(window.I18N["bn"], {"ic_itin": "ITIN: IRS-এর অফিসিয়াল ওয়েবসাইটে যান"});
+Object.assign(window.I18N["en"], {"ic_aapm": "Affirmative Asylum Procedures Manual (AAPM)"});
+Object.assign(window.I18N["es"], {"ic_aapm": "Manual de Procedimientos de Asilo Afirmativo (AAPM)"});
+Object.assign(window.I18N["ru"], {"ic_aapm": "Руководство по процедурам убежища (AAPM)"});
+Object.assign(window.I18N["zh"], {"ic_aapm": "主动庇护程序手册 (AAPM)"});
+Object.assign(window.I18N["ar"], {"ic_aapm": "دليل إجراءات اللجوء الإيجابي (AAPM)"});
+Object.assign(window.I18N["hi"], {"ic_aapm": "सकारात्मक शरण प्रक्रिया मैनुअल (AAPM)"});
+Object.assign(window.I18N["pl"], {"ic_aapm": "Podręcznik procedur azylowych (AAPM)"});
+Object.assign(window.I18N["tl"], {"ic_aapm": "Manwal ng mga Pamamaraan sa Affirmative Asylum (AAPM)"});
+Object.assign(window.I18N["vi"], {"ic_aapm": "Sổ tay Thủ tục Tị nạn Chủ động (AAPM)"});
+Object.assign(window.I18N["ko"], {"ic_aapm": "적극적 망명 절차 매뉴얼 (AAPM)"});
+Object.assign(window.I18N["ht"], {"ic_aapm": "Manyèl Pwosedi Azil Afimatif (AAPM)"});
+Object.assign(window.I18N["uk"], {"ic_aapm": "Посібник із процедур надання притулку (AAPM)"});
+Object.assign(window.I18N["pt"], {"ic_aapm": "Manual de Procedimentos de Asilo Afirmativo (AAPM)"});
+Object.assign(window.I18N["bn"], {"ic_aapm": "অ্যাফার্মেটিভ আশ্রয় প্রক্রিয়া ম্যানুয়াল (AAPM)"});
