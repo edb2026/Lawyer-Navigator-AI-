@@ -952,6 +952,7 @@ function bizRegState(c) {
     <ol class="brlist">
       ${row(t("br_llc"), t("br_llc_d"), s.llc || s.file)}
       ${row(t("br_corp"), t("br_corp_d"), s.corp || s.file, s.corp ? "" : same(s.file))}
+      ${s.lic ? row(t("br_lic_h"), t("br_lic_d"), s.lic, `<p>${brGo(s.lic, esc(t("br_lic_btn")) + " ↗", "hrilink")}</p>`) : ""}
       ${row(t("br_np"), t("br_np_d"), s.np || s.corp || s.file, (s.np ? "" : `<p class="small muted">${esc(t("br_same"))}</p>`) + `<p>${brGo(B.fed.church, esc(t("br_irs_np")) + " ↗", "hrilink")}</p>`)}
       ${row(t("br_sp"), t("br_sp_d"), "", sp)}
       ${row(t("br_search"), t("br_search_d"), s.search)}

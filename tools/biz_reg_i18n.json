@@ -45,7 +45,10 @@
 "br_same": "The state uses one filing system for all business types, so this link opens the same place.",
 "br_after": "After you register",
 "br_checked": "Links checked {date}. Websites change; if a link does not open, use the state's official website above.",
-"br_dc": "Washington, DC"
+"br_dc": "Washington, DC",
+"br_lic_h": "Washington: business license",
+"br_lic_d": "After you register an LLC or a corporation with the Secretary of State, most businesses also need a state business license from the Department of Revenue: for example with gross income of $12,000 a year or more, employees, sales tax, or a name other than your own. The LLC is filed first, then the license.",
+"br_lic_btn": "Apply for a business license (Department of Revenue)"
 },
 "ru": {
 "ic_bizreg": "Регистрация бизнеса – все 50 штатов",
@@ -93,7 +96,10 @@
 "br_same": "В штате одна система подачи для всех видов бизнеса, поэтому ссылка ведёт туда же.",
 "br_after": "После регистрации",
 "br_checked": "Ссылки проверены {date}. Сайты меняются; если ссылка не открывается, зайдите на официальный сайт штата выше.",
-"br_dc": "Вашингтон, округ Колумбия"
+"br_dc": "Вашингтон, округ Колумбия",
+"br_lic_h": "Вашингтон: бизнес-лицензия",
+"br_lic_d": "После регистрации LLC или корпорации у Secretary of State большинству компаний нужна ещё бизнес-лицензия штата в Department of Revenue: например, при доходе от $12 000 в год, если есть сотрудники, нужно собирать налог с продаж или вы работаете не под своим именем. Сначала регистрируется LLC, потом лицензия.",
+"br_lic_btn": "Подать на бизнес-лицензию (Department of Revenue)"
 },
 "uk": {
 "ic_bizreg": "Реєстрація бізнесу – усі 50 штатів",
@@ -141,7 +147,10 @@
 "br_same": "У штаті одна система подання для всіх видів бізнесу, тому посилання веде туди ж.",
 "br_after": "Після реєстрації",
 "br_checked": "Посилання перевірено {date}. Сайти змінюються; якщо посилання не відкривається, скористайтеся офіційним сайтом штату вище.",
-"br_dc": "Вашингтон, округ Колумбія"
+"br_dc": "Вашингтон, округ Колумбія",
+"br_lic_h": "Вашингтон: бізнес-ліцензія",
+"br_lic_d": "Після реєстрації LLC або корпорації в Secretary of State більшості компаній потрібна ще бізнес-ліцензія штату в Department of Revenue: наприклад, при доході від $12 000 на рік, якщо є працівники, треба збирати податок з продажу або ви працюєте не під своїм іменем. Спочатку реєструється LLC, потім ліцензія.",
+"br_lic_btn": "Подати на бізнес-ліцензію (Department of Revenue)"
 },
 "es": {
 "ic_bizreg": "Registro de Empresas – Los 50 Estados",
@@ -189,7 +198,10 @@
 "br_same": "El estado usa un solo sistema para todos los tipos de empresa, así que este enlace abre el mismo lugar.",
 "br_after": "Después de registrarse",
 "br_checked": "Enlaces revisados el {date}. Los sitios cambian; si un enlace no abre, use el sitio oficial del estado de arriba.",
-"br_dc": "Washington, DC"
+"br_dc": "Washington, DC",
+"br_lic_h": "Washington: licencia comercial",
+"br_lic_d": "Después de registrar una LLC o una corporación ante el Secretary of State, la mayoría de las empresas también necesita una licencia comercial estatal del Department of Revenue: por ejemplo, con ingresos brutos de $12,000 al año o más, empleados, impuesto sobre las ventas o un nombre distinto al suyo. Primero se registra la LLC y luego la licencia.",
+"br_lic_btn": "Solicitar la licencia comercial (Department of Revenue)"
 },
 "pt": {
 "ic_bizreg": "Registro de Empresas – Todos os 50 Estados",
@@ -237,7 +249,10 @@
 "br_same": "O estado usa um único sistema para todos os tipos de empresa, então este link abre o mesmo lugar.",
 "br_after": "Depois do registro",
 "br_checked": "Links verificados em {date}. Os sites mudam; se um link não abrir, use o site oficial do estado acima.",
-"br_dc": "Washington, DC"
+"br_dc": "Washington, DC",
+"br_lic_h": "Washington: licença comercial",
+"br_lic_d": "Depois de registrar uma LLC ou corporação no Secretary of State, a maioria das empresas também precisa de uma licença comercial estadual do Department of Revenue: por exemplo, com receita bruta de US$ 12.000 por ano ou mais, funcionários, imposto sobre vendas ou um nome diferente do seu. Primeiro registra-se a LLC, depois a licença.",
+"br_lic_btn": "Pedir a licença comercial (Department of Revenue)"
 },
 "pl": {
 "ic_bizreg": "Rejestracja firmy – wszystkie 50 stanów",
@@ -285,7 +300,10 @@
 "br_same": "Stan ma jeden system dla wszystkich rodzajów firm, więc ten link otwiera to samo miejsce.",
 "br_after": "Po rejestracji",
 "br_checked": "Linki sprawdzone {date}. Strony się zmieniają; jeśli link się nie otwiera, skorzystaj z oficjalnej strony stanu powyżej.",
-"br_dc": "Waszyngton, DC"
+"br_dc": "Waszyngton, DC",
+"br_lic_h": "Waszyngton: licencja na działalność",
+"br_lic_d": "Po zarejestrowaniu LLC lub korporacji w Secretary of State większość firm potrzebuje też stanowej licencji na działalność z Department of Revenue: na przykład przy przychodzie od 12 000 USD rocznie, zatrudnianiu pracowników, podatku od sprzedaży lub nazwie innej niż własne nazwisko. Najpierw rejestruje się LLC, potem licencję.",
+"br_lic_btn": "Złóż wniosek o licencję (Department of Revenue)"
 },
 "zh": {
 "ic_bizreg": "企业注册 – 全部50个州",
@@ -333,7 +351,10 @@
 "br_same": "本州所有企业类型使用同一个提交系统，因此此链接打开同一位置。",
 "br_after": "注册之后",
 "br_checked": "链接检查日期：{date}。网站可能变化；如果链接打不开，请使用上面的州官方网站。",
-"br_dc": "华盛顿特区"
+"br_dc": "华盛顿特区",
+"br_lic_h": "华盛顿州：营业执照",
+"br_lic_d": "在州务卿 (Secretary of State) 注册 LLC 或公司后，大多数企业还需要向州税务局 (Department of Revenue) 申请州营业执照：例如年总收入达到 12,000 美元或以上、雇用员工、需要收取销售税，或使用非本人姓名的名称经营。先注册 LLC，再申请执照。",
+"br_lic_btn": "申请营业执照 (Department of Revenue)"
 },
 "ko": {
 "ic_bizreg": "사업자 등록 – 50개 주 전체",
@@ -381,7 +402,10 @@
 "br_same": "이 주는 모든 사업 형태에 하나의 제출 시스템을 쓰므로 이 링크도 같은 곳으로 연결됩니다.",
 "br_after": "등록한 뒤에",
 "br_checked": "링크 확인일: {date}. 웹사이트는 바뀔 수 있습니다. 링크가 열리지 않으면 위의 주 공식 웹사이트를 이용하세요.",
-"br_dc": "워싱턴 DC"
+"br_dc": "워싱턴 DC",
+"br_lic_h": "워싱턴주: 사업 면허",
+"br_lic_d": "Secretary of State에 LLC나 법인을 등록한 뒤에도 대부분의 사업체는 Department of Revenue에서 주 사업 면허를 받아야 합니다. 예를 들어 연 총수입이 12,000달러 이상이거나, 직원이 있거나, 판매세를 걷거나, 본인 이름이 아닌 상호를 쓰는 경우입니다. LLC를 먼저 등록하고 그다음 면허를 신청합니다.",
+"br_lic_btn": "사업 면허 신청 (Department of Revenue)"
 },
 "vi": {
 "ic_bizreg": "Đăng ký Doanh nghiệp – Cả 50 Tiểu bang",
@@ -429,7 +453,10 @@
 "br_same": "Tiểu bang dùng một hệ thống chung cho mọi loại hình doanh nghiệp, nên liên kết này mở cùng một nơi.",
 "br_after": "Sau khi đăng ký",
 "br_checked": "Liên kết được kiểm tra ngày {date}. Trang web có thể thay đổi; nếu liên kết không mở được, hãy dùng trang chính thức của tiểu bang ở trên.",
-"br_dc": "Washington, DC"
+"br_dc": "Washington, DC",
+"br_lic_h": "Washington: giấy phép kinh doanh",
+"br_lic_d": "Sau khi đăng ký LLC hoặc công ty với Secretary of State, đa số doanh nghiệp còn cần giấy phép kinh doanh của tiểu bang từ Department of Revenue: ví dụ khi tổng thu nhập từ 12.000 USD mỗi năm, có nhân viên, phải thu thuế bán hàng hoặc kinh doanh dưới tên khác tên mình. Đăng ký LLC trước, sau đó xin giấy phép.",
+"br_lic_btn": "Xin giấy phép kinh doanh (Department of Revenue)"
 },
 "tl": {
 "ic_bizreg": "Pagpaparehistro ng Negosyo – Lahat ng 50 Estado",
@@ -477,7 +504,10 @@
 "br_same": "Iisang sistema ang gamit ng estado para sa lahat ng uri ng negosyo, kaya pareho ang binubuksan ng link na ito.",
 "br_after": "Pagkatapos magparehistro",
 "br_checked": "Sinuri ang mga link noong {date}. Nagbabago ang mga website; kung hindi bumukas ang link, gamitin ang opisyal na website ng estado sa itaas.",
-"br_dc": "Washington, DC"
+"br_dc": "Washington, DC",
+"br_lic_h": "Washington: lisensya sa negosyo",
+"br_lic_d": "Pagkatapos magparehistro ng LLC o korporasyon sa Secretary of State, karamihan ng negosyo ay kailangan din ng lisensya sa negosyo ng estado mula sa Department of Revenue: halimbawa kung $12,000 o higit pa ang kita bawat taon, may empleyado, naniningil ng sales tax, o gumagamit ng pangalang iba sa sarili mo. Unang irehistro ang LLC, saka ang lisensya.",
+"br_lic_btn": "Mag-apply ng lisensya sa negosyo (Department of Revenue)"
 },
 "ht": {
 "ic_bizreg": "Enskripsyon Biznis – Tout 50 Eta yo",
@@ -525,7 +555,10 @@
 "br_same": "Eta a sèvi ak yon sèl sistèm pou tout kalite biznis, kidonk lyen sa a louvri menm kote a.",
 "br_after": "Apre w fin enskri",
 "br_checked": "Lyen yo tcheke {date}. Sit yo chanje; si yon lyen pa louvri, sèvi ak sit ofisyèl eta a anlè a.",
-"br_dc": "Washington, DC"
+"br_dc": "Washington, DC",
+"br_lic_h": "Washington: lisans biznis",
+"br_lic_d": "Apre w enskri yon LLC oswa yon kòporasyon nan Secretary of State, pifò biznis bezwen tou yon lisans biznis eta a nan Department of Revenue: pa egzanp si revni brit ou se $12,000 pa ane oswa plis, si w gen anplwaye, si w dwe kolekte taks sou vant, oswa si w travay anba yon non ki pa non pa w. Ou enskri LLC a anvan, apre sa lisans lan.",
+"br_lic_btn": "Fè demann pou lisans biznis (Department of Revenue)"
 },
 "ar": {
 "ic_bizreg": "تسجيل الأعمال – جميع الولايات الخمسين",
@@ -573,7 +606,10 @@
 "br_same": "تستخدم الولاية نظامًا واحدًا لكل أنواع الأعمال، لذلك يفتح هذا الرابط المكان نفسه.",
 "br_after": "بعد التسجيل",
 "br_checked": "تم فحص الروابط في {date}. المواقع تتغير؛ إذا لم يفتح رابط، فاستخدم موقع الولاية الرسمي أعلاه.",
-"br_dc": "واشنطن العاصمة"
+"br_dc": "واشنطن العاصمة",
+"br_lic_h": "واشنطن: رخصة تجارية",
+"br_lic_d": "بعد تسجيل شركة LLC أو شركة مساهمة لدى Secretary of State، تحتاج معظم الأعمال أيضًا إلى رخصة تجارية من الولاية لدى Department of Revenue: مثلًا إذا كان الدخل الإجمالي 12,000 دولار سنويًا أو أكثر، أو لديك موظفون، أو تجمع ضريبة المبيعات، أو تعمل باسم غير اسمك. تُسجَّل LLC أولًا ثم الرخصة.",
+"br_lic_btn": "التقديم على رخصة تجارية (Department of Revenue)"
 },
 "hi": {
 "ic_bizreg": "बिज़नेस रजिस्ट्रेशन – सभी 50 राज्य",
@@ -621,7 +657,10 @@
 "br_same": "राज्य सभी तरह के बिज़नेस के लिए एक ही सिस्टम इस्तेमाल करता है, इसलिए यह लिंक उसी जगह खुलता है।",
 "br_after": "रजिस्टर करने के बाद",
 "br_checked": "लिंक {date} को जाँचे गए। वेबसाइटें बदलती रहती हैं; अगर कोई लिंक न खुले, तो ऊपर दी गई राज्य की आधिकारिक वेबसाइट इस्तेमाल करें।",
-"br_dc": "वाशिंगटन, डीसी"
+"br_dc": "वाशिंगटन, डीसी",
+"br_lic_h": "वाशिंगटन: बिज़नेस लाइसेंस",
+"br_lic_d": "Secretary of State में LLC या कॉर्पोरेशन रजिस्टर करने के बाद ज़्यादातर बिज़नेस को Department of Revenue से राज्य का बिज़नेस लाइसेंस भी चाहिए: जैसे सालाना कुल आय $12,000 या अधिक हो, कर्मचारी हों, सेल्स टैक्स लेना हो, या आप अपने नाम के अलावा किसी और नाम से काम करते हों। पहले LLC रजिस्टर होती है, फिर लाइसेंस।",
+"br_lic_btn": "बिज़नेस लाइसेंस के लिए आवेदन (Department of Revenue)"
 },
 "bn": {
 "ic_bizreg": "ব্যবসা নিবন্ধন – সব ৫০টি অঙ্গরাজ্য",
@@ -669,6 +708,9 @@
 "br_same": "অঙ্গরাজ্যটি সব ধরনের ব্যবসার জন্য একটিই ব্যবস্থা ব্যবহার করে, তাই এই লিঙ্কও একই জায়গা খোলে।",
 "br_after": "নিবন্ধনের পরে",
 "br_checked": "লিঙ্কগুলো {date} তারিখে যাচাই করা হয়েছে। ওয়েবসাইট বদলায়; কোনো লিঙ্ক না খুললে ওপরের অঙ্গরাজ্যের অফিসিয়াল ওয়েবসাইট ব্যবহার করুন।",
-"br_dc": "ওয়াশিংটন, ডিসি"
+"br_dc": "ওয়াশিংটন, ডিসি",
+"br_lic_h": "ওয়াশিংটন: ব্যবসার লাইসেন্স",
+"br_lic_d": "Secretary of State-এ LLC বা কর্পোরেশন নিবন্ধনের পরে বেশিরভাগ ব্যবসার Department of Revenue থেকে অঙ্গরাজ্যের ব্যবসা লাইসেন্সও লাগে: যেমন বছরে মোট আয় $১২,০০০ বা তার বেশি হলে, কর্মী থাকলে, বিক্রয় কর নিতে হলে, বা নিজের নাম ছাড়া অন্য নামে কাজ করলে। আগে LLC নিবন্ধন, তারপর লাইসেন্স।",
+"br_lic_btn": "ব্যবসা লাইসেন্সের আবেদন (Department of Revenue)"
 }
 }
