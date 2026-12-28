@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Country Conditions · Smart Lawyer Navigator</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0d12;--panel:#151922;--panel2:#1b2030;--line:#2a2f3c;--fg:#ece7da;--muted:#a39d8c;--gold:#c9a24a;--hi:#e6c87a;--ok:#5fbf8a;--bad:#e0705f;--grad:linear-gradient(135deg,#f0d68f,#c9a24a 45%,#8a6b2a);--serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1100px 560px at 50% -200px,rgba(201,162,74,.13),transparent 70%),var(--bg);color:var(--fg);font:16px/1.55 var(--sans)}
+.wrap{max-width:820px;margin:0 auto;padding:14px 16px 64px}
+a{color:var(--hi)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.back{text-decoration:none;font-size:.95rem}
+.langs button{background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;font-size:.9rem;cursor:pointer}
+.langs button.on{border-color:var(--gold);color:var(--hi)}
+h1{font-family:var(--serif);color:#f4ecd6;font-size:2.1rem;line-height:1.1;margin:18px 0 6px}
+h2{font-family:var(--serif);color:var(--hi);font-size:1.5rem;margin:26px 0 8px}
+h3{font-size:1.02rem;margin:16px 0 4px;color:#f4ecd6}
+.sub{color:var(--muted);margin:0 0 12px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:.88rem;font-weight:600}
+.badge.prem{background:var(--grad);color:#1a1405}
+.badge.proto{border:1px solid var(--line);color:var(--muted)}
+.legal{border:2px solid var(--bad);border-radius:12px;padding:10px 12px;margin:12px 0}
+.legal b{display:block}.legal p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+label.f{display:block;font-weight:600;margin:14px 0 6px}
+.hint{color:var(--muted);font-size:.86rem;margin:4px 0 0}
+select,textarea{width:100%;font:inherit;color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+textarea{min-height:110px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer;font-size:.93rem;user-select:none}
+.chip input{accent-color:var(--gold);margin:0}
+.chip:has(input:checked){border-color:var(--gold);color:var(--hi)}
+.opt{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;cursor:pointer}
+.opt input{accent-color:var(--gold);margin-top:4px}
+.opt.dis{opacity:.55;cursor:default}
+.opt small{display:block;color:var(--muted)}
+.btn{display:inline-block;width:100%;border:0;border-radius:12px;padding:14px 16px;font:700 1.05rem var(--sans);background:var(--grad);color:#1a1405;cursor:pointer;text-align:center;text-decoration:none;margin-top:16px}
+.btn.ghost{background:transparent;border:1px solid var(--gold);color:var(--hi);font-weight:600;margin-top:8px}
+.demo{background:#2a2410;border:1px solid var(--gold);color:var(--hi);border-radius:10px;padding:10px 12px;font-size:.92rem;margin:14px 0}
+.steps{margin:6px 0 0;padding-inline-start:20px}.steps li{margin:4px 0}
+#report{display:none}
+.req{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.93rem}
+.req dt{color:var(--muted)}.req dd{margin:0}
+.rep p{margin:6px 0}
+.rep ul{margin:6px 0;padding-inline-start:20px}.rep li{margin:5px 0}
+.src{color:var(--muted);font-size:.84rem}
+.src a{color:var(--hi)}
+.tl{border-inline-start:2px solid var(--gold);margin:8px 0 0 6px;padding-inline-start:14px}
+.tl div{margin:0 0 10px}.tl b{color:var(--hi);display:block;font-size:.88rem}
+.pdfrow{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:620px){.pdfrow{grid-template-columns:1fr 1fr;gap:10px}}
+.foot{color:var(--muted);font-size:.85rem;margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head><body><div class="wrap">
+<div class="top">
+  <a class="back" href="/demo/" data-t="back">← На главную</a>
+  <div class="langs"><button type="button" data-l="ru">Русский</button> <button type="button" data-l="en">English</button></div>
+</div>
+
+<h1 data-t="h1">Пакет «Условия в стране»</h1>
+<p class="sub" data-t="lead">Выберите страну, проблему и период. Мы соберём материалы шести международных организаций и источников из самой страны и сделаем отчёт с датами и ссылками.</p>
+<div class="badges"><span class="badge prem" data-t="prem">Premium · $4.99</span><span class="badge proto" data-t="proto">Прототип для проверки</span></div>
+
+<div class="legal"><b data-t="legal">Это не юридическая консультация. Мы не даём юридических консультаций.</b><p data-t="indep">Smart Lawyer Navigator — независимый сайт и не связан с перечисленными организациями или государственными органами.</p></div>
+
+<form id="q" class="card" autocomplete="off" onsubmit="return false">
+  <label class="f" for="country" data-t="q_country">1. Страна</label>
+  <select id="country"></select>
+
+  <label class="f" data-t="q_prob">2. Что произошло или чего вы опасаетесь</label>
+  <div class="chips" id="probs"></div>
+
+  <label class="f" for="sit" data-t="q_sit">3. Коротко опишите ситуацию (по желанию)</label>
+  <textarea id="sit" maxlength="1500" data-tp="q_sit_ph" placeholder="Например: я член церкви, после проповеди меня задержали и избили, потом вызывали на допрос."></textarea>
+  <p class="hint" data-t="q_sit_hint">По описанию отбираются подходящие материалы. Не пишите имена, адреса и номера документов. В прототипе этот текст никуда не отправляется и не сохраняется.</p>
+
+  <label class="f" for="period" data-t="q_period">4. Период</label>
+  <select id="period"></select>
+
+  <label class="f" data-t="q_sec">5. Разделы отчёта</label>
+  <label class="opt"><input type="checkbox" checked><span><span data-t="sec1">Шесть международных организаций</span><small data-t="sec1s">Human Rights Watch, Amnesty International, Forum 18, USCIRF, Freedom House, RSF</small></span></label>
+  <label class="opt"><input type="checkbox" checked><span><span data-t="sec2">Сама страна и другие государства</span><small data-t="sec2s">Законы, суды, местная пресса и что пишут о стране правительства других государств (США, Великобритания и другие)</small></span></label>
+
+  <label class="f" data-t="q_get">6. Как получить отчёт</label>
+  <label class="opt"><input type="radio" name="get" checked><span><span data-t="get1">На экране и в PDF</span><small data-t="get1s">Сразу после сборки, с кнопкой «Скачать PDF»</small></span></label>
+  <label class="opt dis"><input type="radio" name="get" disabled><span><span data-t="get2">Ещё и на почту</span><small data-t="get2s">Скоро</small></span></label>
+
+  <button type="button" class="btn" id="go" data-t="go">Собрать отчёт · $4.99</button>
+  <p class="hint" data-t="go_hint">В прототипе оплата не подключена: кнопка показывает готовый образец.</p>
+</form>
+
+<div class="card">
+  <h3 style="margin-top:0" data-t="how_h">Как это будет работать</h3>
+  <ol class="steps">
+    <li data-t="how1">Вы заполняете вопросник и оплачиваете отчёт.</li>
+    <li data-t="how2">Сервер ищет материалы за выбранный период на сайтах шести организаций и в источниках из самой страны.</li>
+    <li data-t="how3">ИИ отбирает то, что подходит к вашей ситуации, и пишет отчёт: главные проблемы, события с датами, ссылка у каждого пункта.</li>
+    <li data-t="how4">Отчёт появляется на экране, его можно скачать в PDF.</li>
+  </ol>
+</div>
+
+<div id="report">
+  <div class="demo" id="demonote"></div>
+  <div class="pdfrow"><a class="btn" id="pdf1" href="#" download></a><a class="btn ghost" id="pdf2" href="#" download></a></div>
+  <div class="card rep" id="repbody"></div>
+</div>
+
+<p class="foot" data-t="foot">Smart Lawyer Navigator · Это не юридическая консультация. Сайт не является юридической фирмой.</p>
+</div>
+<script src="/demo/countries.js"></script>
+<script src="sample-ukraine-religion.js?v=1"></script>
+<script>
+(function(){
+var UI={
+ ru:{back:"← На главную",h1:"Пакет «Условия в стране»",lead:"Выберите страну, проблему и период. Мы соберём материалы шести международных организаций и источников из самой страны и сделаем отчёт с датами и ссылками.",prem:"Premium · $4.99",proto:"Прототип для проверки",legal:"Это не юридическая консультация. Мы не даём юридических консультаций.",indep:"Smart Lawyer Navigator — независимый сайт и не связан с перечисленными организациями или государственными органами.",q_country:"1. Страна",q_prob:"2. Что произошло или чего вы опасаетесь",q_sit:"3. Коротко опишите ситуацию (по желанию)",q_sit_ph:"Например: я член церкви, после проповеди меня задержали и избили, потом вызывали на допрос.",q_sit_hint:"По описанию отбираются подходящие материалы. Не пишите имена, адреса и номера документов. В прототипе этот текст никуда не отправляется и не сохраняется.",q_period:"4. Период",q_sec:"5. Разделы отчёта",sec1:"Шесть международных организаций",sec1s:"Human Rights Watch, Amnesty International, Forum 18, USCIRF, Freedom House, RSF",sec2:"Сама страна и другие государства",sec2s:"Законы, суды, местная пресса и что пишут о стране правительства других государств (США, Великобритания и другие)",q_get:"6. Как получить отчёт",get1:"На экране и в PDF",get1s:"Сразу после сборки, с кнопкой «Скачать PDF»",get2:"Ещё и на почту",get2s:"Скоро",go:"Собрать отчёт · $4.99",go_hint:"В прототипе оплата не подключена: кнопка показывает готовый образец.",how_h:"Как это будет работать",how1:"Вы заполняете вопросник и оплачиваете отчёт.",how2:"Сервер ищет материалы за выбранный период на сайтах шести организаций и в источниках из самой страны.",how3:"ИИ отбирает то, что подходит к вашей ситуации, и пишет отчёт: главные проблемы, события с датами, ссылка у каждого пункта.",how4:"Отчёт появляется на экране, его можно скачать в PDF.",foot:"Smart Lawyer Navigator · Это не юридическая консультация. Сайт не является юридической фирмой.",
+  demo:"Прототип: оплата не подключена. Ниже образец отчёта: Украина, свобода вероисповедания, последние 2 года.",demo_other:" Вы выбрали другие параметры, но в прототипе пока есть только этот образец.",pdf:"Скачать PDF (русский)",pdf2:"PDF на английском",
+  probs:["Свобода вероисповедания","Избиения, насилие","Уголовное дело","Пытки","Похищение, исчезновение","Содержание под стражей","Политическое преследование","Дискриминация","Свобода слова и прессы","Отказ от военной службы"],
+  periods:["Последние 6 месяцев","Последний год","Последние 2 года","Последние 3 года","Последние 5 лет"]},
+ en:{back:"← Home",h1:"Country Conditions package",lead:"Pick a country, a problem and a period. We gather material from six international organisations and from sources in the country itself, and build a report with dates and links.",prem:"Premium · $4.99",proto:"Prototype for review",legal:"This is not legal advice. We do not give legal advice.",indep:"Smart Lawyer Navigator is an independent website, not affiliated with the organisations or government bodies listed.",q_country:"1. Country",q_prob:"2. What happened, or what do you fear",q_sit:"3. Briefly describe your situation (optional)",q_sit_ph:"For example: I am a church member; after a sermon I was detained and beaten, then called in for questioning.",q_sit_hint:"The description is used to pick matching material. Don't write names, addresses or document numbers. In the prototype this text is not sent or saved anywhere.",q_period:"4. Period",q_sec:"5. Report sections",sec1:"Six international organisations",sec1s:"Human Rights Watch, Amnesty International, Forum 18, USCIRF, Freedom House, RSF",sec2:"The country itself and other governments",sec2s:"Laws, courts, local press, and what other governments (US, UK and others) say about the country",q_get:"6. How to get the report",get1:"On screen and as a PDF",get1s:"Right after it's built, with a Download PDF button",get2:"Also by email",get2s:"Coming soon",go:"Build my report · $4.99",go_hint:"Payment is not connected in the prototype: the button shows a ready sample.",how_h:"How it will work",how1:"You fill in the questionnaire and pay for the report.",how2:"The server searches the six organisations' websites and sources in the country itself for the chosen period.",how3:"AI picks what fits your situation and writes the report: main problems, events with dates, a link for every point.",how4:"The report appears on screen and can be downloaded as a PDF.",foot:"Smart Lawyer Navigator · Not legal advice. This site is not a law firm.",
+  demo:"Prototype: payment is not connected. Below is a sample report: Ukraine, freedom of religion, last 2 years.",demo_other:" You chose other options, but the prototype has only this sample for now.",pdf:"Download PDF (English)",pdf2:"PDF in Russian",
+  probs:["Freedom of religion","Beatings, violence","Criminal case","Torture","Abduction, disappearance","Detention","Political persecution","Discrimination","Free speech and press","Refusing military service"],
+  periods:["Last 6 months","Last year","Last 2 years","Last 3 years","Last 5 years"]}
+};
+var lang="ru";try{var sl=(new URLSearchParams(location.search).get("lang")||localStorage.getItem("ln-lang")||navigator.language||"ru").slice(0,2);lang=(sl==="ru"||sl==="uk")?"ru":"en"}catch(e){}
+var S=window.CC_SAMPLE;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function srcLinks(ids){var seen={},out=[];ids.forEach(function(i){var s=S.sources[i][lang];if(seen[s.org])return;seen[s.org]=1;out.push('<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.org)+'</a>')});return '<span class="src">('+out.join(", ")+')</span>'}
+function fillForm(){
+  var u=UI[lang];document.documentElement.lang=lang;
+  document.querySelectorAll("[data-t]").forEach(function(el){if(u[el.dataset.t])el.textContent=u[el.dataset.t]});
+  document.querySelectorAll("[data-tp]").forEach(function(el){el.placeholder=u[el.dataset.tp]});
+  document.querySelectorAll(".langs button").forEach(function(b){b.classList.toggle("on",b.dataset.l===lang)});
+  var probs=document.getElementById("probs"),was=[].map.call(probs.querySelectorAll("input"),function(i){return i.checked});
+  probs.innerHTML=u.probs.map(function(p,i){var on=was.length?was[i]:i===0;return '<label class="chip"><input type="checkbox" value="'+i+'"'+(on?" checked":"")+'>'+esc(p)+'</label>'}).join("");
+  var per=document.getElementById("period"),pv=per.value||"2";
+  per.innerHTML=u.periods.map(function(p,i){return '<option value="'+i+'">'+esc(p)+'</option>'}).join("");per.value=pv;
+  var cs=document.getElementById("country"),cv=cs.value||"UA",dn=null;
+  try{dn=new Intl.DisplayNames([lang],{type:"region"})}catch(e){}
+  var list=((window.COUNTRY_REPORTS||{}).countries||[]).map(function(c){var n=c.name;if(dn&&c.iso&&c.iso.length===2){try{n=dn.of(c.iso)||n}catch(e){}}return{iso:c.iso||c.slug,n:n}});
+  if(!list.some(function(c){return c.iso==="UA"}))list.push({iso:"UA",n:lang==="ru"?"Украина":"Ukraine"});
+  list.sort(function(a,b){return a.n.localeCompare(b.n,lang)});
+  cs.innerHTML=list.map(function(c){return '<option value="'+esc(c.iso)+'">'+esc(c.n)+'</option>'}).join("");cs.value=cv;
+  if(document.getElementById("report").style.display==="block")renderReport();
+}
+function renderReport(){
+  var u=UI[lang],t=S.t[lang],h="";
+  var probs=[].filter.call(document.querySelectorAll("#probs input"),function(i){return i.checked}).map(function(i){return +i.value});
+  var other=document.getElementById("country").value!=="UA"||document.getElementById("period").value!=="2"||probs.length!==1||probs[0]!==0;
+  document.getElementById("demonote").textContent=u.demo+(other?u.demo_other:"");
+  var p1=document.getElementById("pdf1"),p2=document.getElementById("pdf2"),o=lang==="ru"?"en":"ru";
+  p1.textContent=u.pdf;p1.href="sample-ukraine-religion-"+lang+".pdf";
+  p2.textContent=u.pdf2;p2.href="sample-ukraine-religion-"+o+".pdf";
+  h+='<h2 style="margin-top:0">'+esc(t.doc_title)+'</h2><p class="src">'+esc(t.doc_sub)+'</p>';
+  h+='<dl class="req">'+t.req.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join("")+'</dl>';
+  h+='<div class="legal"><b>'+esc(t.legal)+'</b><p>'+esc(t.indep)+'</p></div>';
+  h+='<h2>'+esc(t.sum_h)+'</h2>'+t.summary.map(function(p){return '<p>'+esc(p)+'</p>'}).join("");
+  h+='<h2>'+esc(t.prob_h)+'</h2><ul>'+t.problems.map(function(p){return '<li><b>'+esc(p[0])+':</b> '+esc(p[1])+' '+srcLinks(p[2])+'</li>'}).join("")+'</ul>';
+  h+='<h2>'+esc(t.tl_h)+'</h2><div class="tl">'+t.timeline.map(function(e){return '<div><b>'+esc(e[0])+'</b>'+esc(e[1])+' '+srcLinks(e[2])+'</div>'}).join("")+'</div>';
+  h+='<h2>'+esc(t.s1_h)+'</h2>'+t.s1.map(function(s){var ls=s[1].map(function(i){var x=S.sources[i][lang];return '<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title)+'</a>'}).join(" · ");return '<h3>'+esc(s[0])+'</h3><p class="src">'+ls+'</p><ul>'+s[2].map(function(p){return '<li>'+esc(p)+'</li>'}).join("")+'</ul>'}).join("");
+  h+='<h2>'+esc(t.s2_h)+'</h2>'+t.s2.map(function(s){return '<h3>'+esc(s[0])+'</h3><ul>'+s[1].map(function(p){return '<li>'+esc(p[0])+' '+srcLinks(p[1])+'</li>'}).join("")+'</ul>'}).join("");
+  h+='<h2>'+esc(t.gaps_h)+'</h2><ul>'+t.gaps.map(function(g){return '<li>'+esc(g)+'</li>'}).join("")+'</ul>';
+  h+='<h2>'+esc(t.q_h)+'</h2><ol>'+t.questions.map(function(q){return '<li>'+esc(q)+'</li>'}).join("")+'</ol>';
+  document.getElementById("repbody").innerHTML=h;
+}
+document.querySelectorAll(".langs button").forEach(function(b){b.onclick=function(){lang=b.dataset.l;try{localStorage.setItem("ln-lang",lang)}catch(e){}fillForm()}});
+document.getElementById("go").onclick=function(){var r=document.getElementById("report");r.style.display="block";renderReport();r.scrollIntoView({behavior:"smooth"})};
+fillForm();
+})();
+</script>
+</body></html>
