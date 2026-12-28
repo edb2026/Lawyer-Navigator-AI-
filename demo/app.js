@@ -393,7 +393,7 @@ function heroFold() {
 /* "About this site" pop-up: the first home icon (it must always stay first in the grid). English only, at the owner's request.
    Tap anywhere (inside or outside the card) or press Esc to close. Keep this list in the same order as the home icons. */
 const ABOUT_ITEMS = [
-  [null, "Understand a legal letter", "Take a photo of a letter or document. We explain it in plain words and show the deadline."],
+  [null, "Explain my letter", "Take a photo of a letter or document. We explain it in plain words and show the deadline."],
   ["news.webp", "News without confusion", "New immigration updates from official U.S. government sources: USCIS, the immigration courts (EOIR), ICE and the Federal Register. Each item links to the official original."],
   ["lawyer.webp", "Find a Lawyer for All Legal Issues", "Choose the kind of legal help you need and your state. Check a lawyer's license against official state records."],
   ["congress.webp", "Get help from your member of Congress", "Case stuck with USCIS or another federal agency? Find your representative and senators by ZIP code and make a sample letter asking their office for help."],
