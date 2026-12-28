@@ -351,7 +351,7 @@ function heroCollapse() {   // slide the headline and the demo strip up under th
   if (!still) { t2.style.maxHeight = t2.scrollHeight + "px"; if (strip) strip.style.maxHeight = strip.scrollHeight + "px"; void t2.offsetHeight; t2.classList.add("fold-anim"); }
   document.body.classList.remove("hnoanim");
   t2.classList.add("folded"); h2.classList.add("hfold"); document.body.classList.add("hfold");
-  setTimeout(() => { if (strip) strip.style.maxHeight = ""; t2.style.maxHeight = ""; }, 800);
+  setTimeout(() => { if (strip) strip.style.maxHeight = ""; t2.style.maxHeight = ""; }, 1700);
 }
 function heroReveal() {     // pulled down at the top: show the headline again for 2 seconds
   const t2 = document.querySelector(".pickhero .tagline"), h2 = document.querySelector(".pickhero");
@@ -361,8 +361,8 @@ function heroReveal() {     // pulled down at the top: show the headline again f
   document.body.classList.remove("hnoanim");
   if (!still) { t2.classList.add("fold-anim"); t2.style.maxHeight = t2.scrollHeight + "px"; if (strip) strip.style.maxHeight = strip.scrollHeight + "px"; }
   t2.classList.remove("folded"); h2.classList.remove("hfold"); document.body.classList.remove("hfold");
-  setTimeout(() => { if (!t2.classList.contains("folded")) { t2.style.maxHeight = ""; if (strip) strip.style.maxHeight = ""; } }, 800);
-  HERO.timer = setTimeout(heroCollapse, 2000);
+  setTimeout(() => { if (!t2.classList.contains("folded")) { t2.style.maxHeight = ""; if (strip) strip.style.maxHeight = ""; } }, 1700);
+  HERO.timer = setTimeout(heroCollapse, 3000);
 }
 (() => {   // pull down at the top of the home icons (touch or mouse wheel) to see the headline again
   const atTop = () => (window.scrollY || document.documentElement.scrollTop || 0) <= 2;
@@ -377,7 +377,7 @@ function heroFold() {
   const tg = document.querySelector(".pickhero .tagline"), hero = document.querySelector(".pickhero"); if (!tg) return;
   if (HERO.lang === LANG) { if (HERO.done && !HERO.open) { tg.classList.add("folded"); hero.classList.add("hfold"); document.body.classList.add("hfold", "hnoanim"); } return; }
   HERO.lang = LANG; HERO.done = false; HERO.open = false; clearTimeout(HERO.timer);
-  HERO.timer = setTimeout(heroCollapse, 2000);
+  HERO.timer = setTimeout(heroCollapse, 3000);
 }
 let HOME_LAWYERS_OPEN = false;
 function home() {
