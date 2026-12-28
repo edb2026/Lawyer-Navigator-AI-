@@ -943,7 +943,7 @@ function bizRegPage() {
 }
 function bizRegState(c) {
   const B = window.BIZ_REG, s = B && B.states[c]; if (!s) { bizRegPage(); return; }
-  const row = (title, desc, u, extra = "") => `<li class="brrow"><h2 class="brname">${u ? brGo(u, esc(title) + " ↗") : esc(title)}</h2><p>${esc(desc)}</p>${extra}${u ? `<p class="brurl">${brGo(u, esc(u.replace(/^https?:\/\//, "").replace(/\/$/, "")), "hrilink")}</p>` : ""}</li>`;
+  const row = (title, desc, u, extra = "") => `<li class="brrow"><h2 class="brname">${u ? brGo(u, esc(title) + " ↗") : esc(title)}</h2><p>${esc(desc)}</p>${u ? `<p class="brurl">${brGo(u, esc(u.replace(/^https?:\/\//, "").replace(/\/$/, "")), "hrilink")}</p>` : ""}${extra}</li>`;
   const same = u => u === s.file ? `<p class="small muted">${esc(t("br_same"))}</p>` : "";
   const sp = s.dba ? `<p>${brGo(s.dba, esc(t("br_sp_state")) + " ↗", "hrilink")}</p>` : `<p class="small muted">${esc(t(s.loc ? "br_sp_county" : "br_sp_none"))}</p>`;
   const annualNote = s.noar ? t("br_annual_none") : s.tax ? t("br_annual_d") + " " + t("br_annual_tax") : t("br_annual_d");
