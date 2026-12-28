@@ -64,7 +64,7 @@ button,input,select,textarea{font:inherit}:focus-visible{outline:2px solid var(-
 <style id="hero-fold">.pickhero .tagline.fold-anim{overflow:hidden;transition:max-height .7s ease,opacity .45s ease,margin .7s ease}.pickhero .tagline.folded{max-height:0!important;opacity:0;margin-top:0!important;margin-bottom:0!important;overflow:hidden;pointer-events:none}.pickhero{transition:padding .7s ease}.pickhero.hfold{padding-top:6px}.pickhero .ct{transition:opacity .6s ease}.pickhero.hfold .ct{opacity:0}@media (prefers-reduced-motion:reduce){.pickhero,.pickhero .ct{transition:none}}</style>
 <style id="about-pop">html.abopen,html.abopen body{overflow:hidden}
 .aboutov{position:fixed;inset:0;z-index:9999;background:rgba(5,7,12,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:14px;cursor:pointer;animation:abfade .18s ease}
-.aboutcard{width:100%;max-width:520px;max-height:calc(100dvh - 28px);max-height:calc(100vh - 28px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#fbfaf6;color:#1d2230;border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.5);padding:18px 18px 12px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.4;text-align:left;outline:none;animation:abpop .2s ease}
+.aboutcard{width:100%;max-width:520px;text-align:start;max-height:calc(100dvh - 28px);max-height:calc(100vh - 28px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#fbfaf6;color:#1d2230;border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.5);padding:18px 18px 12px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.4;outline:none;animation:abpop .2s ease}
 @supports (height:100dvh){.aboutcard{max-height:calc(100dvh - 28px)}}
 .aboutcard .abtitle{display:flex;align-items:center;gap:10px;margin:2px 0 8px;font-size:21px;font-weight:700;color:#14306e}
 .aboutcard .abtitle img{width:44px;height:44px;border-radius:22.5%;flex:none}
@@ -78,8 +78,8 @@ button,input,select,textarea{font:inherit}:focus-visible{outline:2px solid var(-
 .aboutcard .ablist span{display:block;color:#4a5160;font-size:14px}
 .aboutcard .abfree{margin:12px 0 0;font-weight:600;color:#1f6b45}
 .aboutcard .abprem{margin-top:14px;background:linear-gradient(160deg,#fff6dc,#fbe8b4);border:1px solid #e3c470;border-radius:14px;padding:4px 14px 10px}
-.aboutcard .abprem em{font-style:normal;font-size:12px;font-weight:600;background:#14306e;color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
-.aboutcard .abprem ul{margin:0;padding-left:20px;display:grid;gap:5px;font-size:14px}
+.aboutcard .abprem em{font-style:normal;font-size:12px;font-weight:600;background:#14306e;color:#fff;border-radius:999px;padding:2px 8px;margin-inline-start:6px;vertical-align:middle}
+.aboutcard .abprem ul{margin:0;padding:0;padding-inline-start:20px;display:grid;gap:5px;font-size:14px}
 .aboutcard .abnote{margin:8px 0 0;font-size:13px;color:#6b5a2a}
 .aboutcard .abdisc{margin:12px 0 0;font-size:13px;color:#5d6472}
 .aboutcard .abclose{margin:0 0 6px;text-align:center;font-size:12px;color:#7a8190}
@@ -174,6 +174,6 @@ footer{max-width:1000px;margin:0 auto;padding:26px 16px 40px;color:var(--muted);
 <script src="i18n-delay.js?v=130"></script><script src="free-states.js?v=130"></script><script src="free.js?v=130"></script><script src="state-links.js?v=130"></script><script src="biz-reg.js?v=132"></script>
 <script src="states.js?v=130"></script>
 <script src="../pricing/config.js?v=130"></script><script src="../pricing/pay.js?v=130"></script>
-<script src="app.js?v=134"></script>
+<script src="app.js?v=135"></script>
 </body>
 </html>
