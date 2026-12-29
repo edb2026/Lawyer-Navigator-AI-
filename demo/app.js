@@ -407,6 +407,7 @@ const ABOUT_ITEMS = [
   ["eoir.webp", () => t("ic_eoir"), "d_eoir"],
   ["irs.webp?v=2", () => t("ic_irs"), "d_irs"],
   ["itin.webp", () => t("ic_itin"), "d_itin"],
+  ["taxsoft.webp", () => t("ic_tax"), "d_tax"],
   ["feecourt.webp", () => t("ic_feecourt"), "d_feecourt"],
   ["feeuscis.webp?v=2", () => t("ic_feeuscis"), "d_feeuscis"],
   ["aapm.webp", () => t("ic_aapm"), "d_aapm"],
@@ -471,6 +472,7 @@ function home() {
       <a class="appic" href="${IMM_LINKS[1][1]}" target="_blank" rel="noopener"><img class="aimg" src="icons/eoir.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_eoir"))}</span></a>
       <a class="appic" href="${IRS_OLA}" target="_blank" rel="noopener"><img class="aimg" src="icons/irs.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_irs"))}</span></a>
       <a class="appic" href="${IRS_ITIN.replace('irs.gov/tin/', 'irs.gov/' + ({ es: "es/", zh: "zh-hans/", ko: "ko/", ru: "ru/", vi: "vi/", ht: "ht/" }[LANG] || "") + 'tin/')}" target="_blank" rel="noopener"><img class="aimg" src="icons/itin.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_itin"))}</span></a>
+      <a class="appic" href="#taxsoft"><img class="aimg" src="icons/taxsoft.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_tax"))}</span></a>
       <a class="appic" href="${IMM_LINKS[4][1]}" target="_blank" rel="noopener"><img class="aimg" src="icons/feecourt.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_feecourt"))}</span></a>
       <a class="appic" href="${IMM_LINKS[3][1]}" target="_blank" rel="noopener"><img class="aimg" src="icons/feeuscis.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_feeuscis"))}</span></a>
       <a class="appic" href="${USCIS_AAPM}" target="_blank" rel="noopener"><img class="aimg" src="icons/aapm.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_aapm"))}</span></a>
@@ -970,6 +972,29 @@ function hrIntlPage() {
     <p class="muted">${esc(t("hri_intro"))}</p>
     <ol class="hrilist">${HRI_SRC.map(([name, ic, d, u, l], i) => `<li class="hrirow">${go(u, "hrilogo", `<img src="icons/hri/${ic}.webp?v=2" alt="${esc(name)}" width="64" height="64">`)}<div class="hritxt"><h2 class="hriname">${go(u, "", `${i + 1}. <span lang="en">${esc(name)}</span>`)}</h2><p>${esc(t(d))}</p>${go(u, "hrilink", esc(t(l)) + " ↗")}</div></li>`).join("")}</ol>
     <p class="small muted">${esc(t("hri_note"))}</p></section>`;
+}
+/* ---------- Best US Tax Software (#taxsoft): data, links and texts in demo/tax-soft.js. Links and information, not tax advice ---------- */
+function taxSoftPage() {
+  const X = window.TAX_SOFT; if (!X) { home(); return; }
+  const go = (u, cls, inner) => `<a${cls ? ` class="${cls}"` : ""} href="${esc(u)}" target="_blank" rel="noopener sponsored">${inner}</a>`;
+  // every program name in the article text links to that program's site (one link per program, set in tax-soft.js)
+  const linkNames = txt => { let h = esc(txt); X.programs.forEach((p, i) => { h = h.split(esc(p.name)).join("\u0001" + i + "\u0001"); }); return h.replace(/\u0001(\d)\u0001/g, (m, i) => go(X.programs[i].url, "", `<span lang="en" dir="ltr">${esc(X.programs[i].name)}</span>`)); };
+  const date = new Date(X.checked + "T12:00:00").toLocaleDateString(LANG, { day: "numeric", month: "long", year: "numeric" });
+  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage txpage"><h1 class="ptitle"><img src="icons/taxsoft.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("tx_title"))}</h1>
+    <p>${esc(t("tx_intro"))}</p>
+    <p class="nllegal">${esc(t("tx_legal"))}</p>
+    <div class="txlogos">${X.programs.map(p => go(p.url, "txlogo", `<img src="icons/tax/${p.logo}.webp" alt="${esc(p.name)}" width="72" height="72"><span lang="en" dir="ltr">${esc(p.name)}</span>`)).join("")}</div>
+    <ol class="hrilist">${X.programs.map((p, i) => `<li class="hrirow"><div class="hritxt"><h2 class="hriname">${go(p.url, "", `${i + 1}. <span lang="en" dir="ltr">${esc(p.name)}</span>`)}</h2>
+      <p><b>${esc(t("tx_best"))}:</b> ${linkNames(t("tx_" + p.id + "_best"))}</p>
+      <p><b>${esc(t("tx_why"))}:</b> ${linkNames(t("tx_" + p.id + "_why"))}</p>
+      <p><b>${esc(t("tx_trade"))}:</b> ${linkNames(t("tx_" + p.id + "_trade"))}</p>
+      ${go(p.url, "hrilink", esc(t("tx_open", { name: p.name })) + " ↗")}</div></li>`).join("")}</ol>
+    <h2 class="brh">${esc(t("tx_free_h"))}</h2>
+    <p>${esc(t("tx_free"))}</p>
+    <p><a class="hrilink" href="${esc(X.irs)}" target="_blank" rel="noopener">${esc(t("tx_free_link"))} ↗</a></p>
+    <p class="small muted">${esc(t("tx_checked", { date }))}</p>
+    <p class="small muted">${esc(t("tx_aff"))}</p>
+    <p class="disc">${t("disclaimer")}</p></section>`;
 }
 /* ---------- Business Registration – All 50 States + DC (data in demo/biz-reg.js; official government links only) ---------- */
 let BR_Q = "";
@@ -1807,7 +1832,7 @@ function route(h) {
   if (h !== "letter") wipePhoto();
   if (h === "ny") { checkPage(); scrollTo(0, 0); return; }
   if (h === "congress") { congressPage(); scrollTo(0, 0); return; } if (h === "billally") { billPage(); scrollTo(0, 0); return; } if (h === "account") { accountPage(); scrollTo(0, 0); return; } if (h === "delay-time") { delayTimePage(); scrollTo(0, 0); return; } if (h === "delay-call") { delayCallPage(); scrollTo(0, 0); return; } if (h === "mandamus") { mandamusPage(); scrollTo(0, 0); return; }
-  if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else if (h === "free") freePage(); else if (h === "states") statesPage(); else if (h.startsWith("st-")) statePage(h.slice(3)); else if (h === "letter") letterPage(); else if (h === "imm") immPage(); else if (h === "news") newsPage(); else if (h === "reviews") reviewsPage(); else if (h === "countries") countriesPage(); else if (h === "hrintl") hrIntlPage(); else if (h === "bizreg") bizRegPage(); else if (h === "asymed") asyMedPage(); else if (h.startsWith("asymed-")) asyMedState(h.slice(7)); else if (h.startsWith("bizreg-")) bizRegState(h.slice(7)); else if (h === "review-new") reviewForm(); else home();
+  if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else if (h === "free") freePage(); else if (h === "states") statesPage(); else if (h.startsWith("st-")) statePage(h.slice(3)); else if (h === "letter") letterPage(); else if (h === "imm") immPage(); else if (h === "news") newsPage(); else if (h === "reviews") reviewsPage(); else if (h === "countries") countriesPage(); else if (h === "hrintl") hrIntlPage(); else if (h === "taxsoft") taxSoftPage(); else if (h === "bizreg") bizRegPage(); else if (h === "asymed") asyMedPage(); else if (h.startsWith("asymed-")) asyMedState(h.slice(7)); else if (h.startsWith("bizreg-")) bizRegState(h.slice(7)); else if (h === "review-new") reviewForm(); else home();
   scrollTo(0, 0);
 }
 document.addEventListener("click", e => {
