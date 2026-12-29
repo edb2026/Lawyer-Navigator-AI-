@@ -5,7 +5,10 @@
   if (location.hostname !== "smartlawyernavigator.com") return;
   try { if (localStorage.getItem("sln-nocount") === "1") return; } catch (e) {}
   // search engines, link previews and automated browsers (including our own site checks) are not visitors
-  try { if (navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|embedly|quora link/i.test(navigator.userAgent || "")) return; } catch (e) {}
+  try { var ua = navigator.userAgent || "";
+    if (navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|embedly|quora link|skypeuri|iframely|vkshare|inspectiontool|mediapartners|adsbot|google-read-aloud|python|curl|wget|go-http|node-fetch|axios|okhttp|java\/|scrapy|phantom|puppeteer|playwright|selenium|electron|dataprovider|semrush|ahrefs|bytespider|petalbot|gptbot|claude|perplexity|ccbot/i.test(ua)) return;
+    if (!navigator.languages || !navigator.languages.length || !screen.width || !screen.height) return;   // headless and scripted browsers
+  } catch (e) {}
   var NS = "smartlawyernavigator.com", API = "https://abacus.jasoncameron.dev/hit/" + NS + "/";
   function nyDate() { return new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" }); }   // YYYY-MM-DD
   function isoWeek(ds) { var d = new Date(ds + "T12:00:00Z"), day = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - day + 3);
@@ -45,7 +48,14 @@
     for (var i = 0; i < map.length; i++) if (map[i][1].test(t)) return map[i][0];
     return "other";
   }
-  try { if (!sessionStorage.getItem("sln-src")) { var s0 = source(); sessionStorage.setItem("sln-src", "1"); if (s0) hit("s-" + isoWeek(nyDate()) + "-" + s0); } } catch (e) {}
-  count();
-  addEventListener("hashchange", count);
+  // count only a page that a person actually sees: visible for 2 seconds (not prerendered, not a background preview)
+  function start() {
+    try { if (localStorage.getItem("sln-nocount") === "1") return; } catch (e) {}
+    try { if (!sessionStorage.getItem("sln-src")) { var s0 = source(); sessionStorage.setItem("sln-src", "1"); if (s0) hit("s-" + isoWeek(nyDate()) + "-" + s0); } } catch (e) {}
+    count();
+    addEventListener("hashchange", count);
+  }
+  var started = false;
+  function arm() { if (started || document.visibilityState !== "visible") return; setTimeout(function () { if (!started && document.visibilityState === "visible") { started = true; start(); } }, 2000); }
+  arm(); document.addEventListener("visibilitychange", arm);
 })();

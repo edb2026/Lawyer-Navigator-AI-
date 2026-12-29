@@ -66,10 +66,15 @@ a{color:#e6c87a}
   function meBox() {   // this device in or out of the stats; ?ignore=1 and ?count=1 do the same from a link
     var off = false; try { off = localStorage.getItem("sln-nocount") === "1"; } catch (e) {}
     el("me").innerHTML = off ? '<p><b>✓ Это устройство не считается в статистике.</b></p><p><button id="metog" type="button">Снова считать это устройство</button></p>'
-      : '<p><b>Это устройство считается в статистике.</b> Если это ваш телефон или компьютер, нажмите кнопку, и ваши заходы перестанут попадать в цифры.</p><p><button id="metog" type="button">Не считать это устройство</button></p>';
-    el("metog").onclick = function () { try { if (off) localStorage.removeItem("sln-nocount"); else localStorage.setItem("sln-nocount", "1"); } catch (e) {} meBox(); };
+      : '<p><b>Это устройство считается в статистике.</b> Вы выбрали считать его снова.</p><p><button id="metog" type="button">Не считать это устройство</button></p>';
+    el("metog").onclick = function () { try { if (off) { localStorage.removeItem("sln-nocount"); localStorage.setItem("sln-countme", "1"); } else { localStorage.setItem("sln-nocount", "1"); localStorage.removeItem("sln-countme"); } } catch (e) {} meBox(); };
   }
-  try { var sp = new URLSearchParams(location.search); if (sp.get("ignore") === "1") localStorage.setItem("sln-nocount", "1"); if (sp.get("count") === "1") localStorage.removeItem("sln-nocount"); } catch (e) {}
+  try { var sp = new URLSearchParams(location.search);
+    if (sp.get("ignore") === "1") { localStorage.setItem("sln-nocount", "1"); localStorage.removeItem("sln-countme"); }
+    if (sp.get("count") === "1") { localStorage.removeItem("sln-nocount"); localStorage.setItem("sln-countme", "1"); }
+    // only the owner opens this page: any browser that opens it stops being counted, unless "count again" was chosen here
+    if (localStorage.getItem("sln-countme") !== "1") localStorage.setItem("sln-nocount", "1");
+  } catch (e) {}
   meBox();
   try { localStorage.removeItem("sln-stats-ok"); } catch (e) {}
   show();
