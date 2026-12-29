@@ -413,6 +413,7 @@ const ABOUT_ITEMS = [
   ["hrreport.webp", () => t("ic_hrr"), "d_hrr"],
   ["hrrintl.webp", () => t("ic_hrri"), "d_hrri"],
   ["phr.webp", () => t("ic_phr"), "d_phr"],
+  ["asymed.webp", () => t("ic_asym"), "d_asym"],
   ["bizreg.webp", () => t("ic_bizreg"), "d_bizreg"],
   ["delaytime.webp", () => t("ic_dtime"), "d_dtime"],
   ["delaycall.webp", () => t("ic_dcall"), "d_dcall"],
@@ -476,6 +477,7 @@ function home() {
       <a class="appic" href="#countries"><img class="aimg" src="icons/hrreport.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_hrr"))}</span></a>
       <a class="appic" href="#hrintl"><img class="aimg" src="icons/hrrintl.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_hrri"))}</span></a>
       <a class="appic" href="${PHR_ASYLUM}" target="_blank" rel="noopener"><img class="aimg" src="icons/phr.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_phr"))}</span></a>
+      <a class="appic" href="#asymed"><img class="aimg" src="icons/asymed.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_asym"))}</span></a>
       <a class="appic" href="#bizreg"><img class="aimg" src="icons/bizreg.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_bizreg"))}</span></a>
       <a class="appic" href="#delay-time"><img class="aimg" src="icons/delaytime.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_dtime"))}</span></a>
       <a class="appic" href="#delay-call"><img class="aimg" src="icons/delaycall.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_dcall"))}</span></a>
@@ -1002,6 +1004,43 @@ function bizRegPage() {
   const q = $("#brq"), filt = () => { BR_Q = q.value; const v = norm(q.value.trim()); document.querySelectorAll("#brgrid .chip").forEach(a => { a.hidden = !!v && !a.dataset.n.includes(v); }); };
   q.oninput = filt; filt();
   document.querySelectorAll("[data-brjump]").forEach(a => a.onclick = e => { e.preventDefault(); e.stopPropagation(); $("#brstates").scrollIntoView({ behavior: "smooth" }); setTimeout(() => q.focus({ preventScroll: true }), 400); });
+}
+/* Asylum medical evaluations: clinics by state (#asymed, #asymed-XX). Data and 14-language texts in asylum-med.js (built from /mnt/project-files/asylum-med). PHR is the national entry shown everywhere. */
+let AM_Q = "";
+const amCodes = () => Object.keys(window.BIZ_REG.states).sort((a, b) => brName(a).localeCompare(brName(b), LANG));
+const amPhr = () => `<div class="amphr"><img src="icons/phr.webp" alt="" width="56" height="56" class="ptico"><div><p class="brname">${brGo(PHR_ASYLUM, esc(t("ic_phr")) + " ↗")}</p><p class="small">${esc(t("ab_d_phr"))}</p></div></div>`;
+const amSrc = () => { const A = window.ASY_MED; return `<p class="small muted">${esc(t("am_src", { date: A.checked }))} ${brGo(A.sam, esc(t("am_sam")) + " ↗", "hrilink")}</p>`; };
+function asyMedPage() {
+  const A = window.ASY_MED; if (!A || !window.BIZ_REG) { home(); return; }
+  const norm = x => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const codes = amCodes();
+  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage brpage"><h1 class="ptitle"><img src="icons/asymed.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("ic_asym"))}</h1>
+    <p>${esc(t("am_intro"))}</p>
+    <div class="warnbox brwarn"><span aria-hidden="true">⚠️</span><div><p>${esc(t("am_warn1"))}</p><p>${esc(t("am_warn2"))}</p></div></div>
+    <h2 class="brh">${esc(t("am_nat_h"))}</h2>
+    ${amPhr()}
+    <h2 class="brh" id="amstates">${esc(t("am_pick"))}</h2>
+    <input class="stq" id="amq" type="search" autocomplete="off" placeholder="${esc(t("am_find"))}" aria-label="${esc(t("am_find"))}" value="${esc(AM_Q)}">
+    <div class="chips big" id="amgrid">${codes.map(c => { const n = (A.states[c] || []).length; return `<a class="chip${n ? "" : " amzero"}" href="#asymed-${c}" data-n="${esc(norm(brName(c) + " " + c + " " + (ALLS[c] ? ALLS[c].name.en : "")))}">${esc(brName(c))} <small>${n ? esc(t("am_n", { n })) : "PHR"}</small></a>`; }).join("")}</div>
+    ${amSrc()}
+    <p class="disc">${t("disclaimer")}</p></section>`;
+  const q = $("#amq"), filt = () => { AM_Q = q.value; const v = norm(q.value.trim()); document.querySelectorAll("#amgrid .chip").forEach(a => { a.hidden = !!v && !a.dataset.n.includes(v); }); };
+  q.oninput = filt; filt();
+}
+function asyMedState(c) {
+  const A = window.ASY_MED; if (!A || !window.BIZ_REG || !window.BIZ_REG.states[c]) { asyMedPage(); return; }
+  const list = A.states[c] || [];
+  const row = e => `<li class="brrow"><h2 class="brname">${e.u ? brGo(e.u, esc(e.n) + " ↗") : brGo(A.sam, esc(e.n) + " ↗")}</h2>
+    ${e.t.length ? `<p class="amtags">${e.t.map(k => `<span class="amtag">${esc(t("am_t_" + k))}</span>`).join("")}</p>` : ""}
+    ${e.x.map(([k, a]) => `<p class="small${k === "samonly" ? " muted" : ""}">${esc(t("am_n_" + k, { a }))}</p>`).join("")}
+    ${e.u ? `<p class="brurl">${brGo(e.u, esc(e.u.replace(/^https?:\/\//, "").replace(/\/$/, "")), "hrilink")}</p>` : ""}</li>`;
+  $("#app").innerHTML = `${backLink("#asymed", esc(t("am_back")))}<section class="onepage brpage"><h1 class="ptitle"><img src="icons/asymed.webp" alt="" width="40" height="40" class="ptico"> ${esc(brName(c))}</h1>
+    ${list.length ? `<ol class="brlist">${list.map(row).join("")}</ol>` : `<div class="warnbox brwarn"><span aria-hidden="true">ℹ️</span><div><p>${esc(t("am_none"))}</p></div></div>`}
+    ${list.length ? `<h2 class="brh">${esc(t("am_also"))}</h2>` : ""}
+    ${amPhr()}
+    <div class="warnbox brwarn"><span aria-hidden="true">⚠️</span><div><p>${esc(t("am_warn1"))}</p><p>${esc(t("am_warn2"))}</p></div></div>
+    ${amSrc()}
+    ${backLink("#asymed", esc(t("am_back")))}</section>`;
 }
 function bizRegState(c) {
   const B = window.BIZ_REG, s = B && B.states[c]; if (!s) { bizRegPage(); return; }
@@ -1768,7 +1807,7 @@ function route(h) {
   if (h !== "letter") wipePhoto();
   if (h === "ny") { checkPage(); scrollTo(0, 0); return; }
   if (h === "congress") { congressPage(); scrollTo(0, 0); return; } if (h === "billally") { billPage(); scrollTo(0, 0); return; } if (h === "account") { accountPage(); scrollTo(0, 0); return; } if (h === "delay-time") { delayTimePage(); scrollTo(0, 0); return; } if (h === "delay-call") { delayCallPage(); scrollTo(0, 0); return; } if (h === "mandamus") { mandamusPage(); scrollTo(0, 0); return; }
-  if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else if (h === "free") freePage(); else if (h === "states") statesPage(); else if (h.startsWith("st-")) statePage(h.slice(3)); else if (h === "letter") letterPage(); else if (h === "imm") immPage(); else if (h === "news") newsPage(); else if (h === "reviews") reviewsPage(); else if (h === "countries") countriesPage(); else if (h === "hrintl") hrIntlPage(); else if (h === "bizreg") bizRegPage(); else if (h.startsWith("bizreg-")) bizRegState(h.slice(7)); else if (h === "review-new") reviewForm(); else home();
+  if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else if (h === "free") freePage(); else if (h === "states") statesPage(); else if (h.startsWith("st-")) statePage(h.slice(3)); else if (h === "letter") letterPage(); else if (h === "imm") immPage(); else if (h === "news") newsPage(); else if (h === "reviews") reviewsPage(); else if (h === "countries") countriesPage(); else if (h === "hrintl") hrIntlPage(); else if (h === "bizreg") bizRegPage(); else if (h === "asymed") asyMedPage(); else if (h.startsWith("asymed-")) asyMedState(h.slice(7)); else if (h.startsWith("bizreg-")) bizRegState(h.slice(7)); else if (h === "review-new") reviewForm(); else home();
   scrollTo(0, 0);
 }
 document.addEventListener("click", e => {
