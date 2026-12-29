@@ -979,7 +979,7 @@ function taxSoftPage() {
   const go = (u, cls, inner) => `<a${cls ? ` class="${cls}"` : ""} href="${esc(u)}" target="_blank" rel="noopener sponsored">${inner}</a>`;
   // every program name in the article text links to that program's site (one link per program, set in tax-soft.js)
   const linkNames = txt => { let h = esc(txt); X.programs.forEach((p, i) => { h = h.split(esc(p.name)).join("\u0001" + i + "\u0001"); }); return h.replace(/\u0001(\d)\u0001/g, (m, i) => go(X.programs[i].url, "", `<span lang="en" dir="ltr">${esc(X.programs[i].name)}</span>`)); };
-  const date = new Date(X.checked + "T12:00:00").toLocaleDateString(LANG, { day: "numeric", month: "long", year: "numeric" });
+  const date = new Date(X.checked + "T12:00:00").toLocaleDateString(LANG);
   $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage txpage"><h1 class="ptitle"><img src="icons/taxsoft.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("tx_title"))}</h1>
     <p>${esc(t("tx_intro"))}</p>
     <p class="nllegal">${esc(t("tx_legal"))}</p>
