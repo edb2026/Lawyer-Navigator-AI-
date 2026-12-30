@@ -68,7 +68,7 @@ def langsel(lang):
     """Language switcher: stays on the news page, keeps the #n-... anchor, and remembers the choice for the main site."""
     opts = "".join(f'<option value="{c}"{" selected" if c == lang else ""}>{NATIVE.get(c, c)}</option>' for c in LANGS)
     js = ("try{localStorage.setItem('ln-lang',this.value)}catch(e){};"
-          "location.href='../'+this.value+'/immigration-news/'+location.hash")
+          "location.href='/'+this.value+'/immigration-news/'+location.hash")
     return f'<select class="langsel" aria-label="Language" onchange="{js}">{opts}</select>'
 
 def _topic_names():
