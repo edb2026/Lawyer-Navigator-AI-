@@ -6,15 +6,99 @@
   "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26241/adjustment-of-the-eb-5-minimum-investment-amounts",
   "date": "2026-12-28",
   "summary": "The Department of Homeland Security (DHS or the Department), U.S. Citizenship and Immigration Services (USCIS) is hereby providing notice that it is adjusting the employment-based fifth preference (EB- 5) visa category's minimum investment amounts as required under the Immigration and Nationality Act (INA).",
+  "agency": "dhs",
+  "fr": {
+   "eff": "2027-01-01",
+   "comments": null,
+   "signed": null,
+   "dates": "This notice is effective on January 1, 2027.",
+   "rin": [],
+   "docket": [
+    "CIS No. 2890-27"
+   ],
+   "subtype": ""
+  },
   "tr": {},
   "status": "adopted",
-  "eff": null,
+  "eff": "2027-01-01",
   "comments": null,
   "signed": null,
   "court": false,
   "topics": [
    "eb"
   ]
+ },
+ {
+  "id": "https://www.govinfo.gov/app/details/BILLS-119hres1711ih",
+  "source": "bill",
+  "agency": "congress",
+  "title": "H. Res. 1711 (IH) - Original Resolution urging the President of the United States and the United Nations to give peace a chance by recognizing the Palestinian nation’s right to exist as a sovereign nation-state, with borders to be negotiated, and to support Palestine’s admission to the United …",
+  "url": "https://www.govinfo.gov/app/details/BILLS-119hres1711ih",
+  "date": "2026-12-25",
+  "summary": "Content Files PDF XML TEXT Metadata download Descriptive Metadata (MODS) Preservation Metadata (PREMIS) All Content and Metadata files, including granules ZIP",
+  "tr": {},
+  "status": "proposed",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
+ },
+ {
+  "id": "fr:2026-26191",
+  "source": "fr_rule",
+  "title": "Safety Zone; Gulf of America and South Bay, Starbase, TX",
+  "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26191/safety-zone-gulf-of-america-and-south-bay-starbase-tx",
+  "date": "2026-12-23",
+  "summary": "The Coast Guard is establishing a temporary safety zone for navigable waters on the Gulf of America, and South Bay. The safety zone is needed to protect personnel, vessels, and the marine environment from potential hazards associated with commercial spaceflight activities. Entry of vessels or persons into this zone is …",
+  "agency": "dhs",
+  "fr": {
+   "eff": "2026-12-23",
+   "comments": null,
+   "signed": null,
+   "dates": "This rule is effective without actual notice from December 23, 2026 through January 8, 2027. For the purposes of enforcement, actual notice will be used from December 21, 2026, until December 23, 2026.",
+   "rin": [
+    "1625-AA00"
+   ],
+   "docket": [
+    "Docket Number USCG-2026-1491"
+   ],
+   "subtype": ""
+  },
+  "tr": {},
+  "status": "in_effect",
+  "eff": "2026-12-23",
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "visitors"
+  ]
+ },
+ {
+  "id": "fr:2026-26175",
+  "source": "fr_notice",
+  "title": "Determination Pursuant to Section 102 of the Illegal Immigration Reform and Immigrant Responsibility Act of 1996, as Amended",
+  "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26175/determination-pursuant-to-section-102-of-the-illegal-immigration-reform-and-immigrant-responsibility",
+  "date": "2026-12-23",
+  "summary": "The Secretary of Homeland Security has determined, pursuant to law, that it is necessary to waive certain laws, regulations, and other legal requirements in order to ensure the expeditious construction of barriers and roads in the vicinity of the international land border in the state of Arizona.",
+  "agency": "dhs",
+  "fr": {
+   "eff": "2026-12-23",
+   "comments": null,
+   "signed": null,
+   "dates": "This determination takes effect on December 23, 2026.",
+   "rin": [],
+   "docket": [],
+   "subtype": ""
+  },
+  "tr": {},
+  "status": "in_effect",
+  "eff": "2026-12-23",
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/hsi-uscis-interagency-partners-conduct-stem-opt-compliance-operation-in-national-capital-region",
@@ -35,6 +119,55 @@
   ]
  },
  {
+  "id": "fr:2026-25910",
+  "source": "fr_rule",
+  "title": "Safety Zone; Lower Mississippi River, Natchez, MS",
+  "url": "https://www.federalregister.gov/documents/2026/12/21/2026-25910/safety-zone-lower-mississippi-river-natchez-ms",
+  "date": "2026-12-21",
+  "summary": "The Coast Guard is establishing a temporary safety zone for navigable waters on the Lower Mississippi River. The safety zone is needed to protect personnel, vessels, and the marine environment from potential hazards associated with an overwater fireworks display. Entry of vessels or persons into this zone is …",
+  "agency": "dhs",
+  "fr": {
+   "eff": "2026-12-31",
+   "comments": null,
+   "signed": null,
+   "dates": "This rule is effective on December 31, 2026, from 6:15 p.m. through 7 p.m.",
+   "rin": [
+    "1625-AA00"
+   ],
+   "docket": [
+    "Docket Number USCG-2026-1472"
+   ],
+   "subtype": ""
+  },
+  "tr": {},
+  "status": "adopted",
+  "eff": "2026-12-31",
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "visitors"
+  ]
+ },
+ {
+  "id": "https://www.govinfo.gov/app/details/BILLS-119s432enr",
+  "source": "bill_enr",
+  "agency": "congress",
+  "title": "S. 432 (ENR) - Fort Ontario Holocaust Refugee Shelter National Historical Park Establishment Act",
+  "url": "https://www.govinfo.gov/app/details/BILLS-119s432enr",
+  "date": "2026-12-19",
+  "summary": "Content Files PDF XML TEXT USLM Metadata download Descriptive Metadata (MODS) Preservation Metadata (PREMIS) All Content and Metadata files, including granules ZIP",
+  "tr": {},
+  "status": "proposed",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "asylum"
+  ]
+ },
+ {
   "id": "https://www.uscis.gov/newsroom/news-releases/department-of-justice-files-case-in-us-alien-terrorist-removal-court-to-deport-iraqi-alien-who-led",
   "source": "uscis",
   "title": "Department of Justice Files Case in U.S. Alien Terrorist Removal Court to Deport Iraqi Alien Who Led Terrorists to Attack U.S. Forces in Iraq",
@@ -50,6 +183,37 @@
   "topics": [
    "asylum",
    "court"
+  ]
+ },
+ {
+  "id": "fr:2026-25787",
+  "source": "fr_rule",
+  "title": "Safety Zone; Lake Michigan, Chicago, IL",
+  "url": "https://www.federalregister.gov/documents/2026/12/18/2026-25787/safety-zone-lake-michigan-chicago-il",
+  "date": "2026-12-18",
+  "summary": "The Coast Guard is establishing a temporary safety zone for navigable waters within an area of Lake Michigan. The safety zone is needed to protect personnel, vessels, and the marine environment from potential hazards associated with an over water fireworks display and drone show. Entry of vessels or persons into this …",
+  "agency": "dhs",
+  "fr": {
+   "eff": "2026-12-31",
+   "comments": null,
+   "signed": null,
+   "dates": "This rule is effective from 11:50 p.m. on December 31, 2026, through 12:10 a.m. on January 1, 2027.",
+   "rin": [
+    "1625-AA00"
+   ],
+   "docket": [
+    "Docket Number USCG-2026-1464"
+   ],
+   "subtype": ""
+  },
+  "tr": {},
+  "status": "adopted",
+  "eff": "2026-12-31",
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "visitors"
   ]
  },
  {
@@ -77,14 +241,60 @@
   "url": "https://www.federalregister.gov/documents/2026/12/17/2026-25758/termination-of-the-designation-of-sudan-for-temporary-protected-status",
   "date": "2026-12-17",
   "summary": "Through this notice, the Department of Homeland Security (DHS) announces that the Secretary of Homeland Security (Secretary) is terminating the designation of Sudan for Temporary Protected Status. The designation of Sudan was set to expire on October 19, 2026. After reviewing country conditions and consulting with …",
+  "agency": "dhs",
+  "fr": {
+   "eff": "2027-02-16",
+   "comments": null,
+   "signed": null,
+   "dates": "The designation of Sudan for Temporary Protected Status is terminated, effective at 11:59 p.m., local time, on February 16, 2027.",
+   "rin": [
+    "1615-ZB71"
+   ],
+   "docket": [
+    "CIS No. 2881-26",
+    "DHS Docket No. USCIS-2008-0034"
+   ],
+   "subtype": ""
+  },
   "tr": {},
   "status": "adopted",
-  "eff": null,
+  "eff": "2027-02-16",
   "comments": null,
   "signed": null,
   "court": false,
   "topics": [
    "tps_parole"
+  ]
+ },
+ {
+  "id": "fr:2026-25699",
+  "source": "fr_rule",
+  "title": "Safety Zone; Fireworks Display, Illinois River, Grafton, IL",
+  "url": "https://www.federalregister.gov/documents/2026/12/17/2026-25699/safety-zone-fireworks-display-illinois-river-grafton-il",
+  "date": "2026-12-17",
+  "summary": "The Coast Guard is establishing a temporary safety zone for a fireworks display between Mile Marker (MM) 0.25 to 0.75 on the Illinois River. The safety zone is needed to protect personnel, vessels, and the marine environment from all potential hazards associated with a fireworks display. Entry of vessels or persons …",
+  "agency": "dhs",
+  "fr": {
+   "eff": "2026-12-31",
+   "comments": null,
+   "signed": null,
+   "dates": "This rule is effective from 9:30 p.m. through 11 p.m. December 31, 2026.",
+   "rin": [
+    "1625-AA00"
+   ],
+   "docket": [
+    "Docket Number USCG-2026-1425"
+   ],
+   "subtype": ""
+  },
+  "tr": {},
+  "status": "adopted",
+  "eff": "2026-12-31",
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "visitors"
   ]
  },
  {
@@ -105,20 +315,161 @@
   ]
  },
  {
+  "id": "fr:2026-25477",
+  "source": "fr_rule",
+  "title": "Safety Zone; Pasquotank River Harbor, Elizabeth City, NC",
+  "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25477/safety-zone-pasquotank-river-harbor-elizabeth-city-nc",
+  "date": "2026-12-15",
+  "summary": "The Coast Guard is establishing a temporary safety zone for certain navigable waters on the Pasquotank River, at Elizabeth City, NC. The safety zone is needed to protect personnel, vessels, and the marine environment from potential hazards associated with an over-the- water drone display. The entry of vessels or …",
+  "agency": "dhs",
+  "fr": {
+   "eff": "2026-12-31",
+   "comments": null,
+   "signed": null,
+   "dates": "This rule is effective from 7 p.m. to 8 p.m. on December 31, 2026.",
+   "rin": [
+    "1625-AA00"
+   ],
+   "docket": [
+    "Docket Number USCG-2026-1412"
+   ],
+   "subtype": ""
+  },
+  "tr": {},
+  "status": "adopted",
+  "eff": "2026-12-31",
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "visitors"
+  ]
+ },
+ {
+  "id": "fr:2026-25451",
+  "source": "fr_rule",
+  "title": "Safety Zone; Gulf Intracoastal Waterway, Gulf Shores, AL",
+  "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25451/safety-zone-gulf-intracoastal-waterway-gulf-shores-al",
+  "date": "2026-12-15",
+  "summary": "The Coast Guard is establishing a temporary safety zone for navigable waters on the Gulf Intracoastal Waterway. The safety zone is needed to protect personnel, vessels, and the marine environment from potential hazards associated with the construction of a pedestrian bridge. Entry of vessels or persons into this zone …",
+  "agency": "dhs",
+  "fr": {
+   "eff": "2026-12-14",
+   "comments": null,
+   "signed": null,
+   "dates": "This rule is effective from December 14, 2026, through February 14, 2027. The safety zone will enforced intermittently during this period, depending on the bridge construction activities occurring in the area.",
+   "rin": [
+    "1625-AA00"
+   ],
+   "docket": [
+    "Docket Number USCG-2026-1487"
+   ],
+   "subtype": ""
+  },
+  "tr": {},
+  "status": "in_effect",
+  "eff": "2026-12-14",
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "visitors"
+  ]
+ },
+ {
+  "id": "fr:2026-25449",
+  "source": "fr_rule",
+  "title": "Safety Zone; Mississippi River, New Orleans, LA",
+  "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25449/safety-zone-mississippi-river-new-orleans-la",
+  "date": "2026-12-15",
+  "summary": "The Coast Guard is extending the duration of a temporary safety zone for navigable waters on the Mississippi River near New Orleans, LA. The safety zone is needed to protect personnel, vessels, and the marine environment from potential hazards associated with the response to a vessel collision and sinking. Entry of …",
+  "agency": "dhs",
+  "fr": {
+   "eff": "2027-01-11",
+   "comments": null,
+   "signed": null,
+   "dates": "The effective period of 33 CFR 165.T08-0466, published at 91 FR 74109 on November 18, 2026, is set to expire on December 11, 2026. This rule extends the TFR from December 15, 2026 through January 11, 2027. For the purposes of enforcement, actual notice will be used from December 11, 2026 until December 15, 2026.",
+   "rin": [
+    "1625-AA00"
+   ],
+   "docket": [
+    "Docket Number USCG-2026-0466"
+   ],
+   "subtype": ""
+  },
+  "tr": {},
+  "status": "adopted",
+  "eff": "2027-01-11",
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "visitors"
+  ]
+ },
+ {
   "id": "fr:2026-25329",
   "source": "fr_notice",
   "title": "Termination of the Designation of Lebanon for Temporary Protected Status",
   "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25329/termination-of-the-designation-of-lebanon-for-temporary-protected-status",
   "date": "2026-12-14",
   "summary": "Through this notice, the Department of Homeland Security (DHS) announces that the Secretary of Homeland Security (Secretary) is terminating the designation of Lebanon for Temporary Protected Status (TPS). The designation of Lebanon is set to expire on November 27, 2026. After reviewing country conditions and …",
+  "agency": "dhs",
+  "fr": {
+   "eff": "2027-02-12",
+   "comments": null,
+   "signed": null,
+   "dates": "The designation of Lebanon for TPS is terminated, effective at 11:59 p.m., local time, on February 12, 2027.",
+   "rin": [
+    "1615-ZC11"
+   ],
+   "docket": [
+    "CIS No. 2875-26",
+    "DHS Docket No. USCIS-2024-0015"
+   ],
+   "subtype": ""
+  },
   "tr": {},
   "status": "adopted",
-  "eff": null,
+  "eff": "2027-02-12",
   "comments": null,
   "signed": null,
   "court": false,
   "topics": [
    "tps_parole"
+  ]
+ },
+ {
+  "id": "fr:2026-25257",
+  "source": "fr_rule",
+  "title": "Exercise of Time-Limited Authority To Increase the Fiscal Year 2027 Numerical Limitation for the H-2B Temporary Nonagricultural Worker Program",
+  "url": "https://www.federalregister.gov/documents/2026/12/11/2026-25257/exercise-of-time-limited-authority-to-increase-the-fiscal-year-2027-numerical-limitation-for-the",
+  "date": "2026-12-11",
+  "summary": "The Secretary of Homeland Security, after consultation with the Secretary of Labor, is exercising time-limited Fiscal Year 2027 authority to issue up to, but not more than, 64,716 additional visas for the fiscal year. All of these supplemental visas will be available only to American businesses that are suffering or …",
+  "agency": "dhs",
+  "fr": {
+   "eff": "2026-12-10",
+   "comments": null,
+   "signed": null,
+   "dates": "Effective dates: This final rule is effective from December 10, 2026, through September 30, 2027, except for amendatory instruction 5 (20 CFR 655.67), which is effective from December 10, 2026, through September 30, 2030.",
+   "rin": [
+    "1205-AC35",
+    "1615-AD27"
+   ],
+   "docket": [
+    "CIS No. 2898-27",
+    "DOL Docket No. ETA-2026-0199"
+   ],
+   "subtype": ""
+  },
+  "tr": {},
+  "status": "in_effect",
+  "eff": "2026-12-10",
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "work"
   ]
  },
  {
@@ -128,6 +479,20 @@
   "url": "https://www.federalregister.gov/documents/2026/12/11/2026-25224/termination-of-family-reunification-parole-processes-for-colombians-cubans-ecuadorians-guatemalans",
   "date": "2026-12-11",
   "summary": "The Department of Homeland Security (\"DHS\") is terminating the Family Reunification Parole (\"FRP\") programs implemented in 2007, 2014, and 2023 (\"programs\") for aliens from Colombia, Cuba, Ecuador, El Salvador, Guatemala, Haiti, and Honduras, and their immediate family members. This Federal Register notice replaces …",
+  "agency": "dhs",
+  "fr": {
+   "eff": null,
+   "comments": null,
+   "signed": null,
+   "dates": "DHS is terminating the FRP programs as of December 11, 2026. DHS will issue new individual notices of parole termination to aliens who have been paroled into the United States under the FRP programs, and whose initial period of parole has not already expired, informing them that their individual parole period will terminate 60 days from the date of the notice, unless they have a pending application for adjustment of status filed on or before the date of publication of this Federal Register notice. If the alien properly filed a Form I-485, Application to Register Permanent Residence or Adjust …",
+   "rin": [
+    "1615-ZC12"
+   ],
+   "docket": [
+    "CIS No. 2883-26"
+   ],
+   "subtype": ""
+  },
   "tr": {},
   "status": "adopted",
   "eff": null,
@@ -190,15 +555,57 @@
   "topics": []
  },
  {
+  "id": "fr:2026-24768",
+  "source": "fr_rule",
+  "title": "Update to Notification of Travel Authorization Validity Period Changes Under the Visa Waiver Program",
+  "url": "https://www.federalregister.gov/documents/2026/12/07/2026-24768/update-to-notification-of-travel-authorization-validity-period-changes-under-the-visa-waiver-program",
+  "date": "2026-12-07",
+  "summary": "This rule updates the DHS practice for notifying the public of changes to travel authorization validity periods for travelers with approved travel authorization under the Visa Waiver Program (VWP)'s Electronic System for Travel Authorization (ESTA), which is administered by U.S. Customs and Border Protection (CBP). It …",
+  "agency": "dhs",
+  "fr": {
+   "eff": "2026-12-07",
+   "comments": null,
+   "signed": null,
+   "dates": "This final rule is effective on December 7, 2026.",
+   "rin": [],
+   "docket": [],
+   "subtype": ""
+  },
+  "tr": {},
+  "status": "in_effect",
+  "eff": "2026-12-07",
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "visitors"
+  ]
+ },
+ {
   "id": "fr:2026-23320",
   "source": "fr_rule",
   "title": "Appellate Procedures for the Board of Immigration Appeals",
   "url": "https://www.federalregister.gov/documents/2026/11/17/2026-23320/appellate-procedures-for-the-board-of-immigration-appeals",
   "date": "2026-11-17",
   "summary": "In February 2026, the Department issued an interim final rule (\"IFR\"), effective March 9, 2026, to streamline Board of Immigration Appeals (\"Board\" or \"BIA\") procedures. The IFR's comment period closed on April 8, 2026. In this final rule, the Department responds to comments received and finalizes the IFR with minor …",
+  "agency": "eoir",
+  "fr": {
+   "eff": "2026-12-17",
+   "comments": null,
+   "signed": null,
+   "dates": "This rule is effective on December 17, 2026.",
+   "rin": [
+    "1125-AB37"
+   ],
+   "docket": [
+    "Docket No. EOIR-26-AB37",
+    "Dir. Order No. 12-2026"
+   ],
+   "subtype": ""
+  },
   "tr": {},
-  "status": "adopted",
-  "eff": null,
+  "status": "in_effect",
+  "eff": "2026-12-17",
   "comments": null,
   "signed": null,
   "court": false,
@@ -247,9 +654,25 @@
   "url": "https://www.federalregister.gov/documents/2026/10/14/2026-21024/imposition-and-collection-of-civil-penalties-for-certain-immigration-related-violations",
   "date": "2026-10-14",
   "summary": "On June 27, 2025, the Departments issued an interim final rule (\"IFR\") to streamline assessment of civil penalties under the Immigration and Nationality Act (\"INA\") for aliens who fail to depart during a voluntary departure period, willfully fail or refuse to depart after a final removal order and certain other …",
+  "agency": "dhs",
+  "fr": {
+   "eff": "2026-10-14",
+   "comments": null,
+   "signed": null,
+   "dates": "The effective date of this final rule is October 14, 2026.",
+   "rin": [
+    "1125-AB36",
+    "1653-AA96"
+   ],
+   "docket": [
+    "Docket No: ICEB-2025-0034",
+    "Dir. Order No. 11-2026"
+   ],
+   "subtype": ""
+  },
   "tr": {},
-  "status": "adopted",
-  "eff": null,
+  "status": "in_effect",
+  "eff": "2026-10-14",
   "comments": null,
   "signed": null,
   "court": false,
@@ -298,9 +721,19 @@
   "url": "https://www.federalregister.gov/documents/2026/10/01/2026-20186/certain-dhs-immigration-related-fees-required-by-hr-1-fiscal-year-2027-adjustments-for-inflation",
   "date": "2026-10-01",
   "summary": "The Department of Homeland Security (DHS) is announcing Fiscal Year (FY) 2027 inflationary adjustments for two of the immigration enforcement-related fees established by the One Big Beautiful Bill Act (HR-1). HR-1 requires that DHS annually adjust certain immigration enforcement-related fees for inflation. The …",
+  "agency": "dhs",
+  "fr": {
+   "eff": "2026-10-16",
+   "comments": null,
+   "signed": null,
+   "dates": "The fees announced in this notice are effective on October 16, 2026.",
+   "rin": [],
+   "docket": [],
+   "subtype": ""
+  },
   "tr": {},
-  "status": "adopted",
-  "eff": null,
+  "status": "in_effect",
+  "eff": "2026-10-16",
   "comments": null,
   "signed": null,
   "court": false,
@@ -350,9 +783,21 @@
   "url": "https://www.federalregister.gov/documents/2026/09/29/2026-19841/inflation-adjustment-for-eoir-obbba-fees-for-certain-dhs-forms-fiscal-year-2027",
   "date": "2026-09-29",
   "summary": "The Department of Justice (\"Department\") is providing notice of statutorily required inflation adjustments to immigration-related fees for certain Department of Homeland Security (\"DHS\") forms filed with the Executive Office for Immigration Review (\"EOIR\") under the One Big Beautiful Bill Act for Fiscal Year (\"FY\") …",
+  "agency": "eoir",
+  "fr": {
+   "eff": "2026-10-01",
+   "comments": null,
+   "signed": null,
+   "dates": "The fees announced in this notice are effective October 1, 2026.",
+   "rin": [],
+   "docket": [
+    "Dir. Order No. 10-2026"
+   ],
+   "subtype": ""
+  },
   "tr": {},
-  "status": "adopted",
-  "eff": null,
+  "status": "in_effect",
+  "eff": "2026-10-01",
   "comments": null,
   "signed": null,
   "court": false,
@@ -368,6 +813,18 @@
   "url": "https://www.federalregister.gov/documents/2026/09/28/2026-19756/extension-without-change-of-a-currently-approved-collection-biographic-information-registration",
   "date": "2026-09-28",
   "summary": "The Department of Homeland Security (DHS), U.S. Citizenship and Immigration Services (USCIS) invites the general public and other Federal agencies to comment upon this proposed extension of a currently approved collection of information. In accordance with the Paperwork Reduction Act (PRA) of 1995, the information …",
+  "agency": "dhs",
+  "fr": {
+   "eff": null,
+   "comments": "2026-11-27",
+   "signed": null,
+   "dates": "Comments are encouraged and will be accepted for 60 days until November 27, 2026.",
+   "rin": [],
+   "docket": [
+    "OMB Control Number 1615-0166"
+   ],
+   "subtype": ""
+  },
   "tr": {},
   "status": "adopted",
   "eff": null,
