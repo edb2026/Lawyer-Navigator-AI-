@@ -21,6 +21,7 @@ Code: `news/enrich.py` (fetchers, status, topics, cancellations) called by `news
 - Checked once a day at 6 pm New York time (no more often on purpose).
 
 ## Item template and status
+Each item on `/<lang>/immigration-news/` has a stable anchor `id="n-" + first 10 hex of sha1(item id)` (`anchor()` in `news/build_news.py`). Opening `/ru/immigration-news/#n-xxxxxxxxxx` scrolls to that item and opens its "Explain with AI" list; the newsletter's "Проверить ещё раз >>" link uses it.
 Every item shows: date · source, status badge, title, What changed (official summary), Effective date (or "Public comments accepted until" for proposals, "Signed" for presidential documents), Who it may affect (newsletter topic codes found by keywords), Later document (if cancelled), Official source link. Labels in 14 languages: `news/labels.json` (bundled into `app/news.js` as `NEWS_LABELS`).
 - `proposed`: proposed rule, request for comments, bill (incl. passed both chambers, not yet signed).
 - `adopted`: final rule, notice, signed presidential action, new law, Visa Bulletin; or a USCIS item whose text names a start date. Turns into `in_effect` once the effective date has come (the app also checks the date on the visitor's side).

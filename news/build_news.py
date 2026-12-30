@@ -150,6 +150,14 @@ def src_label(i, T, L):
     return s
 
 
+def anchor(i):
+    """Stable anchor of one item on /<lang>/immigration-news/ ("n-" + 10 hex of sha1 of the item id).
+    /ru/immigration-news/#n-xxxxxxxxxx opens the page at that item with its "Explain with AI" list open
+    (used by the newsletter's "check again" link)."""
+    import hashlib
+    return "n-" + hashlib.sha1(i["id"].encode("utf-8")).hexdigest()[:10]
+
+
 def item_html(i, L, T, topic_names, title, summary, inner_lang, tr):
     """One news item in the common template: status, what changed, effective date, who it may affect, later
     document (if cancelled), official source."""
@@ -195,7 +203,7 @@ def page(lang, items, today):
         inner_lang = "" if tr or lang == "en" else ' lang="en" dir="ltr"'
         txt = i["title"] + " " + (i.get("summary") or "")
         kw = " ".join(GLOSS["words"].get(lang, {}).get(k, "") for k, rx in GLOSS["rx"].items() if re.search(rx, txt, re.I))
-        lis += f'<li class="st-{e(i.get("status", "info"))}" data-k="{e(kw.strip())}">' + item_html(i, L, T, topic_names, title, summary, inner_lang, tr) + '</li>'
+        lis += f'<li id="{anchor(i)}" class="st-{e(i.get("status", "info"))}" data-k="{e(kw.strip())}">' + item_html(i, L, T, topic_names, title, summary, inner_lang, tr) + '</li>'
     p = f"{lang}/immigration-news/"
     alts = "".join(f'<link rel="alternate" hreflang="{x}" href="{BASE}{x}/immigration-news/">\n' for x in LANGS)
     alts += f'<link rel="alternate" hreflang="x-default" href="{BASE}en/immigration-news/">'
@@ -227,7 +235,7 @@ li b{{color:#f4ecd6}}.note{{background:rgba(227,180,91,.1);border:1px solid rgba
 .ntitle{{color:#f4ecd6}}.aiask{{margin-top:8px}}.aiask>summary{{cursor:pointer;display:inline-block;list-style:none;border:1px solid #c9a24a;border-radius:10px;padding:8px 12px;color:#e6c87a;font-weight:600}}
 .aiask>summary::-webkit-details-marker{{display:none}}.aibox{{margin-top:8px;padding:10px 12px;border:1px solid #2a2f3c;border-radius:10px;display:flex;flex-direction:column;gap:6px;font-size:.92rem}}
 .ailist{{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}}.aib{{display:block;text-align:center;padding:10px;border-radius:10px;border:1px solid #2a2f3c;background:#0b0d12;color:#e6c87a;font:inherit;text-decoration:none;cursor:pointer;min-height:44px}}
-#q{{width:100%;box-sizing:border-box;min-height:50px;padding:12px 14px;border:1px solid #c9a24a;border-radius:12px;background:#151922;color:#ece7da;font-size:16px;margin:6px 0}}li[hidden]{{display:none}}
+#q{{width:100%;box-sizing:border-box;min-height:50px;padding:12px 14px;border:1px solid #c9a24a;border-radius:12px;background:#151922;color:#ece7da;font-size:16px;margin:6px 0}}li[hidden]{{display:none}}li:target{{border-color:#c9a24a;box-shadow:0 0 0 2px rgba(201,162,74,.45)}}li{{scroll-margin-top:12px}}
 .later{{display:inline-block;margin-top:6px;color:#ffb4a8}}.legend{{font-size:.9rem;color:#a39d8c;border-left:3px solid #2a2f3c;padding-left:10px}}.sitenote{{background:rgba(227,180,91,.12);border:1px solid rgba(227,180,91,.45);color:#e3b45b;border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:.88rem}}</style>
 </head><body>
 <div class="sitenote">{e(NOTE[lang])}</div>
@@ -255,7 +263,9 @@ var go=function(){{m.textContent={json.dumps(LB[lang]["ai_copied"])};window.open
 try{{navigator.clipboard.writeText(qq).then(go,go)}}catch(x){{go()}}}});
 q&&q.addEventListener("input",function(){{var w=norm(q.value).split(/\\s+/).filter(Boolean),c=0;
 L.forEach(function(li,k){{var ok=w.every(function(x){{return has(H[k],x)}});li.hidden=!ok;if(ok)c++}});
-n.textContent=w.length?(c?{json.dumps(LB[lang]["search_count"])}.replace("{{n}}",c):{json.dumps(LB[lang]["search_none"])}):""}})}})();</script>
+n.textContent=w.length?(c?{json.dumps(LB[lang]["search_count"])}.replace("{{n}}",c):{json.dumps(LB[lang]["search_none"])}):""}});
+var go2=function(){{var h=location.hash.slice(1);if(!/^n-[0-9a-f]{{10}}$/.test(h))return;var li=document.getElementById(h);if(!li)return;li.hidden=false;
+var d=li.querySelector(".aiask");if(d)d.open=true;(d||li).scrollIntoView({{block:"center"}})}};go2();window.addEventListener("hashchange",go2)}})();</script>
 <p class="muted">{e(T["disclaimer"])}</p>
 <p class="muted">{others}</p>
 <script src="/stats/count.js" defer></script>
