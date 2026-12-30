@@ -48,3 +48,10 @@ A search box on `#news` (app) and on each `/<lang>/immigration-news/` page filte
 It looks through the English original, the translation in the visitor's language when there is one, the status / source / topic labels in that language,
 country names in that language (the browser's own `Intl.DisplayNames`) and a small glossary of common words in 14 languages (`news/gloss.json`:
 English pattern -> the visitor's words, e.g. "asylum" -> "убежище"). In the app it searches the full list (`news/items.json`, up to 300), on the static pages the 60 shown.
+
+## "Explain with AI" button
+Every item (app `#news` and static pages) has a button that opens a short list of AI assistants (`news/ai.json`). Picking one opens it in a new tab
+with "Explain this news to me again in simple words" (visitor's language) + the title, summary and official link.
+ChatGPT (`chatgpt.com/?q=`), Claude (`claude.ai/new?q=`), Microsoft Copilot (`copilot.microsoft.com/?q=`) and Perplexity (`perplexity.ai/search/new?q=`) get the question prefilled.
+Gemini and Grok have no documented web link that prefills a question, so the question is copied to the clipboard and the site opens; the visitor pastes it.
+The box always shows "an AI's answer is not legal advice; the official source counts". Item titles also link to the official source.

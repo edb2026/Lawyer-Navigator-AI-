@@ -36,6 +36,7 @@ NEWS = os.path.join(ROOT, "news")
 BASE = "https://smartlawyernavigator.com/"
 UI = json.load(open(os.path.join(NEWS, "ui.json"), encoding="utf-8"))
 LB = json.load(open(os.path.join(NEWS, "labels.json"), encoding="utf-8"))   # status / template / new sources, 14 langs
+AI = json.load(open(os.path.join(NEWS, "ai.json"), encoding="utf-8"))       # "Explain with AI" list
 GLOSS = json.load(open(os.path.join(NEWS, "gloss.json"), encoding="utf-8"))  # search words in each language
 NOTE = json.load(open(os.path.join(ROOT, "seo", "site_note.json"), encoding="utf-8"))
 LANGS = list(UI)                       # en first, then the other 13 site languages
@@ -157,7 +158,7 @@ def item_html(i, L, T, topic_names, title, summary, inner_lang, tr):
     h = (f'<span class="muted">{e(i["date"])} · {e(src_label(i, T, L))}</span> '
          f'<span class="nst">{e(L["st_" + st])}</span>'
          + (f' <span class="nst court">⚖ {e(L["st_court"])}</span>' if i.get("court") and st != "blocked" else "")
-         + f'<br><b{inner_lang}>{e(title)}</b>')
+         + f'<br><b{inner_lang}><a class="ntitle" href="{e(i["url"])}" rel="noopener">{e(title)}</a></b>')
     if summary:
         h += row("f_what", e(summary), inner_lang)
     if i.get("eff"):
@@ -176,6 +177,10 @@ def item_html(i, L, T, topic_names, title, summary, inner_lang, tr):
     if tr:
         h += f'<br><span class=muted>{e(T["mt"])}</span>'
     h += f'<br><span class="fl">{e(L["f_src"])}:</span> <a href="{e(i["url"])}" rel="noopener">{e(T["orig"])}</a>'
+    q = f'{L["ai_q"]}\n\n{title}' + (f'\n{summary}' if summary else "") + f'\n{L["f_src"]}: {i["url"]}'
+    btns = "".join(f'<button type="button" class="aib" data-ai="{k}">{e(x["name"])} {"⧉" if x.get("copy") else "↗"}</button>' for k, x in enumerate(AI))
+    h += (f'<details class="aiask" data-q="{e(q)}"><summary>🤖 {e(L["ai_btn"])}</summary><div class="aibox"><span class="muted">{e(L["ai_hint"])}</span>'
+          f'<div class="ailist">{btns}</div><span class="muted aimsg" aria-live="polite"></span><span class="muted">{e(L["ai_note"])}</span></div></details>')
     return h
 
 
@@ -219,6 +224,9 @@ li b{{color:#f4ecd6}}.note{{background:rgba(227,180,91,.1);border:1px solid rgba
 .nst{{display:inline-block;font-size:.78rem;font-weight:700;padding:1px 8px;border-radius:999px;background:#2a2f3c;color:#ece7da;vertical-align:1px}}
 .st-proposed .nst{{background:#3b3420;color:#f0d68f}}.st-adopted .nst{{background:#1e3350;color:#9cc6ff}}.st-in_effect .nst{{background:#1c3b28;color:#8fe0a8}}
 .st-rescinded .nst,.st-paused .nst,.st-blocked .nst{{background:#4a1f1f;color:#ffb4a8}}.nst.court{{background:#2a2f3c!important;color:#e6c87a!important}}
+.ntitle{{color:#f4ecd6}}.aiask{{margin-top:8px}}.aiask>summary{{cursor:pointer;display:inline-block;list-style:none;border:1px solid #c9a24a;border-radius:10px;padding:8px 12px;color:#e6c87a;font-weight:600}}
+.aiask>summary::-webkit-details-marker{{display:none}}.aibox{{margin-top:8px;padding:10px 12px;border:1px solid #2a2f3c;border-radius:10px;display:flex;flex-direction:column;gap:6px;font-size:.92rem}}
+.ailist{{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}}.aib{{display:block;text-align:center;padding:10px;border-radius:10px;border:1px solid #2a2f3c;background:#0b0d12;color:#e6c87a;font:inherit;text-decoration:none;cursor:pointer;min-height:44px}}
 #q{{width:100%;box-sizing:border-box;min-height:50px;padding:12px 14px;border:1px solid #c9a24a;border-radius:12px;background:#151922;color:#ece7da;font-size:16px;margin:6px 0}}li[hidden]{{display:none}}
 .later{{display:inline-block;margin-top:6px;color:#ffb4a8}}.legend{{font-size:.9rem;color:#a39d8c;border-left:3px solid #2a2f3c;padding-left:10px}}.sitenote{{background:rgba(227,180,91,.12);border:1px solid rgba(227,180,91,.45);color:#e3b45b;border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:.88rem}}</style>
 </head><body>
@@ -237,8 +245,14 @@ li b{{color:#f4ecd6}}.note{{background:rgba(227,180,91,.1);border:1px solid rgba
 var norm=function(x){{return (x||"").toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").replace(/ё/g,"е")}};
 var C=[];try{{var en=new Intl.DisplayNames(["en"],{{type:"region"}}),lo=new Intl.DisplayNames([document.documentElement.lang],{{type:"region"}}),A="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 for(var a=0;a<26;a++)for(var b=0;b<26;b++){{var c=A[a]+A[b],m;try{{m=en.of(c)}}catch(x){{continue}}if(m&&m!==c&&!/unknown/i.test(m))C.push([m.replace(/\\s*\\(.*\\)$/,"").replace(/ - .*$/,""),lo.of(c)])}}}}catch(x){{}}
-var H=[].map.call(L,function(li){{var t=li.textContent,x=C.filter(function(p){{return t.indexOf(p[0])>=0}}).map(function(p){{return p[1]}}).join(" ");return norm(t+" "+(li.getAttribute("data-k")||"")+" "+x)}});
+var H=[].map.call(L,function(li){{var t=li.textContent,dd=li.querySelector(".aiask");if(dd)t=t.replace(dd.textContent," ");var x=C.filter(function(p){{return t.indexOf(p[0])>=0}}).map(function(p){{return p[1]}}).join(" ");return norm(t+" "+(li.getAttribute("data-k")||"")+" "+x)}});
 var has=function(h,w){{return h.indexOf(w)>=0||(w.length>=6&&h.indexOf(w.slice(0,-1))>=0)||(w.length>=8&&h.indexOf(w.slice(0,-2))>=0)}};
+var AI={json.dumps(AI, ensure_ascii=False)};
+document.addEventListener("click",function(ev){{var b=ev.target.closest&&ev.target.closest(".aib");if(!b)return;
+var a=AI[+b.getAttribute("data-ai")],d=b.closest(".aiask"),qq=d.getAttribute("data-q"),m=d.querySelector(".aimsg");
+if(!a.copy){{window.open(a.url.replace("{{q}}",encodeURIComponent(qq)),"_blank","noopener");return}}
+var go=function(){{m.textContent={json.dumps(LB[lang]["ai_copied"])};window.open(a.url,"_blank","noopener")}};
+try{{navigator.clipboard.writeText(qq).then(go,go)}}catch(x){{go()}}}});
 q&&q.addEventListener("input",function(){{var w=norm(q.value).split(/\\s+/).filter(Boolean),c=0;
 L.forEach(function(li,k){{var ok=w.every(function(x){{return has(H[k],x)}});li.hidden=!ok;if(ok)c++}});
 n.textContent=w.length?(c?{json.dumps(LB[lang]["search_count"])}.replace("{{n}}",c):{json.dumps(LB[lang]["search_none"])}):""}})}})();</script>
@@ -275,6 +289,7 @@ def main():
     # the same list, bundled with the site's app (Smart Lawyer Navigator, section "News")
     js = ("/* generated by news/build_news.py: immigration news from official sources */\n"
           f"window.NEWS_UPDATED = {json.dumps(today)};\nwindow.NEWS_LABELS = {json.dumps(LB, ensure_ascii=False)};\n"
+          f"window.NEWS_AI = {json.dumps(AI, ensure_ascii=False)};\n"
           f"window.NEWS_GLOSS = {json.dumps({k: GLOSS[k] for k in ("rx", "words")}, ensure_ascii=False)};\n"
           f"window.NEWS_ITEMS = {json.dumps(items[:SHOW], ensure_ascii=False)};\n")
     open(os.path.join(ROOT, "app", "news.js"), "w", encoding="utf-8").write(js)

@@ -837,6 +837,25 @@ function newsSrc(i) {
   if (i.agency && /^fr_/.test(i.source) && i.source !== "fr_presdocu") s += " · " + (NL("ag_" + i.agency) || i.agency.toUpperCase());
   return s;
 }
+/* "Explain with AI": opens the visitor's chosen AI with the question, the news and its official link (news/ai.json).
+   AIs with a documented or widely used ?q= link get it prefilled; for the others the question is copied first. */
+function newsAsk(i, title, sum) {
+  return `${NL("ai_q")}\n\n${title}${sum ? "\n" + sum : ""}\n${NL("f_src")}: ${i.url}`;
+}
+function newsAI(i, title, sum) {
+  const q = newsAsk(i, title, sum), enc = encodeURIComponent(q);
+  const list = (window.NEWS_AI || []).map((a, k) => a.copy
+    ? `<button type="button" class="btn gh aicopy" data-u="${esc(a.url)}" data-q="${esc(q)}">${esc(a.name)} ⧉</button>`
+    : `<a class="btn gh" href="${esc(a.url.replace("{q}", enc))}" target="_blank" rel="noopener">${esc(a.name)} ↗</a>`).join("");
+  return list ? `<details class="aiask"><summary class="btn gh">🤖 ${esc(NL("ai_btn"))}</summary><div class="aibox"><p class="small muted">${esc(NL("ai_hint"))}</p>
+    <div class="ailist">${list}</div><p class="small muted aimsg" aria-live="polite"></p><p class="small muted">${esc(NL("ai_note"))}</p></div></details>` : "";
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest(".aicopy"); if (!b) return;
+  const q = b.dataset.q, u = b.dataset.u, msg = b.closest(".aibox") && b.closest(".aibox").querySelector(".aimsg");
+  const done = () => { if (msg) msg.textContent = NL("ai_copied"); window.open(u, "_blank", "noopener"); };
+  try { navigator.clipboard.writeText(q).then(done, done); } catch { done(); }
+});
 function newsItem(i) {
   const tr = LANG === "en" ? null : newsTr(i);
   const title = tr ? tr.title : i.title, sum = tr ? tr.summary : i.summary;
@@ -845,11 +864,12 @@ function newsItem(i) {
   const row = (k, v, a = "") => `<p class="nf"><span class="muted">${esc(NL(k))}:</span> <span${a}>${v}</span></p>`;
   const later = i.later ? `<p class="nlater">⚠ ${esc(NL("st_" + i.later.kind))}. ${esc(NL("f_later"))}: <a href="${esc(i.later.url)}" target="_blank" rel="noopener" lang="en">${esc(i.later.title || i.later.url)}</a>${i.later.date ? " (" + esc(i.later.date) + ")" : ""}</p>` : "";
   return `<li class="rs newsitem st-${esc(st)}"><p class="small muted">${esc(i.date)} · ${esc(newsSrc(i))} <span class="nst">${esc(NL("st_" + st))}</span>${i.court && st !== "blocked" ? ` <span class="nst court">⚖ ${esc(NL("st_court"))}</span>` : ""}</p>
-    <h3${en}>${esc(title)}</h3>${sum ? row("f_what", esc(sum), en) : ""}
+    <h3${en}><a class="ntitle" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(title)}</a></h3>${sum ? row("f_what", esc(sum), en) : ""}
     ${i.eff ? row("f_eff", `<b>${esc(i.eff)}</b>`) : ""}${i.comments ? row("f_comments", `<b>${esc(i.comments)}</b>`) : ""}${i.signed ? row("f_signed", esc(i.signed)) : ""}
     ${(i.topics || []).length ? row("f_who", esc(i.topics.map(c => names[c] || c).join(" · "))) : ""}${later}
     ${tr ? `<p class="small muted">${esc(t("news_mt"))}</p>` : ""}
-    <p class="nf"><span class="muted">${esc(NL("f_src"))}:</span></p>${ext(i.url, "gh", esc(t("news_orig")) + " ↗")}</li>`;
+    <p class="nf"><span class="muted">${esc(NL("f_src"))}:</span></p>${ext(i.url, "gh", esc(t("news_orig")) + " ↗")}
+    ${newsAI(i, title, sum)}</li>`;
 }
 async function newsTranslate() {     // free routes only: the browser's own translator, or Claude when the page runs inside Claude
   if (LANG === "en" || NEWS.busy) return;
