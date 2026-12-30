@@ -832,7 +832,8 @@ function newsStatus(i) {             // "adopted" turns into "in effect" once it
   return i.status === "adopted" && i.eff && i.eff <= today ? "in_effect" : (i.status || "info");
 }
 function newsSrc(i) {
-  let s = t("news_src_" + i.source) || NL("src_" + i.source) || i.source;
+  const k = "news_src_" + i.source, own = t(k);
+  let s = (own && own !== k ? own : "") || NL("src_" + i.source) || i.source;
   if (i.agency && /^fr_/.test(i.source) && i.source !== "fr_presdocu") s += " · " + (NL("ag_" + i.agency) || i.agency.toUpperCase());
   return s;
 }
