@@ -243,7 +243,7 @@ li b{{color:#f4ecd6}}.note{{background:rgba(227,180,91,.1);border:1px solid rgba
 <h1>{e(T["title"])}</h1>
 <p>{e(LB[lang]["intro"])}</p>
 <p class="legend">{e(LB[lang]["legend"])}</p>
-<p><a class="cta" href="../../#find-immigration">{e(T["cta"])}</a></p>
+<p><a class="cta" href="../../#find-immigration/{lang}">{e(T["cta"])}</a></p>
 {note}
 <p class="muted">{e(T["updated"].replace("{date}", today))}</p>
 <input id="q" type="search" autocomplete="off" placeholder="{e(LB[lang]["search_ph"])}" aria-label="{e(LB[lang]["search_ph"])}">

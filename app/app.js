@@ -964,7 +964,7 @@ function newsRender() {
     ${more ? `<p><button class="btn gh big" id="newsmore">${esc(LANG === "en" || NEWS.none ? "↓" : t("news_tr_more"))}</button></p>` : ""}
     </div>
     <p class="small muted">${esc(t("news_disclaimer"))}</p>
-    <p><a class="btn big" href="#find-immigration">${esc(t("news_cta"))}</a></p></section>`;
+    <p><a class="btn big" href="#find-immigration/${LANG}">${esc(t("news_cta"))}</a></p></section>`;
   nlWire(); if (nlKeep && $("#nllang")) { if ($("#nlemail")) $("#nlemail").value = nlKeep.e; $("#nllang").value = nlKeep.l; nlSync(); }
   const m = $("#newsmore"); if (m) m.onclick = () => { NEWS.shown += 12; newsRender(); newsTranslate(); };
   const qi = $("#newsq"); if (qi) { qi.oninput = () => { NEWS.q = qi.value; newsResults(); }; newsResults(); }
@@ -1916,6 +1916,8 @@ function congressPage() {
 }
 function route(h) {
   if (h == null) h = CUR = location.hash.slice(1);
+  { const m = /^find-immigration\/([a-z]{2})$/.exec(h || "");   // #find-immigration/ru: open the finder in that language (news pages, newsletter)
+    if (m) { if (I18N[m[1]]) { LANG = m[1]; try { localStorage.setItem("ln-lang", LANG); } catch {} } h = "find-immigration"; } }
   document.body.classList.remove("hfold");   // the slim home view (no slogan, no info strip) is for the home icons only
   chrome();
   if (h !== "letter") wipePhoto();
