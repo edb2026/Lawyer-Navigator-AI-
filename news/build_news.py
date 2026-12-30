@@ -238,7 +238,7 @@ var norm=function(x){{return (x||"").toLowerCase().normalize("NFKD").replace(/[\
 var C=[];try{{var en=new Intl.DisplayNames(["en"],{{type:"region"}}),lo=new Intl.DisplayNames([document.documentElement.lang],{{type:"region"}}),A="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 for(var a=0;a<26;a++)for(var b=0;b<26;b++){{var c=A[a]+A[b],m;try{{m=en.of(c)}}catch(x){{continue}}if(m&&m!==c&&!/unknown/i.test(m))C.push([m.replace(/\\s*\\(.*\\)$/,"").replace(/ - .*$/,""),lo.of(c)])}}}}catch(x){{}}
 var H=[].map.call(L,function(li){{var t=li.textContent,x=C.filter(function(p){{return t.indexOf(p[0])>=0}}).map(function(p){{return p[1]}}).join(" ");return norm(t+" "+(li.getAttribute("data-k")||"")+" "+x)}});
-var has=function(h,w){{return h.indexOf(w)>=0||(w.length>=5&&h.indexOf(w.slice(0,-1))>=0)||(w.length>=6&&h.indexOf(w.slice(0,-2))>=0)}};
+var has=function(h,w){{return h.indexOf(w)>=0||(w.length>=6&&h.indexOf(w.slice(0,-1))>=0)||(w.length>=8&&h.indexOf(w.slice(0,-2))>=0)}};
 q&&q.addEventListener("input",function(){{var w=norm(q.value).split(/\\s+/).filter(Boolean),c=0;
 L.forEach(function(li,k){{var ok=w.every(function(x){{return has(H[k],x)}});li.hidden=!ok;if(ok)c++}});
 n.textContent=w.length?(c?{json.dumps(LB[lang]["search_count"])}.replace("{{n}}",c):{json.dumps(LB[lang]["search_none"])}):""}})}})();</script>

@@ -912,7 +912,7 @@ function newsHay(i) {
   i._hay = [LANG + (tr ? "t" : ""), h];
   return h;
 }
-const newsHas = (h, w) => h.includes(w) || (w.length >= 5 && h.includes(w.slice(0, -1))) || (w.length >= 6 && h.includes(w.slice(0, -2)));  // word endings
+const newsHas = (h, w) => h.includes(w) || (w.length >= 6 && h.includes(w.slice(0, -1))) || (w.length >= 8 && h.includes(w.slice(0, -2)));  // word endings
 function newsFind(q) {
   const words = newsNorm(q).split(/\s+/).filter(Boolean);
   return (NEWS.all || NEWS.items).filter(i => { const h = newsHay(i); return words.every(w => newsHas(h, w)); });

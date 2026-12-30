@@ -101,7 +101,7 @@ RESCIND = re.compile(r"\b(rescission|rescinding|rescinds?|withdrawal|withdrawing
                      r"revokes?|repeal|terminat(?:ion|ing|es?)|removal of (?:the )?(?:final |interim )?rule)\b", re.I)
 PAUSE = re.compile(r"delay(?:ing|s)? (?:of )?(?:the )?effective date|postpone|\bstay(?:ed|ing)?\b|suspen(?:sion|ds?|ding)|"
                    r"\bpaus(?:e|es|ed|ing)\b", re.I)
-COURT = re.compile(r"court order|litigation|district court|court of appeals|supreme court|\bvacat(?:ur|ed|es|ing)\b|injunction|enjoin|set aside|court decision|court ruling|"
+COURT = re.compile(r"court order|litigation-related|issued an order|issued a decision|restraining order|\bvacat(?:ur|ed|es|ing)\b|injunction|enjoin|set aside|court decision|court ruling|"
                    r"compliance with (?:a |the )?(?:court|judge)", re.I)
 PROPOSED_NOTICE = re.compile(r"request for (?:public )?comments?|comment request|proposed|advance notice", re.I)
 

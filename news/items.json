@@ -956,7 +956,7 @@
   "eff": null,
   "comments": null,
   "signed": null,
-  "court": true,
+  "court": false,
   "topics": [
    "citizenship"
   ]
@@ -1037,7 +1037,7 @@
   "eff": null,
   "comments": null,
   "signed": null,
-  "court": true,
+  "court": false,
   "topics": [
    "citizenship"
   ]
@@ -1120,7 +1120,7 @@
   "eff": null,
   "comments": null,
   "signed": null,
-  "court": true,
+  "court": false,
   "topics": [
    "citizenship"
   ]
@@ -1255,7 +1255,7 @@
   "eff": null,
   "comments": null,
   "signed": null,
-  "court": true,
+  "court": false,
   "topics": [
    "citizenship"
   ]
