@@ -4,10 +4,14 @@ Free version: pulls headlines from official U.S. government sources, keeps them 
 and writes /<lang>/immigration-news/ for every site language. Each item links to the official
 original. Item text stays in English unless translation is switched on (news/translate.py).
 
-Sources (no API key needed):
+Sources (no API key needed): 9 official sources, see news/enrich.py
 - USCIS "All News" RSS feed (falls back to the USCIS News Releases feed)
-- Federal Register API: documents from USCIS, the immigration courts (EOIR) and ICE
-  (rules, proposed rules, notices; routine paperwork notices are skipped)
+- Federal Register API: USCIS, EOIR, ICE (all), DHS, CBP, State Department (immigration-related only),
+  presidential documents (immigration-related only); routine paperwork notices are skipped
+- White House presidential actions feed, State Department Visa Bulletin page,
+  Congress (GovInfo feeds: new laws, bills passed by both chambers, new bills; immigration-related only)
+Each item gets a status (proposed / adopted / in effect / rescinded / paused / blocked), an effective date
+when the source gives one, the topics it may affect, and a link to a later document that cancelled it.
 
 Usage:
     python news/build_news.py            # fetch, merge, (translate if enabled), write pages
@@ -31,6 +35,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NEWS = os.path.join(ROOT, "news")
 BASE = "https://smartlawyernavigator.com/"
 UI = json.load(open(os.path.join(NEWS, "ui.json"), encoding="utf-8"))
+LB = json.load(open(os.path.join(NEWS, "labels.json"), encoding="utf-8"))   # status / template / new sources, 14 langs
 NOTE = json.load(open(os.path.join(ROOT, "seo", "site_note.json"), encoding="utf-8"))
 LANGS = list(UI)                       # en first, then the other 13 site languages
 SEO_LANGS = {"en", "es", "ru", "zh"}   # languages that have city pages
@@ -54,9 +59,28 @@ SKIP_TITLE = re.compile(r"information collection|paperwork reduction|privacy act
 e = lambda s: html.escape(str(s), quote=True)
 
 
+def _topic_names():
+    """Newsletter topic labels in 14 languages (app/i18n-newsletter.js), reused for "who it may affect"."""
+    out = {}
+    try:
+        src = open(os.path.join(ROOT, "app", "i18n-newsletter.js"), encoding="utf-8").read()
+        for m in re.finditer(r'window\.I18N\["(\w+)"\], (\{.*\})\);', src):
+            x = json.loads(m.group(2))
+            if "nl_topic" in x:
+                out[m.group(1)] = x["nl_topic"]
+    except Exception as ex:
+        print(f"Topic labels not read: {ex}", file=sys.stderr)
+    return out
+
+
+TOPIC_NAMES = _topic_names()
+
+
 import sys as _sys, os as _os
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "tools"))
 import site_disclaimer as _disc   # site-wide disclaimer at the bottom of every page
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import enrich                      # more sources, status, topics, cancellations
 
 def get(url, timeout=60):
     req = urllib.request.Request(url, headers={**UA, "Accept": "application/json, application/rss+xml, application/xml, */*"})
@@ -98,48 +122,72 @@ def fetch_uscis():
     return []
 
 
-def fetch_fr():
-    q = [("per_page", "40"), ("order", "newest")] + [("conditions[agencies][]", a) for a in FR_AGENCIES]
-    q += [("fields[]", f) for f in ["title", "abstract", "html_url", "publication_date", "type", "document_number"]]
-    try:
-        data = json.loads(get(FR_API + "?" + urllib.parse.urlencode(q)))
-    except Exception as ex:
-        print(f"Federal Register failed: {ex}", file=sys.stderr)
-        return []
-    out = []
-    for r in data.get("results", []):
-        kind = FR_TYPES.get(r.get("type"))
-        if kind and official(r.get("html_url")) and r.get("title"):
-            out.append({"id": "fr:" + r["document_number"], "source": kind, "title": text(r["title"], 300),
-                        "url": r["html_url"], "date": r["publication_date"], "summary": text(r.get("abstract"))})
-    return out
-
-
 def merge(old, new):
     by = {i["id"]: i for i in old}
     for i in new:
         if SKIP_TITLE.search(i["title"]):
             continue
         if i["id"] in by:
+            if i["source"] == "vb":                  # the bulletin page has no date: keep the day we first saw it
+                i = {**i, "date": by[i["id"]]["date"]}
             keep_tr = by[i["id"]].get("tr", {})
             by[i["id"]] = {**i, "tr": keep_tr} if i["title"] == by[i["id"]]["title"] else {**i, "tr": {}}
         else:
             by[i["id"]] = {**i, "tr": {}}
     items = [i for i in by.values() if not SKIP_TITLE.search(i["title"])]
+    pres = {re.sub(r"\W+", " ", i["title"]).strip().lower() for i in items if i["source"] == "fr_presdocu"}
+    items = [i for i in items if not (i["source"] == "wh" and re.sub(r"\W+", " ", i["title"]).strip().lower() in pres)]
     return sorted(items, key=lambda i: (i["date"], i["id"]), reverse=True)[:KEEP]
+
+
+def src_label(i, T, L):
+    s = T.get("src_" + i["source"]) or L.get("src_" + i["source"]) or i["source"]
+    ag = i.get("agency")
+    if ag and i["source"].startswith("fr_") and i["source"] != "fr_presdocu":
+        s += " · " + (L.get("ag_" + ag) or ag.upper())
+    return s
+
+
+def item_html(i, L, T, topic_names, title, summary, inner_lang, tr):
+    """One news item in the common template: status, what changed, effective date, who it may affect, later
+    document (if cancelled), official source."""
+    st = i.get("status", "info")
+    row = lambda k, v, attr="": f'<br><span class="f"><span class="fl">{e(L[k])}:</span> <span{attr}>{v}</span></span>'
+    h = (f'<span class="muted">{e(i["date"])} · {e(src_label(i, T, L))}</span> '
+         f'<span class="nst">{e(L["st_" + st])}</span>'
+         + (f' <span class="nst court">⚖ {e(L["st_court"])}</span>' if i.get("court") and st != "blocked" else "")
+         + f'<br><b{inner_lang}>{e(title)}</b>')
+    if summary:
+        h += row("f_what", e(summary), inner_lang)
+    if i.get("eff"):
+        h += row("f_eff", f'<b>{e(i["eff"])}</b>')
+    if i.get("comments"):
+        h += row("f_comments", f'<b>{e(i["comments"])}</b>')
+    if i.get("signed"):
+        h += row("f_signed", e(i["signed"]))
+    if i.get("topics"):
+        h += row("f_who", e(" · ".join(topic_names.get(t, t) for t in i["topics"])))
+    if i.get("later"):
+        x = i["later"]
+        h += (f'<br><span class="later">⚠ {e(L["st_" + x["kind"]])}. {e(L["f_later"])}: '
+              f'<a href="{e(x["url"])}" rel="noopener" lang="en">{e(x.get("title") or x["url"])}</a>'
+              f'{" (" + e(x["date"]) + ")" if x.get("date") else ""}</span>')
+    if tr:
+        h += f'<br><span class=muted>{e(T["mt"])}</span>'
+    h += f'<br><span class="fl">{e(L["f_src"])}:</span> <a href="{e(i["url"])}" rel="noopener">{e(T["orig"])}</a>'
+    return h
 
 
 def page(lang, items, today):
     T = UI[lang]
     lis = ""
+    L = LB[lang]
+    topic_names = TOPIC_NAMES.get(lang) or TOPIC_NAMES.get("en", {})
     for i in items[:SHOW]:
         tr = (i.get("tr") or {}).get(lang) if lang != "en" else None
         title, summary = (tr["title"], tr.get("summary", "")) if tr else (i["title"], i.get("summary", ""))
         inner_lang = "" if tr or lang == "en" else ' lang="en" dir="ltr"'
-        lis += (f'<li{inner_lang}><span class="muted">{e(i["date"])} · {e(T["src_" + i["source"]])}</span><br>'
-                f'<b>{e(title)}</b>{"<br>" + e(summary) if summary else ""}'
-                f'{"<br><span class=muted>" + e(T["mt"]) + "</span>" if tr else ""}'
-                f'<br><a href="{e(i["url"])}" rel="noopener">{e(T["orig"])}</a></li>')
+        lis += f'<li class="st-{e(i.get("status", "info"))}">' + item_html(i, L, T, topic_names, title, summary, inner_lang, tr) + '</li>'
     p = f"{lang}/immigration-news/"
     alts = "".join(f'<link rel="alternate" hreflang="{x}" href="{BASE}{x}/immigration-news/">\n' for x in LANGS)
     alts += f'<link rel="alternate" hreflang="x-default" href="{BASE}en/immigration-news/">'
@@ -152,7 +200,7 @@ def page(lang, items, today):
 <html lang="{lang}" dir="{T["dir"]}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(T["title"])} | Smart Lawyer Navigator</title>
-<meta name="description" content="{e(T["intro"])}">
+<meta name="description" content="{e(LB[lang]["intro"])}">
 <link rel="canonical" href="{BASE}{p}">
 {alts}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("<", "\\u003c")}</script>
@@ -164,12 +212,17 @@ h1{{font-family:"Cormorant Garamond",Georgia,serif;font-size:2.1rem;line-height:
 .cta{{display:inline-block;background:linear-gradient(135deg,#f0d68f,#c9a24a 45%,#8a6b2a);color:#1a1408;font-weight:700;padding:14px 20px;border-radius:12px;text-decoration:none;margin:8px 0}}
 ul{{list-style:none;padding:0}}li{{background:#151922;border:1px solid #2a2f3c;border-left:3px solid #c9a24a;border-radius:12px;padding:12px 16px;margin:12px 0}}
 li b{{color:#f4ecd6}}.note{{background:rgba(227,180,91,.1);border:1px solid rgba(227,180,91,.35);color:#e3b45b;border-radius:10px;padding:10px 12px;font-size:.92rem}}
-.muted{{color:#a39d8c;font-size:.9rem}}.sitenote{{background:rgba(227,180,91,.12);border:1px solid rgba(227,180,91,.45);color:#e3b45b;border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:.88rem}}</style>
+.muted{{color:#a39d8c;font-size:.9rem}}.fl{{color:#a39d8c}}.f{{display:inline-block;margin-top:4px}}
+.nst{{display:inline-block;font-size:.78rem;font-weight:700;padding:1px 8px;border-radius:999px;background:#2a2f3c;color:#ece7da;vertical-align:1px}}
+.st-proposed .nst{{background:#3b3420;color:#f0d68f}}.st-adopted .nst{{background:#1e3350;color:#9cc6ff}}.st-in_effect .nst{{background:#1c3b28;color:#8fe0a8}}
+.st-rescinded .nst,.st-paused .nst,.st-blocked .nst{{background:#4a1f1f;color:#ffb4a8}}.nst.court{{background:#2a2f3c!important;color:#e6c87a!important}}
+.later{{display:inline-block;margin-top:6px;color:#ffb4a8}}.legend{{font-size:.9rem;color:#a39d8c;border-left:3px solid #2a2f3c;padding-left:10px}}.sitenote{{background:rgba(227,180,91,.12);border:1px solid rgba(227,180,91,.45);color:#e3b45b;border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:.88rem}}</style>
 </head><body>
 <div class="sitenote">{e(NOTE[lang])}</div>
 <div class="top"><a class="logo" href="../../">⚖ Smart Lawyer Navigator</a><span class="muted"><a href="../../#news">{e(T["title"])}</a>{cities}</span></div>
 <h1>{e(T["title"])}</h1>
-<p>{e(T["intro"])}</p>
+<p>{e(LB[lang]["intro"])}</p>
+<p class="legend">{e(LB[lang]["legend"])}</p>
 <p><a class="cta" href="../../">{e(T["cta"])}</a></p>
 {note}
 <p class="muted">{e(T["updated"].replace("{date}", today))}</p>
@@ -191,17 +244,23 @@ def main():
     ap.add_argument("--no-fetch", action="store_true")
     args = ap.parse_args()
     old = json.load(open(ITEMS, encoding="utf-8")) if os.path.exists(ITEMS) else []
-    items = merge(old, [] if args.no_fetch else fetch_uscis() + fetch_fr())
+    today = datetime.now(timezone.utc).date().isoformat()
+    new = [] if args.no_fetch else (fetch_uscis() + enrich.fetch_fr_all(get, text, official) + enrich.fetch_wh(get, text, official)
+                                    + enrich.fetch_vb(get, official, today) + enrich.fetch_congress(get, text, official))
+    items = merge(old, new)
+    if not args.no_fetch:
+        enrich.backfill_fr(items, get, text, official)
+    enrich.enrich(items, today)
     if not args.no_fetch and not items:
         print("No items fetched and none saved; keeping pages as they are.", file=sys.stderr)
     sys.path.insert(0, NEWS)
     import translate                                   # does nothing unless switched on
     translate.run(items[:SHOW], [l for l in LANGS if l != "en"])
     json.dump(items, open(ITEMS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    today = datetime.now(timezone.utc).date().isoformat()
     # the same list, bundled with the site's app (Smart Lawyer Navigator, section "News")
     js = ("/* generated by news/build_news.py: immigration news from official sources */\n"
-          f"window.NEWS_UPDATED = {json.dumps(today)};\nwindow.NEWS_ITEMS = {json.dumps(items[:SHOW], ensure_ascii=False)};\n")
+          f"window.NEWS_UPDATED = {json.dumps(today)};\nwindow.NEWS_LABELS = {json.dumps(LB, ensure_ascii=False)};\n"
+          f"window.NEWS_ITEMS = {json.dumps(items[:SHOW], ensure_ascii=False)};\n")
     open(os.path.join(ROOT, "app", "news.js"), "w", encoding="utf-8").write(js)
     for lang in LANGS:
         d = os.path.join(ROOT, lang, "immigration-news")

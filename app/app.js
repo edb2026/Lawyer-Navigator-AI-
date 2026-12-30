@@ -825,13 +825,30 @@ async function newsLoad() {          // fresher list from the site, if this page
   NEWS.live = true;
 }
 const newsTr = i => (i.tr && i.tr[LANG]) || (NEWS.tr[LANG] || {})[i.id] || null;
+/* status / template labels (news/labels.json, bundled in app/news.js); English if the language is missing */
+const NL = k => ((window.NEWS_LABELS || {})[LANG] || {})[k] || ((window.NEWS_LABELS || {}).en || {})[k] || "";
+function newsStatus(i) {             // "adopted" turns into "in effect" once its date has come (the list is built once a day)
+  const today = new Date().toISOString().slice(0, 10);
+  return i.status === "adopted" && i.eff && i.eff <= today ? "in_effect" : (i.status || "info");
+}
+function newsSrc(i) {
+  let s = t("news_src_" + i.source) || NL("src_" + i.source) || i.source;
+  if (i.agency && /^fr_/.test(i.source) && i.source !== "fr_presdocu") s += " · " + (NL("ag_" + i.agency) || i.agency.toUpperCase());
+  return s;
+}
 function newsItem(i) {
   const tr = LANG === "en" ? null : newsTr(i);
   const title = tr ? tr.title : i.title, sum = tr ? tr.summary : i.summary;
   const en = LANG !== "en" && !tr ? ' lang="en" dir="ltr"' : "";
-  return `<li class="rs newsitem"><p class="small muted">${esc(i.date)} · ${esc(t("news_src_" + i.source) || i.source)}</p>
-    <h3${en}>${esc(title)}</h3>${sum ? `<p${en}>${esc(sum)}</p>` : ""}${tr ? `<p class="small muted">${esc(t("news_mt"))}</p>` : ""}
-    ${ext(i.url, "gh", esc(t("news_orig")) + " ↗")}</li>`;
+  const st = newsStatus(i), names = t("nl_topic") || {};
+  const row = (k, v, a = "") => `<p class="nf"><span class="muted">${esc(NL(k))}:</span> <span${a}>${v}</span></p>`;
+  const later = i.later ? `<p class="nlater">⚠ ${esc(NL("st_" + i.later.kind))}. ${esc(NL("f_later"))}: <a href="${esc(i.later.url)}" target="_blank" rel="noopener" lang="en">${esc(i.later.title || i.later.url)}</a>${i.later.date ? " (" + esc(i.later.date) + ")" : ""}</p>` : "";
+  return `<li class="rs newsitem st-${esc(st)}"><p class="small muted">${esc(i.date)} · ${esc(newsSrc(i))} <span class="nst">${esc(NL("st_" + st))}</span>${i.court && st !== "blocked" ? ` <span class="nst court">⚖ ${esc(NL("st_court"))}</span>` : ""}</p>
+    <h3${en}>${esc(title)}</h3>${sum ? row("f_what", esc(sum), en) : ""}
+    ${i.eff ? row("f_eff", `<b>${esc(i.eff)}</b>`) : ""}${i.comments ? row("f_comments", `<b>${esc(i.comments)}</b>`) : ""}${i.signed ? row("f_signed", esc(i.signed)) : ""}
+    ${(i.topics || []).length ? row("f_who", esc(i.topics.map(c => names[c] || c).join(" · "))) : ""}${later}
+    ${tr ? `<p class="small muted">${esc(t("news_mt"))}</p>` : ""}
+    <p class="nf"><span class="muted">${esc(NL("f_src"))}:</span></p>${ext(i.url, "gh", esc(t("news_orig")) + " ↗")}</li>`;
 }
 async function newsTranslate() {     // free routes only: the browser's own translator, or Claude when the page runs inside Claude
   if (LANG === "en" || NEWS.busy) return;
@@ -872,7 +889,7 @@ function newsRender() {
   const more = NEWS.items.length > NEWS.shown;
   const pending = LANG !== "en" && list.some(i => !newsTr(i));
   $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage newspage">
-    <h1 class="ptitle">${I.column(30)} ${esc(t("news_title"))}</h1><p class="muted">${esc(t("news_intro"))}</p>
+    <h1 class="ptitle">${I.column(30)} ${esc(t("news_title"))}</h1><p class="muted">${esc(NL("intro") || t("news_intro"))}</p><p class="small muted nlegend">${esc(NL("legend"))}</p>
     <div class="rs nhexplain"><p class="nhk">${esc(t("nh_kicker"))}</p><p class="nhask">${esc(t("nh_title"))}</p><p>${esc(t("nh_text"))}</p></div>
     ${NEWS.updated ? `<p class="small muted">${esc(t("news_updated").replace("{date}", NEWS.updated))}</p>` : ""}
     ${NEWS.busy ? `<p class="banner">${esc(t("news_tr_doing"))}</p>` : pending && NEWS.none ? `<p class="small muted">${esc(t("news_tr_none"))}</p>` : ""}

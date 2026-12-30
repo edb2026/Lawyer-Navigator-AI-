@@ -3,12 +3,32 @@
 Pages: `/<lang>/immigration-news/` for all 14 site languages (e.g. https://smartlawyernavigator.com/ru/immigration-news/).
 Built by `news/build_news.py`, run once a day at 6 pm New York time by `.github/workflows/news.yml`.
 
-## Sources (official, free, no key)
-- USCIS "All News" RSS (`uscis.gov/news/rss-feed/59144`), falling back to the USCIS News Releases feed mirror.
-- Federal Register API: documents from USCIS, EOIR (immigration courts) and ICE: final rules, proposed rules, notices, presidential documents.
-- Skipped: paperwork/information-collection notices, Privacy Act notices, meetings, and criminal-case press releases (indictments, guilty pleas, sentences).
+## Sources: 9 official sources (free, no key)
+Code: `news/enrich.py` (fetchers, status, topics, cancellations) called by `news/build_news.py`.
+| Source | How |
+|---|---|
+| USCIS | USCIS "All News" RSS (`uscis.gov/news/rss-feed/59144`, fallback: News Releases feed mirror) + Federal Register documents from USCIS |
+| DHS | Federal Register documents from DHS, immigration-related only |
+| Federal Register | API `federalregister.gov/api/v1/documents.json`: final rules, proposed rules, notices, presidential documents |
+| EOIR (immigration courts) | Federal Register documents from EOIR (EOIR has no news feed) |
+| State Department | Visa Bulletin page (current and coming month's bulletin) + Federal Register visa documents, immigration-related only |
+| White House | presidential actions feed (`whitehouse.gov/presidential-actions/feed/`) + presidential documents in the Federal Register, immigration-related only (the same order from both is shown once) |
+| ICE | Federal Register documents from ICE (arrest and criminal-case press releases are skipped on purpose) |
+| CBP | Federal Register documents from CBP, entry/admission-related only (not trade) |
+| Congress | GovInfo feeds (`govinfo.gov/rss/plaw.xml`, `bills-enr.xml`, `bills.xml`): new laws, bills passed by both chambers, new bills; immigration-related only |
+- Skipped: paperwork/information-collection notices, Privacy Act notices, meetings, criminal-case press releases.
 - Only `https://*.gov` links are kept. Every item links to its official original.
-- EOIR has no news feed; EOIR rules arrive through the Federal Register.
+- Checked once a day at 6 pm New York time (no more often on purpose).
+
+## Item template and status
+Every item shows: date · source, status badge, title, What changed (official summary), Effective date (or "Public comments accepted until" for proposals, "Signed" for presidential documents), Who it may affect (newsletter topic codes found by keywords), Later document (if cancelled), Official source link. Labels in 14 languages: `news/labels.json` (bundled into `app/news.js` as `NEWS_LABELS`).
+- `proposed`: proposed rule, request for comments, bill (incl. passed both chambers, not yet signed).
+- `adopted`: final rule, notice, signed presidential action, new law, Visa Bulletin; or a USCIS item whose text names a start date. Turns into `in_effect` once the effective date has come (the app also checks the date on the visitor's side).
+- `info`: announcement with no rule status.
+- `rescinded` / `paused` / `blocked`: a later official document withdrew/ended, delayed or (court) blocked it; the item then shows a "Later document" link.
+  Automatic for Federal Register documents that share a regulation number (RIN) or (with similar titles) a docket.
+  By hand: `news/status_marks.json` = `{"<item id>": {"kind": "rescinded|paused|blocked", "url": "https://...gov/...", "title": "...", "date": "YYYY-MM-DD"}}`.
+- Items that themselves mention a court order also get a small "Court decision" badge.
 
 ## Languages
 - Page text (titles, labels, notes) is written in all 14 languages (`news/ui.json`).

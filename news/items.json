@@ -6,7 +6,15 @@
   "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26241/adjustment-of-the-eb-5-minimum-investment-amounts",
   "date": "2026-12-28",
   "summary": "The Department of Homeland Security (DHS or the Department), U.S. Citizenship and Immigration Services (USCIS) is hereby providing notice that it is adjusting the employment-based fifth preference (EB- 5) visa category's minimum investment amounts as required under the Immigration and Nationality Act (INA).",
-  "tr": {}
+  "tr": {},
+  "status": "adopted",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "eb"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/hsi-uscis-interagency-partners-conduct-stem-opt-compliance-operation-in-national-capital-region",
@@ -15,7 +23,16 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/hsi-uscis-interagency-partners-conduct-stem-opt-compliance-operation-in-national-capital-region",
   "date": "2026-12-21",
   "summary": "U.S Immigration and Customs Enforcement’s Homeland Security Investigations announced a coordinated compliance operation involving employers participating in the Science, Technology, Engineering and Mathematics Optional Practical Training program.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "work",
+   "students"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/department-of-justice-files-case-in-us-alien-terrorist-removal-court-to-deport-iraqi-alien-who-led",
@@ -24,7 +41,16 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/department-of-justice-files-case-in-us-alien-terrorist-removal-court-to-deport-iraqi-alien-who-led",
   "date": "2026-12-18",
   "summary": "Ali Taha Hassan Al-Nisani came to the United States as a refugee in 2009",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "asylum",
+   "court"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-updates-naturalization-application-to-collect-additional-vetting-information",
@@ -33,7 +59,16 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-updates-naturalization-application-to-collect-additional-vetting-information",
   "date": "2026-12-17",
   "summary": "Today, U.S. Citizenship and Immigration Services (USCIS) published a new edition of Form N-400, Application for Naturalization that collects additional information, including aliens’ social media usernames or handles.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "citizenship",
+   "fees_forms"
+  ]
  },
  {
   "id": "fr:2026-25758",
@@ -42,7 +77,15 @@
   "url": "https://www.federalregister.gov/documents/2026/12/17/2026-25758/termination-of-the-designation-of-sudan-for-temporary-protected-status",
   "date": "2026-12-17",
   "summary": "Through this notice, the Department of Homeland Security (DHS) announces that the Secretary of Homeland Security (Secretary) is terminating the designation of Sudan for Temporary Protected Status. The designation of Sudan was set to expire on October 19, 2026. After reviewing country conditions and consulting with …",
-  "tr": {}
+  "tr": {},
+  "status": "adopted",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "tps_parole"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/dhs-terminates-temporary-protected-status-for-sudan",
@@ -51,7 +94,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/dhs-terminates-temporary-protected-status-for-sudan",
   "date": "2026-12-16",
   "summary": "The Department of Homeland Security has posted a Federal Register notice announcing the termination of the designation of Temporary Protected Status (TPS) for Sudan, effective Feb. 16, 2027, 60 days after publication of the Federal Register notice.",
-  "tr": {}
+  "tr": {},
+  "status": "adopted",
+  "eff": "2027-02-16",
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "tps_parole"
+  ]
  },
  {
   "id": "fr:2026-25329",
@@ -60,7 +111,15 @@
   "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25329/termination-of-the-designation-of-lebanon-for-temporary-protected-status",
   "date": "2026-12-14",
   "summary": "Through this notice, the Department of Homeland Security (DHS) announces that the Secretary of Homeland Security (Secretary) is terminating the designation of Lebanon for Temporary Protected Status (TPS). The designation of Lebanon is set to expire on November 27, 2026. After reviewing country conditions and …",
-  "tr": {}
+  "tr": {},
+  "status": "adopted",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "tps_parole"
+  ]
  },
  {
   "id": "fr:2026-25224",
@@ -69,7 +128,16 @@
   "url": "https://www.federalregister.gov/documents/2026/12/11/2026-25224/termination-of-family-reunification-parole-processes-for-colombians-cubans-ecuadorians-guatemalans",
   "date": "2026-12-11",
   "summary": "The Department of Homeland Security (\"DHS\") is terminating the Family Reunification Parole (\"FRP\") programs implemented in 2007, 2014, and 2023 (\"programs\") for aliens from Colombia, Cuba, Ecuador, El Salvador, Guatemala, Haiti, and Honduras, and their immediate family members. This Federal Register notice replaces …",
-  "tr": {}
+  "tr": {},
+  "status": "adopted",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "family",
+   "tps_parole"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-temporary-protected-status-for-lebanon",
@@ -78,7 +146,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-temporary-protected-status-for-lebanon",
   "date": "2026-12-10",
   "summary": "Temporary Protected Status was always meant to be just that – temporary",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "tps_parole"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-chain-migration-loopholes-prone-to-fraud-and-abuse-threats-to-national-security",
@@ -87,7 +163,16 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-chain-migration-loopholes-prone-to-fraud-and-abuse-threats-to-national-security",
   "date": "2026-12-10",
   "summary": "Effective Dec. 11, 2026, as directed by President Trump’s January 2025 Executive Order on “Securing Our Borders,” the Department of Homeland Security (DHS) will terminate the Family Reunification Parole (FRP) loopholes for nationals of Colombia, Cuba, Ecuador, El Salvador, Guatemala, Haiti, and Honduras.",
-  "tr": {}
+  "tr": {},
+  "status": "in_effect",
+  "eff": "2026-12-11",
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "family",
+   "tps_parole"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-updated-guidance-on-address-reporting-requirements",
@@ -96,7 +181,13 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-updated-guidance-on-address-reporting-requirements",
   "date": "2026-12-09",
   "summary": "U.S. Citizenship and Immigration Services (USCIS) has updated policy guidance to clarify change-of-address reporting requirements for aliens in the United States and the consequences of failing to comply.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "fr:2026-23320",
@@ -105,7 +196,15 @@
   "url": "https://www.federalregister.gov/documents/2026/11/17/2026-23320/appellate-procedures-for-the-board-of-immigration-appeals",
   "date": "2026-11-17",
   "summary": "In February 2026, the Department issued an interim final rule (\"IFR\"), effective March 9, 2026, to streamline Board of Immigration Appeals (\"Board\" or \"BIA\") procedures. The IFR's comment period closed on April 8, 2026. In this final rule, the Department responds to comments received and finalizes the IFR with minor …",
-  "tr": {}
+  "tr": {},
+  "status": "adopted",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "court"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/under-president-trumps-leadership-uscis-takes-unprecedented-22-million-enforcement-actions",
@@ -114,7 +213,13 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/under-president-trumps-leadership-uscis-takes-unprecedented-22-million-enforcement-actions",
   "date": "2026-10-29",
   "summary": "Under the leadership of President Donald J. Trump and Secretary of Homeland Security Markwayne Mullin, U.S. Citizenship and Immigration Services is delivering on the Administration’s agenda and putting the American people first.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/litigation-related-update-sileiri-doe-class-members-may-request-reopening-or-reconsideration-of-an",
@@ -123,7 +228,17 @@
   "url": "https://www.uscis.gov/newsroom/alerts/litigation-related-update-sileiri-doe-class-members-may-request-reopening-or-reconsideration-of-an",
   "date": "2026-10-26",
   "summary": "On Sept. 28, 2026, the U.S. District Court for the District of Massachusetts issued an order requiring DHS to remediate certain adverse consequences for the class of aliens paroled into the United States after scheduling an appointment through the CBP One mobile app, and whose parole was terminated by the federal …",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "visitors",
+   "tps_parole",
+   "fees_forms"
+  ]
  },
  {
   "id": "fr:2026-21024",
@@ -132,7 +247,15 @@
   "url": "https://www.federalregister.gov/documents/2026/10/14/2026-21024/imposition-and-collection-of-civil-penalties-for-certain-immigration-related-violations",
   "date": "2026-10-14",
   "summary": "On June 27, 2025, the Departments issued an interim final rule (\"IFR\") to streamline assessment of civil penalties under the Immigration and Nationality Act (\"INA\") for aliens who fail to depart during a voluntary departure period, willfully fail or refuse to depart after a final removal order and certain other …",
-  "tr": {}
+  "tr": {},
+  "status": "adopted",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "court"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/justice-department-moves-to-strip-citizenship-from-40-criminals-in-largest-single-period-filing",
@@ -141,7 +264,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/justice-department-moves-to-strip-citizenship-from-40-criminals-in-largest-single-period-filing",
   "date": "2026-10-13",
   "summary": "U.S. Citizenship and Immigration Services partnered with the Department of Justice in its filing of denaturalization actions against dozens of individuals accused of serious offenses, including acting as an agent for a foreign government, committing voluntary manslaughter, and aggravated sodomy against a special‑needs …",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "citizenship"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-opens-asylum-office-in-charlotte",
@@ -150,7 +281,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-opens-asylum-office-in-charlotte",
   "date": "2026-10-09",
   "summary": "U.S. Citizenship and Immigration Services (USCIS) is opening an asylum office in Charlotte, North Carolina.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "asylum"
+  ]
  },
  {
   "id": "fr:2026-20186",
@@ -159,7 +298,15 @@
   "url": "https://www.federalregister.gov/documents/2026/10/01/2026-20186/certain-dhs-immigration-related-fees-required-by-hr-1-fiscal-year-2027-adjustments-for-inflation",
   "date": "2026-10-01",
   "summary": "The Department of Homeland Security (DHS) is announcing Fiscal Year (FY) 2027 inflationary adjustments for two of the immigration enforcement-related fees established by the One Big Beautiful Bill Act (HR-1). HR-1 requires that DHS annually adjust certain immigration enforcement-related fees for inflation. The …",
-  "tr": {}
+  "tr": {},
+  "status": "adopted",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "fees_forms"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-announces-fy-2027-inflation-increase-for-certain-immigration-related-fees",
@@ -168,7 +315,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-announces-fy-2027-inflation-increase-for-certain-immigration-related-fees",
   "date": "2026-09-30",
   "summary": "U.S. Citizenship and Immigration Services has issued a Federal Register notice that will increase certain H.R. 1 immigration-related fees for fiscal year 2027.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "fees_forms"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-adjusts-eb-5-fees-to-cover-program-costs-and-strengthen-integrity-measures",
@@ -177,7 +332,16 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-adjusts-eb-5-fees-to-cover-program-costs-and-strengthen-integrity-measures",
   "date": "2026-09-29",
   "summary": "U.S. Citizenship and Immigration Services (USCIS) is updating fees for the EB-5 Immigrant Investor Program to ensure EB-5 fees fully recover the cost of operating the program, meet statutory processing time goals, and support integrity measures such as audits and site visits.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "eb",
+   "fees_forms"
+  ]
  },
  {
   "id": "fr:2026-19841",
@@ -186,7 +350,16 @@
   "url": "https://www.federalregister.gov/documents/2026/09/29/2026-19841/inflation-adjustment-for-eoir-obbba-fees-for-certain-dhs-forms-fiscal-year-2027",
   "date": "2026-09-29",
   "summary": "The Department of Justice (\"Department\") is providing notice of statutorily required inflation adjustments to immigration-related fees for certain Department of Homeland Security (\"DHS\") forms filed with the Executive Office for Immigration Review (\"EOIR\") under the One Big Beautiful Bill Act for Fiscal Year (\"FY\") …",
-  "tr": {}
+  "tr": {},
+  "status": "adopted",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "court",
+   "fees_forms"
+  ]
  },
  {
   "id": "fr:2026-19756",
@@ -195,7 +368,13 @@
   "url": "https://www.federalregister.gov/documents/2026/09/28/2026-19756/extension-without-change-of-a-currently-approved-collection-biographic-information-registration",
   "date": "2026-09-28",
   "summary": "The Department of Homeland Security (DHS), U.S. Citizenship and Immigration Services (USCIS) invites the general public and other Federal agencies to comment upon this proposed extension of a currently approved collection of information. In accordance with the Paperwork Reduction Act (PRA) of 1995, the information …",
-  "tr": {}
+  "tr": {},
+  "status": "adopted",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/romanian-alien-admits-conspiring-to-commit-marriage-fraud",
@@ -204,7 +383,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/romanian-alien-admits-conspiring-to-commit-marriage-fraud",
   "date": "2026-09-25",
   "summary": "A Romanian alien admitted to conspiring with an American citizen to enter into a sham marriage so that she could obtain U.S. citizenship. U.S. Citizenship and Immigration Services assisted the investigation.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "citizenship"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/department-of-justice-removes-alien-terrorist-in-first-use-of-united-states-alien-terrorist-removal",
@@ -213,7 +400,13 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/department-of-justice-removes-alien-terrorist-in-first-use-of-united-states-alien-terrorist-removal",
   "date": "2026-09-11",
   "summary": "In the first-ever case before the United States Alien Terrorist Removal Court (ATRC), Nazira Haji Zada, 47, an Afghan national previously residing in Fort Worth, Texas, was removed from the United States after conceding that she is an alien terrorist.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-reaches-h-2b-cap-for-first-half-of-fy-2027",
@@ -222,7 +415,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-reaches-h-2b-cap-for-first-half-of-fy-2027",
   "date": "2026-09-11",
   "summary": "U.S. Citizenship and Immigration Services received enough petitions to meet the congressionally established H-2B cap for the first half of fiscal year (FY) 2027.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "work"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/dhs-announces-rule-for-certain-children-born-in-the-united-states-to-foreign-government-employees",
@@ -231,7 +432,13 @@
   "url": "https://www.uscis.gov/newsroom/alerts/dhs-announces-rule-for-certain-children-born-in-the-united-states-to-foreign-government-employees",
   "date": "2026-09-04",
   "summary": "The Department of Homeland Security today issued an interim final rule amending its regulations to allow certain children born in the United States to foreign government employees who are not U.S. citizens to register as lawful permanent residents.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/court-order-on-diversity-immigrant-visa-program-hold-policy",
@@ -240,7 +447,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/court-order-on-diversity-immigrant-visa-program-hold-policy",
   "date": "2026-09-04",
   "summary": "On Aug. 28, 2026, the U.S. District Court for the Northern District of California issued an order in Medani, et al., v. Trump, et al., 26-cv-6332 (NDCA), temporarily vacating PM-602-0193 pending further litigation. USCIS is ordered, “to the extent practicable and in good faith, to take all reasonable steps during the …",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": true,
+  "topics": [
+   "greencard_lottery"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-opens-new-international-field-office-in-ethiopia-to-support-fraud-prevention",
@@ -249,7 +464,13 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-opens-new-international-field-office-in-ethiopia-to-support-fraud-prevention",
   "date": "2026-09-03",
   "summary": "U.S. Citizenship and Immigration Services (USCIS) is opening a new international field office in Addis Ababa, Ethiopia. The office will begin operations on September 9, 2026, and will handle USCIS immigration matters in Ethiopia.",
-  "tr": {}
+  "tr": {},
+  "status": "in_effect",
+  "eff": "2026-09-09",
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/recent-court-order-on-hold-policies",
@@ -258,7 +479,13 @@
   "url": "https://www.uscis.gov/newsroom/alerts/recent-court-order-on-hold-policies",
   "date": "2026-08-28",
   "summary": "On Aug. 24, 2026, the U.S. District Court for the Northern District of California issued an order in Red Eagle Law, L.C., et al., v. Joseph B. Edlow, 26-cv-04850-CRB (NDCA), enjoining PM 602-0192, and PM 602-0194.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": true,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-proposes-additional-h-1b-fee",
@@ -267,7 +494,16 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/dhs-proposes-additional-h-1b-fee",
   "date": "2026-08-24",
   "summary": "The Department of Homeland Security (DHS) is proposing to establish a $103,265 fee for all H-1B cap-subject petitions, including those eligible for the advanced degree exemption.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "work",
+   "fees_forms"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-to-publish-new-edition-of-form-i-485-older-editions-will-be-rejected-starting-sept-18",
@@ -276,7 +512,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-to-publish-new-edition-of-form-i-485-older-editions-will-be-rejected-starting-sept-18",
   "date": "2026-08-19",
   "summary": "On Sept. 18, 2026, USCIS will publish a revised edition of Form I-485, Application to Register Permanent Residence or Adjust Status (edition date: 09/18/26).",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "fees_forms"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-issues-guidance-on-making-public-charge-inadmissibility-determination",
@@ -285,7 +529,13 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-issues-guidance-on-making-public-charge-inadmissibility-determination",
   "date": "2026-08-18",
   "summary": "U.S. Citizenship and Immigration Services (USCIS) is issuing updated guidance in the USCIS Policy Manual explaining how the agency will determine whether an alien applying for adjustment of status to that of a lawful permanent resident is likely at any time to become a public charge.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/denaturalization-case-filed-against-man-who-procured-us-citizenship-under-false-identity",
@@ -294,7 +544,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/denaturalization-case-filed-against-man-who-procured-us-citizenship-under-false-identity",
   "date": "2026-08-12",
   "summary": "U.S. Citizenship and Immigration Services provided crucial support to an investigation resulting in charges to denaturalize a man born in India for using a false identity to become a U.S. citizen.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "citizenship"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/justice-department-files-record-25-denaturalization-cases-against-naturalized-criminals-including",
@@ -303,7 +561,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/justice-department-files-record-25-denaturalization-cases-against-naturalized-criminals-including",
   "date": "2026-08-11",
   "summary": "U.S. Citizenship and Immigration Services partnered with the Department of Justice in its filing of denaturalization actions against 25 individuals accused of serious offenses, including attempted first-degree murder and assault with a deadly weapon with intent to kill, assault and battery of a high and aggravated …",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "citizenship"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-to-require-electronic-filing-of-forms-strengthening-national-security",
@@ -312,7 +578,13 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-to-require-electronic-filing-of-forms-strengthening-national-security",
   "date": "2026-08-10",
   "summary": "The Department of Homeland Security (DHS) is introducing an interim final rule (IFR) that allows U.S. Citizenship and Immigration Services (USCIS) to mandate electronic filing, or e-filing, for certain immigration forms.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-to-reduce-frivolous-immigration-benefits-requests-by-reinforcing-evidence-standards",
@@ -321,7 +593,13 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-to-reduce-frivolous-immigration-benefits-requests-by-reinforcing-evidence-standards",
   "date": "2026-08-05",
   "summary": "U.S. Citizenship and Immigration Services (USCIS) is clarifying that benefit requestors should establish eligibility for an immigration benefit at the time they file a benefit request.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-announces-rule-change-to-asylum-system-to-reduce-backlog",
@@ -330,7 +608,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/uscis-announces-rule-change-to-asylum-system-to-reduce-backlog",
   "date": "2026-07-27",
   "summary": "The United States Department of Homeland Security (DHS) released the following statement after U.S. Citizenship and Immigration Services (USCIS) announced a rule change designed to reduce the backlog in the asylum system.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "asylum"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-and-department-of-justice-announce-move-to-revoke-us-citizenship-from-10-naturalized-criminals",
@@ -339,7 +625,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/dhs-and-department-of-justice-announce-move-to-revoke-us-citizenship-from-10-naturalized-criminals",
   "date": "2026-07-22",
   "summary": "U.S. Citizenship and Immigration Services assisted the Department of Justice (DOJ) with several recent denaturalization actions in U.S. district courts to revoke citizenship from 10 individuals accused of serious crimes, including sexual abuse of a child, health care and wire fraud, immigration fraud, and conspiracy …",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "citizenship"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-reaches-fiscal-year-2027-h-1b-cap",
@@ -348,7 +642,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-reaches-fiscal-year-2027-h-1b-cap",
   "date": "2026-07-17",
   "summary": "U.S. Citizenship and Immigration Services has received enough petitions to reach the congressionally mandated 65,000 H-1B visa regular cap and the 20,000 H-1B visa U.S. advanced degree exemption, known as the master’s cap, for fiscal year 2027.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "work"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/us-citizenship-and-immigration-services-rescinds-2022-public-charge-regulation",
@@ -357,7 +659,13 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/us-citizenship-and-immigration-services-rescinds-2022-public-charge-regulation",
   "date": "2026-07-16",
   "summary": "The Department of Homeland Security (DHS) has issued a final rule rescinding the 2022 Biden-era regulation regarding public charge determinations, further aligning immigration law with Congressional intent that aliens in the United States be self-reliant and not dependent on taxpayer-funded government benefits.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-opens-asylum-office-in-atlanta",
@@ -366,7 +674,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-opens-asylum-office-in-atlanta",
   "date": "2026-07-01",
   "summary": "U.S. Citizenship and Immigration Services (USCIS) is opening an asylum office in Atlanta. Beginning July 8, 2026, the Atlanta Asylum Office will conduct interviews for affirmative asylum applicants at three locations.",
-  "tr": {}
+  "tr": {},
+  "status": "in_effect",
+  "eff": "2026-07-08",
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "asylum"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/important-notice-for-clients-of-former-immigration-attorney-alexandra-lozano",
@@ -375,7 +691,13 @@
   "url": "https://www.uscis.gov/newsroom/alerts/important-notice-for-clients-of-former-immigration-attorney-alexandra-lozano",
   "date": "2026-06-26",
   "summary": "On May 26, 2026, Alexandra Lozano resigned from the State Bar of Washington in lieu of discipline and is permanently barred from practicing law in Washington.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/justice-department-moves-to-strip-us-citizenship-from-17-naturalized-sex-offenders-fraudsters-drug",
@@ -384,7 +706,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/justice-department-moves-to-strip-us-citizenship-from-17-naturalized-sex-offenders-fraudsters-drug",
   "date": "2026-06-12",
   "summary": "U.S. Citizenship and Immigration Services partnered with the Department of Justice in its recent filings of denaturalization actions in various U.S. district courts against 17 individuals accused of serious offenses—including sexual abuse of a minor, wire and bank fraud, and distributing drugs wholesale without a …",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "citizenship"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/court-order-on-hold-policies",
@@ -393,7 +723,13 @@
   "url": "https://www.uscis.gov/newsroom/alerts/court-order-on-hold-policies",
   "date": "2026-06-12",
   "summary": "On June 5, 2026, the U.S. District Court for the District of Rhode Island issued an order in Dorcas International Institute of Rhode Island, et al. v. United States Citizenship and Immigration Services, et al., 26-cv-00132-JJM-PAS (D.RI.), vacating PM 602-0192, PM 602-0194, and PA 2025-26.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": true,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-opens-asylum-office-in-san-antonio",
@@ -402,7 +738,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-opens-asylum-office-in-san-antonio",
   "date": "2026-06-05",
   "summary": "U.S. Citizenship and Immigration Services opened an additional asylum office location in San Antonio, Texas. Beginning May 28, 2026, aliens who filed for asylum with USCIS who reside in the jurisdiction of the Houston Asylum Office may be interviewed at either the Houston Asylum Office or the San Antonio Asylum Office.",
-  "tr": {}
+  "tr": {},
+  "status": "in_effect",
+  "eff": "2026-05-28",
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "asylum"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/dhs-automatically-extends-temporary-protected-status-for-lebanon",
@@ -411,7 +755,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/dhs-automatically-extends-temporary-protected-status-for-lebanon",
   "date": "2026-05-28",
   "summary": "The Department of Homeland Security posted a Federal Register notice on the six-month automatic extension of Temporary Protected Status (TPS) for Lebanon, from May 28, 2026, through Nov. 27, 2026. Under the TPS statute, if the secretary of homeland security does not decide whether a country still qualifies for TPS at …",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "tps_parole"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/us-citizenship-and-immigration-services-will-grant-adjustment-of-status-only-in-extraordinary",
@@ -420,7 +772,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/us-citizenship-and-immigration-services-will-grant-adjustment-of-status-only-in-extraordinary",
   "date": "2026-05-22",
   "summary": "U.S. Citizenship and Immigration Services today announced a new policy memo reiterating the fact that, consistent with long-standing immigration law and immigration court decisions, aliens seeking adjustment of status must do so through consular processing via the Department of State outside of the country.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": true,
+  "topics": [
+   "court"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-and-doj-take-steps-to-denaturalize-12-individuals-for-concealing-terrorist-support-war-crimes",
@@ -429,7 +789,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/uscis-and-doj-take-steps-to-denaturalize-12-individuals-for-concealing-terrorist-support-war-crimes",
   "date": "2026-05-14",
   "summary": "U.S. Citizenship and Immigration Services partnered with the Department of Justice in its recent filing of denaturalization actions in various U.S. district courts against 12 individuals accused of serious offenses—including providing material support to a terrorist group, committing war crimes, and sexually abusing a …",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "citizenship"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/cap-reached-for-second-allocation-of-returning-worker-h-2b-visas-for-fiscal-year-2026",
@@ -438,7 +806,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/cap-reached-for-second-allocation-of-returning-worker-h-2b-visas-for-fiscal-year-2026",
   "date": "2026-04-29",
   "summary": "U.S. Citizenship and Immigration Services received enough petitions to reach the cap for the additional 27,736 H-2B visas made available for the second allocation of returning workers for fiscal year 2026 with start dates from April 1 to April 30, 2026, under the H-2B supplemental cap temporary final rule (fiscal year …",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "work"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/justice-department-files-case-to-revoke-us-citizenship-of-mastermind-behind-multimillion-dollar-tax",
@@ -447,7 +823,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/justice-department-files-case-to-revoke-us-citizenship-of-mastermind-behind-multimillion-dollar-tax",
   "date": "2026-04-13",
   "summary": "U.S. Citizenship and Immigration Services helped investigate Emmanuel Oluwatosin Kazeem, a native of Nigeria recently named in a civil denaturalization complaint filed by the U.S. Department of Justice.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "citizenship"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/fy-2027-h-1b-initial-registration-selection-process-completed",
@@ -456,7 +840,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/fy-2027-h-1b-initial-registration-selection-process-completed",
   "date": "2026-03-31",
   "summary": "U.S. Citizenship and Immigration Services has received enough electronic registrations for unique beneficiaries during the initial registration period to reach the fiscal year 2027 H-1B numerical allocations (known as the H-1B cap), including the advanced degree exemption (master’s cap).",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "work"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/update-on-uscis-strengthened-screening-and-vetting",
@@ -465,7 +857,13 @@
   "url": "https://www.uscis.gov/newsroom/alerts/update-on-uscis-strengthened-screening-and-vetting",
   "date": "2026-03-30",
   "summary": "Since taking office, President Trump has prioritized national security and public safety by implementing a series of executive orders and proclamations that mandate strict screening and vetting of foreign nationals seeking entry or immigration benefits.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-reaches-h-2b-cap-for-second-half-of-fy-2026-and-filing-dates-now-available-for-supplemental",
@@ -474,7 +872,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-reaches-h-2b-cap-for-second-half-of-fy-2026-and-filing-dates-now-available-for-supplemental",
   "date": "2026-03-20",
   "summary": "U.S. Citizenship and Immigration Services has received enough petitions to meet the H-2B statutory cap for the second half of fiscal year 2026.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "work"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-temporary-protected-status-for-yemen-0",
@@ -483,7 +889,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-temporary-protected-status-for-yemen-0",
   "date": "2026-03-02",
   "summary": "The Department of Homeland Security has posted a Federal Register notice regarding the termination of Temporary Protected Status (TPS) for Yemen.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "tps_parole"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/salvadoran-child-molester-in-north-carolina-denaturalized-and-ordered-deported",
@@ -492,7 +906,16 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/salvadoran-child-molester-in-north-carolina-denaturalized-and-ordered-deported",
   "date": "2026-02-24",
   "summary": "A federal judge sentenced convicted child molester Isidro Arcenio Alvarado, 58, a native of El Salvador, to active prison time after he pleaded guilty to fraudulently obtaining U.S. citizenship. The judge also revoked his citizenship and ordered him removed from the United States.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "citizenship",
+   "court"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-plays-key-role-in-denaturalization-process-to-begin-for-former-mayor-of-the-city-of-north",
@@ -501,7 +924,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/uscis-plays-key-role-in-denaturalization-process-to-begin-for-former-mayor-of-the-city-of-north",
   "date": "2026-02-20",
   "summary": "U.S. Citizenship and Immigration Services in partnership with the U.S. Department of Justice led an investigation that has resulted in the filing this week of a civil denaturalization complaint in the U.S. District Court of Miami, Florida against former Mayor of the City of North Miami, Philippe Bien-Aime.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "citizenship"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-proposes-rule-to-prioritize-americans-safety-by-strengthening-screening-of-asylum-seekers",
@@ -510,7 +941,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/dhs-proposes-rule-to-prioritize-americans-safety-by-strengthening-screening-of-asylum-seekers",
   "date": "2026-02-20",
   "summary": "The Department of Homeland Security (DHS) is proposing a rule to reduce the incentive for aliens to file fraudulent asylum claims so they can obtain work authorizations.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "asylum"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-temporary-protected-status-for-yemen",
@@ -519,7 +958,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-temporary-protected-status-for-yemen",
   "date": "2026-02-13",
   "summary": "Secretary of Homeland Security Kristi Noem today announced the termination of Temporary Protected Status for Yemen. The termination is effective 60 days after the notice is published in the Federal Register.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "tps_parole"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/cap-reached-for-first-allocation-of-returning-worker-h-2b-visas-fy-2026",
@@ -528,7 +975,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/cap-reached-for-first-allocation-of-returning-worker-h-2b-visas-fy-2026",
   "date": "2026-02-13",
   "summary": "U.S. Citizenship and Immigration Services received enough petitions to reach the cap for the additional 18,490 H-2B visas made available for the first allocation of returning workers of fiscal year 2026 with start dates from Jan. 1 to March 31, 2026, under the H-2B supplemental cap temporary final rule (FY 2026 TFR).",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "work"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/fy-2027-h-1b-cap-initial-registration-period-opens-on-march-4",
@@ -537,7 +992,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/fy-2027-h-1b-cap-initial-registration-period-opens-on-march-4",
   "date": "2026-01-30",
   "summary": "U.S. Citizenship and Immigration Services announced that the initial registration period for the fiscal year (FY) 2027 H-1B cap will open at noon Eastern on March 4 and run through noon Eastern on March 19, 2026.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "work"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-reduces-wait-times-for-thousands-of-religious-workers-abroad",
@@ -546,7 +1009,13 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/dhs-reduces-wait-times-for-thousands-of-religious-workers-abroad",
   "date": "2026-01-14",
   "summary": "The U.S. Department of Homeland Security has issued an interim final rule to religious organizations and their communities allowing thousands of religious workers—including priests, nuns, and rabbis—that previously were required to remain outside the United States before returning, to resume their essential services.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/homeland-security-terminates-somalias-temporary-protected-status-designation",
@@ -555,7 +1024,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/homeland-security-terminates-somalias-temporary-protected-status-designation",
   "date": "2026-01-13",
   "summary": "Today, the United States Secretary of Homeland Security Kristi Noem announced the termination of Somalia’s designation for Temporary Protected Status (TPS). The termination will be effective on March 17, 2026.",
-  "tr": {}
+  "tr": {},
+  "status": "in_effect",
+  "eff": "2026-03-17",
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "tps_parole"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-launches-landmark-uscis-fraud-investigation-in-minnesota",
@@ -564,7 +1041,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/dhs-launches-landmark-uscis-fraud-investigation-in-minnesota",
   "date": "2026-01-09",
   "summary": "The Department of Homeland Security and U.S. Citizenship and Immigration Services have launched Operation PARRIS in Minnesota, a sweeping initiative reexamining thousands of refugee cases through new background checks and intensive verification of refugee claims.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "asylum"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-to-increase-premium-processing-fees",
@@ -573,7 +1058,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-to-increase-premium-processing-fees",
   "date": "2026-01-09",
   "summary": "The Department of Homeland Security (DHS) is publishing a final rule that will increase USCIS fees for premium processing to reflect the amount of inflation from June 2023 through June 2025.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "fees_forms"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/dhs-doj-announce-rule-to-bar-asylum-for-aliens-who-pose-security-threats-and-public-health-risks",
@@ -582,7 +1075,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/dhs-doj-announce-rule-to-bar-asylum-for-aliens-who-pose-security-threats-and-public-health-risks",
   "date": "2025-12-29",
   "summary": "The Department of Homeland Security (DHS) today announced a Federal Register notice that clarifies when aliens may be ineligible for asylum or withholding of removal because they pose a danger to the security of the United States due to certain public health emergencies.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "asylum"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-changes-process-for-awarding-h-1b-work-visas-to-better-protect-american-workers",
@@ -591,7 +1092,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/dhs-changes-process-for-awarding-h-1b-work-visas-to-better-protect-american-workers",
   "date": "2025-12-23",
   "summary": "The Department of Homeland Security is amending regulations governing the H-1B work visa selection process to prioritize the allocation of visas to higher-skilled and higher-paid aliens to better protect the wages, working conditions, and job opportunities for American workers.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "work"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/making-america-safe-again-us-citizenship-and-immigration-services-end-of-year-review-demonstrates",
@@ -600,7 +1109,13 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/making-america-safe-again-us-citizenship-and-immigration-services-end-of-year-review-demonstrates",
   "date": "2025-12-22",
   "summary": "As the end of 2025 approaches, U.S. Citizenship and Immigration Services would like to highlight key accomplishments for the year, including enhanced screening and vetting of aliens, increased coordination with our Department of Homeland Security immigration enforcement partners, and common-sense regulatory and policy …",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-restores-integrity-to-the-vawa-domestic-abuse-program-after-finding-rampant-fraud",
@@ -609,7 +1124,13 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-restores-integrity-to-the-vawa-domestic-abuse-program-after-finding-rampant-fraud",
   "date": "2025-12-22",
   "summary": "We are updating guidance in Volume 3 of the USCIS Policy Manual related to the Violence Against Women Act (VAWA) program—a program where certain immigration benefits can be provided to survivors of domestic abuse.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-clarifies-requirements-for-professional-athletes",
@@ -618,7 +1139,13 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-clarifies-requirements-for-professional-athletes",
   "date": "2025-12-18",
   "summary": "U.S. Citizenship and Immigration Services (USCIS) today issued policy guidance in Volume 6 of the USCIS Policy Manual to address the U.S. Department of Labor’s (DOL) adoption of the Foreign Labor Application Gateway (FLAG) system, and its effect on certain immigrant visa petitions filed on behalf of professional …",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-announces-the-termination-of-temporary-protected-status-for-ethiopia",
@@ -627,7 +1154,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/dhs-announces-the-termination-of-temporary-protected-status-for-ethiopia",
   "date": "2025-12-12",
   "summary": "Today, Secretary of Homeland Security Kristi Noem announced her decision to terminate the Temporary Protected Status designation of Ethiopia.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "tps_parole"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/new-photo-policy-helps-prevent-immigration-fraud-through-enhanced-identity-verification",
@@ -636,7 +1171,13 @@
   "url": "https://www.uscis.gov/newsroom/alerts/new-photo-policy-helps-prevent-immigration-fraud-through-enhanced-identity-verification",
   "date": "2025-12-12",
   "summary": "U.S. Citizenship and Immigration Services (USCIS) is issuing new guidance that limits the age of foreign nationals’ photos that can be used to create immigration documents to no more than three years. This update enhances national security and prevents identity fraud.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/dhs-ends-the-abuse-of-the-humanitarian-parole-process-and-terminates-family-reunification-parole",
@@ -645,7 +1186,16 @@
   "url": "https://www.uscis.gov/newsroom/alerts/dhs-ends-the-abuse-of-the-humanitarian-parole-process-and-terminates-family-reunification-parole",
   "date": "2025-12-12",
   "summary": "The Department of Homeland Security is terminating all categorical family reunification parole (FRP) programs for aliens from Colombia, Cuba, Ecuador, El Salvador, Guatemala, Haiti, and Honduras, and their immediate family members.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "family",
+   "tps_parole"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/us-citizenship-and-immigration-services-establishes-new-center-to-strengthen-immigration-screening",
@@ -654,7 +1204,13 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/us-citizenship-and-immigration-services-establishes-new-center-to-strengthen-immigration-screening",
   "date": "2025-12-05",
   "summary": "Today, U.S. Citizenship and Immigration Services announced the establishment of a specialized unit to strengthen the ability of America’s immigration system to screen out terrorists, criminal aliens, and other foreign nationals who pose potential threats to public safety or who have committed fraud or other crimes.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-updates-policy-on-biometrics-for-detainees",
@@ -663,7 +1219,13 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-updates-policy-on-biometrics-for-detainees",
   "date": "2025-12-05",
   "summary": "We are updating USCIS Policy Manual Volume 1, Part C to deter the filing of frivolous claims and provide operational consistency.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-increases-screening-vetting-of-aliens-working-in-us",
@@ -672,7 +1234,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/uscis-increases-screening-vetting-of-aliens-working-in-us",
   "date": "2025-12-04",
   "summary": "U.S. Citizenship and Immigration Services updated its Policy Manual to reduce the maximum validity period for Employment Authorization Documents (EAD) for certain categories of aliens.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "work"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-implements-additional-national-security-measures-in-the-wake-of-national-guard-shooting-by",
@@ -681,7 +1251,13 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/uscis-implements-additional-national-security-measures-in-the-wake-of-national-guard-shooting-by",
   "date": "2025-11-27",
   "summary": "In the wake of the shooting of two National Guard service members in Washington, D.C., Wednesday by an Afghan national, U.S. Citizenship and Immigration Services issued new guidance allowing for negative, country-specific factors to be considered when vetting aliens from 19 high-risk countries.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/dhs-terminates-temporary-protected-status-for-haiti",
@@ -690,7 +1266,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/dhs-terminates-temporary-protected-status-for-haiti",
   "date": "2025-11-26",
   "summary": "The Department of Homeland Security today posted a Federal Register notice on the termination of Temporary Protected Status for Haiti.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "tps_parole"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-terminating-temporary-protected-status-for-burma",
@@ -699,7 +1283,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/dhs-terminating-temporary-protected-status-for-burma",
   "date": "2025-11-24",
   "summary": "Today, Secretary of Homeland Security Kristi Noem announced the termination of Temporary Protected Status (TPS) for Burma (Myanmar).",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "tps_parole"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-announces-fy-2026-inflation-increase-for-certain-immigration-related-fees",
@@ -708,7 +1300,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-announces-fy-2026-inflation-increase-for-certain-immigration-related-fees",
   "date": "2025-11-20",
   "summary": "We have issued a Federal Register notice that will increase certain H.R. 1 immigration-related fees for fiscal year (FY) 2026.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "fees_forms"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/court-order-on-partial-stay-of-dhs-2024-uscis-fee-rule",
@@ -717,7 +1317,16 @@
   "url": "https://www.uscis.gov/newsroom/alerts/court-order-on-partial-stay-of-dhs-2024-uscis-fee-rule",
   "date": "2025-11-18",
   "summary": "On Nov. 12, 2025, the United States District Court for the District of Colorado issued a decision in Moody v. Noem, No. 24-cv-00762-CNS (D. Colo.), staying certain EB-5 related fees that were codified by DHS in the 2024 Fee Rule, which became effective April 1, 2024.",
-  "tr": {}
+  "tr": {},
+  "status": "in_effect",
+  "eff": "2024-04-01",
+  "comments": null,
+  "signed": null,
+  "court": true,
+  "topics": [
+   "eb",
+   "fees_forms"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-strengthens-integrity-in-nations-immigration-system-returns-to-commonsense-legal-immigration",
@@ -726,7 +1335,13 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/dhs-strengthens-integrity-in-nations-immigration-system-returns-to-commonsense-legal-immigration",
   "date": "2025-11-13",
   "summary": "Under the leadership of President Donald J. Trump, Secretary of Homeland Security Kristi Noem, and Director Joseph Edlow, U.S. Citizenship and Immigration Services (USCIS) has taken critical steps to restore sanity and integrity to our immigration system. Since Jan. 20, 2025, USCIS has closed loopholes and implemented …",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-received-35000-applications-for-homeland-defenders-most-for-any-job-in-agency-history",
@@ -735,7 +1350,13 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/uscis-received-35000-applications-for-homeland-defenders-most-for-any-job-in-agency-history",
   "date": "2025-11-06",
   "summary": "U.S. Citizenship and Immigration Services today announced that since starting its hiring campaign for Homeland Defenders on Sept. 30, the agency has received an overwhelming 35,000-plus applications—the most for any position in agency history.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/dhs-terminates-designation-of-south-sudan-for-temporary-protected-status",
@@ -744,7 +1365,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/dhs-terminates-designation-of-south-sudan-for-temporary-protected-status",
   "date": "2025-11-05",
   "summary": "DHS today posted a Federal Register notice announcing the termination of South Sudan’s designation for Temporary Protected Status.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "tps_parole"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-ends-automatic-extension-of-employment-authorization",
@@ -753,7 +1382,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/dhs-ends-automatic-extension-of-employment-authorization",
   "date": "2025-10-29",
   "summary": "The Department of Homeland Security has announced an interim final rule ending the practice of automatically extending employment authorization documents for aliens filing renewal applications in certain employment authorization categories.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "work"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-to-mandate-electronic-payments-for-applications",
@@ -762,7 +1399,13 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/uscis-to-mandate-electronic-payments-for-applications",
   "date": "2025-10-28",
   "summary": "As previously announced, on Oct. 28, U.S. Citizenship and Immigration Services will only accept electronic payments for paper-filed forms.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/presidential-proclamation-on-restriction-on-entry-of-certain-nonimmigrant-workers",
@@ -771,7 +1414,16 @@
   "url": "https://www.uscis.gov/newsroom/alerts/presidential-proclamation-on-restriction-on-entry-of-certain-nonimmigrant-workers",
   "date": "2025-10-20",
   "summary": "On September 19, 2025, the President issued a Proclamation, Restriction on Entry of Certain Nonimmigrant Workers, an important initial step to reform the H-1B nonimmigrant visa program.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "work",
+   "visitors"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-implements-new-immigration-parole-fee-required-by-hr-1",
@@ -780,7 +1432,16 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-implements-new-immigration-parole-fee-required-by-hr-1",
   "date": "2025-10-15",
   "summary": "The Department of Homeland Security is publishing a Federal Register notice to implement a new immigration parole fee required by the H.R. 1 Reconciliation Bill.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "tps_parole",
+   "fees_forms"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-announces-results-of-operation-twin-shield-a-large-scale-immigration-fraud-investigation",
@@ -789,7 +1450,13 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/uscis-announces-results-of-operation-twin-shield-a-large-scale-immigration-fraud-investigation",
   "date": "2025-09-30",
   "summary": "U.S. Citizenship and Immigration Services, in coordination with U.S. Immigration and Customs Enforcement and the Federal Bureau of Investigation, conducted Operation Twin Shield, the first of its kind targeted surge of fraud detection and deterrence activities across Minneapolis-St. Paul and surrounding areas Sept. 19 …",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-streamlines-the-filing-process-for-certain-agricultural-workers",
@@ -798,7 +1465,13 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/dhs-streamlines-the-filing-process-for-certain-agricultural-workers",
   "date": "2025-09-30",
   "summary": "The Department of Homeland Security is announcing a final rule, effective Oct. 2, 2025, to streamline the filing process for certain temporary agricultural worker petitions.",
-  "tr": {}
+  "tr": {},
+  "status": "in_effect",
+  "eff": "2025-10-02",
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-updates-guidance-on-military-naturalization",
@@ -807,7 +1480,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-updates-guidance-on-military-naturalization",
   "date": "2025-09-26",
   "summary": "We are issuing guidance to explain that uncharacterized discharges that occurred on or after Aug. 1, 2024, do not meet the requirement of a separation “under honorable conditions” for former alien service members to naturalize under Sections 328 and 329 of the Immigration and Nationality Act (INA).",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "citizenship"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/h-1b-faq",
@@ -816,7 +1497,16 @@
   "url": "https://www.uscis.gov/newsroom/alerts/h-1b-faq",
   "date": "2025-09-21",
   "summary": "On Friday, Sept. 19, 2025, President Donald J. Trump signed a Proclamation, \"Restriction on Entry of Certain Nonimmigrant Workers,\" that took an important, initial, and incremental step to reform the H-1B visa program to curb abuses and protect American workers.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "work",
+   "visitors"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/secretary-noem-announces-the-termination-of-temporary-protected-status-for-syria",
@@ -825,7 +1515,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/secretary-noem-announces-the-termination-of-temporary-protected-status-for-syria",
   "date": "2025-09-19",
   "summary": "Today, Department of Homeland Security (DHS) Secretary Kristi Noem announced her decision to cancel the Temporary Protected Status (TPS) designation for Syria.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "tps_parole"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-unveils-first-changes-to-naturalization-test-in-multi-step-overhaul-of-american-citizenship",
@@ -834,7 +1532,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/uscis-unveils-first-changes-to-naturalization-test-in-multi-step-overhaul-of-american-citizenship",
   "date": "2025-09-17",
   "summary": "Today, U.S. Citizenship and Immigration Services posted a Federal Register notice announcing implementation of the 2025 naturalization civics test.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "citizenship"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/on-constitution-day-president-trump-urges-naturalized-citizens-to-honor-and-respect-american-law-and",
@@ -843,7 +1549,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/on-constitution-day-president-trump-urges-naturalized-citizens-to-honor-and-respect-american-law-and",
   "date": "2025-09-17",
   "summary": "Today, on Constitution Day, President Trump issued a letter congratulating newly naturalized citizens taking the Oath of Allegiance and urging them to “safeguard, honor, and respect” the American Constitution.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "citizenship"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-reaches-h-2b-cap-for-first-half-of-fiscal-year-2026",
@@ -852,7 +1566,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-reaches-h-2b-cap-for-first-half-of-fiscal-year-2026",
   "date": "2025-09-16",
   "summary": "U.S. Citizenship and Immigration Services has received enough petitions to meet the congressionally established H-2B cap for the first half of fiscal year 2026. Sept. 12 was the final receipt date for new cap-subject H-2B worker petitions requesting an employment start date before April 1, 2026.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "work"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/international-pakistani-con-man-apprehended",
@@ -861,7 +1583,13 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/international-pakistani-con-man-apprehended",
   "date": "2025-09-08",
   "summary": "U.S. Citizenship and Immigration Services, in coordination with U.S. Immigration and Customs Enforcement’s Enforcement and Removal Operations Seattle, facilitated the arrest of Muhammad Chaudhry, a 52-year-old Pakistani national criminal alien.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/dhs-terminates-2021-designation-of-venezuela-for-temporary-protected-status-sept-05-2025",
@@ -870,7 +1598,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/dhs-terminates-2021-designation-of-venezuela-for-temporary-protected-status-sept-05-2025",
   "date": "2025-09-05",
   "summary": "The Department of Homeland Security today posted a Federal Register notice on the termination of the 2021 designation of Venezuela for Temporary Protected Status.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "tps_parole"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-to-add-special-agents-with-new-law-enforcement-authorities",
@@ -879,7 +1615,13 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/uscis-to-add-special-agents-with-new-law-enforcement-authorities",
   "date": "2025-09-04",
   "summary": "U.S. Citizenship and Immigration Services is now authorized to expand its law enforcement authorities and newly-minted USCIS 1811 classified officers (commonly known as special agents) will be empowered to investigate, arrest, and present for prosecution those who violate America’s immigration laws under a final rule …",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-2021-designation-of-venezuela-for-temporary-protected-status",
@@ -888,7 +1630,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-2021-designation-of-venezuela-for-temporary-protected-status",
   "date": "2025-09-03",
   "summary": "Secretary of Homeland Security Kristi Noem today announced the termination of the 2021 designation of Temporary Protected Status for Venezuela, which will expire on Sept. 10, 2025.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "tps_parole"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-to-modernize-fee-payments-with-electronic-funds",
@@ -897,7 +1647,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/uscis-to-modernize-fee-payments-with-electronic-funds",
   "date": "2025-08-29",
   "summary": "U.S. Citizenship and Immigration Services has implemented a new way to pay fees using electronic debit from a U.S. bank account.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "fees_forms"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-to-enforce-consequences-for-aliens-who-falsify-information",
@@ -906,7 +1664,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-to-enforce-consequences-for-aliens-who-falsify-information",
   "date": "2025-08-20",
   "summary": "U.S. Citizenship and Immigration Services is restoring robust screening and vetting processes to detect aliens seeking to defraud or abuse the immigration system, including aliens who make false claims to U.S. citizenship.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "citizenship"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-to-consider-anti-americanism-in-immigrant-benefit-requests",
@@ -915,7 +1681,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/uscis-to-consider-anti-americanism-in-immigrant-benefit-requests",
   "date": "2025-08-19",
   "summary": "U.S. Citizenship and Immigration Services is updating guidance in the USCIS Policy Manual regarding the factors that officers consider in certain benefit requests where an exercise of discretion is required, including factors relating to aliens’ past requests for parole and any involvement in anti-American or …",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "tps_parole"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-assists-federal-operation-targeting-nebraska-human-trafficking-ring-at-area-hotels",
@@ -924,7 +1698,13 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/uscis-assists-federal-operation-targeting-nebraska-human-trafficking-ring-at-area-hotels",
   "date": "2025-08-15",
   "summary": "U.S. Citizenship and Immigration Services provided valuable assistance to federal, state, and local law enforcement agencies during a coordinated operation targeting a human trafficking ring operating in Omaha-area hotels.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-updates-policy-on-cspa-age-calculation",
@@ -933,7 +1713,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-updates-policy-on-cspa-age-calculation",
   "date": "2025-08-08",
   "summary": "We are updating the Policy Manual to clarify that a visa becomes available for the purposes of Child Status Protection Act age calculation based on the Final Action Dates chart of the Department of State Visa Bulletin.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "visa_bulletin"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-assists-in-investigation-leading-to-removal-of-fugitive-criminal-predator",
@@ -942,7 +1730,13 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/uscis-assists-in-investigation-leading-to-removal-of-fugitive-criminal-predator",
   "date": "2025-08-07",
   "summary": "U.S. Citizenship and Immigration Services provided valuable assistance in the investigation that led Immigration and Customs Enforcement to remove Romulus Mihai, an illegally present 33-year old Belgian fugitive convicted of sexual exploitation of a child in his native country.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-updating-policy-to-protect-womens-sports",
@@ -951,7 +1745,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/uscis-updating-policy-to-protect-womens-sports",
   "date": "2025-08-04",
   "summary": "U.S. Citizenship and Immigration Services is issuing guidance in the USCIS Policy Manual in alignment with Executive Order 14201, Keeping Men Out of Women’s Sports, which directs the Department of Homeland Security to develop policies to prevent the entry of male athletes seeking to compete in women’s sports.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "visitors"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-continues-to-put-the-safety-of-americans-first-by-reestablishing-screening-and-vetting",
@@ -960,7 +1762,17 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/uscis-continues-to-put-the-safety-of-americans-first-by-reestablishing-screening-and-vetting",
   "date": "2025-08-01",
   "summary": "U.S. Citizenship and Immigration Services is updating the USCIS Policy Manual to clarify the interview criteria for aliens who are asylees and refugees and their derivative family members filing Form I-485, Application to Register Permanent Residence or Adjust Status.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "family",
+   "asylum",
+   "fees_forms"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-issues-guidance-regarding-family-based-immigration-policy",
@@ -969,7 +1781,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-issues-guidance-regarding-family-based-immigration-policy",
   "date": "2025-08-01",
   "summary": "U.S. Citizenship and Immigration Services is issuing policy guidance in the USCIS Policy Manual that will enhance our capability to screen and vet family-based immigrant visa petitions.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "family"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-report-uncovers-significant-abuses-in-the-special-immigrant-juvenile-program",
@@ -978,7 +1798,13 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/uscis-report-uncovers-significant-abuses-in-the-special-immigrant-juvenile-program",
   "date": "2025-07-24",
   "summary": "Today U.S. Citizenship and Immigration Services published a report identifying significant national security and integrity vulnerabilities in the Special Immigrant Juvenile program.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/joseph-b-edlow-begins-service-as-director-of-us-citizenship-and-immigration-services",
@@ -987,7 +1813,13 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/joseph-b-edlow-begins-service-as-director-of-us-citizenship-and-immigration-services",
   "date": "2025-07-18",
   "summary": "On July 15, 2025, the United States Senate confirmed Joseph Edlow to serve as director of U.S. Citizenship and Immigration Services.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-updates-fees-based-on-hr-1",
@@ -996,7 +1828,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-updates-fees-based-on-hr-1",
   "date": "2025-07-18",
   "summary": "U.S. Citizenship and Immigration Services is publishing a federal register notice (FRN) based on the H.R 1 Reconciliation Bill (H.R. 1).",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "fees_forms"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-reaches-fiscal-year-2026-h-1b-cap",
@@ -1005,7 +1845,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-reaches-fiscal-year-2026-h-1b-cap",
   "date": "2025-07-18",
   "summary": "U.S. Citizenship and Immigration Services has received enough petitions to reach the congressionally mandated 65,000 H-1B visa regular cap and the 20,000 H-1B visa U.S. advanced degree exemption, known as the master’s cap, for fiscal year 2026.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "work"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/new-fees-for-certain-immigration-benefit-requests",
@@ -1014,7 +1862,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/new-fees-for-certain-immigration-benefit-requests",
   "date": "2025-07-11",
   "summary": "USCIS will soon begin to collect new fees for certain immigration benefit requests. We will provide details on the implementation of these fee changes in the coming days.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "fees_forms"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/with-improved-conditions-dhs-ends-tps-for-honduras",
@@ -1023,7 +1879,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/with-improved-conditions-dhs-ends-tps-for-honduras",
   "date": "2025-07-07",
   "summary": "After finding improved country conditions in Honduras, Secretary of Homeland Security Kristi Noem today announced the termination of Temporary Protected Status, as required by the statute.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "tps_parole"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-tps-for-nicaragua-it-was-never-meant-to-last-25-years",
@@ -1032,7 +1896,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-tps-for-nicaragua-it-was-never-meant-to-last-25-years",
   "date": "2025-07-07",
   "summary": "Secretary of Homeland Security Kristi Noem today announced the termination of Temporary Protected Status for Nicaragua, which will expire on July 5, 2025.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "tps_parole"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-celebrates-independence-day-2025-welcoming-those-who-earned-citizenship-the-right-way",
@@ -1041,7 +1913,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/uscis-celebrates-independence-day-2025-welcoming-those-who-earned-citizenship-the-right-way",
   "date": "2025-07-03",
   "summary": "U.S. Citizenship and Immigration Services is celebrating Independence Day by welcoming new citizens in naturalization ceremonies throughout the country. These ceremonies demonstrate our commitment to ensuring the naturalization process promotes a unified American identity and allegiance to the Constitution, laws, and …",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "citizenship"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-haiti-tps-encourages-haitians-to-obtain-lawful-status",
@@ -1050,7 +1930,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-haiti-tps-encourages-haitians-to-obtain-lawful-status",
   "date": "2025-06-27",
   "summary": "Secretary of Homeland Security Kristi Noem today announced the termination of Temporary Protected Status for Haiti. The TPS designation for the country expires on Aug. 3, 2025, and the termination will be effective on Tuesday, September 2, 2025.",
-  "tr": {}
+  "tr": {},
+  "status": "in_effect",
+  "eff": "2025-09-02",
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "tps_parole"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-updates-guidance-on-validity-of-alien-refugee-and-asylee-marriages",
@@ -1059,7 +1947,16 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-updates-guidance-on-validity-of-alien-refugee-and-asylee-marriages",
   "date": "2025-06-24",
   "summary": "We are updating guidance in the USCIS Policy Manual, Volume 4, on valid marriages between a principal asylee or principal refugee and their claimed spouse. Under the updated guidance, all marriages between principal asylees or principal refugees and their claimed derivative spouses must be legally valid under the law …",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "family",
+   "asylum"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/update-to-policy-on-disability-exceptions-to-naturalization-requirements",
@@ -1068,7 +1965,16 @@
   "url": "https://www.uscis.gov/newsroom/alerts/update-to-policy-on-disability-exceptions-to-naturalization-requirements",
   "date": "2025-06-13",
   "summary": "Under this guidance, USCIS is changing how we process Form N-648 by focusing greater attention on the veracity of medical certifications and identification and prevention of fraud, thereby enhancing the integrity of the process. Across the country and over the decades, there have been numerous instances where the …",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "citizenship",
+   "fees_forms"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-initiates-removal-proceedings-against-26000-aliens-since-february",
@@ -1077,7 +1983,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/uscis-initiates-removal-proceedings-against-26000-aliens-since-february",
   "date": "2025-06-12",
   "summary": "Since U.S. Citizenship and Immigration Services published new guidance on issuing Notices to Appear (NTAs) on Feb. 28, it has initiated removal proceedings against more than 26,700 aliens with no legal basis to remain in the country.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "court"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-issues-guidance-regarding-disclosure-of-derogatory-information",
@@ -1086,7 +2000,13 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-issues-guidance-regarding-disclosure-of-derogatory-information",
   "date": "2025-06-12",
   "summary": "States that, if we plan to rely on derogatory information that a benefit requestor is unaware of, we will generally provide a detailed description of the derogatory information in a Notice of Intent to Deny, Request for Evidence, or Notice of Intent to Revoke; and Clarifies when we may not disclose information, such …",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-changes-validity-period-for-any-form-i-693-signed-on-or-after-nov-1-2023",
@@ -1095,7 +2015,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-changes-validity-period-for-any-form-i-693-signed-on-or-after-nov-1-2023",
   "date": "2025-06-11",
   "summary": "We are updating Volume 8 of the USCIS Policy Manual to clarify that a Form I-693, Report of Immigration Medical Examination and Vaccination Record, signed by a civil surgeon on or after Nov. 1, 2023, is only valid while the application the Form I-693 was submitted with is pending. If the application a Form I-693 was …",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "fees_forms"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/president-trump-tells-citizens-to-fiercely-guard-american-way-of-life-in-new-naturalization-ceremony",
@@ -1104,7 +2032,16 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/president-trump-tells-citizens-to-fiercely-guard-american-way-of-life-in-new-naturalization-ceremony",
   "date": "2025-06-09",
   "summary": "U.S. Citizenship and Immigration Services today released a video message in which President Trump welcomes newly naturalized citizens into our “national family” and invokes the pride new citizens should feel to share a home and heritage with America’s most exceptional heroes and patriots.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "family",
+   "citizenship"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/litigation-related-update-supreme-court-stay-of-chnv-preliminary-injunction",
@@ -1113,7 +2050,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/litigation-related-update-supreme-court-stay-of-chnv-preliminary-injunction",
   "date": "2025-06-07",
   "summary": "On May 30, 2025, the Supreme Court of the United States issued an order lifting the U.S. District Court for the District of Massachusetts’s April 14, 2025 Preliminary Injunction that stayed parts of the March 25, 2025 Federal Register notice titled, “Termination of Parole Process for Cubans, Haitians, Nicaraguans, and …",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": true,
+  "topics": [
+   "tps_parole"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/dhs-terminates-temporary-protected-status-for-nepal",
@@ -1122,7 +2067,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/dhs-terminates-temporary-protected-status-for-nepal",
   "date": "2025-06-05",
   "summary": "The Department of Homeland Security today posted a Federal Register notice on the termination of Temporary Protected Status for Nepal. After reviewing country conditions and consulting with the appropriate interagency partners, Secretary of Homeland Security Kristi Noem determined that conditions in Nepal no longer …",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "tps_parole"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/cbp-ice-and-uscis-to-ramp-up-crackdown-on-visa-overstays-following-boulder-terrorist-attack",
@@ -1131,7 +2084,13 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/cbp-ice-and-uscis-to-ramp-up-crackdown-on-visa-overstays-following-boulder-terrorist-attack",
   "date": "2025-06-04",
   "summary": "At the direction of the Secretary of Homeland Security Kristi Noem, U.S. Customs and Border Protection (CBP), Immigration and Customs Enforcement (ICE), and U.S. Citizenship and Immigration Services (USCIS) are ramping up the review of immigration records and will take immediate appropriate actions to crackdown on …",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/dhs-terminates-temporary-protected-status-for-cameroon",
@@ -1140,7 +2099,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/dhs-terminates-temporary-protected-status-for-cameroon",
   "date": "2025-06-03",
   "summary": "The Department of Homeland Security posted a Federal Register notice on the termination of Temporary Protected Status (TPS) for Cameroon. After reviewing country conditions and consulting with the appropriate interagency partners, Secretary of Homeland Security Kristi Noem determined that conditions in Cameroon no …",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "tps_parole"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-deploys-common-sense-tools-to-verify-voters",
@@ -1149,7 +2116,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/uscis-deploys-common-sense-tools-to-verify-voters",
   "date": "2025-05-22",
   "summary": "U.S. Citizenship and Immigration Services updated the Systematic Alien Verification for Entitlements (SAVE) program to ensure a single, reliable source for verifying immigration status and U.S. citizenship nationwide.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "citizenship"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-terminating-temporary-protected-status-for-afghanistan",
@@ -1158,7 +2133,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/dhs-terminating-temporary-protected-status-for-afghanistan",
   "date": "2025-05-12",
   "summary": "Secretary of Homeland Security Kristi Noem today announced the termination of Temporary Protected Status for Afghanistan. The TPS designation for the country expires on May 20, 2025, and the termination will be effective on July 12, 2025.",
-  "tr": {}
+  "tr": {},
+  "status": "in_effect",
+  "eff": "2025-07-12",
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "tps_parole"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/first-100-days-uscis-delivering-on-making-america-safe-again",
@@ -1167,7 +2150,15 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/first-100-days-uscis-delivering-on-making-america-safe-again",
   "date": "2025-04-29",
   "summary": "U.S. Citizenship and Immigration Services is aggressively working to ensure America’s national security by addressing vulnerabilities in immigration policies, reducing exploitation of humanitarian parole programs, and assisting enforcement agencies in identifying and removing illegal aliens.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "tps_parole"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-assists-with-ice-investigation-that-dismantled-a-nationwide-marriage-fraud-operation",
@@ -1176,7 +2167,13 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/uscis-assists-with-ice-investigation-that-dismantled-a-nationwide-marriage-fraud-operation",
   "date": "2025-04-28",
   "summary": "U.S. Citizenship and Immigration Services played an important part in an investigation conducted by U.S. Immigration and Customs Enforcement, the Department of State Diplomatic Security Service, and the U.S. Attorney’s Office ​for Maryland, which led to the arrests in a nationwide marriage fraud operation.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/cap-reached-for-additional-returning-worker-h-2b-visas-for-the-early-second-half-of-fy-2025",
@@ -1185,7 +2182,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/cap-reached-for-additional-returning-worker-h-2b-visas-for-the-early-second-half-of-fy-2025",
   "date": "2025-04-23",
   "summary": "U.S. Citizenship and Immigration Services has received enough petitions to reach the cap for the additional 19,000 H-2B visas made available for returning workers for the early second half of fiscal year (FY) 2025 with start dates from April 1 to May 14, 2025, under the H-2B supplemental cap temporary final rule (FY …",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "work"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-to-begin-screening-aliens-social-media-activity-for-antisemitism",
@@ -1194,7 +2199,13 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/dhs-to-begin-screening-aliens-social-media-activity-for-antisemitism",
   "date": "2025-04-09",
   "summary": "Today U.S. Citizenship and Immigration Services (USCIS) will begin considering aliens’ antisemitic activity on social media and the physical harassment of Jewish individuals as grounds for denying immigration benefit requests.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-announces-employment-authorization-document-application-procedures-for-certain-hong-kong",
@@ -1203,7 +2214,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-announces-employment-authorization-document-application-procedures-for-certain-hong-kong",
   "date": "2025-04-03",
   "summary": "U.S. Citizenship and Immigration Services today posted a Federal Register notice for public inspection establishing procedures for certain Hong Kong residents covered by Deferred Enforced Departure (DED) to apply for Employment Authorization Documents (EADs) that will be valid through Feb. 5, 2027.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "work"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-updates-policy-to-recognize-two-biological-sexes",
@@ -1212,7 +2231,13 @@
   "url": "https://www.uscis.gov/newsroom/news-releases/uscis-updates-policy-to-recognize-two-biological-sexes",
   "date": "2025-04-02",
   "summary": "U.S. Citizenship and Immigration Services is updating the USCIS Policy Manual to clarify that it only recognizes two biological sexes, male and female.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/fy-2026-h-1b-initial-registration-selection-process-completed",
@@ -1221,7 +2246,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/fy-2026-h-1b-initial-registration-selection-process-completed",
   "date": "2025-03-31",
   "summary": "U.S. Citizenship and Immigration Services has received enough electronic registrations for unique beneficiaries during the initial registration period to reach the fiscal year (FY) 2026 H-1B numerical allocations (H-1B cap), including the advanced degree exemption (master’s cap).",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "work"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-reaches-h-2b-cap-for-second-half-of-fy-2025-and-filing-dates-now-available-for-supplemental",
@@ -1230,7 +2263,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-reaches-h-2b-cap-for-second-half-of-fy-2025-and-filing-dates-now-available-for-supplemental",
   "date": "2025-03-26",
   "summary": "USCIS received enough petitions to meet the H-2B statutory cap for the second half of fiscal year 2025. The filing dates for supplemental H-2B visas for the remainder of FY 2025 are now available.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "work"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-probationary-reinstatements",
@@ -1239,7 +2280,13 @@
   "url": "https://www.uscis.gov/newsroom/alerts/uscis-probationary-reinstatements",
   "date": "2025-03-17",
   "summary": "The U.S. District Court for the District of Maryland issued a Temporary Restraining Order in Maryland, et al v. United States Dep’t of Agriculture, et al, No. 25-cv-00748, Docket No. 43 (D. Md.) on March 13, 2025.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/update-on-tps-for-haiti",
@@ -1248,7 +2295,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/update-on-tps-for-haiti",
   "date": "2025-02-20",
   "summary": "On Feb. 20, 2025, Secretary of Homeland Security Kristi Noem partially vacated the July 1, 2024, notice that extended and redesignated Haiti for Temporary Protected Status (TPS).",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": true,
+  "topics": [
+   "tps_parole"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/tools-outage",
@@ -1257,7 +2312,13 @@
   "url": "https://www.uscis.gov/newsroom/alerts/tools-outage",
   "date": "2025-02-18",
   "summary": "USCIS will conduct system maintenance to the Contact Relationship Interface System (CRIS) on Wednesday, Feb. 19, 2025 at 11:50 p.m. through Thursday, Feb. 20, 2025 at 2:00 a.m. Eastern.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/fy-2026-h-1b-cap-initial-registration-period-opens-on-march-7",
@@ -1266,7 +2327,15 @@
   "url": "https://www.uscis.gov/newsroom/alerts/fy-2026-h-1b-cap-initial-registration-period-opens-on-march-7",
   "date": "2025-02-05",
   "summary": "Today, U.S. Citizenship and Immigration Services (USCIS) announced that the initial registration period for the fiscal year 2026 H-1B cap will open at noon Eastern on March 7 and run through noon Eastern on March 24, 2025.",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "work"
+  ]
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/dhs-terminates-the-2023-designation-of-venezuela-for-temporary-protected-status",
@@ -1275,6 +2344,14 @@
   "url": "https://www.uscis.gov/newsroom/alerts/dhs-terminates-the-2023-designation-of-venezuela-for-temporary-protected-status",
   "date": "2025-02-03",
   "summary": "After reviewing country conditions and consulting with the appropriate U.S. government agencies, Secretary of Homeland Security Kristi Noem has determined that conditions in Venezuela no longer support the 2023 designation of Venezuela for Temporary Protected Status (TPS).",
-  "tr": {}
+  "tr": {},
+  "status": "info",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "tps_parole"
+  ]
  }
 ]

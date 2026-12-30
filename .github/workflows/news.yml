@@ -1,7 +1,7 @@
 name: Immigration news
 
-# Once a day at 6 pm New York time: pull official immigration updates (USCIS news, Federal Register documents from
-# USCIS, EOIR and ICE) and rewrite /<lang>/immigration-news/. See docs/NEWS.md.
+# Once a day at 6 pm New York time: pull official immigration updates from 9 official sources (see docs/NEWS.md:
+# USCIS, DHS, Federal Register, EOIR, State Dept, White House, ICE, CBP, Congress) and rewrite /<lang>/immigration-news/.
 # Machine translation is prepared but OFF: it runs only when the repository variable
 # NEWS_TRANSLATE is "on" AND the secret ANTHROPIC_API_KEY is set (paid API usage).
 on:
