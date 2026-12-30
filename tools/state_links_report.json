@@ -1,5 +1,5 @@
 {
- "built": "2026-12-27T04:05:49Z",
+ "built": "2026-12-30T07:55:42Z",
  "lic": {
   "AK": {
    "url": "https://alaskabar.org/for-lawyers/member-directories/",
@@ -168,16 +168,14 @@
   },
   "RI": {
    "url": "http://rijrs.courts.ri.gov/rijrs/attorney.do",
-   "status": 200,
-   "final": "http://rijrs.courts.ri.gov/rijrs/attorney.do",
-   "title": "Rhode Island Supreme Court",
-   "phone_found": true
+   "status": 0,
+   "error": "HTTPConnectionPool(host='rijrs.courts.ri.gov', port=80): Max retries exceeded with url: /rijrs/attorney.do (Caused by ConnectTimeoutError(<HTTPConnection(host='rijrs.courts.ri.gov', port=80) at 0x7f77"
   },
   "SC": {
    "url": "https://www.sccourts.org/attorneys/",
-   "status": 200,
+   "status": 406,
    "final": "https://www.sccourts.org/attorneys/",
-   "title": "Attorneys - South Carolina Judicial Branch"
+   "title": ""
   },
   "SD": {
    "url": "https://www.statebarofsouthdakota.com/",
@@ -430,9 +428,8 @@
   "MN": [
    {
     "url": "https://www.mnbar.org/member-directory/find-a-lawyer",
-    "status": 200,
-    "final": "https://mnbars.org/?pg=FindALawyer",
-    "title": "Find a Lawyer"
+    "status": 0,
+    "error": "HTTPSConnectionPool(host='www.mnbar.org', port=443): Max retries exceeded with url: /member-directory/find-a-lawyer (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] ce"
    }
   ],
   "MO": [
