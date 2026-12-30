@@ -1,7 +1,7 @@
 """Country reports for the immigration section (US State Department Country Reports on Human Rights Practices).
 
 Reads the official index page of the newest edition on state.gov, keeps every country/territory link it lists,
-adds the ISO code (so the app can show the country name in the visitor's language) and writes demo/countries.js.
+adds the ISO code (so the app can show the country name in the visitor's language) and writes app/countries.js.
 Run by .github/workflows/country-reports.yml (monthly and by hand). If state.gov can't be read, the old file stays.
 """
 from __future__ import annotations
@@ -15,7 +15,7 @@ import urllib.request
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "demo", "countries.js")
+OUT = os.path.join(ROOT, "app", "countries.js")
 UA = {"User-Agent": "Mozilla/5.0 (compatible; LawyerNavigatorAI/1.0; +https://smartlawyernavigator.com/)"}
 FIX = {  # names pycountry doesn't match by itself
     "burma": "MM", "cote-divoire": "CI", "democratic-republic-of-the-congo": "CD", "republic-of-the-congo": "CG",

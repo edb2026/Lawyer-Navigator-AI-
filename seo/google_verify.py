@@ -2,7 +2,7 @@
 
 Input  seo/ny_google_firms.json: law offices from Google Maps-style local listings (name, rating, review count,
        address, phone, website, practice areas), with the attorney names found for each office.
-Output demo/ny-google.js (window.NY_GOOGLE) and seo/ny_google_report.json.
+Output app/ny-google.js (window.NY_GOOGLE) and seo/ny_google_report.json.
 An office is kept only when at least one attorney there has an active, for-hire NY registration:
   1) by the attorney's own name (one active registration that fits: unique name, same county or firm word), or
   2) by the firm's own name words in the registry's company name (same county), up to 4 attorneys.
@@ -149,7 +149,7 @@ def main():
           " * kept only when an attorney there has an active NY registration (data.ny.gov, eqw2-r5nb). */\n"
           f"window.NY_GOOGLE_UPDATED = {json.dumps(report['built'])};\n"
           f"window.NY_GOOGLE = {json.dumps(out, ensure_ascii=False, separators=(',', ':'))};\n")
-    open(os.path.join(ROOT, "demo", "ny-google.js"), "w", encoding="utf-8").write(js)
+    open(os.path.join(ROOT, "app", "ny-google.js"), "w", encoding="utf-8").write(js)
     print("kept", len(out), "of", len(firms), report["by_how"])
 
 

@@ -16,7 +16,7 @@
     if (r.status === 401 && tk) setToken("");
     return { status: r.status, data: data || {} };
   }
-  // shared with the site (demo/app.js) for the letter limit
+  // shared with the site (app/app.js) for the letter limit
   window.LNPay = { on: !!API, api: API, token, setToken, call, t: (k, v, lg) => { const o = lang; if (lg && L[lg]) lang = lg; const s = t(k, v); lang = o; return s; } };
 
   const grid = document.getElementById("grid"); if (!grid) return;   // the rest is only for the pricing page

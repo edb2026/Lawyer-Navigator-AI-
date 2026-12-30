@@ -1,4 +1,4 @@
-"""Congressional Help Assistant data (demo/congress.js).
+"""Congressional Help Assistant data (app/congress.js).
 
 Sources, all official or built from official records:
 - ZIP code (ZCTA) -> 119th Congress district: US Census Bureau relationship file
@@ -88,7 +88,7 @@ out = {
     "reps": reps, "sens": sens,
     "zips": {d: " ".join(sorted(v)) for d, v in sorted(by.items())},
 }
-with open("demo/congress.js", "w", encoding="utf-8") as f:
+with open("app/congress.js", "w", encoding="utf-8") as f:
     f.write("/* Congressional Help Assistant data. Built by tools/congress_data.py from the US Census Bureau 119th Congress ZIP relationship file, the congress-legislators dataset and senate.gov. */\n")
     f.write("window.CONGRESS = " + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n")
-print("wrote demo/congress.js", file=sys.stderr)
+print("wrote app/congress.js", file=sys.stderr)

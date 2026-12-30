@@ -1,4 +1,4 @@
-/* Smart Lawyer Navigator — browser demo. Port of backend/app/core (triage, matching, scoring, reports). */
+/* Smart Lawyer Navigator — browser app. Port of backend/app/core (triage, matching, scoring, reports). */
 {
 const D = window.D, I18N = window.I18N, LANG_LIST = window.LANG_LIST;
 /* AAPM caption kept here too, so a stale cached translations file can never show the raw key */
@@ -10,7 +10,7 @@ const D = window.D, I18N = window.I18N, LANG_LIST = window.LANG_LIST;
 /* Human Rights Reports International texts kept here too, so a stale cached translations file can never show a raw key */
 { const HRRI = {"en": {"ic_hrri": "Human Rights Reports International", "hri_intro": "International organizations that regularly research the situation in different countries: human rights, religious freedom, persecution of Christians, freedom of speech, political repression and discrimination.", "hri_d1": "Human rights, political persecution, torture, discrimination, violations of refugees' rights.", "hri_d2": "International investigations of human rights violations, annual reports by country.", "hri_d3": "An especially important source on religion: persecution of Christians, bans on churches, religious restrictions, freedom of belief.", "hri_d4": "U.S. Commission on International Religious Freedom. Researches persecution of religious minorities and violations of freedom of belief.", "hri_d5": "Political rights, civil liberties, democracy, internet freedom.", "hri_d6": "Press freedom, journalists' safety, censorship and pressure on the media.", "hri_cr": "Country Reports", "hri_an": "Country Analyses", "hri_crs": "Country Reports & Scores", "hri_idx": "Press Freedom Index", "hri_note": "Smart Lawyer Navigator is independent and is not affiliated with these organizations. The links open their official websites."}, "ru": {"ic_hrri": "Международные доклады о правах человека", "hri_intro": "Международные организации, которые регулярно исследуют ситуацию в разных странах: права человека, религиозную свободу, преследование христиан, свободу слова, политические репрессии и дискриминацию.", "hri_d1": "Права человека, политические преследования, пытки, дискриминация, нарушения прав беженцев.", "hri_d2": "Международные расследования нарушений прав человека, ежегодные отчёты по странам.", "hri_d3": "Особенно важный источник для религиозной тематики: преследование христиан, запреты церквей, религиозные ограничения, свобода вероисповедания.", "hri_d4": "Комиссия США по международной религиозной свободе. Исследует преследование религиозных меньшинств и нарушения свободы вероисповедания.", "hri_d5": "Политические права, гражданские свободы, демократия, свобода интернета.", "hri_d6": "Свобода прессы, безопасность журналистов, цензура и давление на СМИ.", "hri_cr": "Отчёты по странам", "hri_an": "Анализ по странам", "hri_crs": "Отчёты и оценки по странам", "hri_idx": "Индекс свободы прессы", "hri_note": "Smart Lawyer Navigator — независимый сайт и не связан с этими организациями. Ссылки открывают их официальные сайты."}, "uk": {"ic_hrri": "Міжнародні доповіді про права людини", "hri_intro": "Міжнародні організації, які регулярно досліджують ситуацію в різних країнах: права людини, релігійну свободу, переслідування християн, свободу слова, політичні репресії та дискримінацію.", "hri_d1": "Права людини, політичні переслідування, катування, дискримінація, порушення прав біженців.", "hri_d2": "Міжнародні розслідування порушень прав людини, щорічні звіти по країнах.", "hri_d3": "Особливо важливе джерело з релігійної тематики: переслідування християн, заборони церков, релігійні обмеження, свобода віросповідання.", "hri_d4": "Комісія США з міжнародної релігійної свободи. Досліджує переслідування релігійних меншин і порушення свободи віросповідання.", "hri_d5": "Політичні права, громадянські свободи, демократія, свобода інтернету.", "hri_d6": "Свобода преси, безпека журналістів, цензура та тиск на ЗМІ.", "hri_cr": "Звіти по країнах", "hri_an": "Аналіз по країнах", "hri_crs": "Звіти та оцінки по країнах", "hri_idx": "Індекс свободи преси", "hri_note": "Smart Lawyer Navigator — незалежний сайт і не пов'язаний із цими організаціями. Посилання відкривають їхні офіційні сайти."}, "es": {"ic_hrri": "Informes Internacionales de Derechos Humanos", "hri_intro": "Organizaciones internacionales que investigan con regularidad la situación en distintos países: derechos humanos, libertad religiosa, persecución de cristianos, libertad de expresión, represión política y discriminación.", "hri_d1": "Derechos humanos, persecución política, tortura, discriminación, violaciones de los derechos de los refugiados.", "hri_d2": "Investigaciones internacionales sobre violaciones de derechos humanos, informes anuales por país.", "hri_d3": "Fuente especialmente importante sobre religión: persecución de cristianos, prohibición de iglesias, restricciones religiosas, libertad de culto.", "hri_d4": "Comisión de EE. UU. sobre Libertad Religiosa Internacional. Investiga la persecución de minorías religiosas y las violaciones de la libertad de culto.", "hri_d5": "Derechos políticos, libertades civiles, democracia, libertad en internet.", "hri_d6": "Libertad de prensa, seguridad de los periodistas, censura y presión sobre los medios.", "hri_cr": "Informes por país", "hri_an": "Análisis por país", "hri_crs": "Informes y puntuaciones por país", "hri_idx": "Índice de libertad de prensa", "hri_note": "Smart Lawyer Navigator es independiente y no está afiliado a estas organizaciones. Los enlaces abren sus sitios web oficiales."}, "pt": {"ic_hrri": "Relatórios Internacionais de Direitos Humanos", "hri_intro": "Organizações internacionais que pesquisam regularmente a situação em diferentes países: direitos humanos, liberdade religiosa, perseguição a cristãos, liberdade de expressão, repressão política e discriminação.", "hri_d1": "Direitos humanos, perseguição política, tortura, discriminação, violações dos direitos dos refugiados.", "hri_d2": "Investigações internacionais de violações de direitos humanos, relatórios anuais por país.", "hri_d3": "Fonte especialmente importante sobre religião: perseguição a cristãos, proibição de igrejas, restrições religiosas, liberdade de crença.", "hri_d4": "Comissão dos EUA para a Liberdade Religiosa Internacional. Pesquisa a perseguição a minorias religiosas e as violações da liberdade de crença.", "hri_d5": "Direitos políticos, liberdades civis, democracia, liberdade na internet.", "hri_d6": "Liberdade de imprensa, segurança dos jornalistas, censura e pressão sobre a mídia.", "hri_cr": "Relatórios por país", "hri_an": "Análises por país", "hri_crs": "Relatórios e pontuações por país", "hri_idx": "Índice de liberdade de imprensa", "hri_note": "O Smart Lawyer Navigator é independente e não é afiliado a essas organizações. Os links abrem os sites oficiais delas."}, "pl": {"ic_hrri": "Międzynarodowe raporty o prawach człowieka", "hri_intro": "Organizacje międzynarodowe, które regularnie badają sytuację w różnych krajach: prawa człowieka, wolność religijną, prześladowania chrześcijan, wolność słowa, represje polityczne i dyskryminację.", "hri_d1": "Prawa człowieka, prześladowania polityczne, tortury, dyskryminacja, łamanie praw uchodźców.", "hri_d2": "Międzynarodowe dochodzenia w sprawie łamania praw człowieka, coroczne raporty o krajach.", "hri_d3": "Szczególnie ważne źródło w sprawach religii: prześladowania chrześcijan, zakazy działalności kościołów, ograniczenia religijne, wolność wyznania.", "hri_d4": "Komisja USA ds. Międzynarodowej Wolności Religijnej. Bada prześladowania mniejszości religijnych i łamanie wolności wyznania.", "hri_d5": "Prawa polityczne, swobody obywatelskie, demokracja, wolność internetu.", "hri_d6": "Wolność prasy, bezpieczeństwo dziennikarzy, cenzura i presja na media.", "hri_cr": "Raporty o krajach", "hri_an": "Analizy krajów", "hri_crs": "Raporty i oceny krajów", "hri_idx": "Indeks wolności prasy", "hri_note": "Smart Lawyer Navigator jest niezależny i nie jest powiązany z tymi organizacjami. Linki otwierają ich oficjalne strony."}, "zh": {"ic_hrri": "国际人权报告", "hri_intro": "定期研究各国状况的国际组织：人权、宗教自由、基督徒受迫害、言论自由、政治镇压和歧视。", "hri_d1": "人权、政治迫害、酷刑、歧视、侵犯难民权利。", "hri_d2": "对侵犯人权行为的国际调查，按国家发布的年度报告。", "hri_d3": "宗教问题的特别重要来源：基督徒受迫害、教会被禁、宗教限制、信仰自由。", "hri_d4": "美国国际宗教自由委员会。研究宗教少数群体受迫害和侵犯信仰自由的情况。", "hri_d5": "政治权利、公民自由、民主、互联网自由。", "hri_d6": "新闻自由、记者安全、审查制度和对媒体的施压。", "hri_cr": "国别报告", "hri_an": "国别分析", "hri_crs": "国别报告与评分", "hri_idx": "新闻自由指数", "hri_note": "Smart Lawyer Navigator 是独立网站，与这些组织没有隶属关系。链接将打开它们的官方网站。"}, "ko": {"ic_hrri": "국제 인권 보고서", "hri_intro": "여러 나라의 상황을 정기적으로 조사하는 국제기구: 인권, 종교의 자유, 기독교인 박해, 표현의 자유, 정치적 탄압과 차별.", "hri_d1": "인권, 정치적 박해, 고문, 차별, 난민 권리 침해.", "hri_d2": "인권 침해에 대한 국제 조사, 국가별 연례 보고서.", "hri_d3": "종교 분야의 특히 중요한 자료: 기독교인 박해, 교회 금지, 종교적 제한, 신앙의 자유.", "hri_d4": "미국 국제종교자유위원회. 종교적 소수자 박해와 신앙의 자유 침해를 조사합니다.", "hri_d5": "정치적 권리, 시민적 자유, 민주주의, 인터넷 자유.", "hri_d6": "언론 자유, 기자의 안전, 검열과 언론에 대한 압력.", "hri_cr": "국가별 보고서", "hri_an": "국가별 분석", "hri_crs": "국가별 보고서 및 점수", "hri_idx": "언론 자유 지수", "hri_note": "Smart Lawyer Navigator는 독립 사이트이며 이 기관들과 제휴 관계가 없습니다. 링크를 누르면 각 기관의 공식 웹사이트가 열립니다."}, "vi": {"ic_hrri": "Báo cáo Nhân quyền Quốc tế", "hri_intro": "Các tổ chức quốc tế thường xuyên nghiên cứu tình hình ở nhiều quốc gia: nhân quyền, tự do tôn giáo, đàn áp người Cơ Đốc, tự do ngôn luận, đàn áp chính trị và phân biệt đối xử.", "hri_d1": "Nhân quyền, đàn áp chính trị, tra tấn, phân biệt đối xử, vi phạm quyền của người tị nạn.", "hri_d2": "Điều tra quốc tế về vi phạm nhân quyền, báo cáo thường niên theo từng quốc gia.", "hri_d3": "Nguồn đặc biệt quan trọng về tôn giáo: đàn áp người Cơ Đốc, cấm nhà thờ, hạn chế tôn giáo, tự do tín ngưỡng.", "hri_d4": "Ủy ban Hoa Kỳ về Tự do Tôn giáo Quốc tế. Nghiên cứu việc đàn áp các nhóm tôn giáo thiểu số và vi phạm tự do tín ngưỡng.", "hri_d5": "Quyền chính trị, tự do dân sự, dân chủ, tự do internet.", "hri_d6": "Tự do báo chí, an toàn của nhà báo, kiểm duyệt và áp lực lên truyền thông.", "hri_cr": "Báo cáo theo quốc gia", "hri_an": "Phân tích theo quốc gia", "hri_crs": "Báo cáo và điểm số theo quốc gia", "hri_idx": "Chỉ số Tự do Báo chí", "hri_note": "Smart Lawyer Navigator là trang độc lập và không liên kết với các tổ chức này. Các liên kết mở trang web chính thức của họ."}, "tl": {"ic_hrri": "Mga Pandaigdigang Ulat sa Karapatang Pantao", "hri_intro": "Mga pandaigdigang organisasyon na regular na nagsasaliksik sa kalagayan ng iba't ibang bansa: karapatang pantao, kalayaan sa relihiyon, pag-uusig sa mga Kristiyano, kalayaan sa pananalita, panunupil sa politika at diskriminasyon.", "hri_d1": "Karapatang pantao, pag-uusig sa politika, tortyur, diskriminasyon, paglabag sa karapatan ng mga refugee.", "hri_d2": "Pandaigdigang imbestigasyon sa mga paglabag sa karapatang pantao, taunang ulat bawat bansa.", "hri_d3": "Lalong mahalagang sanggunian tungkol sa relihiyon: pag-uusig sa mga Kristiyano, pagbabawal sa mga simbahan, mga paghihigpit sa relihiyon, kalayaan sa pananampalataya.", "hri_d4": "U.S. Commission on International Religious Freedom. Sinasaliksik ang pag-uusig sa mga minoryang relihiyoso at mga paglabag sa kalayaan sa pananampalataya.", "hri_d5": "Mga karapatang pampulitika, kalayaang sibil, demokrasya, kalayaan sa internet.", "hri_d6": "Kalayaan sa pamamahayag, kaligtasan ng mga mamamahayag, sensura at panggigipit sa media.", "hri_cr": "Mga ulat bawat bansa", "hri_an": "Mga pagsusuri bawat bansa", "hri_crs": "Mga ulat at iskor bawat bansa", "hri_idx": "Press Freedom Index", "hri_note": "Ang Smart Lawyer Navigator ay independiyente at hindi kaanib ng mga organisasyong ito. Binubuksan ng mga link ang kanilang opisyal na website."}, "ht": {"ic_hrri": "Rapò Entènasyonal sou Dwa Moun", "hri_intro": "Òganizasyon entènasyonal ki regilyèman fè rechèch sou sitiyasyon nan diferan peyi: dwa moun, libète relijye, pèsekisyon kretyen, libète lapawòl, represyon politik ak diskriminasyon.", "hri_d1": "Dwa moun, pèsekisyon politik, tòti, diskriminasyon, vyolasyon dwa refijye yo.", "hri_d2": "Envestigasyon entènasyonal sou vyolasyon dwa moun, rapò chak ane pou chak peyi.", "hri_d3": "Yon sous ki enpòtan anpil sou relijyon: pèsekisyon kretyen, entèdiksyon legliz, restriksyon relijye, libète kwayans.", "hri_d4": "Komisyon Etazini sou Libète Relijye Entènasyonal. Li fè rechèch sou pèsekisyon minorite relijye ak vyolasyon libète kwayans.", "hri_d5": "Dwa politik, libète sivil, demokrasi, libète sou entènèt.", "hri_d6": "Libète laprès, sekirite jounalis yo, sansi ak presyon sou medya yo.", "hri_cr": "Rapò pa peyi", "hri_an": "Analiz pa peyi", "hri_crs": "Rapò ak nòt pa peyi", "hri_idx": "Endèks libète laprès", "hri_note": "Smart Lawyer Navigator endepandan epi li pa afilye ak òganizasyon sa yo. Lyen yo louvri sit ofisyèl yo."}, "ar": {"ic_hrri": "التقارير الدولية لحقوق الإنسان", "hri_intro": "منظمات دولية تدرس بانتظام الوضع في مختلف البلدان: حقوق الإنسان، والحرية الدينية، واضطهاد المسيحيين، وحرية التعبير، والقمع السياسي، والتمييز.", "hri_d1": "حقوق الإنسان، والاضطهاد السياسي، والتعذيب، والتمييز، وانتهاكات حقوق اللاجئين.", "hri_d2": "تحقيقات دولية في انتهاكات حقوق الإنسان، وتقارير سنوية حسب البلد.", "hri_d3": "مصدر مهم بشكل خاص في الشأن الديني: اضطهاد المسيحيين، وحظر الكنائس، والقيود الدينية، وحرية المعتقد.", "hri_d4": "لجنة الولايات المتحدة للحرية الدينية الدولية. تدرس اضطهاد الأقليات الدينية وانتهاكات حرية المعتقد.", "hri_d5": "الحقوق السياسية، والحريات المدنية، والديمقراطية، وحرية الإنترنت.", "hri_d6": "حرية الصحافة، وسلامة الصحفيين، والرقابة، والضغط على وسائل الإعلام.", "hri_cr": "تقارير البلدان", "hri_an": "تحليلات البلدان", "hri_crs": "تقارير البلدان ودرجاتها", "hri_idx": "مؤشر حرية الصحافة", "hri_note": "Smart Lawyer Navigator موقع مستقل وغير تابع لهذه المنظمات. تفتح الروابط مواقعها الرسمية."}, "hi": {"ic_hrri": "अंतरराष्ट्रीय मानवाधिकार रिपोर्टें", "hri_intro": "अंतरराष्ट्रीय संगठन जो विभिन्न देशों की स्थिति पर नियमित रूप से शोध करते हैं: मानवाधिकार, धार्मिक स्वतंत्रता, ईसाइयों का उत्पीड़न, अभिव्यक्ति की स्वतंत्रता, राजनीतिक दमन और भेदभाव।", "hri_d1": "मानवाधिकार, राजनीतिक उत्पीड़न, यातना, भेदभाव, शरणार्थियों के अधिकारों का उल्लंघन।", "hri_d2": "मानवाधिकार उल्लंघनों की अंतरराष्ट्रीय जांच, देशवार वार्षिक रिपोर्टें।", "hri_d3": "धर्म से जुड़े विषयों के लिए विशेष रूप से महत्वपूर्ण स्रोत: ईसाइयों का उत्पीड़न, चर्चों पर प्रतिबंध, धार्मिक पाबंदियां, आस्था की स्वतंत्रता।", "hri_d4": "अंतरराष्ट्रीय धार्मिक स्वतंत्रता पर अमेरिकी आयोग। धार्मिक अल्पसंख्यकों के उत्पीड़न और आस्था की स्वतंत्रता के उल्लंघन पर शोध करता है।", "hri_d5": "राजनीतिक अधिकार, नागरिक स्वतंत्रताएं, लोकतंत्र, इंटरनेट की स्वतंत्रता।", "hri_d6": "प्रेस की स्वतंत्रता, पत्रकारों की सुरक्षा, सेंसरशिप और मीडिया पर दबाव।", "hri_cr": "देशवार रिपोर्टें", "hri_an": "देशवार विश्लेषण", "hri_crs": "देशवार रिपोर्टें और स्कोर", "hri_idx": "प्रेस स्वतंत्रता सूचकांक", "hri_note": "Smart Lawyer Navigator एक स्वतंत्र साइट है और इन संगठनों से संबद्ध नहीं है। लिंक उनकी आधिकारिक वेबसाइटें खोलते हैं।"}, "bn": {"ic_hrri": "আন্তর্জাতিক মানবাধিকার প্রতিবেদন", "hri_intro": "আন্তর্জাতিক সংস্থা যারা নিয়মিত বিভিন্ন দেশের পরিস্থিতি নিয়ে গবেষণা করে: মানবাধিকার, ধর্মীয় স্বাধীনতা, খ্রিস্টানদের ওপর নিপীড়ন, বাকস্বাধীনতা, রাজনৈতিক দমন ও বৈষম্য।", "hri_d1": "মানবাধিকার, রাজনৈতিক নিপীড়ন, নির্যাতন, বৈষম্য, শরণার্থীদের অধিকার লঙ্ঘন।", "hri_d2": "মানবাধিকার লঙ্ঘনের আন্তর্জাতিক তদন্ত, দেশভিত্তিক বার্ষিক প্রতিবেদন।", "hri_d3": "ধর্ম বিষয়ে বিশেষভাবে গুরুত্বপূর্ণ উৎস: খ্রিস্টানদের ওপর নিপীড়ন, গির্জা নিষিদ্ধকরণ, ধর্মীয় বিধিনিষেধ, বিশ্বাসের স্বাধীনতা।", "hri_d4": "আন্তর্জাতিক ধর্মীয় স্বাধীনতা বিষয়ক মার্কিন কমিশন। ধর্মীয় সংখ্যালঘুদের ওপর নিপীড়ন ও বিশ্বাসের স্বাধীনতা লঙ্ঘন নিয়ে গবেষণা করে।", "hri_d5": "রাজনৈতিক অধিকার, নাগরিক স্বাধীনতা, গণতন্ত্র, ইন্টারনেটের স্বাধীনতা।", "hri_d6": "সংবাদমাধ্যমের স্বাধীনতা, সাংবাদিকদের নিরাপত্তা, সেন্সরশিপ ও গণমাধ্যমের ওপর চাপ।", "hri_cr": "দেশভিত্তিক প্রতিবেদন", "hri_an": "দেশভিত্তিক বিশ্লেষণ", "hri_crs": "দেশভিত্তিক প্রতিবেদন ও স্কোর", "hri_idx": "সংবাদমাধ্যমের স্বাধীনতা সূচক", "hri_note": "Smart Lawyer Navigator একটি স্বাধীন সাইট এবং এই সংস্থাগুলোর সাথে যুক্ত নয়। লিঙ্কগুলো তাদের অফিসিয়াল ওয়েবসাইট খোলে।"}};
   for (const l in HRRI) if (I18N[l]) Object.assign(I18N[l], HRRI[l]); }
-/* Business Registration texts (demo/biz-reg.js) set here too, so a stale cached translations file can never show a raw key */
+/* Business Registration texts (app/biz-reg.js) set here too, so a stale cached translations file can never show a raw key */
 if (window.BIZ_I18N) for (const l in window.BIZ_I18N) if (I18N[l]) Object.assign(I18N[l], window.BIZ_I18N[l]);
 const YEAR = new Date().getFullYear();
 const $ = s => document.querySelector(s);
@@ -142,7 +142,7 @@ function nextQ() {
   for (const k of ["location", "city", ...(FLOW[S.spec] || FLOW.default), "language"]) {
     if (k === "location" && S.state) continue;
     if (k === "city" && (!S.state || S.city)) continue;
-    if (k === "language" && (S.lang || (S.state && S.state !== "WA"))) continue;  // language data only in the WA demo so far
+    if (k === "language" && (S.lang || (S.state && S.state !== "WA"))) continue;  // language data only in the WA example data so far
     if (!(k in S.ans)) return k;
   }
   return null;
@@ -325,7 +325,7 @@ const big = (href, label, cls = "") => `<a class="btn big ${cls}" href="${esc(hr
 const backLink = (href, label) => `<p class="back"><a href="${href}">${label}</a></p>`;
 function trustLine(a) {
   const ok = eligible(a), s = src(a, a.license_source_id), d = disc(a);
-  return `<p class="trustline ${ok ? "ok" : "bad"}">${ok ? I.shield(16) : "⚠"} <b>${t("s_license")}:</b> ${esc(statusLabel(a.license_status))} · <b>${t("discipline")}:</b> ${esc(discLabel(a))}${d.conf ? " ⚠" : ""}<span class="muted"> · ${esc(s ? s.name.replace(" (DEMO)", "") : "")} ${esc(t("checked_on", { date: s ? s.last_verified_at : "—" }))}</span></p>`;
+  return `<p class="trustline ${ok ? "ok" : "bad"}">${ok ? I.shield(16) : "⚠"} <b>${t("s_license")}:</b> ${esc(statusLabel(a.license_status))} · <b>${t("discipline")}:</b> ${esc(discLabel(a))}${d.conf ? " ⚠" : ""}<span class="muted"> · ${esc(s ? s.name.replace(" (EXAMPLE)", "") : "")} ${esc(t("checked_on", { date: s ? s.last_verified_at : "—" }))}</span></p>`;
 }
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 let filt = { city: "", lang: "", minYears: "", strictCity: false, inel: false };
@@ -334,7 +334,7 @@ function card(id) {
   const m = matchView(id), a = m.a, r = rating(a), inC = CMP.includes(a.id), y = years(a), lang = S.params && S.params.lang;
   const facts = [r ? `${r.avg}★ · ${t("reviews_n", { n: r.n })}` : t("no_reviews"), y != null && t("r_years", { n: y }), lang && a.languages.includes(lang) && t("r_lang", { lang: langName(lang) })].filter(Boolean);
   return `<article class="card"><div class="chd"><div class="cid"><div class="mono">${a.first_name[0] + a.last_name[0]}</div><div><a class="name" href="#a-${a.id}">${esc(full(a))}</a><div class="muted small">${esc(a.firm || t("solo"))} · ${esc(a.city)}, WA</div></div></div>
-  <div><span class="badge b-demo">${t("demo")}</span> ${a.sponsored ? `<span class="badge b-ad">${t("sponsored")}</span>` : ""}</div></div>
+  <div><span class="badge b-ex">${t("demo")}</span> ${a.sponsored ? `<span class="badge b-ad">${t("sponsored")}</span>` : ""}</div></div>
   ${trustLine(a)}<p class="small muted">${esc(facts.join(" · "))}</p>
   ${m.flags.length ? `<ul class="flags">${m.flags.map(f => `<li>⚠ ${esc(f)}</li>`).join("")}</ul>` : ""}
   <div class="cft">${big("#a-" + a.id, t("more_btn"))}<button class="linkbtn ${inC ? "on" : ""}" data-cmp="${a.id}">${inC ? t("compare_in") : t("compare_add")}</button></div></article>`;
@@ -350,12 +350,12 @@ function stripText() {   // shared pages name no state; the fictional-Washington
   const el = $("#strip"); if (!el) return;
   const seg = t("demo_strip").split(" · "); seg.shift();
   if (!(S && S.state === "WA")) seg.splice(0, 1);
-  el.innerHTML = `<b class="demotag">${esc(t("demo_badge"))}</b> ${esc(seg.join(" · ") + (LANG !== "en" && t("auto_tr") ? " · " + t("auto_tr") : ""))}`;
+  el.innerHTML = `${esc(seg.join(" · ") + (LANG !== "en" && t("auto_tr") ? " · " + t("auto_tr") : ""))}`;
 }
 /* home headline: shown for 2 seconds on opening (and again after a language change), then it slides up out of the way */
 const HERO = { lang: null, done: false, timer: 0, open: false };
 const heroStill = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
-function heroCollapse() {   // slide the headline and the demo strip up under the header
+function heroCollapse() {   // slide the headline and the info strip up under the header
   HERO.done = true; HERO.open = false;
   const t2 = document.querySelector(".pickhero .tagline"), h2 = document.querySelector(".pickhero"); if (!t2) return;
   const still = heroStill(), strip = document.getElementById("strip");
@@ -432,12 +432,12 @@ function aboutOpen() {
   ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", t("ab_dialog"));
   ov.innerHTML = `<div class="aboutcard" tabindex="-1">
     <p class="abclose">${esc(t("ab_close"))}</p>
-    <h2 class="abtitle"><img src="icons/about.webp" alt="" width="44" height="44"> <span lang="en" dir="ltr">Smart Lawyer Navigator</span></h2>
+    <h2 class="abtitle"><img src="app/icons/about.webp" alt="" width="44" height="44"> <span lang="en" dir="ltr">Smart Lawyer Navigator</span></h2>
     <p class="ablead">${esc(t("ab_lead"))}</p>
     <h3 class="abh">${esc(t("ab_areas_h"))}</h3>
     <ul class="abareas">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(i => `<li>${esc(t("ab_a" + i))}</li>`).join("")}</ul>
     <h3 class="abh">${esc(t("ab_list"))}</h3>
-    <ol class="ablist">${ABOUT_ITEMS.map(([ic, name, d]) => `<li>${ic ? `<img class="abico" src="icons/${ic}" alt="" width="40" height="40" loading="lazy">` : letterIco}<div><b>${esc(name())}</b><span>${esc(t("ab_" + d))}</span></div></li>`).join("")}</ol>
+    <ol class="ablist">${ABOUT_ITEMS.map(([ic, name, d]) => `<li>${ic ? `<img class="abico" src="app/icons/${ic}" alt="" width="40" height="40" loading="lazy">` : letterIco}<div><b>${esc(name())}</b><span>${esc(t("ab_" + d))}</span></div></li>`).join("")}</ol>
     <p class="abfree">${esc(t("ab_free"))}</p>
     <div class="abprem"><h3 class="abh">${esc(t("ab_prem"))} <em>${esc(t("ab_soon"))}</em></h3>
     <ul>${[1, 2, 3, 4, 5, 6, 7, 8].map(i => `<li>${esc(t("ab_p" + i))}</li>`).join("")}</ul>
@@ -462,32 +462,32 @@ function home() {
   const pick = started ? "" : `<section class="hero pickhero">${courthouse()}
     ${taglineHtml()}
     <nav class="appgrid">
-      <button type="button" class="appic" id="aboutbtn" aria-haspopup="dialog"><img class="aimg" src="icons/about.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ab_btn"))}</span></button>
+      <button type="button" class="appic" id="aboutbtn" aria-haspopup="dialog"><img class="aimg" src="app/icons/about.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ab_btn"))}</span></button>
       <a class="appic" href="#letter"><span class="aimg aletter"><svg class="envico" viewBox="-14 -20 152 152" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#2a2522" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 46 58 14q4-2.6 8 0l46 32v46H12Z" fill="#ec9a2f"/><g transform="rotate(4 62 44)"><rect x="28" y="18" width="62" height="54" rx="3" fill="#fff"/><path d="M38 32h40M38 42h40M38 52h40" stroke="#ebbfa6" stroke-width="3.4"/></g><path d="M12 46 62 74l50-28v46H12Z" fill="#f4b04a"/><path d="M12 92 55 62q7-5 14 0l43 30Z" fill="#f3ae47"/><circle cx="104" cy="22" r="16" fill="#d9534f"/><path d="M100 17l6-4v20" stroke="#fff" stroke-width="4.2"/></svg></span><span class="alab">${esc(t("letter_title"))}</span></a>
-      <a class="appic" href="#news"><img class="aimg" src="icons/news.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_news"))}</span></a>
-      <button type="button" class="appic" id="lawbtn" aria-expanded="${HOME_LAWYERS_OPEN}" aria-controls="lawpanel"><img class="aimg" src="icons/lawyer.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_law"))}</span></button>
-      <a class="appic" href="#congress"><img class="aimg" src="icons/congress.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_cg"))}</span></a>
-      <a class="appic" href="#billally"><img class="aimg" src="icons/bill.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_bill"))}</span></a>
-      <a class="appic" href="${IMM_LINKS[0][1]}" target="_blank" rel="noopener"><img class="aimg" src="icons/uscis.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_uscis"))}</span></a>
-      <a class="appic" href="${IMM_LINKS[1][1]}" target="_blank" rel="noopener"><img class="aimg" src="icons/eoir.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_eoir"))}</span></a>
-      <a class="appic" href="${IRS_OLA}" target="_blank" rel="noopener"><img class="aimg" src="icons/irs.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_irs"))}</span></a>
-      <a class="appic" href="${IRS_ITIN.replace('irs.gov/tin/', 'irs.gov/' + ({ es: "es/", zh: "zh-hans/", ko: "ko/", ru: "ru/", vi: "vi/", ht: "ht/" }[LANG] || "") + 'tin/')}" target="_blank" rel="noopener"><img class="aimg" src="icons/itin.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_itin"))}</span></a>
-      <a class="appic" href="#taxsoft"><img class="aimg" src="icons/taxsoft.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_tax"))}</span></a>
-      <a class="appic" href="${IMM_LINKS[4][1]}" target="_blank" rel="noopener"><img class="aimg" src="icons/feecourt.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_feecourt"))}</span></a>
-      <a class="appic" href="${IMM_LINKS[3][1]}" target="_blank" rel="noopener"><img class="aimg" src="icons/feeuscis.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_feeuscis"))}</span></a>
-      <a class="appic" href="${USCIS_AAPM}" target="_blank" rel="noopener"><img class="aimg" src="icons/aapm.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_aapm"))}</span></a>
-      <a class="appic" href="#countries"><img class="aimg" src="icons/hrreport.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_hrr"))}</span></a>
-      <a class="appic" href="#hrintl"><img class="aimg" src="icons/hrrintl.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_hrri"))}</span></a>
-      <a class="appic" href="${PHR_ASYLUM}" target="_blank" rel="noopener"><img class="aimg" src="icons/phr.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_phr"))}</span></a>
-      <a class="appic" href="#asymed"><img class="aimg" src="icons/asymed.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_asym"))}</span></a>
-      <a class="appic" href="#bizreg"><img class="aimg" src="icons/bizreg.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_bizreg"))}</span></a>
-      <a class="appic" href="#delay-time"><img class="aimg" src="icons/delaytime.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_dtime"))}</span></a>
-      <a class="appic" href="#delay-call"><img class="aimg" src="icons/delaycall.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_dcall"))}</span></a>
-      <a class="appic" href="#mandamus"><img class="aimg" src="icons/mandamus.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_mand"))}</span></a>
-      <a class="appic" href="${DV_URL}" target="_blank" rel="noopener"><img class="aimg" src="icons/greencard.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_dv"))}</span></a>
-      <a class="appic" href="#free"><img class="aimg" src="icons/free.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_free"))}</span></a>
-      <a class="appic" href="#account"><img class="aimg" src="icons/account.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_acct"))}</span></a>
-      <a class="appic" href="#review-new"><img class="aimg" src="icons/reviews.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(LANG === "en" ? "Leave a Review" : t("rv_write"))}</span></a>
+      <a class="appic" href="#news"><img class="aimg" src="app/icons/news.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_news"))}</span></a>
+      <button type="button" class="appic" id="lawbtn" aria-expanded="${HOME_LAWYERS_OPEN}" aria-controls="lawpanel"><img class="aimg" src="app/icons/lawyer.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_law"))}</span></button>
+      <a class="appic" href="#congress"><img class="aimg" src="app/icons/congress.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_cg"))}</span></a>
+      <a class="appic" href="#billally"><img class="aimg" src="app/icons/bill.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_bill"))}</span></a>
+      <a class="appic" href="${IMM_LINKS[0][1]}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/uscis.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_uscis"))}</span></a>
+      <a class="appic" href="${IMM_LINKS[1][1]}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/eoir.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_eoir"))}</span></a>
+      <a class="appic" href="${IRS_OLA}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/irs.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_irs"))}</span></a>
+      <a class="appic" href="${IRS_ITIN.replace('irs.gov/tin/', 'irs.gov/' + ({ es: "es/", zh: "zh-hans/", ko: "ko/", ru: "ru/", vi: "vi/", ht: "ht/" }[LANG] || "") + 'tin/')}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/itin.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_itin"))}</span></a>
+      <a class="appic" href="#taxsoft"><img class="aimg" src="app/icons/taxsoft.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_tax"))}</span></a>
+      <a class="appic" href="${IMM_LINKS[4][1]}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/feecourt.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_feecourt"))}</span></a>
+      <a class="appic" href="${IMM_LINKS[3][1]}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/feeuscis.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_feeuscis"))}</span></a>
+      <a class="appic" href="${USCIS_AAPM}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/aapm.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_aapm"))}</span></a>
+      <a class="appic" href="#countries"><img class="aimg" src="app/icons/hrreport.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_hrr"))}</span></a>
+      <a class="appic" href="#hrintl"><img class="aimg" src="app/icons/hrrintl.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_hrri"))}</span></a>
+      <a class="appic" href="${PHR_ASYLUM}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/phr.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_phr"))}</span></a>
+      <a class="appic" href="#asymed"><img class="aimg" src="app/icons/asymed.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_asym"))}</span></a>
+      <a class="appic" href="#bizreg"><img class="aimg" src="app/icons/bizreg.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_bizreg"))}</span></a>
+      <a class="appic" href="#delay-time"><img class="aimg" src="app/icons/delaytime.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_dtime"))}</span></a>
+      <a class="appic" href="#delay-call"><img class="aimg" src="app/icons/delaycall.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_dcall"))}</span></a>
+      <a class="appic" href="#mandamus"><img class="aimg" src="app/icons/mandamus.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_mand"))}</span></a>
+      <a class="appic" href="${DV_URL}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/greencard.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_dv"))}</span></a>
+      <a class="appic" href="#free"><img class="aimg" src="app/icons/free.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_free"))}</span></a>
+      <a class="appic" href="#account"><img class="aimg" src="app/icons/account.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_acct"))}</span></a>
+      <a class="appic" href="#review-new"><img class="aimg" src="app/icons/reviews.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(LANG === "en" ? "Leave a Review" : t("rv_write"))}</span></a>
     </nav>
     <div id="lawpanel" class="lawpanel" ${HOME_LAWYERS_OPEN ? "" : "hidden"}><h2 class="pick">${t("pick_title")}</h2>
     <div class="chips big">${order.map(slug => [slug, cats[slug]]).map(([slug, label], i, all) => `<button class="chip ${slug === DET ? "det" : ""} ${i === all.length - 1 && all.filter(([k]) => k !== DET).length % 2 ? "wide" : ""}" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}"><span class="ci" aria-hidden="true">${CAT_ICON[slug] || ""}</span>${esc(label)}${t("cat_sub")[slug] ? `<small>${esc(t("cat_sub")[slug])}</small>` : ""}</button>`).join("")}</div>
@@ -695,11 +695,11 @@ If the image is not a letter or document, or is unreadable, set readable to fals
 /* on the site (outside the Claude app), when paid plans are switched on in pricing/config.js:
  * the letter goes to our server, which checks the plan (free: 1 letter a month) and asks Claude. Returns false when it stopped with a message. */
 async function payText() {
-  if (!window.PAY_I18N) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = "../pricing/i18n.js?v=1"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  if (!window.PAY_I18N) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = "pricing/i18n.js?v=1"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
   return (k, v) => { const L = window.PAY_I18N; let s = (L[LANG] && L[LANG][k]) || L.en[k] || k; if (v) s = s.replace(/\{(\w+)\}/g, (m, x) => v[x] ?? m); return s; };
 }
 async function letterServer(cv) {
-  const P = window.LNPay, pt = await payText(), plans = `../pricing/?lang=${LANG}`;
+  const P = window.LNPay, pt = await payText(), plans = `pricing/?lang=${LANG}`;
   const stop = (msg, href, label) => { $("#lmsg").innerHTML = `<p class="warnbox">${esc(msg)}</p>${href ? `<p><a class="btn" href="${esc(href)}">${esc(label)}</a></p>` : ""}`; $("#lgo").disabled = false; return false; };
   if (!P.token()) return stop(pt("letter_need_signin"), plans + "#signin", pt("signin"));
   const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", 0.85));
@@ -968,22 +968,22 @@ const HRI_SRC = [
 ];
 function hrIntlPage() {
   const go = (u, cls, inner) => `<a${cls ? ` class="${cls}"` : ""} href="${esc(u)}" target="_blank" rel="noopener">${inner}</a>`;
-  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle"><img src="icons/hrrintl.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("ic_hrri"))}</h1>
+  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle"><img src="app/icons/hrrintl.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("ic_hrri"))}</h1>
     <p class="muted">${esc(t("hri_intro"))}</p>
-    <ol class="hrilist">${HRI_SRC.map(([name, ic, d, u, l], i) => `<li class="hrirow">${go(u, "hrilogo", `<img src="icons/hri/${ic}.webp?v=2" alt="${esc(name)}" width="64" height="64">`)}<div class="hritxt"><h2 class="hriname">${go(u, "", `${i + 1}. <span lang="en">${esc(name)}</span>`)}</h2><p>${esc(t(d))}</p>${go(u, "hrilink", esc(t(l)) + " ↗")}</div></li>`).join("")}</ol>
+    <ol class="hrilist">${HRI_SRC.map(([name, ic, d, u, l], i) => `<li class="hrirow">${go(u, "hrilogo", `<img src="app/icons/hri/${ic}.webp?v=2" alt="${esc(name)}" width="64" height="64">`)}<div class="hritxt"><h2 class="hriname">${go(u, "", `${i + 1}. <span lang="en">${esc(name)}</span>`)}</h2><p>${esc(t(d))}</p>${go(u, "hrilink", esc(t(l)) + " ↗")}</div></li>`).join("")}</ol>
     <p class="small muted">${esc(t("hri_note"))}</p></section>`;
 }
-/* ---------- Best US Tax Software (#taxsoft): data, links and texts in demo/tax-soft.js. Links and information, not tax advice ---------- */
+/* ---------- Best US Tax Software (#taxsoft): data, links and texts in app/tax-soft.js. Links and information, not tax advice ---------- */
 function taxSoftPage() {
   const X = window.TAX_SOFT; if (!X) { home(); return; }
   const go = (u, cls, inner) => `<a${cls ? ` class="${cls}"` : ""} href="${esc(u)}" target="_blank" rel="noopener sponsored">${inner}</a>`;
   // every program name in the article text links to that program's site (one link per program, set in tax-soft.js)
   const linkNames = txt => { let h = esc(txt); X.programs.forEach((p, i) => { h = h.split(esc(p.name)).join("\u0001" + i + "\u0001"); }); return h.replace(/\u0001(\d)\u0001/g, (m, i) => go(X.programs[i].url, "", `<span lang="en" dir="ltr">${esc(X.programs[i].name)}</span>`)); };
   const date = new Date(X.checked + "T12:00:00").toLocaleDateString(LANG);
-  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage txpage"><h1 class="ptitle"><img src="icons/taxsoft.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("tx_title"))}</h1>
+  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage txpage"><h1 class="ptitle"><img src="app/icons/taxsoft.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("tx_title"))}</h1>
     <p>${esc(t("tx_intro"))}</p>
     <p class="nllegal">${esc(t("tx_legal"))}</p>
-    <div class="txlogos">${X.programs.map(p => go(p.url, "txlogo", `<img src="icons/tax/${p.logo}.webp" alt="${esc(p.name)}" width="72" height="72"><span lang="en" dir="ltr">${esc(p.name)}</span>`)).join("")}</div>
+    <div class="txlogos">${X.programs.map(p => go(p.url, "txlogo", `<img src="app/icons/tax/${p.logo}.webp" alt="${esc(p.name)}" width="72" height="72"><span lang="en" dir="ltr">${esc(p.name)}</span>`)).join("")}</div>
     <ol class="hrilist">${X.programs.map((p, i) => `<li class="hrirow"><div class="hritxt"><h2 class="hriname">${go(p.url, "", `${i + 1}. <span lang="en" dir="ltr">${esc(p.name)}</span>`)}</h2>
       <p><b>${esc(t("tx_best"))}:</b> ${linkNames(t("tx_" + p.id + "_best"))}</p>
       <p><b>${esc(t("tx_why"))}:</b> ${linkNames(t("tx_" + p.id + "_why"))}</p>
@@ -996,7 +996,7 @@ function taxSoftPage() {
     <p class="small muted">${esc(t("tx_aff"))}</p>
     <p class="disc">${t("disclaimer")}</p></section>`;
 }
-/* ---------- Business Registration – All 50 States + DC (data in demo/biz-reg.js; official government links only) ---------- */
+/* ---------- Business Registration – All 50 States + DC (data in app/biz-reg.js; official government links only) ---------- */
 let BR_Q = "";
 const brName = c => c === "DC" ? t("br_dc") : stName(c);
 const brGo = (u, inner, cls) => `<a${cls ? ` class="${cls}"` : ""} href="${esc(u)}" target="_blank" rel="noopener">${inner}</a>`;
@@ -1005,7 +1005,7 @@ function bizRegPage() {
   const codes = Object.keys(B.states).sort((a, b) => brName(a).localeCompare(brName(b), LANG));
   const norm = x => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const cell = u => u ? brGo(u, esc(t("br_open")) + " ↗") : "";
-  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage brpage"><h1 class="ptitle"><img src="icons/bizreg.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("ic_bizreg"))}</h1>
+  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage brpage"><h1 class="ptitle"><img src="app/icons/bizreg.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("ic_bizreg"))}</h1>
     <p class="muted">${esc(t("br_intro"))}</p>
     <div class="warnbox brwarn"><span aria-hidden="true">⚠️</span><div><p>${esc(t("br_notgov"))}</p><p>${esc(t("br_ein_note"))}</p></div></div>
     <h2 class="brh">${esc(t("br_start"))}</h2>
@@ -1033,13 +1033,13 @@ function bizRegPage() {
 /* Asylum medical evaluations: clinics by state (#asymed, #asymed-XX). Data and 14-language texts in asylum-med.js (built from /mnt/project-files/asylum-med). PHR is the national entry shown everywhere. */
 let AM_Q = "";
 const amCodes = () => Object.keys(window.BIZ_REG.states).sort((a, b) => brName(a).localeCompare(brName(b), LANG));
-const amPhr = () => `<div class="amphr"><img src="icons/phr.webp" alt="" width="56" height="56" class="ptico"><div><p class="brname">${brGo(PHR_ASYLUM, esc(t("ic_phr")) + " ↗")}</p><p class="small">${esc(t("ab_d_phr"))}</p></div></div>`;
+const amPhr = () => `<div class="amphr"><img src="app/icons/phr.webp" alt="" width="56" height="56" class="ptico"><div><p class="brname">${brGo(PHR_ASYLUM, esc(t("ic_phr")) + " ↗")}</p><p class="small">${esc(t("ab_d_phr"))}</p></div></div>`;
 const amSrc = () => { const A = window.ASY_MED; return `<p class="small muted">${esc(t("am_src", { date: A.checked }))} ${brGo(A.sam, esc(t("am_sam")) + " ↗", "hrilink")}</p>`; };
 function asyMedPage() {
   const A = window.ASY_MED; if (!A || !window.BIZ_REG) { home(); return; }
   const norm = x => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const codes = amCodes();
-  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage brpage"><h1 class="ptitle"><img src="icons/asymed.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("ic_asym"))}</h1>
+  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage brpage"><h1 class="ptitle"><img src="app/icons/asymed.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("ic_asym"))}</h1>
     <p>${esc(t("am_intro"))}</p>
     <div class="warnbox brwarn"><span aria-hidden="true">⚠️</span><div><p>${esc(t("am_warn1"))}</p><p>${esc(t("am_warn2"))}</p></div></div>
     <h2 class="brh">${esc(t("am_nat_h"))}</h2>
@@ -1059,7 +1059,7 @@ function asyMedState(c) {
     ${e.t.length ? `<p class="amtags">${e.t.map(k => `<span class="amtag">${esc(t("am_t_" + k))}</span>`).join("")}</p>` : ""}
     ${e.x.map(([k, a]) => `<p class="small${k === "samonly" ? " muted" : ""}">${esc(t("am_n_" + k, { a }))}</p>`).join("")}
     ${e.u ? `<p class="brurl">${brGo(e.u, esc(e.u.replace(/^https?:\/\//, "").replace(/\/$/, "")), "hrilink")}</p>` : ""}</li>`;
-  $("#app").innerHTML = `${backLink("#asymed", esc(t("am_back")))}<section class="onepage brpage"><h1 class="ptitle"><img src="icons/asymed.webp" alt="" width="40" height="40" class="ptico"> ${esc(brName(c))}</h1>
+  $("#app").innerHTML = `${backLink("#asymed", esc(t("am_back")))}<section class="onepage brpage"><h1 class="ptitle"><img src="app/icons/asymed.webp" alt="" width="40" height="40" class="ptico"> ${esc(brName(c))}</h1>
     ${list.length ? `<ol class="brlist">${list.map(row).join("")}</ol>` : `<div class="warnbox brwarn"><span aria-hidden="true">ℹ️</span><div><p>${esc(t("am_none"))}</p></div></div>`}
     ${list.length ? `<h2 class="brh">${esc(t("am_also"))}</h2>` : ""}
     ${amPhr()}
@@ -1073,7 +1073,7 @@ function bizRegState(c) {
   const same = u => u === s.file ? `<p class="small muted">${esc(t("br_same"))}</p>` : "";
   const sp = s.dba ? `<p>${brGo(s.dba, esc(t("br_sp_state")) + " ↗", "hrilink")}</p>` : `<p class="small muted">${esc(t(s.loc ? "br_sp_county" : "br_sp_none"))}</p>`;
   const annualNote = s.noar ? t("br_annual_none") : s.tax ? t("br_annual_d") + " " + t("br_annual_tax") : t("br_annual_d");
-  $("#app").innerHTML = `${backLink("#bizreg", esc(t("br_back")))}<section class="onepage brpage"><h1 class="ptitle"><img src="icons/bizreg.webp" alt="" width="40" height="40" class="ptico"> ${esc(brName(c))}</h1>
+  $("#app").innerHTML = `${backLink("#bizreg", esc(t("br_back")))}<section class="onepage brpage"><h1 class="ptitle"><img src="app/icons/bizreg.webp" alt="" width="40" height="40" class="ptico"> ${esc(brName(c))}</h1>
     <p>${esc(t("br_st_intro", { state: brName(c) }))}</p><p class="bragency"><b lang="en">${esc(s.a)}</b></p>
     <ol class="brlist">
       ${row(t("br_llc"), t("br_llc_d"), s.llc || s.file)}
@@ -1090,7 +1090,7 @@ function bizRegState(c) {
     <p class="small muted">${esc(t("br_checked", { date: B.checked }))}</p>
     ${backLink("#bizreg", esc(t("br_back")))}</section>`;
 }
-/* ---------- country reports: US State Department human rights reports (list in demo/countries.js) ---------- */
+/* ---------- country reports: US State Department human rights reports (list in app/countries.js) ---------- */
 let CR_Q = "";
 function countriesPage() {
   const C = window.COUNTRY_REPORTS || { countries: [] };
@@ -1293,7 +1293,7 @@ function statePage(code) {
       <div class="rs">${licBox(code)}</div>${lrsBox(code)}`;
     return;
   }
-  const [cls, label] = s.data === "live" ? ["b-ok", t("st_live")] : s.data === "demo" ? ["b-demo", t("st_demo")] : ["b-ad", t("st_link")];
+  const [cls, label] = s.data === "live" ? ["b-ok", t("st_live")] : s.data === "demo" ? ["b-ex", t("st_demo")] : ["b-ad", t("st_link")];
   const main = s.code === "NY" ? big("#ny", `${I.shield(16)} ${esc(t("nav_check"))}`) + ext(s.lookup, "gh", esc(t("reg_open"))) : regLinks(s);
   $("#app").innerHTML = `${backLink("#states", t("states_back"))}<h1 class="ptitle">${I.column(32)} ${esc(stName(s.code))} <span class="badge ${cls}">${esc(label)}</span></h1>
     <p class="muted">${esc(s.cities.join(" · "))}</p><p class="cft">${main}</p>${regNote(s)}
@@ -1305,7 +1305,7 @@ function statePage(code) {
 let CHK = null;
 const NY_API = "https://data.ny.gov/resource/eqw2-r5nb.json";
 const NY_OFFICIAL = "https://iapps.courts.state.ny.us/attorneyservices/search";
-const PUBLIC_SITE = "https://smartlawyernavigator.com/demo/";
+const PUBLIC_SITE = "https://smartlawyernavigator.com/";
 const NY_STATUS = { "Currently registered": "active", "Due to reregister within 30 days of birthday": "active", "Due to Register": "active", "Delinquent": "registration_overdue", "Disbarred": "disbarred", "Resigned from bar - disciplinary reason": "resigned_in_lieu_of_discipline", "Resigned": "inactive", "Incapacitated": "inactive" };
 const nyStatus = raw => raw && raw.startsWith("Suspended") ? "suspended" : (NY_STATUS[raw] || "unverified");
 const titleCase = s => (s || "").toLowerCase().replace(/(^|[\s'-])\p{L}/gu, c => c.toUpperCase())
@@ -1357,7 +1357,7 @@ async function nyQuery(counties, words) {
   if (!r.ok) throw new Error(r.status);
   return r.json();
 }
-/* The official NY list bundled with the site (demo/ny-lawyers.js, rebuilt by the SEO job) is used first:
+/* The official NY list bundled with the site (app/ny-lawyers.js, rebuilt by the SEO job) is used first:
  * same filters as the city pages (whole words, no courts or agencies) and it works where live requests are blocked. */
 function nyLocal(counties, words, spec) {
   let all = window.NY_LAWYERS || [];
@@ -1413,7 +1413,7 @@ function nyCard(r, words, lic) {
     const firm = r.site_firm || titleCase(r.company_name), hitw = (words || []).find(w => (r.company_name || "").toUpperCase().includes(w));
     const yrs = r.year_admitted ? YEAR - +r.year_admitted : null;
     return `<article class="card"><div class="chd"><div class="cid"><div class="mono">${esc((r.first_name || " ")[0] + (r.last_name || " ")[0])}</div><div><span class="name">${esc(name)}</span><div class="muted small">${esc([firm, titleCase(r.city)].filter(Boolean).join(" · "))}</div></div></div>
-      <div><span class="badge b-ok">${I.shield(12)} ${esc(t("nym_official"))}</span>${lic ? ` <span class="badge b-demo">${esc(t("nyf_lic"))}</span>` : ""}</div></div>
+      <div><span class="badge b-ok">${I.shield(12)} ${esc(t("nym_official"))}</span>${lic ? ` <span class="badge b-ex">${esc(t("nyf_lic"))}</span>` : ""}</div></div>
       <p class="trustline ok">${I.shield(16)} <b>${t("s_license")}:</b> ${esc(statusLabel(nyStatus(r.status)))}<span class="muted"> · NY Courts ${esc(t("checked_on", { date: lic ? nyfDate() : new Date().toLocaleDateString(LANG) }))}</span></p>
       ${yrs != null ? `<p class="small muted">${esc(t("r_years", { n: yrs }))}</p>` : ""}
       
@@ -1438,7 +1438,7 @@ const nyLangs = r => (r.langs && r.langs.length ? { langs: r.langs, src: r.langs
 let NYF_ALL = false;
 const nyfDate = () => { try { return new Date((window.NY_LAWYERS_UPDATED || "") + "T12:00:00").toLocaleDateString(LANG); } catch { return window.NY_LAWYERS_UPDATED || ""; } };
 
-/* ---------- NY: law offices people find on Google, license checked in the NY registry (demo/ny-google.js) ----------
+/* ---------- NY: law offices people find on Google, license checked in the NY registry (app/ny-google.js) ----------
  * These come first. Registry-only attorneys (no live office with reviews found) follow as a separate list, last. */
 const glCat = spec => spec === DET ? "immigration" : spec;
 const glScore = f => (f.rating || 0) * Math.log10(10 + (f.reviews || 0));
@@ -1739,7 +1739,7 @@ const PHR_ASYLUM = "https://phr.org/issues/asylum-and-persecution/phr-asylum-pro
 const IRS_OLA = "https://sa.www4.irs.gov/ola/";   // IRS Individual Online Account sign-in, linked from irs.gov/payments/online-account-for-individuals (checked 2026-12-27)
 /* USCIS case delay pages (facts checked on uscis.gov 2026-12-27) */
 const USCIS_PT = "https://egov.uscis.gov/processing-times/", USCIS_EREQ = "https://egov.uscis.gov/e-request/ccpt", USCIS_CC = "https://www.uscis.gov/contactcenter", USCIS_TEL = "tel:+18003755283";
-function delayHead(icon, key) { return `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle"><img src="icons/${icon}" alt="" width="40" height="40" class="ptico"> ${esc(t(key))}</h1>`; }
+function delayHead(icon, key) { return `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle"><img src="app/icons/${icon}" alt="" width="40" height="40" class="ptico"> ${esc(t(key))}</h1>`; }
 function delayTimePage() {
   $("#app").innerHTML = `${delayHead("delaytime.webp", "ic_dtime")}
     <p>${esc(t("dt_1"))}</p><p>${esc(t("dt_2"))}</p><p class="small muted">${esc(t("dt_3"))}</p>
@@ -1766,11 +1766,11 @@ function mandamusPage() {
   document.querySelector(".mdlaw")?.addEventListener("click", () => { S = fresh(); });
 }
 function accountPage() {
-  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle"><img src="icons/account.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("ic_acct"))}</h1>
+  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle"><img src="app/icons/account.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("ic_acct"))}</h1>
     <p>${esc(t("acct_soon"))}</p></section>`;
 }
 function billPage() {
-  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle"><img src="icons/bill.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("ic_bill"))}</h1>
+  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle"><img src="app/icons/bill.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("ic_bill"))}</h1>
     <p>${esc(t("bill_soon"))}</p><p class="nllegal">${esc(t("nl_legal"))}</p></section>`;
 }
 function congressPage() {
@@ -1827,7 +1827,7 @@ function congressPage() {
 }
 function route(h) {
   if (h == null) h = CUR = location.hash.slice(1);
-  document.body.classList.remove("hfold");   // the slim home view (no slogan, no demo strip) is for the home icons only
+  document.body.classList.remove("hfold");   // the slim home view (no slogan, no info strip) is for the home icons only
   chrome();
   if (h !== "letter") wipePhoto();
   if (h === "ny") { checkPage(); scrollTo(0, 0); return; }

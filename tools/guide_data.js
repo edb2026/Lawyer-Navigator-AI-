@@ -1,16 +1,16 @@
-/* Collects the checked data and texts the site already uses (demo/*.js) into seo/guide_data.json,
+/* Collects the checked data and texts the site already uses (app/*.js) into seo/guide_data.json,
  * so seo/guides.py can build plain-HTML guide pages from the same facts. Run: node tools/guide_data.js */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const ROOT = path.join(__dirname, "..");
 const ctx = { window: { I18N: {} } };
 ctx.window.I18N = new Proxy({}, { get: (t, k) => (t[k] ||= {}), set: (t, k, v) => ((t[k] = v), true) });
 vm.createContext(ctx);
-const load = f => vm.runInContext(fs.readFileSync(path.join(ROOT, "demo", f), "utf8"), ctx, { filename: f });
+const load = f => vm.runInContext(fs.readFileSync(path.join(ROOT, "app", f), "utf8"), ctx, { filename: f });
 for (const f of ["states.js", "free-states.js", "i18n.js", "i18n-more.js", "i18n-reviews.js", "i18n-congress.js"]) {
   try { load(f); } catch (e) { console.error("skip", f, e.message); }
 }
 // congress.js is large; only its "checked" date is needed
-const cg = fs.readFileSync(path.join(ROOT, "demo", "congress.js"), "utf8").match(/"checked":"([0-9-]+)"/);
+const cg = fs.readFileSync(path.join(ROOT, "app", "congress.js"), "utf8").match(/"checked":"([0-9-]+)"/);
 const W = ctx.window, LANGS = ["en", "es", "ru"];
 const KEYS = /^(cg_|fs_|free_(title|sub|note|criminal)$|det_probono$|imm_|disclaimer$)/;
 const text = {};

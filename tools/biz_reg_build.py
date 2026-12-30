@@ -1,4 +1,4 @@
-"""Build demo/biz-reg.js (Business Registration – All 50 States page) from tools/biz_links.json and tools/biz_reg_i18n.json.
+"""Build app/biz-reg.js (Business Registration – All 50 States page) from tools/biz_links.json and tools/biz_reg_i18n.json.
 Only official state and federal government links. Check them with .github/workflows/biz-links.yml."""
 import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -28,5 +28,5 @@ out = ["/* Business Registration – All 50 States + DC. Built by tools/biz_reg_
        "window.BIZ_REG = " + json.dumps({"checked": CHECKED, "fed": fed, "states": st}, ensure_ascii=False, separators=(",", ":")) + ";",
        "window.BIZ_I18N = " + json.dumps(T, ensure_ascii=False, separators=(",", ":")) + ";",
        "if (window.I18N) for (const l in window.BIZ_I18N) if (window.I18N[l]) Object.assign(window.I18N[l], window.BIZ_I18N[l]);"]
-open(os.path.join(ROOT, "demo", "biz-reg.js"), "w", encoding="utf-8").write("\n".join(out) + "\n")
+open(os.path.join(ROOT, "app", "biz-reg.js"), "w", encoding="utf-8").write("\n".join(out) + "\n")
 print("states", len(st))

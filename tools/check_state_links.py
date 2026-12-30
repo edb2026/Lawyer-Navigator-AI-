@@ -1,4 +1,4 @@
-"""Check the official links in tools/state_links.json (and the 16 states' lookups in demo/states.js).
+"""Check the official links in tools/state_links.json (and the 16 states' lookups in app/states.js).
 
 For every link: HTTP status, final address, page title. For every phone: is the same number printed on that page?
 Writes tools/state_links_report.json. Run by .github/workflows/state-links.yml (most of these hosts are not
@@ -44,7 +44,7 @@ def main():
     for st, lst in sorted(data["lrs"].items()):
         rep["lrs"][st] = [check(u, p) for (n, u, p) in lst]
         print("lrs", st, [(x.get("status"), x.get("phone_found", "")) for x in rep["lrs"][st]], flush=True)
-    s = open(os.path.join(ROOT, "demo", "states.js"), encoding="utf-8").read()
+    s = open(os.path.join(ROOT, "app", "states.js"), encoding="utf-8").read()
     for code, url in re.findall(r'code: "([A-Z]{2})".*?lookup: "([^"]+)"', s, re.S):
         rep["old"][code] = check(url, None)
         print("old", code, rep["old"][code].get("status"), flush=True)

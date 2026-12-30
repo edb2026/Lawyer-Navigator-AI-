@@ -1,6 +1,6 @@
 """Plain-HTML guide pages for the main questions people ask (search engines and AI search read them
 without running JavaScript). Built from seo/guide_data.json, which tools/guide_data.js collects from the
-checked data and texts the app already uses (demo/*.js), plus the short page texts below.
+checked data and texts the app already uses (app/*.js), plus the short page texts below.
 
 Pages, for each language in GLANGS:
   /<lang>/free-legal-help/                     free legal aid in every state (FREE_STATES, checked date shown)
@@ -189,7 +189,7 @@ def shell(lang, slug, body, today, faq=None):
            "isPartOf": {"@type": "WebSite", "name": "Smart Lawyer Navigator", "url": BASE},
            "publisher": {"@type": "Organization", "name": "Smart Lawyer Navigator", "url": BASE}},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-              {"@type": "ListItem", "position": 1, "name": "Smart Lawyer Navigator", "item": BASE + "demo/"},
+              {"@type": "ListItem", "position": 1, "name": "Smart Lawyer Navigator", "item": BASE},
               {"@type": "ListItem", "position": 2, "name": T[lang]["guides"], "item": f"{BASE}{lang}/"},
               {"@type": "ListItem", "position": 3, "name": title, "item": url}]}]
     more = "".join(f'<li><a href="{rel(s)}">{e(T[lang][s][0])}</a></li>' for s in SLUGS if s != slug)
@@ -211,11 +211,11 @@ ul,ol{{padding-left:1.2em}}li{{margin:.4em 0}}.note{{background:#fff7e6;border:1
 .muted{{color:#5b6470;font-size:.9rem}}pre{{white-space:pre-wrap;background:#f5f6f8;border-radius:10px;padding:12px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}}
 .st{{border-top:1px solid #e3e6ea;padding:.2em 0 .6em}}</style>
 </head><body>
-<nav class="muted"><a href="../../demo/">Smart Lawyer Navigator</a> › <a href="../">{e(T[lang]["guides"])}</a></nav>
+<nav class="muted"><a href="../../">Smart Lawyer Navigator</a> › <a href="../">{e(T[lang]["guides"])}</a></nav>
 <h1>{e(title)}</h1>
 <p class="note">{e(NOT_ADVICE[lang])}</p>
 {body}
-<p><a class="cta" href="../../demo/">{e(T[lang]["open_app"])}</a></p>
+<p><a class="cta" href="../../">{e(T[lang]["open_app"])}</a></p>
 <h2>{e(T[lang]["more"])}</h2><ul>{more}</ul>
 <p class="muted">{e(T[lang]["updated"].format(d=today))} {e(T[lang]["langs"])}: {langs}</p>
 <p class="muted">{e(NOT_ADVICE[lang])}</p>
@@ -287,7 +287,7 @@ def letter(D):
 def page_cg(D, lang, today):
     X, L = T[lang], D["text"][lang]
     b = f'<p>{e(X["cg_lead"])}</p><p>{e(L["cg_intro"])}</p>'
-    b += f'<p><a href="../../demo/#congress">{e(X["cg_tool"])}</a></p>'
+    b += f'<p><a href="../../#congress">{e(X["cg_tool"])}</a></p>'
     b += f'<h2>{e(X["cg_find_h"])}</h2><ul><li>{ext(SRC["find_rep"], X["cg_house"])}</li><li>{ext(SRC["senators"], X["cg_senate"])}</li></ul>'
     b += f'<p>{e(L["cg_form_tip"])}</p><p>{e(L["cg_one"])}</p>'
     b += f'<h2>{e(X["cg_papers_h"])}</h2><ul>' + "".join(f"<li>{e(x)}</li>" for x in L["cg_docs"]["common"]) + "</ul>"
@@ -325,7 +325,7 @@ def page_law(D, lang, today):
     other = [(h, n) for m, ny, h, n in pages if not ny]
     if other:
         b += f'<h3>{e(X["law_other"])}</h3><ul>' + "".join(f'<li><a href="{h}">{e(n)}</a></li>' for h, n in other) + "</ul>"
-    b += f'<p><a href="../../demo/">{e(X["law_app"])}</a></p>'
+    b += f'<p><a href="../../">{e(X["law_app"])}</a></p>'
     b += f'<h2>{e(X["law_asy_h"])}</h2><p>{e(X["law_asy_rule"])} <span class="muted">{X["src"]}: {ext(SRC["asylum"], "uscis.gov")}</span></p>'
     b += f'<p>{e(X["law_asy_who"])}</p><p>{e(X["law_asy_free"])}</p>'
     b += f'<ul><li>{ext(F["eoir"], L["det_probono"])}</li><li>{ext(F["imm"], L["fs_imm"])}</li></ul>'
@@ -358,7 +358,7 @@ def llms_txt(today):
         lines.append(f"- [{T['en'][s][0]}]({BASE}en/{s}/): {T['en'][s][1]}")
     lines += ["", "## Lawyers by city", f"- [Lawyers by city and type of case]({BASE}en/): New York (official registry data), Long Island, Miami, Los Angeles, Seattle",
               "", "## News", f"- [Immigration news]({BASE}en/immigration-news/): official changes with links to the source", "",
-              "## App", f"- [Smart Lawyer Navigator]({BASE}demo/): interactive app in 14 languages", "", f"Updated {today}.", ""]
+              "## App", f"- [Smart Lawyer Navigator]({BASE}): interactive app in 14 languages", "", f"Updated {today}.", ""]
     return "\n".join(lines)
 
 

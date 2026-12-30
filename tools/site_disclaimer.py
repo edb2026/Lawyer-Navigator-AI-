@@ -1,6 +1,6 @@
 """Site-wide disclaimer shown at the very bottom of every page (owner's English text, 2026-12-27).
 
-Used by demo (demo/i18n-delay.js keys gd_t/gd_1/gd_2), seo/build.py, seo/guides.py and news/build_news.py.
+Used by the app (app/i18n-delay.js keys gd_t/gd_1/gd_2), seo/build.py, seo/guides.py and news/build_news.py.
 """
 import html
 

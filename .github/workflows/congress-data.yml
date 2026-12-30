@@ -1,6 +1,6 @@
 name: Congress data
 
-# Refreshes demo/congress.js: ZIP code -> congressional district, current members, senators' contact forms.
+# Refreshes app/congress.js: ZIP code -> congressional district, current members, senators' contact forms.
 on:
   workflow_dispatch:
   schedule:
@@ -24,13 +24,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Download official data and write demo/congress.js
+      - name: Download official data and write app/congress.js
         run: python tools/congress_data.py
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
-          git add demo/congress.js
+          git add app/congress.js
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Congress data: refresh"
           for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done

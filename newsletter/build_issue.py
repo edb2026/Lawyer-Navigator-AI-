@@ -50,7 +50,7 @@ def item(it, L, lang="en"):
 
 def build(d, lang):
     x = d[lang]
-    news = f"https://smartlawyernavigator.com/demo/#news"
+    news = f"https://smartlawyernavigator.com/#news"
     legal = LEGAL.get(lang, LEGAL["en"])
     foot = f'<p style="margin:6px 0;font-weight:bold">{e(legal)}</p>' + "".join(f'<p style="margin:6px 0">{e(p)}</p>' for p in x["foot"])
     return f"""<!DOCTYPE html>

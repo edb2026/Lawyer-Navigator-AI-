@@ -63,7 +63,7 @@ TOP = {
 }
 
 e = lambda s: html.escape(str(s), quote=True)
-DEMO = json.load(open(os.path.join(SEO, "demo_banner.json"), encoding="utf-8"))   # "Demo version" banner, every page
+NOTE = json.load(open(os.path.join(SEO, "site_note.json"), encoding="utf-8"))   # short site note, every page
 
 
 def fmt(s, **kw):
@@ -173,15 +173,15 @@ def page(lang, area, cat, lawyers, built, today):
         {"@type": "WebPage", "name": h1, "url": BASE + p, "inLanguage": lang, "dateModified": today},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
         {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Smart Lawyer Navigator", "item": BASE + "demo/"},
+            {"@type": "ListItem", "position": 1, "name": "Smart Lawyer Navigator", "item": BASE},
             {"@type": "ListItem", "position": 2, "name": TOP[lang]["title"], "item": BASE + f"{lang}/"},
             {"@type": "ListItem", "position": 3, "name": L["hub_title"], "item": BASE + f"{lang}/{CITY}/"},
             {"@type": "ListItem", "position": 4, "name": h1, "item": BASE + p}]}]}
     return shell(lang, fmt(C["title"], **kw), fmt(C["desc"], **kw), BASE + p, alts, ld, f'''
-<nav class="muted"><a href="../../../../demo/">Smart Lawyer Navigator</a> › <a href="../../../">{e(TOP[lang]["title"])}</a> › <a href="../../">{e(L["hub_title"])}</a> › {e(A)}</nav>
+<nav class="muted"><a href="../../../../">Smart Lawyer Navigator</a> › <a href="../../../">{e(TOP[lang]["title"])}</a> › <a href="../../">{e(L["hub_title"])}</a> › {e(A)}</nav>
 <h1>{e(h1)}</h1>
 <p>{e(fmt(C["intro"], **kw))}</p>
-<p><a class="cta" href="../../../../demo/">{e(L["cta"])}</a></p>
+<p><a class="cta" href="../../../../">{e(L["cta"])}</a></p>
 <h2>{e(fmt(C["h_lawyers"], **kw))}</h2>
 <p class="note">{e(fmt(C["lawyers_note"], **kw))}</p>
 {f'<ul class="law">{lis}</ul><p class="muted">{e(fmt(L["data_note"], date=today))} <a href="{DATASET_PAGE}" rel="noopener">data.ny.gov</a></p>' if lis else ""}
@@ -211,8 +211,8 @@ def hub(lang, built, counts, today):
     alts = "".join(f'<link rel="alternate" hreflang="{x}" href="{BASE}{x}/{CITY}/">\n' for x in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{BASE}en/{CITY}/">'
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": L["hub_title"], "url": BASE + p, "inLanguage": lang, "dateModified": today}
     return shell(lang, L["hub_title"] + " | Smart Lawyer Navigator", L["hub_intro"], BASE + p, alts, ld, f'''
-<nav class="muted"><a href="../../demo/">Smart Lawyer Navigator</a> › <a href="../">{e(TOP[lang]["title"])}</a></nav>
-<h1>{e(L["hub_title"])}</h1><p>{e(L["hub_intro"])}</p><p><a class="cta" href="../../demo/">{e(L["cta"])}</a></p>
+<nav class="muted"><a href="../../">Smart Lawyer Navigator</a> › <a href="../">{e(TOP[lang]["title"])}</a></nav>
+<h1>{e(L["hub_title"])}</h1><p>{e(L["hub_intro"])}</p><p><a class="cta" href="../../">{e(L["cta"])}</a></p>
 {blocks}<p class="muted">{e(L["disclaimer"])}</p>
 <p class="muted">{langs_line(lang, lambda x: f"{BASE}{x}/{CITY}/")}</p>''')
 
@@ -231,9 +231,9 @@ h1{{font-size:1.9rem;line-height:1.2;margin:.4em 0}}h2{{font-size:1.3rem;margin:
 .cta{{display:inline-block;background:#c9a24a;color:#1a1408;font-weight:700;padding:14px 20px;border-radius:12px;text-decoration:none;margin:8px 0}}
 ul{{padding-left:1.2em}}li{{margin:.5em 0}}.note{{background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:10px 12px;font-size:.92rem}}
 .cta2{{display:inline-block;border:2px solid #0b57d0;font-weight:700;padding:10px 16px;border-radius:12px;text-decoration:none}}
-.demo{{background:#fff4d6;border:1px solid #e3b45b;color:#5a4310;border-radius:10px;padding:8px 12px;margin:0 0 12px;font-size:.9rem}}.demo b{{background:#e3b45b;color:#1a1408;border-radius:6px;padding:1px 8px;margin-right:6px}}
+.sitenote{{background:#fff4d6;border:1px solid #e3b45b;color:#5a4310;border-radius:10px;padding:8px 12px;margin:0 0 12px;font-size:.9rem}}
 .muted{{color:#5b6470;font-size:.9rem}}details{{margin:.6em 0}}summary{{font-weight:600;cursor:pointer}}</style>
-</head><body><div class="demo"><b>{e(DEMO[lang][0])}</b> {e(DEMO[lang][1].split(": ", 1)[-1].split("：", 1)[-1])}</div>{body}
+</head><body><div class="sitenote">{e(NOTE[lang])}</div>{body}
 <script src="/stats/count.js" defer></script>
 </body></html>
 '''
@@ -283,8 +283,8 @@ def top(lang, today):
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": T["title"], "url": BASE + f"{lang}/", "inLanguage": lang, "dateModified": today}
     L0 = ALL[METROS[0]][1][lang]["common"]
     return shell(lang, T["title"] + " | Smart Lawyer Navigator", T["intro"], BASE + f"{lang}/", alts, ld, f'''
-<nav class="muted"><a href="../demo/">Smart Lawyer Navigator</a></nav>
-<h1>{e(T["title"])}</h1><p>{e(T["intro"])}</p><p><a class="cta" href="../demo/">{e(L0["cta"])}</a></p>
+<nav class="muted"><a href="../">Smart Lawyer Navigator</a></nav>
+<h1>{e(T["title"])}</h1><p>{e(T["intro"])}</p><p><a class="cta" href="../">{e(L0["cta"])}</a></p>
 <ul>{items}</ul>{guides_links(lang)}<p class="muted">{e(L0["disclaimer"])}</p>
 <p class="muted">{" · ".join(f'<a href="{BASE}{x}/" hreflang="{x}">{e(ALL[METROS[0]][0]["lang_names"][x])}</a>' for x in LANGS if x != lang)}</p>''')
 
@@ -328,7 +328,7 @@ def build(rows):
     ui = os.path.join(ROOT, "news", "ui.json")          # news pages are written by news/build_news.py
     if os.path.exists(ui):
         written += [f"{l}/immigration-news/" for l in json.load(open(ui, encoding="utf-8"))]
-    written.append("demo/")                             # the main app page
+    written.append("")                                 # the main app page (site root)
     sm = "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{today}</lastmod></url>" for p in sorted(written))
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
     open(os.path.join(ROOT, "robots.txt"), "w").write(ROBOTS)
@@ -337,9 +337,9 @@ def build(rows):
     print(json.dumps({k: v for k, v in out.items() if k != "metros"} | {m: r["pages"] for m, r in report.items()}, indent=1))
 
 
-# ---------- lawyer list bundled with the app (demo/ny-lawyers.js) ----------
+# ---------- lawyer list bundled with the app (app/ny-lawyers.js) ----------
 # Same official data and the same filters as the pages; used by the app's New York search.
-# Keep APP_WORDS in step with NY_FIRM_WORDS in demo/app.js.
+# Keep APP_WORDS in step with NY_FIRM_WORDS in app/app.js.
 APP_COUNTIES = ["New York", "Kings", "Queens", "Bronx", "Richmond", "Nassau", "Suffolk", "Westchester"]
 APP_WORDS = {"immigration-detention": ["IMMIGRATION", "DEPORTATION"], "workers-comp": ["COMPENSATION", "INJURY"],
              "landlord-tenant": ["LANDLORD", "TENANT"], "dui": ["DUI", "DWI", "CRIMINAL"], "traffic": ["TRAFFIC"],
@@ -404,7 +404,7 @@ def write_app_list(rows, today):
           "/* attorneys in other practice areas (cats) whose firm's own website says they handle those cases, each matched to one\n"
           " * active registration in the same official data (seo/ny_prac_candidates.json, report in seo/ny_prac_report.json) */\n"
           f"window.NY_PRAC_EXTRA = {json.dumps(prac, ensure_ascii=False, separators=(',', ':'))};\n")
-    open(os.path.join(ROOT, "demo", "ny-lawyers.js"), "w", encoding="utf-8").write(js)
+    open(os.path.join(ROOT, "app", "ny-lawyers.js"), "w", encoding="utf-8").write(js)
     print(f"app list: {len(data)} lawyers")
 
 

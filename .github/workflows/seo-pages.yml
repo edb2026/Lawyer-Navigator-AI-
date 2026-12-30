@@ -8,7 +8,7 @@ on:
     - cron: "0 7 1 * *"        # monthly; the dataset is updated quarterly
   push:
     branches: [main]
-    paths: ["seo/**", "tools/guide_data.js", "demo/free-states.js", "demo/i18n-congress.js", "demo/i18n-reviews.js", ".github/workflows/seo-pages.yml"]
+    paths: ["seo/**", "tools/guide_data.js", "app/free-states.js", "app/i18n-congress.js", "app/i18n-reviews.js", ".github/workflows/seo-pages.yml"]
 
 permissions:
   contents: write
@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
-          git add -A en es ru zh sitemap.xml robots.txt llms.txt seo/guide_data.json seo/last_build.json seo/ny_imm_report.json seo/ny_prac_report.json demo/ny-lawyers.js
+          git add -A en es ru zh sitemap.xml robots.txt llms.txt seo/guide_data.json seo/last_build.json seo/ny_imm_report.json seo/ny_prac_report.json app/ny-lawyers.js
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "SEO pages: rebuild from NY open data"
           for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done
@@ -62,7 +62,7 @@ jobs:
         run: |
           echo "A records (GitHub Pages = 185.199.108-111.153; Cloudflare proxy would show other IPs):"; dig +short smartlawyernavigator.com A
           for ua in "OAI-SearchBot/1.0; +https://openai.com/searchbot" "Googlebot/2.1 (+http://www.google.com/bot.html)" "bingbot/2.0; +http://www.bing.com/bingbot.htm" "GPTBot/1.1; +https://openai.com/gptbot"; do
-            for u in robots.txt sitemap.xml llms.txt demo/ en/free-immigration-legal-help/; do
+            for u in robots.txt sitemap.xml llms.txt "" en/free-immigration-legal-help/; do
               printf "%-12s %-40s " "${ua%%/*}" "$u"
               curl -s -o /dev/null -A "Mozilla/5.0 (compatible; $ua)" -w "%{http_code} server=%header{server}\n" -m 20 "https://smartlawyernavigator.com/$u"
             done

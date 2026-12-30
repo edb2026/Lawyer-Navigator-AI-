@@ -23,14 +23,14 @@ jobs:
         run: sleep 20
       - name: Site answers on the domain (http)
         run: |
-          curl -sI -m 20 http://smartlawyernavigator.com/demo/ | head -5
-          curl -s -o /dev/null -w "%{http_code}\n" -m 20 -L http://smartlawyernavigator.com/demo/ | grep -q 200
+          curl -sI -m 20 http://smartlawyernavigator.com/ | head -5
+          curl -s -o /dev/null -w "%{http_code}\n" -m 20 -L http://smartlawyernavigator.com/ | grep -q 200
       - name: Old github.io address redirects to the domain
         if: always()
         run: curl -sI -m 20 https://edb2026.github.io/Lawyer-Navigator-AI-/ru/immigration-news/ | grep -iE "^HTTP|^location"
       - name: HTTPS certificate
         if: always()
-        run: curl -s -o /dev/null -w "https status %{http_code}\n" -m 20 https://smartlawyernavigator.com/demo/ || echo "https not ready yet"
+        run: curl -s -o /dev/null -w "https status %{http_code}\n" -m 20 https://smartlawyernavigator.com/ || echo "https not ready yet"
       - name: Root address opens the site (https)
         if: always()
         run: |

@@ -11,7 +11,7 @@ import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_issue
 
-TOPIC_NAMES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "demo", "i18n-newsletter.js")
+TOPIC_NAMES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "app", "i18n-newsletter.js")
 
 
 def topic_names():

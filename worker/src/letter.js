@@ -1,4 +1,4 @@
-// Same instructions the site gives Claude inside the Claude app (demo/app.js letterRead), kept on the server
+// Same instructions the site gives Claude inside the Claude app (app/app.js letterRead), kept on the server
 // so a visitor can't change them.
 const DOC_TYPES = ["insurance_claim", "car_accident", "medical_bill", "debt_collection", "eviction_rent", "immigration_court", "uscis", "ice_detention", "criminal_court", "traffic_ticket", "family_court", "employment", "tax_irs", "benefits", "other"];
 const slug = s => typeof s === "string" && /^[a-z-]{2,40}$/.test(s);

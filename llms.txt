@@ -15,6 +15,6 @@
 - [Immigration news](https://smartlawyernavigator.com/en/immigration-news/): official changes with links to the source
 
 ## App
-- [Smart Lawyer Navigator](https://smartlawyernavigator.com/demo/): interactive app in 14 languages
+- [Smart Lawyer Navigator](https://smartlawyernavigator.com/): interactive app in 14 languages
 
 Updated 2026-12-28.
