@@ -50,6 +50,9 @@ CORE = ["u-s-citizenship-and-immigration-services", "executive-office-for-immigr
 WIDE = ["homeland-security-department", "u-s-customs-and-border-protection", "state-department"]  # filtered by IMM
 WH_FEED = "https://www.whitehouse.gov/presidential-actions/feed/"
 VB_PAGE = "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html"
+# travel.state.gov refuses GitHub's servers (403); USCIS's chart page links each month's bulletin and works there
+VB_USCIS = ("https://www.uscis.gov/green-card/green-card-processes-and-procedures/visa-availability-priority-dates/"
+            "adjustment-of-status-filing-charts-from-the-visa-bulletin")
 GOVINFO = {"plaw": "https://www.govinfo.gov/rss/plaw.xml",
            "bill_enr": "https://www.govinfo.gov/rss/bills-enr.xml",
            "bill": "https://www.govinfo.gov/rss/bills.xml"}
@@ -219,26 +222,43 @@ def fetch_wh(get, text, official):
     return out
 
 
-def fetch_vb(get, official, today):
-    """The Visa Bulletin page links the current and the coming month's bulletin; each is one item."""
+def _vb_links(page, base):
+    """(url, month, year) for each monthly bulletin link: State Department bulletin pages, or USCIS's monthly
+    'When to File ... : <Month> <Year>' pages."""
     out = []
-    try:
-        page = get(VB_PAGE, accept="text/html,application/xhtml+xml").decode("utf-8", "replace")
-        seen = set()
-        for m in re.finditer(r'href="([^"]*/visa-bulletin/\d{4}/visa-bulletin-for-(' + MONTHS + r')-(\d{4})\.html)"', page, re.I):
-            url = urllib.parse.urljoin(VB_PAGE, m.group(1))
-            if url in seen or not official(url):
-                continue
-            seen.add(url)
-            mon, yr = m.group(2).capitalize(), int(m.group(3))
-            start = date(yr, MONTHS.split("|").index(m.group(2).lower()) + 1, 1).isoformat()
-            out.append({"id": url, "source": "vb", "agency": "state", "title": f"Visa Bulletin for {mon} {yr}",
-                        "url": url, "date": today, "summary": "", "start": start})
-    except Exception as ex:
-        print(f"Visa Bulletin page failed: {ex}", file=sys.stderr)
-    out.sort(key=lambda i: i["start"], reverse=True)
-    print(f"Visa Bulletin: {len(out[:2])} items", file=sys.stderr)
-    return out[:2]
+    for m in re.finditer(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', page, re.I | re.S):
+        href, label = m.group(1), re.sub(r"<[^>]+>|\s+", " ", m.group(2)).strip()
+        u = re.search(r"visa-bulletin-for-(" + MONTHS + r")-(\d{4})\.html", href, re.I)
+        t = re.search(r"(?:visa bulletin for|when to file[^:]*:)\s*(" + MONTHS + r")\s+(\d{4})", label, re.I)
+        g = u or t
+        if g:
+            out.append((urllib.parse.urljoin(base, href), g.group(1).lower(), int(g.group(2)), bool(u)))
+    return out
+
+
+def fetch_vb(get, official, today):
+    """Current and coming month's Visa Bulletin, one item each."""
+    links = []
+    for url in (VB_PAGE, VB_USCIS):
+        try:
+            links = _vb_links(get(url, accept="text/html,application/xhtml+xml").decode("utf-8", "replace"), url)
+        except Exception as ex:
+            print(f"Visa Bulletin page failed: {url}: {ex}", file=sys.stderr)
+            continue
+        if links:
+            break
+    by_month = {}
+    for url, mon, yr, state_page in links:
+        if not official(url):
+            continue
+        start = date(yr, MONTHS.split("|").index(mon) + 1, 1).isoformat()
+        if start not in by_month or (state_page and not by_month[start][1]):   # prefer the State Department's own page
+            by_month[start] = (url, state_page, mon, yr)
+    out = [{"id": "vb:" + start, "source": "vb", "agency": "state", "title": f"Visa Bulletin for {mon.capitalize()} {yr}",
+            "url": url, "date": today, "summary": "", "start": start}
+           for start, (url, _, mon, yr) in sorted(by_month.items(), reverse=True)[:2]]
+    print(f"Visa Bulletin: {len(out)} items {[i['url'] for i in out]}", file=sys.stderr)
+    return out
 
 
 def fetch_congress(get, text, official):
