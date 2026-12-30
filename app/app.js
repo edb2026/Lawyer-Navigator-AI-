@@ -348,9 +348,10 @@ function taglineHtml() {
 }
 function stripText() {   // shared pages name no state; the fictional-Washington note shows only once Washington is chosen
   const el = $("#strip"); if (!el) return;
-  const seg = t("demo_strip").split(" · "); seg.shift();
-  if (!(S && S.state === "WA")) seg.splice(0, 1);
-  el.innerHTML = `${esc(seg.join(" · ") + (LANG !== "en" && t("auto_tr") ? " · " + t("auto_tr") : ""))}`;
+  // only the fictional-Washington note is left; the old "New York live data · 16 states · not legal advice" line is gone (owner, 2026-12-30)
+  const wa = S && S.state === "WA" ? (t("demo_strip").split(" · ")[1] || "") : "";
+  el.style.display = wa ? "" : "none";
+  el.innerHTML = esc(wa.charAt(0).toUpperCase() + wa.slice(1));
 }
 /* home headline: shown for 2 seconds on opening (and again after a language change), then it slides up out of the way */
 const HERO = { lang: null, done: false, timer: 0, open: false };
