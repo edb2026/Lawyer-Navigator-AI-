@@ -82,8 +82,8 @@ import site_disclaimer as _disc   # site-wide disclaimer at the bottom of every 
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 import enrich                      # more sources, status, topics, cancellations
 
-def get(url, timeout=60):
-    req = urllib.request.Request(url, headers={**UA, "Accept": "application/json, application/rss+xml, application/xml, */*"})
+def get(url, timeout=60, accept="application/json, application/rss+xml, application/xml, */*"):
+    req = urllib.request.Request(url, headers={**UA, "Accept": accept, "Accept-Language": "en-US,en;q=0.9"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
 

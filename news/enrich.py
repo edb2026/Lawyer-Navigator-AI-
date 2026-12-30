@@ -37,13 +37,13 @@ FR_API = "https://www.federalregister.gov/api/v1/documents.json"
 FR_FIELDS = ["title", "abstract", "html_url", "publication_date", "type", "document_number", "agencies",
              "effective_on", "comments_close_on", "signing_date", "dates", "regulation_id_numbers", "docket_ids",
              "subtype"]
-AGENCY = {  # Federal Register agency slug -> our short code
+AGENCY = {  # Federal Register agency slug -> our short code, most specific first
     "u-s-citizenship-and-immigration-services": "uscis",
     "executive-office-for-immigration-review": "eoir",
     "u-s-immigration-and-customs-enforcement": "ice",
-    "homeland-security-department": "dhs",
     "u-s-customs-and-border-protection": "cbp",
     "state-department": "state",
+    "homeland-security-department": "dhs",
 }
 CORE = ["u-s-citizenship-and-immigration-services", "executive-office-for-immigration-review",
         "u-s-immigration-and-customs-enforcement"]          # everything they publish is immigration
@@ -61,8 +61,15 @@ IMM = re.compile(r"immigra|\baliens?\b|\bvisas?\b|asylum|refugee|naturaliz|citiz
                  r"expedited removal|\bparole\b|temporary protected status|\bTPS\b|\bDACA\b|deferred action|green card|"
                  r"lawful permanent|nonimmigrant|inadmissib|admission (?:of|to)|border security|southern border|"
                  r"at the border|\bESTA\b|visa waiver|electronic system for travel authorization|"
-                 r"entry (?:of|into the United States)|\bE-Verify\b|unaccompanied|H-1B|H-2[AB]|\bI-94\b|"
+                 r"entry (?:of (?:aliens|foreign nationals|immigrants|nonimmigrants|certain)|into the United States)|\bE-Verify\b|unaccompanied|H-1B|H-2[AB]|\bI-94\b|"
                  r"travel ban|sanctuar|mass migration|migrants?\b", re.I)
+# Congress publishes much more: stricter words, and no simple/concurrent resolutions (they never become law)
+CONGRESS_IMM = re.compile(r"Immigration and Nationality Act|immigra|\bvisas?\b|asylum|naturaliz|\baliens?\b|deport|"
+                          r"temporary protected status|\bDACA\b|border security|green card|H-1B|refugee (?:admission|status|"
+                          r"resettlement|program)|unaccompanied (?:alien|migrant)|E-Verify", re.I)
+RESOLUTION = re.compile(r"^\s*(?:H|S)\.\s*(?:Con\.\s*)?Res\.", re.I)
+NOT_IMM_TITLE = re.compile(r"^(?:Safety Zone|Security Zone|Drawbridge|Special Local Regulation|Regulated Navigation Area|"
+                           r"Anchorage|Navigation and Navigable)|,\s*20\d\d$", re.I)  # Coast Guard rules; observance proclamations
 AGENCY_NAMES = re.compile(r"(U\.\s?S\.\s)?Customs and Border Protection|Border Patrol|"
                           r"Immigration and Customs Enforcement|Citizenship and Immigration Services", re.I)
 
@@ -74,7 +81,7 @@ TOPICS = {  # same codes as the newsletter topics (app/app.js NL_TOPICS); labels
     "eb": r"\bEB-[1-5]\b|employment-based|immigrant investor|\bI-140\b|\bI-526|regional center",
     "students": r"\bF-1\b|\bM-1\b|\bJ-1\b|\bstudents?\b|\bOPT\b|optional practical training|\bSEVIS\b|exchange visitor",
     "visitors": r"\bB-1\b|\bB-2\b|visitor|touris|\bESTA\b|visa waiver|travel ban|port of entry|\bCBP One\b|\bI-94\b|"
-                r"entry (?:of|into the United States)|visa bond|visa integrity",
+                r"entry (?:of (?:aliens|foreign nationals|certain)|into the United States)|visa bond|visa integrity",
     "asylum": r"asylum|refugee|credible fear|withholding of removal|convention against torture|\bI-589\b",
     "tps_parole": r"temporary protected status|\bTPS\b|\bparole\b|\bCHNV\b",
     "daca": r"\bDACA\b|deferred action for childhood",
@@ -122,7 +129,9 @@ def eff_from_text(s):
     return None
 
 
-def imm(text):
+def imm(text, title=""):
+    if NOT_IMM_TITLE.search(title or ""):
+        return False
     return bool(IMM.search(AGENCY_NAMES.sub(" ", text or "")))
 
 
@@ -154,7 +163,8 @@ def fr_docs(get, text, official, agencies=None, types=None, per_page=40, numbers
         kind = kinds.get(r.get("type"))
         if not (kind and official(r.get("html_url")) and r.get("title")):
             continue
-        ags = [AGENCY[a["slug"]] for a in r.get("agencies") or [] if a.get("slug") in AGENCY]
+        slugs = {a.get("slug") for a in r.get("agencies") or []}
+        ags = [code for slug, code in AGENCY.items() if slug in slugs]   # most specific first (dict order)
         out.append({"id": "fr:" + r["document_number"], "source": kind, "title": text(r["title"], 300),
                     "url": r["html_url"], "date": r["publication_date"], "summary": text(r.get("abstract")),
                     "agency": ("wh" if kind == "fr_presdocu" else (ags[0] if ags else "")),
@@ -169,7 +179,7 @@ def fetch_fr_all(get, text, official):
     out = []
     jobs = [("core", dict(agencies=CORE, per_page=40)),
             ("wide", dict(agencies=WIDE, per_page=100)),
-            ("president", dict(types=["PRESDOCU"], per_page=40))]
+            ("president", dict(types=["PRESDOCU"], per_page=100))]
     for name, kw in jobs:
         try:
             docs = fr_docs(get, text, official, **kw)
@@ -177,7 +187,7 @@ def fetch_fr_all(get, text, official):
             print(f"Federal Register ({name}) failed: {ex}", file=sys.stderr)
             continue
         if name != "core":
-            docs = [d for d in docs if imm(d["title"] + " " + d["summary"])]
+            docs = [d for d in docs if imm(d["title"] + " " + d["summary"], d["title"])]
         print(f"Federal Register ({name}): {len(docs)} items", file=sys.stderr)
         out += docs
     return out
@@ -200,7 +210,7 @@ def fetch_wh(get, text, official):
                 d = parsedate_to_datetime(it.findtext("pubDate")).astimezone(timezone.utc).date().isoformat()
             except Exception:
                 continue
-            if title and official(link) and imm(title + " " + desc):
+            if title and official(link) and imm(title + " " + desc, title):
                 out.append({"id": link, "source": "wh", "agency": "wh", "title": title, "url": link, "date": d,
                             "summary": desc})
     except Exception as ex:
@@ -213,7 +223,7 @@ def fetch_vb(get, official, today):
     """The Visa Bulletin page links the current and the coming month's bulletin; each is one item."""
     out = []
     try:
-        page = get(VB_PAGE).decode("utf-8", "replace")
+        page = get(VB_PAGE, accept="text/html,application/xhtml+xml").decode("utf-8", "replace")
         seen = set()
         for m in re.finditer(r'href="([^"]*/visa-bulletin/\d{4}/visa-bulletin-for-(' + MONTHS + r')-(\d{4})\.html)"', page, re.I):
             url = urllib.parse.urljoin(VB_PAGE, m.group(1))
@@ -244,7 +254,7 @@ def fetch_congress(get, text, official):
                     d = parsedate_to_datetime(it.findtext("pubDate")).astimezone(timezone.utc).date().isoformat()
                 except Exception:
                     continue
-                if title and official(link) and imm(title + " " + desc):
+                if title and official(link) and CONGRESS_IMM.search(title + " " + desc) and not RESOLUTION.search(title):
                     out.append({"id": link, "source": kind, "agency": "congress", "title": title, "url": link,
                                 "date": d, "summary": desc if desc != title else ""})
                     n += 1
@@ -338,7 +348,17 @@ def apply_marks(items):
             i["later"] = {k: m.get(k) for k in ("kind", "url", "title", "date")}
 
 
+def relevant(i):
+    """Items from sources that publish much else must still pass today's filters (filters get stricter over time)."""
+    if i["source"] in ("bill", "bill_enr", "plaw"):
+        return bool(CONGRESS_IMM.search(i["title"] + " " + (i.get("summary") or ""))) and not RESOLUTION.search(i["title"])
+    if i.get("agency") in ("dhs", "cbp", "state", "wh") or i["source"] in ("wh", "fr_presdocu"):
+        return i["source"] == "vb" or imm(i["title"] + " " + (i.get("summary") or ""), i["title"])
+    return True
+
+
 def enrich(items, today):
+    items[:] = [i for i in items if relevant(i)]
     for i in items:
         i.pop("later", None)
         own_status(i, today)
