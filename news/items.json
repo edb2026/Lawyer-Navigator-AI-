@@ -6,7 +6,7 @@
   "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26241/adjustment-of-the-eb-5-minimum-investment-amounts",
   "date": "2026-12-28",
   "summary": "The Department of Homeland Security (DHS or the Department), U.S. Citizenship and Immigration Services (USCIS) is hereby providing notice that it is adjusting the employment-based fifth preference (EB- 5) visa category's minimum investment amounts as required under the Immigration and Nationality Act (INA).",
-  "agency": "dhs",
+  "agency": "uscis",
   "fr": {
    "eff": "2027-01-01",
    "comments": null,
@@ -114,7 +114,7 @@
   "url": "https://www.federalregister.gov/documents/2026/12/17/2026-25758/termination-of-the-designation-of-sudan-for-temporary-protected-status",
   "date": "2026-12-17",
   "summary": "Through this notice, the Department of Homeland Security (DHS) announces that the Secretary of Homeland Security (Secretary) is terminating the designation of Sudan for Temporary Protected Status. The designation of Sudan was set to expire on October 19, 2026. After reviewing country conditions and consulting with …",
-  "agency": "dhs",
+  "agency": "uscis",
   "fr": {
    "eff": "2027-02-16",
    "comments": null,
@@ -163,7 +163,7 @@
   "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25329/termination-of-the-designation-of-lebanon-for-temporary-protected-status",
   "date": "2026-12-14",
   "summary": "Through this notice, the Department of Homeland Security (DHS) announces that the Secretary of Homeland Security (Secretary) is terminating the designation of Lebanon for Temporary Protected Status (TPS). The designation of Lebanon is set to expire on November 27, 2026. After reviewing country conditions and …",
-  "agency": "dhs",
+  "agency": "uscis",
   "fr": {
    "eff": "2027-02-12",
    "comments": null,
@@ -228,7 +228,7 @@
   "url": "https://www.federalregister.gov/documents/2026/12/11/2026-25224/termination-of-family-reunification-parole-processes-for-colombians-cubans-ecuadorians-guatemalans",
   "date": "2026-12-11",
   "summary": "The Department of Homeland Security (\"DHS\") is terminating the Family Reunification Parole (\"FRP\") programs implemented in 2007, 2014, and 2023 (\"programs\") for aliens from Colombia, Cuba, Ecuador, El Salvador, Guatemala, Haiti, and Honduras, and their immediate family members. This Federal Register notice replaces …",
-  "agency": "dhs",
+  "agency": "uscis",
   "fr": {
    "eff": null,
    "comments": null,
@@ -403,7 +403,7 @@
   "url": "https://www.federalregister.gov/documents/2026/10/14/2026-21024/imposition-and-collection-of-civil-penalties-for-certain-immigration-related-violations",
   "date": "2026-10-14",
   "summary": "On June 27, 2025, the Departments issued an interim final rule (\"IFR\") to streamline assessment of civil penalties under the Immigration and Nationality Act (\"INA\") for aliens who fail to depart during a voluntary departure period, willfully fail or refuse to depart after a final removal order and certain other …",
-  "agency": "dhs",
+  "agency": "eoir",
   "fr": {
    "eff": "2026-10-14",
    "comments": null,
@@ -464,13 +464,40 @@
   ]
  },
  {
+  "id": "fr:2026-20318",
+  "source": "fr_presdocu",
+  "title": "Presidential Determination on Refugee Admissions for Fiscal Year 2027",
+  "url": "https://www.federalregister.gov/documents/2026/10/02/2026-20318/presidential-determination-on-refugee-admissions-for-fiscal-year-2027",
+  "date": "2026-10-02",
+  "summary": "",
+  "agency": "wh",
+  "fr": {
+   "eff": null,
+   "comments": null,
+   "signed": "2026-09-25",
+   "dates": "",
+   "rin": [],
+   "docket": [],
+   "subtype": "Determination"
+  },
+  "tr": {},
+  "status": "adopted",
+  "eff": null,
+  "comments": null,
+  "signed": "2026-09-25",
+  "court": false,
+  "topics": [
+   "asylum"
+  ]
+ },
+ {
   "id": "fr:2026-20186",
   "source": "fr_notice",
   "title": "Certain DHS Immigration-Related Fees Required by HR-1: Fiscal Year 2027 Adjustments for Inflation",
   "url": "https://www.federalregister.gov/documents/2026/10/01/2026-20186/certain-dhs-immigration-related-fees-required-by-hr-1-fiscal-year-2027-adjustments-for-inflation",
   "date": "2026-10-01",
   "summary": "The Department of Homeland Security (DHS) is announcing Fiscal Year (FY) 2027 inflationary adjustments for two of the immigration enforcement-related fees established by the One Big Beautiful Bill Act (HR-1). HR-1 requires that DHS annually adjust certain immigration enforcement-related fees for inflation. The …",
-  "agency": "dhs",
+  "agency": "ice",
   "fr": {
    "eff": "2026-10-16",
    "comments": null,
@@ -556,6 +583,33 @@
   ]
  },
  {
+  "id": "fr:2026-19756",
+  "source": "fr_notice",
+  "title": "Extension, Without Change, of a Currently Approved Collection: Biographic Information (Registration)",
+  "url": "https://www.federalregister.gov/documents/2026/09/28/2026-19756/extension-without-change-of-a-currently-approved-collection-biographic-information-registration",
+  "date": "2026-09-28",
+  "summary": "The Department of Homeland Security (DHS), U.S. Citizenship and Immigration Services (USCIS) invites the general public and other Federal agencies to comment upon this proposed extension of a currently approved collection of information. In accordance with the Paperwork Reduction Act (PRA) of 1995, the information …",
+  "agency": "uscis",
+  "fr": {
+   "eff": null,
+   "comments": "2026-11-27",
+   "signed": null,
+   "dates": "Comments are encouraged and will be accepted for 60 days until November 27, 2026.",
+   "rin": [],
+   "docket": [
+    "OMB Control Number 1615-0166"
+   ],
+   "subtype": ""
+  },
+  "tr": {},
+  "status": "adopted",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
+ },
+ {
   "id": "https://www.uscis.gov/newsroom/news-releases/romanian-alien-admits-conspiring-to-commit-marriage-fraud",
   "source": "uscis",
   "title": "Romanian Alien Admits Conspiring to Commit Marriage Fraud",
@@ -570,6 +624,61 @@
   "court": false,
   "topics": [
    "citizenship"
+  ]
+ },
+ {
+  "id": "fr:2026-19555",
+  "source": "fr_presdocu",
+  "title": "Enhancing Program Integrity and Interagency Coordination in the Administration of the H-1B Nonimmigrant Visa Program",
+  "url": "https://www.federalregister.gov/documents/2026/09/23/2026-19555/enhancing-program-integrity-and-interagency-coordination-in-the-administration-of-the-h-1b",
+  "date": "2026-09-23",
+  "summary": "",
+  "agency": "wh",
+  "fr": {
+   "eff": null,
+   "comments": null,
+   "signed": "2026-09-18",
+   "dates": "",
+   "rin": [],
+   "docket": [],
+   "subtype": "Executive Order"
+  },
+  "tr": {},
+  "status": "adopted",
+  "eff": null,
+  "comments": null,
+  "signed": "2026-09-18",
+  "court": false,
+  "topics": [
+   "work"
+  ]
+ },
+ {
+  "id": "fr:2026-19554",
+  "source": "fr_presdocu",
+  "title": "Restriction on Entry of Certain Nonimmigrant Workers",
+  "url": "https://www.federalregister.gov/documents/2026/09/23/2026-19554/restriction-on-entry-of-certain-nonimmigrant-workers",
+  "date": "2026-09-23",
+  "summary": "",
+  "agency": "wh",
+  "fr": {
+   "eff": null,
+   "comments": null,
+   "signed": "2026-09-18",
+   "dates": "",
+   "rin": [],
+   "docket": [],
+   "subtype": "Proclamation"
+  },
+  "tr": {},
+  "status": "adopted",
+  "eff": null,
+  "comments": null,
+  "signed": "2026-09-18",
+  "court": false,
+  "topics": [
+   "work",
+   "visitors"
   ]
  },
  {
@@ -745,6 +854,33 @@
   "eff": null,
   "comments": null,
   "signed": null,
+  "court": false,
+  "topics": [
+   "citizenship"
+  ]
+ },
+ {
+  "id": "fr:2026-16403",
+  "source": "fr_presdocu",
+  "title": "Continuing To Protect the Meaning and Value of American Citizenship",
+  "url": "https://www.federalregister.gov/documents/2026/08/11/2026-16403/continuing-to-protect-the-meaning-and-value-of-american-citizenship",
+  "date": "2026-08-11",
+  "summary": "",
+  "agency": "wh",
+  "fr": {
+   "eff": null,
+   "comments": null,
+   "signed": "2026-08-06",
+   "dates": "",
+   "rin": [],
+   "docket": [],
+   "subtype": "Executive Order"
+  },
+  "tr": {},
+  "status": "adopted",
+  "eff": null,
+  "comments": null,
+  "signed": "2026-08-06",
   "court": false,
   "topics": [
    "citizenship"
