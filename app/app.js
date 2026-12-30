@@ -1739,6 +1739,7 @@ const USCIS_AAPM = "https://www.uscis.gov/sites/default/files/document/guides/AA
 const PHR_ASYLUM = "https://phr.org/issues/asylum-and-persecution/phr-asylum-program/";   // Physicians for Human Rights Asylum Program (official page)
 const IRS_OLA = "https://sa.www4.irs.gov/ola/";   // IRS Individual Online Account sign-in, linked from irs.gov/payments/online-account-for-individuals (checked 2026-12-27)
 /* USCIS case delay pages (facts checked on uscis.gov 2026-12-27) */
+const MANDAMUS_LAW = "https://www.govinfo.gov/content/pkg/USCODE-2024-title28/html/USCODE-2024-title28-partIV-chap85-sec1361.htm";   // official U.S. Code text of the Mandamus Act, 28 U.S.C. § 1361 (govinfo.gov, checked 2026-12-30)
 const USCIS_PT = "https://egov.uscis.gov/processing-times/", USCIS_EREQ = "https://egov.uscis.gov/e-request/ccpt", USCIS_CC = "https://www.uscis.gov/contactcenter", USCIS_TEL = "tel:+18003755283";
 function delayHead(icon, key) { return `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle"><img src="app/icons/${icon}" alt="" width="40" height="40" class="ptico"> ${esc(t(key))}</h1>`; }
 function delayTimePage() {
@@ -1759,7 +1760,9 @@ function delayCallPage() {
 function mandamusPage() {
   const cat = t("cats").immigration;
   $("#app").innerHTML = `${delayHead("mandamus.webp", "ic_mand")}
-    <p>${esc(t("m_what"))}</p><p>${esc(t("m_when"))}</p>
+    <p>${esc(t("m_what"))}</p>
+    <p class="cft">${ext(MANDAMUS_LAW, "big", "📜 " + esc(t("m_law")) + " ↗")}</p>
+    <p>${esc(t("m_when"))}</p>
     <div class="rs"><h3>${esc(t("m_docs_t"))}</h3><ul>${t("m_docs").split("|").map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
     <p>${esc(t("m_cost"))}</p>
     <p class="cft"><button class="btn big mdlaw" data-spec="immigration" data-say="${esc(t("cat_msg", { cat }))}">⚖ ${esc(t("m_find"))}</button></p>
