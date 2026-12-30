@@ -1,5 +1,43 @@
 [
  {
+  "id": "vb:2027-01-01",
+  "source": "vb",
+  "agency": "state",
+  "title": "Visa Bulletin for January 2027",
+  "url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html",
+  "date": "2026-12-30",
+  "summary": "",
+  "start": "2027-01-01",
+  "tr": {},
+  "status": "adopted",
+  "eff": "2027-01-01",
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "visa_bulletin"
+  ]
+ },
+ {
+  "id": "vb:2026-12-01",
+  "source": "vb",
+  "agency": "state",
+  "title": "Visa Bulletin for December 2026",
+  "url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-december-2026.html",
+  "date": "2026-12-30",
+  "summary": "",
+  "start": "2026-12-01",
+  "tr": {},
+  "status": "in_effect",
+  "eff": "2026-12-01",
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "visa_bulletin"
+  ]
+ },
+ {
   "id": "fr:2026-26241",
   "source": "fr_notice",
   "title": "Adjustment of the EB-5 Minimum Investment Amounts",
