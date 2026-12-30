@@ -964,7 +964,7 @@ function newsRender() {
     ${more ? `<p><button class="btn gh big" id="newsmore">${esc(LANG === "en" || NEWS.none ? "↓" : t("news_tr_more"))}</button></p>` : ""}
     </div>
     <p class="small muted">${esc(t("news_disclaimer"))}</p>
-    <p><a class="btn big" href="#home">${esc(t("news_cta"))}</a></p></section>`;
+    <p><a class="btn big" href="#find-immigration">${esc(t("news_cta"))}</a></p></section>`;
   nlWire(); if (nlKeep && $("#nllang")) { if ($("#nlemail")) $("#nlemail").value = nlKeep.e; $("#nllang").value = nlKeep.l; nlSync(); }
   const m = $("#newsmore"); if (m) m.onclick = () => { NEWS.shown += 12; newsRender(); newsTranslate(); };
   const qi = $("#newsq"); if (qi) { qi.oninput = () => { NEWS.q = qi.value; newsResults(); }; newsResults(); }
@@ -1920,6 +1920,13 @@ function route(h) {
   chrome();
   if (h !== "letter") wipePhoto();
   if (h === "ny") { checkPage(); scrollTo(0, 0); return; }
+  if (h === "find-immigration") {   // straight to the lawyer finder with Immigration chosen (news pages, newsletter)
+    S = fresh(); filt = { city: "", lang: "", minYears: "", strictCity: false, inel: false }; HOME_LAWYERS_OPEN = true;
+    CUR = "home"; try { history.replaceState(null, "", "#home"); } catch {}
+    const cats = t("cats") || {};
+    say(t("cat_msg", { cat: cats.immigration || "Immigration" }), { spec: "immigration" });
+    return;
+  }
   if (h === "congress") { congressPage(); scrollTo(0, 0); return; } if (h === "billally") { billPage(); scrollTo(0, 0); return; } if (h === "account") { accountPage(); scrollTo(0, 0); return; } if (h === "delay-time") { delayTimePage(); scrollTo(0, 0); return; } if (h === "delay-call") { delayCallPage(); scrollTo(0, 0); return; } if (h === "mandamus") { mandamusPage(); scrollTo(0, 0); return; }
   if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else if (h === "free") freePage(); else if (h === "states") statesPage(); else if (h.startsWith("st-")) statePage(h.slice(3)); else if (h === "letter") letterPage(); else if (h === "imm") immPage(); else if (h === "news") newsPage(); else if (h === "reviews") reviewsPage(); else if (h === "countries") countriesPage(); else if (h === "hrintl") hrIntlPage(); else if (h === "taxsoft") taxSoftPage(); else if (h === "bizreg") bizRegPage(); else if (h === "asymed") asyMedPage(); else if (h.startsWith("asymed-")) asyMedState(h.slice(7)); else if (h.startsWith("bizreg-")) bizRegState(h.slice(7)); else if (h === "review-new") reviewForm(); else home();
   scrollTo(0, 0);
