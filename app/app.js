@@ -887,14 +887,35 @@ ${JSON.stringify(todo.map(i => ({ id: i.id, title: i.title, summary: i.summary |
 /* search: matches the visitor's words against the title and text (translation in their language when there is one,
    and the English original), the topic, status and source labels in their language, and the date */
 const newsNorm = x => String(x || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/ё/g, "е");
-function newsHay(i) {
-  const tr = newsTr(i), names = t("nl_topic") || {}, en = (window.NEWS_LABELS || {}).en || {};
-  return newsNorm([i.title, i.summary, tr && tr.title, tr && tr.summary, i.date, newsSrc(i), NL("st_" + newsStatus(i)), en["st_" + newsStatus(i)],
-    ...(i.topics || []).map(c => names[c] || c), i.later && i.later.title].join(" \u0001 "));
+const NEWS_CC = {};                  // English country name -> name in the visitor's language (browser's own list)
+function newsCountries(lang) {
+  if (NEWS_CC[lang]) return NEWS_CC[lang];
+  const out = [];
+  try {
+    const en = new Intl.DisplayNames(["en"], { type: "region" }), loc = new Intl.DisplayNames([lang], { type: "region" }), A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    for (const a of A) for (const b of A) { const c = a + b; let n; try { n = en.of(c); } catch { continue; }
+      if (n && n !== c && !/unknown/i.test(n)) out.push([n.replace(/\s*\(.*\)$/, "").replace(/ - .*$/, ""), loc.of(c)]); }
+  } catch {}
+  return (NEWS_CC[lang] = out);
 }
+function newsLocal(i) {               // the visitor's own words for what the English text is about
+  const g = window.NEWS_GLOSS || {}, w = (g.words || {})[LANG] || {}, txt = (i.title || "") + " " + (i.summary || "");
+  const out = Object.entries(g.rx || {}).filter(([k, rx]) => w[k] && new RegExp(rx, "i").test(txt)).map(([k]) => w[k]);
+  if (LANG !== "en") for (const [en, loc] of newsCountries(LANG)) if (txt.includes(en)) out.push(loc);
+  return out.join(" ");
+}
+function newsHay(i) {
+  if (i._hay && i._hay[0] === LANG + (newsTr(i) ? "t" : "")) return i._hay[1];
+  const tr = newsTr(i), names = t("nl_topic") || {}, en = (window.NEWS_LABELS || {}).en || {};
+  const h = newsNorm([i.title, i.summary, tr && tr.title, tr && tr.summary, i.date, newsSrc(i), NL("st_" + newsStatus(i)), en["st_" + newsStatus(i)],
+    ...(i.topics || []).map(c => names[c] || c), i.later && i.later.title, newsLocal(i)].join(" \u0001 "));
+  i._hay = [LANG + (tr ? "t" : ""), h];
+  return h;
+}
+const newsHas = (h, w) => h.includes(w) || (w.length >= 5 && h.includes(w.slice(0, -1))) || (w.length >= 6 && h.includes(w.slice(0, -2)));  // word endings
 function newsFind(q) {
   const words = newsNorm(q).split(/\s+/).filter(Boolean);
-  return (NEWS.all || NEWS.items).filter(i => { const h = newsHay(i); return words.every(w => h.includes(w)); });
+  return (NEWS.all || NEWS.items).filter(i => { const h = newsHay(i); return words.every(w => newsHas(h, w)); });
 }
 function newsResults() {
   const box = $("#newsres"), main = $("#newsmain"); if (!box) return;

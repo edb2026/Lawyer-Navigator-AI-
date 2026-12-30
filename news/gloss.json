@@ -1,0 +1,36 @@
+{
+ "_about": "Search helper for the immigration news (news/build_news.py, app/app.js): when an item's English text matches rx[term], the words for the visitor's language are added to what the search box looks through, so a visitor can search in their own language. Country names come from the browser (Intl.DisplayNames).",
+ "rx": {
+  "visa": "\\bvisas?\\b",
+  "asylum": "asylum",
+  "refugee": "refugee",
+  "citizenship": "citizenship|naturaliz|\\bN-400\\b",
+  "greencard": "green card|permanent resident|adjustment of status|\\bI-485\\b",
+  "deport": "deport|removal",
+  "workpermit": "employment authorization|work permit|\\bEAD\\b|\\bI-765\\b",
+  "fee": "\\bfees?\\b",
+  "court": "court|judge",
+  "student": "student|\\bF-1\\b|\\bOPT\\b",
+  "work": "\\bwork(?:ers?)?\\b|employ",
+  "end": "terminat|rescind|rescission|\\bends?\\b",
+  "form": "\\bform\\b|\\bforms\\b",
+  "border": "border|entry",
+  "family": "famil|spouse|parent|child"
+ },
+ "words": {
+  "en": {},
+  "es": {"visa": "visa visas", "asylum": "asilo", "refugee": "refugiado refugiados", "citizenship": "ciudadanía naturalización", "greencard": "tarjeta verde green card residencia permanente", "deport": "deportación expulsión", "workpermit": "permiso de trabajo", "fee": "tarifa tarifas costo", "court": "corte tribunal juez", "student": "estudiante estudiantes", "work": "trabajo empleo", "end": "termina terminación fin", "form": "formulario", "border": "frontera entrada", "family": "familia familiar"},
+  "ru": {"visa": "виза визы визу", "asylum": "убежище убежища", "refugee": "беженец беженцы беженцев", "citizenship": "гражданство натурализация", "greencard": "грин-карта грин карта гринкарта вид на жительство", "deport": "депортация депортации высылка", "workpermit": "разрешение на работу", "fee": "сбор сборы пошлина цена", "court": "суд суда судья", "student": "студент студенты учёба", "work": "работа работы", "end": "прекращение отмена конец", "form": "форма формы бланк", "border": "граница въезд", "family": "семья семьи родственники"},
+  "zh": {"visa": "签证", "asylum": "庇护", "refugee": "难民", "citizenship": "公民 入籍", "greencard": "绿卡 永久居民", "deport": "驱逐 遣返", "workpermit": "工作许可", "fee": "费用", "court": "法院 法官", "student": "学生 留学", "work": "工作", "end": "终止 结束", "form": "表格", "border": "边境 入境", "family": "家庭 亲属"},
+  "ar": {"visa": "تأشيرة تأشيرات", "asylum": "لجوء", "refugee": "لاجئ لاجئين", "citizenship": "جنسية تجنس", "greencard": "البطاقة الخضراء إقامة دائمة", "deport": "ترحيل", "workpermit": "تصريح عمل", "fee": "رسوم", "court": "محكمة قاضي", "student": "طالب طلاب", "work": "عمل", "end": "إنهاء", "form": "نموذج", "border": "حدود دخول", "family": "عائلة أسرة"},
+  "hi": {"visa": "वीज़ा वीजा", "asylum": "शरण", "refugee": "शरणार्थी", "citizenship": "नागरिकता", "greencard": "ग्रीन कार्ड स्थायी निवासी", "deport": "निर्वासन", "workpermit": "कार्य अनुमति", "fee": "शुल्क फीस", "court": "अदालत न्यायाधीश", "student": "छात्र", "work": "काम नौकरी", "end": "समाप्त", "form": "फ़ॉर्म फॉर्म", "border": "सीमा प्रवेश", "family": "परिवार"},
+  "pl": {"visa": "wiza wizy", "asylum": "azyl", "refugee": "uchodźca uchodźcy", "citizenship": "obywatelstwo naturalizacja", "greencard": "zielona karta green card", "deport": "deportacja", "workpermit": "pozwolenie na pracę", "fee": "opłata opłaty", "court": "sąd sędzia", "student": "student studenci", "work": "praca", "end": "zakończenie koniec", "form": "formularz", "border": "granica wjazd", "family": "rodzina"},
+  "tl": {"visa": "visa", "asylum": "asylum", "refugee": "refugee", "citizenship": "pagkamamamayan citizenship", "greencard": "green card", "deport": "deportasyon", "workpermit": "permiso sa trabaho", "fee": "bayad", "court": "korte hukom", "student": "estudyante", "work": "trabaho", "end": "pagtatapos", "form": "form", "border": "hangganan pagpasok", "family": "pamilya"},
+  "vi": {"visa": "thị thực visa", "asylum": "tị nạn tị nạn chính trị", "refugee": "người tị nạn", "citizenship": "quốc tịch nhập tịch", "greencard": "thẻ xanh", "deport": "trục xuất", "workpermit": "giấy phép lao động", "fee": "lệ phí phí", "court": "tòa án thẩm phán", "student": "sinh viên du học", "work": "việc làm", "end": "chấm dứt", "form": "mẫu đơn", "border": "biên giới nhập cảnh", "family": "gia đình"},
+  "ko": {"visa": "비자", "asylum": "망명", "refugee": "난민", "citizenship": "시민권 귀화", "greencard": "영주권 그린카드", "deport": "추방", "workpermit": "취업 허가", "fee": "수수료", "court": "법원 판사", "student": "유학생 학생", "work": "취업 일자리", "end": "종료", "form": "양식", "border": "국경 입국", "family": "가족"},
+  "ht": {"visa": "viza", "asylum": "azil", "refugee": "refijye", "citizenship": "sitwayènte natiralizasyon", "greencard": "kat vèt green card", "deport": "depòtasyon", "workpermit": "pèmi travay", "fee": "frè", "court": "tribinal jij", "student": "etidyan", "work": "travay", "end": "fen", "form": "fòm", "border": "fwontyè antre", "family": "fanmi"},
+  "uk": {"visa": "віза візи", "asylum": "притулок", "refugee": "біженець біженці", "citizenship": "громадянство натуралізація", "greencard": "грін-карта грін карта", "deport": "депортація", "workpermit": "дозвіл на роботу", "fee": "збір збори", "court": "суд суддя", "student": "студент студенти", "work": "робота", "end": "припинення скасування", "form": "форма", "border": "кордон в'їзд", "family": "сім'я родина"},
+  "pt": {"visa": "visto vistos", "asylum": "asilo", "refugee": "refugiado refugiados", "citizenship": "cidadania naturalização", "greencard": "green card residência permanente", "deport": "deportação", "workpermit": "autorização de trabalho", "fee": "taxa taxas", "court": "tribunal juiz", "student": "estudante estudantes", "work": "trabalho emprego", "end": "encerramento fim", "form": "formulário", "border": "fronteira entrada", "family": "família"},
+  "bn": {"visa": "ভিসা", "asylum": "আশ্রয়", "refugee": "শরণার্থী", "citizenship": "নাগরিকত্ব", "greencard": "গ্রিন কার্ড", "deport": "নির্বাসন", "workpermit": "কাজের অনুমতি", "fee": "ফি", "court": "আদালত বিচারক", "student": "ছাত্র শিক্ষার্থী", "work": "কাজ চাকরি", "end": "সমাপ্তি", "form": "ফর্ম", "border": "সীমান্ত প্রবেশ", "family": "পরিবার"}
+ }
+}

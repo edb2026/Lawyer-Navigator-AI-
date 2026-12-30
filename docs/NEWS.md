@@ -42,3 +42,9 @@ To switch it on (repository Settings > Secrets and variables > Actions):
 2. Variable `NEWS_TRANSLATE` = `on`.
 3. Optional: `NEWS_TRANSLATE_MODEL` (default `claude-opus-5-5`; a cheaper model such as `claude-haiku-5-5` can be set), `NEWS_TRANSLATE_MAX` (items per run, default 10).
 To switch it off again, set `NEWS_TRANSLATE` to anything else or delete it.
+
+## Search
+A search box on `#news` (app) and on each `/<lang>/immigration-news/` page filters items as the visitor types (all words must match; word endings are loosened by 1–2 letters).
+It looks through the English original, the translation in the visitor's language when there is one, the status / source / topic labels in that language,
+country names in that language (the browser's own `Intl.DisplayNames`) and a small glossary of common words in 14 languages (`news/gloss.json`:
+English pattern -> the visitor's words, e.g. "asylum" -> "убежище"). In the app it searches the full list (`news/items.json`, up to 300), on the static pages the 60 shown.
