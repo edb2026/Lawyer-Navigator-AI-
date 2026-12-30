@@ -812,7 +812,7 @@ function immPage() {
 }
 /* ---------- immigration news (official sources; built once a day at 6 pm New York time by news/build_news.py) ---------- */
 const NEWS_LIVE = "https://smartlawyernavigator.com/news/items.json";
-const NEWS = { items: window.NEWS_ITEMS || [], updated: window.NEWS_UPDATED || "", live: false, shown: 12, tr: {}, busy: false, none: false };
+const NEWS = { items: window.NEWS_ITEMS || [], updated: window.NEWS_UPDATED || "", live: false, shown: 12, tr: {}, busy: false, none: false, q: "" };
 const NEWS_LANGNAME = { en: "English", es: "Spanish", ru: "Russian", zh: "Simplified Chinese", ar: "Arabic", hi: "Hindi", pl: "Polish", tl: "Tagalog", vi: "Vietnamese", ko: "Korean", ht: "Haitian Creole", uk: "Ukrainian", pt: "Portuguese", bn: "Bengali" };
 async function newsLoad() {          // fresher list from the site, if this page may reach it; else the copy bundled with the page
   if (NEWS.live) return;
@@ -820,7 +820,7 @@ async function newsLoad() {          // fresher list from the site, if this page
     const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 4000);
     const r = await fetch(NEWS_LIVE, { signal: ctl.signal }); clearTimeout(timer);
     const list = r.ok ? await r.json() : null;
-    if (Array.isArray(list) && list.length) { NEWS.items = list.slice(0, 60); }
+    if (Array.isArray(list) && list.length) { NEWS.items = list.slice(0, 60); NEWS.all = list; }
   } catch {}
   NEWS.live = true;
 }
@@ -884,6 +884,27 @@ ${JSON.stringify(todo.map(i => ({ id: i.id, title: i.title, summary: i.summary |
   NEWS.busy = false;
   if (CUR === "news" && LANG === lang) newsRender();
 }
+/* search: matches the visitor's words against the title and text (translation in their language when there is one,
+   and the English original), the topic, status and source labels in their language, and the date */
+const newsNorm = x => String(x || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/ё/g, "е");
+function newsHay(i) {
+  const tr = newsTr(i), names = t("nl_topic") || {}, en = (window.NEWS_LABELS || {}).en || {};
+  return newsNorm([i.title, i.summary, tr && tr.title, tr && tr.summary, i.date, newsSrc(i), NL("st_" + newsStatus(i)), en["st_" + newsStatus(i)],
+    ...(i.topics || []).map(c => names[c] || c), i.later && i.later.title].join(" \u0001 "));
+}
+function newsFind(q) {
+  const words = newsNorm(q).split(/\s+/).filter(Boolean);
+  return (NEWS.all || NEWS.items).filter(i => { const h = newsHay(i); return words.every(w => h.includes(w)); });
+}
+function newsResults() {
+  const box = $("#newsres"), main = $("#newsmain"); if (!box) return;
+  const q = NEWS.q.trim();
+  if (main) main.hidden = !!q;
+  if (!q) { box.innerHTML = ""; return; }
+  const hits = newsFind(q);
+  box.innerHTML = `<p class="small muted" aria-live="polite">${esc(NL("search_count").replace("{n}", hits.length))}</p>` +
+    (hits.length ? `<ul class="newslist">${hits.map(newsItem).join("")}</ul>` : `<p>${esc(NL("search_none"))}</p>`);
+}
 function newsRender() {
   const nlKeep = $("#nllang") && (NL_PICKED || $("#nlemail")) ? { e: $("#nlemail") ? $("#nlemail").value : "", l: $("#nllang").value } : null;
   const list = NEWS.items.slice(0, NEWS.shown);
@@ -894,13 +915,18 @@ function newsRender() {
     <div class="rs nhexplain"><p class="nhk">${esc(t("nh_kicker"))}</p><p class="nhask">${esc(t("nh_title"))}</p><p>${esc(t("nh_text"))}</p></div>
     ${NEWS.updated ? `<p class="small muted">${esc(t("news_updated").replace("{date}", NEWS.updated))}</p>` : ""}
     ${NEWS.busy ? `<p class="banner">${esc(t("news_tr_doing"))}</p>` : pending && NEWS.none ? `<p class="small muted">${esc(t("news_tr_none"))}</p>` : ""}
+    <div class="newssearch"><input id="newsq" type="search" enterkeyhint="search" autocomplete="off" placeholder="${esc(NL("search_ph"))}" aria-label="${esc(NL("search_ph"))}" value="${esc(NEWS.q)}"></div>
+    <div id="newsres"></div>
+    <div id="newsmain">
     ${nlBox()}
     ${list.length ? `<ul class="newslist">${list.map(newsItem).join("")}</ul>` : `<p>${esc(t("news_empty"))}</p>`}
     ${more ? `<p><button class="btn gh big" id="newsmore">${esc(LANG === "en" || NEWS.none ? "↓" : t("news_tr_more"))}</button></p>` : ""}
+    </div>
     <p class="small muted">${esc(t("news_disclaimer"))}</p>
     <p><a class="btn big" href="#home">${esc(t("news_cta"))}</a></p></section>`;
   nlWire(); if (nlKeep && $("#nllang")) { if ($("#nlemail")) $("#nlemail").value = nlKeep.e; $("#nllang").value = nlKeep.l; nlSync(); }
   const m = $("#newsmore"); if (m) m.onclick = () => { NEWS.shown += 12; newsRender(); newsTranslate(); };
+  const qi = $("#newsq"); if (qi) { qi.oninput = () => { NEWS.q = qi.value; newsResults(); }; newsResults(); }
 }
 /* ---------- weekly newsletter sign-up (docs/NEWSLETTER.md) ----------
  * Sign-ups go to the owner's MailerLite account through MailerLite's own embedded form (group "Lawyer navigator";

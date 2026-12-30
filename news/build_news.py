@@ -216,6 +216,7 @@ li b{{color:#f4ecd6}}.note{{background:rgba(227,180,91,.1);border:1px solid rgba
 .nst{{display:inline-block;font-size:.78rem;font-weight:700;padding:1px 8px;border-radius:999px;background:#2a2f3c;color:#ece7da;vertical-align:1px}}
 .st-proposed .nst{{background:#3b3420;color:#f0d68f}}.st-adopted .nst{{background:#1e3350;color:#9cc6ff}}.st-in_effect .nst{{background:#1c3b28;color:#8fe0a8}}
 .st-rescinded .nst,.st-paused .nst,.st-blocked .nst{{background:#4a1f1f;color:#ffb4a8}}.nst.court{{background:#2a2f3c!important;color:#e6c87a!important}}
+#q{{width:100%;box-sizing:border-box;min-height:50px;padding:12px 14px;border:1px solid #c9a24a;border-radius:12px;background:#151922;color:#ece7da;font-size:16px;margin:6px 0}}li[hidden]{{display:none}}
 .later{{display:inline-block;margin-top:6px;color:#ffb4a8}}.legend{{font-size:.9rem;color:#a39d8c;border-left:3px solid #2a2f3c;padding-left:10px}}.sitenote{{background:rgba(227,180,91,.12);border:1px solid rgba(227,180,91,.45);color:#e3b45b;border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:.88rem}}</style>
 </head><body>
 <div class="sitenote">{e(NOTE[lang])}</div>
@@ -226,7 +227,15 @@ li b{{color:#f4ecd6}}.note{{background:rgba(227,180,91,.1);border:1px solid rgba
 <p><a class="cta" href="../../">{e(T["cta"])}</a></p>
 {note}
 <p class="muted">{e(T["updated"].replace("{date}", today))}</p>
-{f"<ul>{lis}</ul>" if lis else f"<p>{e(T['empty'])}</p>"}
+<input id="q" type="search" autocomplete="off" placeholder="{e(LB[lang]["search_ph"])}" aria-label="{e(LB[lang]["search_ph"])}">
+<p class="muted" id="qn" aria-live="polite"></p>
+{f"<ul id='list'>{lis}</ul>" if lis else f"<p>{e(T['empty'])}</p>"}
+<script>(function(){{var q=document.getElementById("q"),n=document.getElementById("qn"),L=document.querySelectorAll("#list>li");
+var norm=function(x){{return (x||"").toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").replace(/ё/g,"е")}};
+var H=[].map.call(L,function(li){{return norm(li.textContent)}});
+q&&q.addEventListener("input",function(){{var w=norm(q.value).split(/\\s+/).filter(Boolean),c=0;
+L.forEach(function(li,k){{var ok=w.every(function(x){{return H[k].indexOf(x)>=0}});li.hidden=!ok;if(ok)c++}});
+n.textContent=w.length?(c?{json.dumps(LB[lang]["search_count"])}.replace("{{n}}",c):{json.dumps(LB[lang]["search_none"])}):""}})}})();</script>
 <p class="muted">{e(T["disclaimer"])}</p>
 <p class="muted">{others}</p>
 <script src="/stats/count.js" defer></script>
