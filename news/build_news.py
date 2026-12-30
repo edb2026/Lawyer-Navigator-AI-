@@ -52,7 +52,7 @@ FR_AGENCIES = ["u-s-citizenship-and-immigration-services", "executive-office-for
 FR_TYPES = {"Rule": "fr_rule", "Proposed Rule": "fr_prorule", "Notice": "fr_notice", "Presidential Document": "fr_presdocu"}
 
 # Routine items that say nothing new to people with an immigration case
-SKIP_TITLE = re.compile(r"information collection|paperwork reduction|privacy act of 1974|system of records|"
+SKIP_TITLE = re.compile(r"information collection|currently approved collection|collection of information|paperwork reduction|privacy act of 1974|system of records|"
                         r"sunshine act|meeting|indict|guilty|sentenc|convict|\bcharged\b|"
                         r"arrest|extradit|fraud ring|\bvot(er|ing)\b", re.I)
 
