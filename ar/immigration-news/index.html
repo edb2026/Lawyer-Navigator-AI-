@@ -24,6 +24,7 @@
 background:radial-gradient(1100px 560px at 50% -200px,rgba(201,162,74,.13),transparent 70%),#0b0d12}
 h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:2.1rem;line-height:1.15;margin:.4em 0;color:#f4ecd6}a{color:#e6c87a}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0 14px;border-bottom:1px solid #2a2f3c;margin-bottom:10px}
+.langsel{min-height:40px;padding:6px 8px;border:1px solid #c9a24a;border-radius:8px;background:#151922;color:#ece7da;font-size:16px;max-width:150px;flex-shrink:0}.toplinks{margin:0 0 6px}
 .logo{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.25rem;font-weight:700;color:#f4ecd6;text-decoration:none}
 .cta{display:inline-block;background:linear-gradient(135deg,#f0d68f,#c9a24a 45%,#8a6b2a);color:#1a1408;font-weight:700;padding:14px 20px;border-radius:12px;text-decoration:none;margin:8px 0}
 ul{list-style:none;padding:0}li{background:#151922;border:1px solid #2a2f3c;border-left:3px solid #c9a24a;border-radius:12px;padding:12px 16px;margin:12px 0}
@@ -39,7 +40,8 @@ li b{color:#f4ecd6}.note{background:rgba(227,180,91,.1);border:1px solid rgba(22
 .later{display:inline-block;margin-top:6px;color:#ffb4a8}.legend{font-size:.9rem;color:#a39d8c;border-left:3px solid #2a2f3c;padding-left:10px}.sitenote{background:rgba(227,180,91,.12);border:1px solid rgba(227,180,91,.45);color:#e3b45b;border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:.88rem}</style>
 </head><body>
 <div class="sitenote">الموقع لا يزال قيد الإنشاء. قوائم المحامين مأخوذة فقط من البيانات الرسمية لولاية نيويورك؛ وتعرض المدن الأخرى روابط رسمية ومساعدة مجانية. هذه ليست استشارة قانونية.</div>
-<div class="top"><a class="logo" href="../../">⚖ Smart Lawyer Navigator</a><span class="muted"><a href="../../#news">أخبار الهجرة من مصادر رسمية</a></span></div>
+<div class="top"><a class="logo" href="../../">⚖ Smart Lawyer Navigator</a><select class="langsel" aria-label="Language" onchange="try{localStorage.setItem('ln-lang',this.value)}catch(e){};location.href='../'+this.value+'/immigration-news/'+location.hash"><option value="en">English</option><option value="es">Español</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ar" selected>العربية</option><option value="hi">हिन्दी</option><option value="pl">Polski</option><option value="tl">Tagalog</option><option value="vi">Tiếng Việt</option><option value="ko">한국어</option><option value="ht">Kreyòl ayisyen</option><option value="uk">Українська</option><option value="pt">Português</option><option value="bn">বাংলা</option></select></div>
+<p class="muted toplinks"><a href="../../#news">أخبار الهجرة من مصادر رسمية</a></p>
 <h1>أخبار الهجرة من مصادر رسمية</h1>
 <p>آخر التحديثات من 9 مصادر رسمية للحكومة الأمريكية: USCIS وDHS وFederal Register (السجل الفيدرالي) ومحاكم الهجرة (EOIR) ووزارة الخارجية (بما في ذلك نشرة التأشيرات Visa Bulletin) والبيت الأبيض وICE وCBP والكونغرس. كل خبر يوضح حالته ويحتوي على رابط للأصل الرسمي.</p>
 <p class="legend">الحالة: مقترح = لم يُتخذ القرار بعد. معتمد = تقرر، لكنه يبدأ لاحقًا. ساري المفعول = يُطبَّق الآن. ملغى أو معلّق أو أوقفته محكمة = راجع الوثيقة اللاحقة.</p>

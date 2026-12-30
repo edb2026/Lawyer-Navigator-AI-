@@ -61,6 +61,16 @@ SKIP_TITLE = re.compile(r"information collection|currently approved collection|c
 e = lambda s: html.escape(str(s), quote=True)
 
 
+
+NATIVE = {"en": "English", "es": "Español", "ru": "Русский", "zh": "中文", "ar": "العربية", "hi": "हिन्दी", "pl": "Polski",
+          "tl": "Tagalog", "vi": "Tiếng Việt", "ko": "한국어", "ht": "Kreyòl ayisyen", "uk": "Українська", "pt": "Português", "bn": "বাংলা"}
+def langsel(lang):
+    """Language switcher: stays on the news page, keeps the #n-... anchor, and remembers the choice for the main site."""
+    opts = "".join(f'<option value="{c}"{" selected" if c == lang else ""}>{NATIVE.get(c, c)}</option>' for c in LANGS)
+    js = ("try{localStorage.setItem('ln-lang',this.value)}catch(e){};"
+          "location.href='../'+this.value+'/immigration-news/'+location.hash")
+    return f'<select class="langsel" aria-label="Language" onchange="{js}">{opts}</select>'
+
 def _topic_names():
     """Newsletter topic labels in 14 languages (app/i18n-newsletter.js), reused for "who it may affect"."""
     out = {}
@@ -224,6 +234,7 @@ def page(lang, items, today):
 background:radial-gradient(1100px 560px at 50% -200px,rgba(201,162,74,.13),transparent 70%),#0b0d12}}
 h1{{font-family:"Cormorant Garamond",Georgia,serif;font-size:2.1rem;line-height:1.15;margin:.4em 0;color:#f4ecd6}}a{{color:#e6c87a}}
 .top{{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0 14px;border-bottom:1px solid #2a2f3c;margin-bottom:10px}}
+.langsel{{min-height:40px;padding:6px 8px;border:1px solid #c9a24a;border-radius:8px;background:#151922;color:#ece7da;font-size:16px;max-width:150px;flex-shrink:0}}.toplinks{{margin:0 0 6px}}
 .logo{{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.25rem;font-weight:700;color:#f4ecd6;text-decoration:none}}
 .cta{{display:inline-block;background:linear-gradient(135deg,#f0d68f,#c9a24a 45%,#8a6b2a);color:#1a1408;font-weight:700;padding:14px 20px;border-radius:12px;text-decoration:none;margin:8px 0}}
 ul{{list-style:none;padding:0}}li{{background:#151922;border:1px solid #2a2f3c;border-left:3px solid #c9a24a;border-radius:12px;padding:12px 16px;margin:12px 0}}
@@ -239,7 +250,8 @@ li b{{color:#f4ecd6}}.note{{background:rgba(227,180,91,.1);border:1px solid rgba
 .later{{display:inline-block;margin-top:6px;color:#ffb4a8}}.legend{{font-size:.9rem;color:#a39d8c;border-left:3px solid #2a2f3c;padding-left:10px}}.sitenote{{background:rgba(227,180,91,.12);border:1px solid rgba(227,180,91,.45);color:#e3b45b;border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:.88rem}}</style>
 </head><body>
 <div class="sitenote">{e(NOTE[lang])}</div>
-<div class="top"><a class="logo" href="../../">⚖ Smart Lawyer Navigator</a><span class="muted"><a href="../../#news">{e(T["title"])}</a>{cities}</span></div>
+<div class="top"><a class="logo" href="../../">⚖ Smart Lawyer Navigator</a>{langsel(lang)}</div>
+<p class="muted toplinks"><a href="../../#news">{e(T["title"])}</a>{cities}</p>
 <h1>{e(T["title"])}</h1>
 <p>{e(LB[lang]["intro"])}</p>
 <p class="legend">{e(LB[lang]["legend"])}</p>
