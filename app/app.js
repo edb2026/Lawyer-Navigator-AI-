@@ -2026,7 +2026,7 @@ function icePage() {
   const A = window.ICELOC; if (!A) { home(); return; }
   const L = A.T[LANG] || A.T.en, E = s => esc(s);
   $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage fopage jspage"><h1 class="ptitle"><img src="app/icons/ice.webp" alt="" width="40" height="40" class="ptico"> <span lang="en" dir="ltr">${E(A.title)}</span></h1>
-    <p class="lsub"><b>${E(L.sub)}</b></p>${L.p.map(x => `<p>${E(x)}</p>`).join("")}
+    <p class="lsub"><b>${E(L.sub)}</b></p>${L.p.map((x, i) => `<p>${E(x)}</p>` + (i === 1 && L.cond ? `<p><b>${E(L.cond)}</b></p>` : "")).join("")}
     <p class="warnbox"><b>${E(L.disc)}</b></p>
     <p class="cft">${ext(A.u, "big jsgo", E(L.go) + `: <span lang="en" dir="ltr">locator.ice.gov</span> ↗`)}</p></section>`;
 }
