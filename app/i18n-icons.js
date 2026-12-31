@@ -199,3 +199,18 @@ Object.assign(window.I18N["ht"], {"ic_law": "Jwenn yon avoka pou nenpòt pwoblè
 Object.assign(window.I18N["uk"], {"ic_law": "Знайти адвоката з будь-якого юридичного питання"});
 Object.assign(window.I18N["pt"], {"ic_law": "Encontre um advogado para qualquer questão jurídica"});
 Object.assign(window.I18N["bn"], {"ic_law": "যেকোনো আইনি বিষয়ে আইনজীবী খুঁজুন"});
+/* home icon group headings (2026-12-31): Immigration, Taxes, Business, Free help */
+Object.assign(window.I18N["en"], {"grp_imm": "Immigration", "grp_tax": "Taxes", "grp_biz": "Business", "grp_free": "Free help"});
+Object.assign(window.I18N["es"], {"grp_imm": "Inmigración", "grp_tax": "Impuestos", "grp_biz": "Negocios", "grp_free": "Ayuda gratuita"});
+Object.assign(window.I18N["ru"], {"grp_imm": "Иммиграция", "grp_tax": "Налоги", "grp_biz": "Бизнес", "grp_free": "Бесплатная помощь"});
+Object.assign(window.I18N["zh"], {"grp_imm": "移民", "grp_tax": "税务", "grp_biz": "企业", "grp_free": "免费帮助"});
+Object.assign(window.I18N["ar"], {"grp_imm": "الهجرة", "grp_tax": "الضرائب", "grp_biz": "الأعمال", "grp_free": "مساعدة مجانية"});
+Object.assign(window.I18N["hi"], {"grp_imm": "आप्रवासन", "grp_tax": "कर", "grp_biz": "व्यवसाय", "grp_free": "मुफ़्त सहायता"});
+Object.assign(window.I18N["pl"], {"grp_imm": "Imigracja", "grp_tax": "Podatki", "grp_biz": "Biznes", "grp_free": "Bezpłatna pomoc"});
+Object.assign(window.I18N["tl"], {"grp_imm": "Imigrasyon", "grp_tax": "Buwis", "grp_biz": "Negosyo", "grp_free": "Libreng tulong"});
+Object.assign(window.I18N["vi"], {"grp_imm": "Nhập cư", "grp_tax": "Thuế", "grp_biz": "Kinh doanh", "grp_free": "Trợ giúp miễn phí"});
+Object.assign(window.I18N["ko"], {"grp_imm": "이민", "grp_tax": "세금", "grp_biz": "비즈니스", "grp_free": "무료 도움"});
+Object.assign(window.I18N["ht"], {"grp_imm": "Imigrasyon", "grp_tax": "Taks", "grp_biz": "Biznis", "grp_free": "Èd gratis"});
+Object.assign(window.I18N["uk"], {"grp_imm": "Імміграція", "grp_tax": "Податки", "grp_biz": "Бізнес", "grp_free": "Безкоштовна допомога"});
+Object.assign(window.I18N["pt"], {"grp_imm": "Imigração", "grp_tax": "Impostos", "grp_biz": "Negócios", "grp_free": "Ajuda gratuita"});
+Object.assign(window.I18N["bn"], {"grp_imm": "অভিবাসন", "grp_tax": "কর", "grp_biz": "ব্যবসা", "grp_free": "বিনামূল্যে সাহায্য"});

@@ -407,29 +407,29 @@ const ABOUT_ITEMS = [
   ["premium.webp", () => t("ic_prem"), "d_prem"],
   [null, () => t("letter_title"), "d_letter"],
   ["news.webp", () => t("ic_news"), "d_news"],
-  ["lawyer.webp", () => t("ic_law"), "d_law"],
   ["congress.webp", () => t("ic_cg"), "d_cg"],
-  ["bill.webp", () => t("ic_bill"), "d_bill"],
   ["uscis.webp?v=2", () => t("ic_uscis"), "d_uscis"],
   ["eoir.webp", () => t("ic_eoir"), "d_eoir"],
   ["address.webp", () => t("ic_addr"), "d_addr"],
-  ["irs.webp?v=2", () => t("ic_irs"), "d_irs"],
-  ["itin.webp", () => t("ic_itin"), "d_itin"],
-  ["taxsoft.webp", () => t("ic_tax"), "d_tax"],
-  ["feecourt.webp", () => t("ic_feecourt"), "d_feecourt"],
   ["feeuscis.webp?v=2", () => t("ic_feeuscis"), "d_feeuscis"],
+  ["feecourt.webp", () => t("ic_feecourt"), "d_feecourt"],
   ["aapm.webp", () => t("ic_aapm"), "d_aapm"],
   ["foia.webp", () => t("ic_foia"), "d_foia"],
   ["hrreport.webp", () => t("ic_hrr"), "d_hrr"],
   ["hrrintl.webp", () => t("ic_hrri"), "d_hrri"],
   ["phr.webp", () => t("ic_phr"), "d_phr"],
   ["asymed.webp", () => t("ic_asym"), "d_asym"],
-  ["bizreg.webp", () => t("ic_bizreg"), "d_bizreg"],
   ["delaytime.webp", () => t("ic_dtime"), "d_dtime"],
   ["delaycall.webp", () => t("ic_dcall"), "d_dcall"],
   ["mandamus.webp", () => t("ic_mand"), "d_mand"],
   ["greencard.webp?v=2", () => t("ic_dv"), "d_dv"],
+  ["irs.webp?v=2", () => t("ic_irs"), "d_irs"],
+  ["itin.webp", () => t("ic_itin"), "d_itin"],
+  ["taxsoft.webp", () => t("ic_tax"), "d_tax"],
+  ["bizreg.webp", () => t("ic_bizreg"), "d_bizreg"],
   ["free.webp", () => t("ic_free"), "d_free"],
+  ["lawyer.webp", () => t("ic_law"), "d_law"],
+  ["bill.webp", () => t("ic_bill"), "d_bill"],
   ["reviews.webp?v=2", () => LANG === "en" ? "Leave a Review" : t("rv_write"), "d_rv"],
 ];
 function aboutOpen() {
@@ -498,34 +498,46 @@ function home() {
   const order = [...URGENCY.filter(k => k in cats), ...Object.keys(cats).filter(k => !URGENCY.includes(k))];
   const pick = started ? "" : `<section class="hero pickhero">${courthouse()}
     ${taglineHtml()}
-    <nav class="appgrid">
+    <nav class="appgrid apptop">
       <button type="button" class="appic" id="aboutbtn" aria-haspopup="dialog"><img class="aimg" src="app/icons/about.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ab_btn"))}</span></button>
       <button type="button" class="appic" id="prembtn" aria-haspopup="dialog"><img class="aimg" src="app/icons/premium.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_prem"))}</span></button>
       <a class="appic" href="#letter"><span class="aimg aletter"><svg class="envico" viewBox="-14 -20 152 152" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#2a2522" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 46 58 14q4-2.6 8 0l46 32v46H12Z" fill="#ec9a2f"/><g transform="rotate(4 62 44)"><rect x="28" y="18" width="62" height="54" rx="3" fill="#fff"/><path d="M38 32h40M38 42h40M38 52h40" stroke="#ebbfa6" stroke-width="3.4"/></g><path d="M12 46 62 74l50-28v46H12Z" fill="#f4b04a"/><path d="M12 92 55 62q7-5 14 0l43 30Z" fill="#f3ae47"/><circle cx="104" cy="22" r="16" fill="#d9534f"/><path d="M100 17l6-4v20" stroke="#fff" stroke-width="4.2"/></svg></span><span class="alab">${esc(t("letter_title"))}</span></a>
       <a class="appic" href="#news"><img class="aimg" src="app/icons/news.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_news"))}</span></a>
-      <button type="button" class="appic" id="lawbtn" aria-expanded="${HOME_LAWYERS_OPEN}" aria-controls="lawpanel"><img class="aimg" src="app/icons/lawyer.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_law"))}</span></button>
       <a class="appic" href="#congress"><img class="aimg" src="app/icons/congress.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_cg"))}</span></a>
-      <a class="appic" href="#billally"><img class="aimg" src="app/icons/bill.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_bill"))}</span></a>
+    </nav>
+    <h2 class="apph"><span>${esc(t("grp_imm"))}</span></h2>
+    <nav class="appgrid" aria-label="${esc(t("grp_imm"))}">
       <a class="appic" href="${IMM_LINKS[0][1]}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/uscis.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_uscis"))}</span></a>
       <a class="appic" href="${IMM_LINKS[1][1]}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/eoir.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_eoir"))}</span></a>
       <a class="appic" href="#address"><img class="aimg" src="app/icons/address.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_addr"))}</span></a>
-      <a class="appic" href="${IRS_OLA}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/irs.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_irs"))}</span></a>
-      <a class="appic" href="${IRS_ITIN.replace('irs.gov/tin/', 'irs.gov/' + ({ es: "es/", zh: "zh-hans/", ko: "ko/", ru: "ru/", vi: "vi/", ht: "ht/" }[LANG] || "") + 'tin/')}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/itin.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_itin"))}</span></a>
-      <a class="appic" href="#taxsoft"><img class="aimg" src="app/icons/taxsoft.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_tax"))}</span></a>
-      <a class="appic" href="${IMM_LINKS[4][1]}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/feecourt.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_feecourt"))}</span></a>
       <a class="appic" href="${IMM_LINKS[3][1]}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/feeuscis.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_feeuscis"))}</span></a>
+      <a class="appic" href="${IMM_LINKS[4][1]}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/feecourt.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_feecourt"))}</span></a>
       <a class="appic" href="${USCIS_AAPM}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/aapm.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_aapm"))}</span></a>
       <a class="appic" href="#foia"><img class="aimg" src="app/icons/foia.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_foia"))}</span></a>
       <a class="appic" href="#countries"><img class="aimg" src="app/icons/hrreport.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_hrr"))}</span></a>
       <a class="appic" href="#hrintl"><img class="aimg" src="app/icons/hrrintl.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_hrri"))}</span></a>
       <a class="appic" href="${PHR_ASYLUM}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/phr.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_phr"))}</span></a>
       <a class="appic" href="#asymed"><img class="aimg" src="app/icons/asymed.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_asym"))}</span></a>
-      <a class="appic" href="#bizreg"><img class="aimg" src="app/icons/bizreg.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_bizreg"))}</span></a>
       <a class="appic" href="#delay-time"><img class="aimg" src="app/icons/delaytime.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_dtime"))}</span></a>
       <a class="appic" href="#delay-call"><img class="aimg" src="app/icons/delaycall.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_dcall"))}</span></a>
       <a class="appic" href="#mandamus"><img class="aimg" src="app/icons/mandamus.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_mand"))}</span></a>
       <a class="appic" href="${DV_URL}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/greencard.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_dv"))}</span></a>
+    </nav>
+    <h2 class="apph"><span>${esc(t("grp_tax"))}</span></h2>
+    <nav class="appgrid" aria-label="${esc(t("grp_tax"))}">
+      <a class="appic" href="${IRS_OLA}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/irs.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_irs"))}</span></a>
+      <a class="appic" href="${IRS_ITIN.replace('irs.gov/tin/', 'irs.gov/' + ({ es: "es/", zh: "zh-hans/", ko: "ko/", ru: "ru/", vi: "vi/", ht: "ht/" }[LANG] || "") + 'tin/')}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/itin.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_itin"))}</span></a>
+      <a class="appic" href="#taxsoft"><img class="aimg" src="app/icons/taxsoft.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_tax"))}</span></a>
+    </nav>
+    <h2 class="apph"><span>${esc(t("grp_biz"))}</span></h2>
+    <nav class="appgrid" aria-label="${esc(t("grp_biz"))}">
+      <a class="appic" href="#bizreg"><img class="aimg" src="app/icons/bizreg.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_bizreg"))}</span></a>
+    </nav>
+    <h2 class="apph"><span>${esc(t("grp_free"))}</span></h2>
+    <nav class="appgrid" aria-label="${esc(t("grp_free"))}">
       <a class="appic" href="#free"><img class="aimg" src="app/icons/free.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_free"))}</span></a>
+      <button type="button" class="appic" id="lawbtn" aria-expanded="${HOME_LAWYERS_OPEN}" aria-controls="lawpanel"><img class="aimg" src="app/icons/lawyer.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_law"))}</span></button>
+      <a class="appic" href="#billally"><img class="aimg" src="app/icons/bill.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_bill"))}</span></a>
       <a class="appic" href="#review-new"><img class="aimg" src="app/icons/reviews.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(LANG === "en" ? "Leave a Review" : t("rv_write"))}</span></a>
     </nav>
     <div id="lawpanel" class="lawpanel" ${HOME_LAWYERS_OPEN ? "" : "hidden"}><h2 class="pick">${t("pick_title")}</h2>
