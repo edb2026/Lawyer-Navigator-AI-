@@ -406,9 +406,10 @@ const subLink = cls => `<a class="${cls}" href="${STRIPE_PORTAL}" target="_blank
 const ABOUT_ITEMS = [
   ["premium.webp", () => t("ic_prem"), "d_prem"],
   [null, () => t("letter_title"), "d_letter"],
-  ["news.webp", () => t("ic_news"), "d_news"],
+  ["bill.webp", () => t("ic_bill"), "d_bill"],
   ["congress.webp", () => t("ic_cg"), "d_cg"],
   ["lawyer.webp", () => t("ic_law"), "d_law"],
+  ["news.webp", () => t("ic_news"), "d_news"],
   ["uscis.webp?v=2", () => t("ic_uscis"), "d_uscis"],
   ["eoir.webp", () => t("ic_eoir"), "d_eoir"],
   ["address.webp", () => t("ic_addr"), "d_addr"],
@@ -429,7 +430,6 @@ const ABOUT_ITEMS = [
   ["taxsoft.webp", () => t("ic_tax"), "d_tax"],
   ["bizreg.webp", () => t("ic_bizreg"), "d_bizreg"],
   ["free.webp", () => t("ic_free"), "d_free"],
-  ["bill.webp", () => t("ic_bill"), "d_bill"],
   ["reviews.webp?v=2", () => LANG === "en" ? "Leave a Review" : t("rv_write"), "d_rv"],
 ];
 function aboutOpen() {
@@ -502,7 +502,7 @@ function home() {
       <button type="button" class="appic" id="aboutbtn" aria-haspopup="dialog"><img class="aimg" src="app/icons/about.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ab_btn"))}</span></button>
       <button type="button" class="appic" id="prembtn" aria-haspopup="dialog"><img class="aimg" src="app/icons/premium.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_prem"))}</span></button>
       <a class="appic" href="#letter"><span class="aimg aletter"><svg class="envico" viewBox="-14 -20 152 152" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#2a2522" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 46 58 14q4-2.6 8 0l46 32v46H12Z" fill="#ec9a2f"/><g transform="rotate(4 62 44)"><rect x="28" y="18" width="62" height="54" rx="3" fill="#fff"/><path d="M38 32h40M38 42h40M38 52h40" stroke="#ebbfa6" stroke-width="3.4"/></g><path d="M12 46 62 74l50-28v46H12Z" fill="#f4b04a"/><path d="M12 92 55 62q7-5 14 0l43 30Z" fill="#f3ae47"/><circle cx="104" cy="22" r="16" fill="#d9534f"/><path d="M100 17l6-4v20" stroke="#fff" stroke-width="4.2"/></svg></span><span class="alab">${esc(t("letter_title"))}</span></a>
-      <a class="appic" href="#news"><img class="aimg" src="app/icons/news.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_news"))}</span></a>
+      <a class="appic" href="#billally"><img class="aimg" src="app/icons/bill.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_bill"))}</span></a>
       <a class="appic" href="#congress"><img class="aimg" src="app/icons/congress.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_cg"))}</span></a>
     </nav>
     <h2 class="apph"><span>${esc(t("grp_law"))}</span></h2>
@@ -514,6 +514,7 @@ function home() {
     </div>
     <h2 class="apph"><span>${esc(t("grp_imm"))}</span></h2>
     <nav class="appgrid" aria-label="${esc(t("grp_imm"))}">
+      <a class="appic" href="#news"><img class="aimg" src="app/icons/news.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_news"))}</span></a>
       <a class="appic" href="${IMM_LINKS[0][1]}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/uscis.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_uscis"))}</span></a>
       <a class="appic" href="${IMM_LINKS[1][1]}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/eoir.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_eoir"))}</span></a>
       <a class="appic" href="#address"><img class="aimg" src="app/icons/address.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_addr"))}</span></a>
@@ -543,7 +544,6 @@ function home() {
     <h2 class="apph"><span>${esc(t("grp_free"))}</span></h2>
     <nav class="appgrid" aria-label="${esc(t("grp_free"))}">
       <a class="appic" href="#free"><img class="aimg" src="app/icons/free.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_free"))}</span></a>
-      <a class="appic" href="#billally"><img class="aimg" src="app/icons/bill.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_bill"))}</span></a>
       <a class="appic" href="#review-new"><img class="aimg" src="app/icons/reviews.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(LANG === "en" ? "Leave a Review" : t("rv_write"))}</span></a>
     </nav>
    </section>`;
