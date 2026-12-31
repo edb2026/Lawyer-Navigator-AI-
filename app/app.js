@@ -446,7 +446,7 @@ function aboutOpen() {
     <ol class="ablist">${ABOUT_ITEMS.map(([ic, name, d]) => `<li>${ic ? `<img class="abico" src="app/icons/${ic}" alt="" width="40" height="40" loading="lazy">` : letterIco}<div><b>${esc(name())}</b><span>${esc(t("ab_" + d))}</span></div></li>`).join("")}</ol>
     <p class="abfree">${esc(t("ab_free"))}</p>
     <div class="abprem"><h3 class="abh">${esc(t("ab_prem"))} <em>${esc(t("ab_soon"))}</em></h3>
-    <ul>${[1, 2, 3, 4, 5, 6, 7].map(i => `<li>${esc(t("ab_p" + i))}</li>`).join("")}</ul>
+    <ul>${[1, 2, 3, 4, 5].map(i => `<li>${esc(t("pm" + i + "_t"))}</li>`).join("")}</ul>
     <p class="abnote">${esc(t("ab_pnote"))}</p>
     <p class="absub">${subLink("absubbtn")}<span>${esc(t("sub_note"))}</span></p></div>
     <p class="abdisc">${esc(t("ab_disc"))}</p>
