@@ -417,6 +417,7 @@ const ABOUT_ITEMS = [
   ["uscis.webp?v=2", () => t("ic_uscis"), "d_uscis"],
   ["eoir.webp", () => t("ic_eoir"), "d_eoir"],
   ["judge.webp", () => t("ic_judge"), "d_judge"],
+  ["cases.webp", () => t("ic_cases"), "d_cases"],
   ["address.webp", () => t("ic_addr"), "d_addr"],
   ["feeuscis.webp?v=2", () => t("ic_feeuscis"), "d_feeuscis"],
   ["feecourt.webp", () => t("ic_feecourt"), "d_feecourt"],
@@ -607,6 +608,7 @@ function home() {
       <a class="appic" href="${IMM_LINKS[0][1]}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/uscis.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_uscis"))}</span></a>
       <a class="appic" href="${IMM_LINKS[1][1]}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/eoir.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_eoir"))}</span></a>
       <a class="appic" href="#judge-stats"><img class="aimg" src="app/icons/judge.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_judge"))}</span></a>
+      <a class="appic" href="#case-decisions"><img class="aimg" src="app/icons/cases.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_cases"))}</span></a>
       <a class="appic" href="#address"><img class="aimg" src="app/icons/address.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_addr"))}</span></a>
       <a class="appic" href="${IMM_LINKS[3][1]}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/feeuscis.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_feeuscis"))}</span></a>
       <a class="appic" href="${IMM_LINKS[4][1]}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/feecourt.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_feecourt"))}</span></a>
@@ -2029,6 +2031,27 @@ function judgePage() {
     ${res(1, 0)}${res(2, 1)}${res(3, 2)}
     <h2 class="cgh">${E(L.imp_h)}</h2>${L.imp_p.map(x => `<p>${E(x)}</p>`).join("")}</section>`;
 }
+/* Immigration Case Decisions (#case-decisions): four officially published BIA asylum decisions with links to justice.gov. Owner's text (2026-12-31), 14 languages, data in cases.js.
+   Facts checked against the official decisions. The "not legal advice" line goes right after the first paragraph, highlighted (as on #judge-stats); "Important information" stays at the end. */
+function casesPage() {
+  const C = window.CASES; if (!C) { home(); return; }
+  const L = C.T[LANG] || C.T.en, E = s => esc(s), en = s => `<span lang="en" dir="ltr">${E(s)}</span>`;
+  const host = u => new URL(u).hostname.replace(/^www\./, "");
+  const btn = (u, label) => `<p class="cft">${ext(u, "big jsgo", E(label) + ` ↗`)}</p>`;
+  const kv = (k, v) => `<p><b>${E(L[k])}</b> ${v}</p>`;
+  const one = ([name, year, cite, links], i) => { const n = i + 1;
+    return `<div class="rs"><h3>${n}. ${en(name)} (${year})</h3>
+    ${kv("lbl_country", E(L["c" + n + "_country"]))}${kv("lbl_ground", E(L["c" + n + "_ground"]))}${kv("lbl_result", `<b>${E(L.granted)}</b>`)}
+    <p>${E(L["c" + n + "_p"])}</p>${kv("lbl_cite", en(cite))}
+    ${links.map(([k, u]) => btn(u, L[k])).join("")}${n === 2 ? `<p>${E(L.k_more)}</p>${btn(C.foia, L.btn_foia)}` : ""}</div>`; };
+  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage fopage jspage cdpage"><h1 class="ptitle"><img src="app/icons/cases.webp" alt="" width="40" height="40" class="ptico"> <span lang="en" dir="ltr">Immigration Case Decisions</span></h1>
+    <p class="lsub"><b>${E(L.sub)}</b></p><p>${E(L.intro)}</p>
+    <p class="warnbox"><b>${E(L.disc)}</b></p>
+    ${C.cases.map(one).join("")}
+    <h2 class="cgh">${E(L.more_h)}</h2>
+    ${C.more.map(([title, u], i) => `<div class="rs"><h3>${en(title)}</h3><p>${E(L["m" + (i + 1) + "_p"])}</p>${btn(u, title)}</div>`).join("")}
+    <h2 class="cgh">${E(L.imp_h)}</h2>${L.imp_p.map(x => `<p>${E(x)}</p>`).join("")}</section>`;
+}
 /* Change Your Immigration Address (#address): how to report a new address to USCIS and to the immigration court (EOIR). Owner's text (2026-12-31), 14 languages, data in address.js. Links and information only. */
 function addressPage() {
   const A = window.ADDR; if (!A) { home(); return; }
@@ -2148,6 +2171,7 @@ function route(h) {
   if (h === "foia") { foiaPage(); scrollTo(0, 0); return; }
   if (h === "address") { addressPage(); scrollTo(0, 0); return; }
   if (h === "judge-stats") { judgePage(); scrollTo(0, 0); return; }
+  if (h === "case-decisions") { casesPage(); scrollTo(0, 0); return; }
   if (h === "congress") { congressPage(); scrollTo(0, 0); return; } if (h === "billally") { billPage(); scrollTo(0, 0); return; } if (h === "account" || h === "premium") { CUR = "home"; try { history.replaceState(null, "", "#home"); } catch {} home(); scrollTo(0, 0); premOpen(); return; } if (h === "delay-time") { delayTimePage(); scrollTo(0, 0); return; } if (h === "delay-call") { delayCallPage(); scrollTo(0, 0); return; } if (h === "mandamus") { mandamusPage(); scrollTo(0, 0); return; }
   if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else if (h === "free") freePage(); else if (h === "states") statesPage(); else if (h.startsWith("st-")) statePage(h.slice(3)); else if (h === "letter") letterPage(); else if (h === "imm") immPage(); else if (h === "news") newsPage(); else if (h === "reviews") reviewsPage(); else if (h === "countries") countriesPage(); else if (h === "hrintl") hrIntlPage(); else if (h === "taxsoft") taxSoftPage(); else if (h === "bizreg") bizRegPage(); else if (h === "asymed") asyMedPage(); else if (h.startsWith("asymed-")) asyMedState(h.slice(7)); else if (h.startsWith("bizreg-")) bizRegState(h.slice(7)); else if (h === "review-new") reviewForm(); else home();
   scrollTo(0, 0);
