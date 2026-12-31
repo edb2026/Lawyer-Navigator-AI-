@@ -420,18 +420,23 @@ const ABOUT_ITEMS = [
   ["cases.webp", () => t("ic_cases"), "d_cases"],
   ["ice.webp", () => t("ic_ice"), "d_ice"],
   ["address.webp", () => t("ic_addr"), "d_addr"],
+  ["i94.webp", () => t("ic_i94"), "d_i94"],
+  ["forms.webp", () => t("ic_forms"), "d_forms"],
   ["feeuscis.webp?v=2", () => t("ic_feeuscis"), "d_feeuscis"],
   ["feecourt.webp", () => t("ic_feecourt"), "d_feecourt"],
   ["aapm.webp", () => t("ic_aapm"), "d_aapm"],
+  ["lawlib.webp", () => t("ic_lib"), "d_lib"],
   ["foia.webp", () => t("ic_foia"), "d_foia"],
   ["hrreport.webp", () => t("ic_hrr"), "d_hrr"],
   ["hrrintl.webp", () => t("ic_hrri"), "d_hrri"],
   ["phr.webp", () => t("ic_phr"), "d_phr"],
   ["asymed.webp", () => t("ic_asym"), "d_asym"],
+  ["medexam.webp", () => t("ic_med"), "d_med"],
   ["delaytime.webp", () => t("ic_dtime"), "d_dtime"],
   ["delaycall.webp", () => t("ic_dcall"), "d_dcall"],
   ["mandamus.webp", () => t("ic_mand"), "d_mand"],
   ["greencard.webp?v=2", () => t("ic_dv"), "d_dv"],
+  ["citizen.webp", () => t("ic_cit"), "d_cit"],
   ["irs.webp?v=2", () => t("ic_irs"), "d_irs"],
   ["itin.webp", () => t("ic_itin"), "d_itin"],
   ["taxsoft.webp", () => t("ic_tax"), "d_tax"],
@@ -612,18 +617,23 @@ function home() {
       <a class="appic" href="#case-decisions"><img class="aimg" src="app/icons/cases.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_cases"))}</span></a>
       <a class="appic" href="#ice-locator"><img class="aimg" src="app/icons/ice.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_ice"))}</span></a>
       <a class="appic" href="#address"><img class="aimg" src="app/icons/address.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_addr"))}</span></a>
+      <a class="appic" href="#i94"><img class="aimg" src="app/icons/i94.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_i94"))}</span></a>
+      <a class="appic" href="#forms-fees"><img class="aimg" src="app/icons/forms.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_forms"))}</span></a>
       <a class="appic" href="${IMM_LINKS[3][1]}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/feeuscis.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_feeuscis"))}</span></a>
       <a class="appic" href="${IMM_LINKS[4][1]}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/feecourt.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_feecourt"))}</span></a>
       <a class="appic" href="${USCIS_AAPM}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/aapm.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_aapm"))}</span></a>
+      <a class="appic" href="#law-library"><img class="aimg" src="app/icons/lawlib.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_lib"))}</span></a>
       <a class="appic" href="#foia"><img class="aimg" src="app/icons/foia.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_foia"))}</span></a>
       <a class="appic" href="#countries"><img class="aimg" src="app/icons/hrreport.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_hrr"))}</span></a>
       <a class="appic" href="#hrintl"><img class="aimg" src="app/icons/hrrintl.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_hrri"))}</span></a>
       <a class="appic" href="${PHR_ASYLUM}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/phr.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_phr"))}</span></a>
       <a class="appic" href="#asymed"><img class="aimg" src="app/icons/asymed.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_asym"))}</span></a>
+      <a class="appic" href="#medical-exam"><img class="aimg" src="app/icons/medexam.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_med"))}</span></a>
       <a class="appic" href="#delay-time"><img class="aimg" src="app/icons/delaytime.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_dtime"))}</span></a>
       <a class="appic" href="#delay-call"><img class="aimg" src="app/icons/delaycall.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_dcall"))}</span></a>
       <a class="appic" href="#mandamus"><img class="aimg" src="app/icons/mandamus.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_mand"))}</span></a>
       <a class="appic" href="${DV_URL}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/greencard.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_dv"))}</span></a>
+      <a class="appic" href="#citizenship-test"><img class="aimg" src="app/icons/citizen.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_cit"))}</span></a>
     </nav>
     <h2 class="apph"><span>${esc(t("grp_tax"))}</span></h2>
     <nav class="appgrid" aria-label="${esc(t("grp_tax"))}">
@@ -2030,6 +2040,20 @@ function icePage() {
     <p class="warnbox"><b>${E(L.disc)}</b></p>
     <p class="cft">${ext(A.u, "big jsgo", `<span>${E(L.go)}: <span lang="en" dir="ltr">locator.ice.gov</span> ↗</span>`)}</p></section>`;
 }
+/* Five Immigration info pages (owner's text 2026-12-31, data in imm5.js): #medical-exam, #citizenship-test, #forms-fees, #law-library, #i94.
+   Title, subtitle, owner's description, highlighted "not legal advice" line, button(s) to the official page. Forms & Fees has two buttons (forms, fee calculator). */
+const IMM5_ROUTES = { "medical-exam": ["med", "medexam"], "citizenship-test": ["cit", "citizen"], "forms-fees": ["forms", "forms"], "law-library": ["lib", "lawlib"], "i94": ["i94", "i94"] };
+function imm5Page(h) {
+  const A = window.IMM5; if (!A) { home(); return; }
+  const [k, img] = IMM5_ROUTES[h], L = A.T[LANG] || A.T.en, I = L[k], E = s => esc(s);
+  const host = u => new URL(u).hostname.replace(/^www\./, "");
+  const btn = (u, label) => `<p class="cft">${ext(u, "big jsgo", `<span>${label ? E(label) + " · " : ""}${E(L.go)}: <span lang="en" dir="ltr">${E(host(u))}</span> ↗</span>`)}</p>`;
+  const sub = I.sub && I.sub !== A.title[k] ? `<p class="lsub"><b>${E(I.sub)}</b></p>` : "";
+  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage fopage jspage"><h1 class="ptitle"><img src="app/icons/${img}.webp" alt="" width="40" height="40" class="ptico"> <span lang="en" dir="ltr">${E(A.title[k])}</span></h1>
+    ${sub}<p>${E(I.p)}</p>
+    <p class="warnbox"><b>${E(L.disc)}</b></p>
+    ${k === "forms" ? btn(A.u.forms[0], L.b1) + btn(A.u.forms[1], L.b2) : btn(A.u[k][0])}</section>`;
+}
 function judgePage() {
   const J = window.JUDGE; if (!J) { home(); return; }
   const L = J.T[LANG] || J.T.en, E = s => esc(s);
@@ -2185,6 +2209,7 @@ function route(h) {
   if (h === "judge-stats") { judgePage(); scrollTo(0, 0); return; }
   if (h === "case-decisions") { casesPage(); scrollTo(0, 0); return; }
   if (h === "ice-locator") { icePage(); scrollTo(0, 0); return; }
+  if (Object.hasOwn(IMM5_ROUTES, h || "")) { imm5Page(h); scrollTo(0, 0); return; }
   if (h === "congress") { congressPage(); scrollTo(0, 0); return; } if (h === "billally") { billPage(); scrollTo(0, 0); return; } if (h === "account" || h === "premium") { CUR = "home"; try { history.replaceState(null, "", "#home"); } catch {} home(); scrollTo(0, 0); premOpen(); return; } if (h === "delay-time") { delayTimePage(); scrollTo(0, 0); return; } if (h === "delay-call") { delayCallPage(); scrollTo(0, 0); return; } if (h === "mandamus") { mandamusPage(); scrollTo(0, 0); return; }
   if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else if (h === "free") freePage(); else if (h === "states") statesPage(); else if (h.startsWith("st-")) statePage(h.slice(3)); else if (h === "letter") letterPage(); else if (h === "imm") immPage(); else if (h === "news") newsPage(); else if (h === "reviews") reviewsPage(); else if (h === "countries") countriesPage(); else if (h === "hrintl") hrIntlPage(); else if (h === "taxsoft") taxSoftPage(); else if (h === "bizreg") bizRegPage(); else if (h === "asymed") asyMedPage(); else if (h.startsWith("asymed-")) asyMedState(h.slice(7)); else if (h.startsWith("bizreg-")) bizRegState(h.slice(7)); else if (h === "review-new") reviewForm(); else home();
   scrollTo(0, 0);
