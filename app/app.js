@@ -2020,7 +2020,7 @@ function foiaPage() {
 function judgePage() {
   const J = window.JUDGE; if (!J) { home(); return; }
   const L = J.T[LANG] || J.T.en, E = s => esc(s);
-  const host = u => u.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "");
+  const host = u => new URL(u).hostname.replace(/^www\./, "");
   const res = (n, i) => `<div class="rs"><h3>${E(L["r" + n + "_t"])}</h3><p>${E(L["r" + n + "_p"])}</p><p><b>${E(L.see)}</b></p><ul>${L["r" + n + "_b"].map(x => `<li>${E(x)}</li>`).join("")}</ul>${L["r" + n + "_note"] ? `<p>${E(L["r" + n + "_note"])}</p>` : ""}<p class="cft">${ext(J.u[i], "big jsgo", E(L.go) + `: <span lang="en" dir="ltr">${E(host(J.u[i]))}</span> ↗`)}</p></div>`;
   $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage fopage jspage"><h1 class="ptitle"><img src="app/icons/judge.webp" alt="" width="40" height="40" class="ptico"> <span lang="en" dir="ltr">${E(L.title)}</span></h1>
     <p class="lsub"><b>${E(L.sub)}</b></p><p>${E(L.intro)}</p>
