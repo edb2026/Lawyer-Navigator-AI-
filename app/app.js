@@ -2109,6 +2109,7 @@ function accountPage() {
     <p>${esc(t("acct_soon"))}</p></section>`;
 }
 function billPage() {
+  if (window.billAllyPage) return billAllyPage();   // app/bill.js (BillAlly page); the line below only shows until that file loads
   $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle"><img src="app/icons/bill.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("ic_bill"))}</h1>
     <p>${esc(t("bill_soon"))}</p><p class="nllegal">${esc(t("nl_legal"))}</p></section>`;
 }
