@@ -1894,7 +1894,7 @@ function foiaPage() {
     <div class="rs"><h3>${E(L.s2_t)}</h3><p>${E(L.s2_p)}</p><p>${E(L.s2_f)}</p>${ul(L.s2_b)}<p>${E(L.s2_note)}</p></div>
     <div class="rs"><h3>${E(L.s3_t)}</h3><p>${E(L.s3_p)}</p><p class="small muted"><b>${E(L.tpl_lbl)}</b></p>${tpl("fotpl1", F.tpl_int)}<p>${E(L.s3_note)}</p></div>
     <div class="rs"><h3>${E(L.s4_t)}</h3>${ul(L.s4_b)}<p>${E(L.s4_p)}</p></div>
-    <h2 class="cgh">${E(L.h_time)}</h2>${tab(L.time_cols, L.time_rows.map(([a, b]) => [E(a), E(b)]))}<p class="warnbox">${E(L.time_note)}</p>
+    <h2 class="cgh">${E(L.h_time)}</h2>${tab(L.time_cols, L.time_rows.map(([a, b], i) => i === 4 ? [`<b>${E(a)}</b>`, `<b>${E(b)}</b>`] : [E(a), E(b)]))}<p class="warnbox"><b>${E(L.time_practice)}</b></p><p class="warnbox">${E(L.time_note)}</p><p>${go(F.links.status, L.time_link)}</p>
     <h2 class="cgh">${E(L.h_get)}</h2><p>${E(L.get_p)}</p>${ul(L.get_b)}<p>${E(L.get_note)} ${go(F.links.train, "USCIS")}</p>
     <h2 class="cgh">${E(L.h_not)}</h2><p>${E(L.not_p)}</p>${ul(L.not_b)}<p>${E(L.not_note)}</p>
     <h2 class="cgh">${E(L.h_read)}</h2>${tab(L.read_cols, F.read.map((k, i) => [`<b lang="en" dir="ltr">${E(k)}</b>`, E(L.read_m[i])]))}<p>${E(L.read_note)}</p>
