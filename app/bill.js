@@ -4,7 +4,11 @@
    ONE SWITCH: BILL_ON. false = visitors see only the description with "Part of Ultimate Access Premium · coming soon"
    (no price, no buy button). true = the BillAlly form is shown under the description (photo of the bill read in the browser,
    personal numbers removed, then the visitor's own ChatGPT or Claude opens with a ready request). Nothing is stored or sent to us.
-   Texts: app/bill-i18n.js (14 languages, built by /mnt/project-files/billally/build.py). Field reader: app/bill-parse.js (BillAlly's parse.js). */
+   Texts: app/bill-i18n.js (14 languages, built by /mnt/project-files/billally/build.py). Field reader: app/bill-parse.js (BillAlly's parse.js).
+   app/app.js is one block, so its helpers are not global: billPage() in app.js calls
+   window.billAllyPage({ $, t, esc, backLink, premOpen, LANG }) and this file uses what it is given. */
+{
+let $, t, esc, backLink, premOpen, LANG = "en";
 const BILL_ON = false;
 const BILL_IRS = "https://www.irs.gov/charities-non-profits/financial-assistance-policy-and-emergency-medical-care-policy-section-501r4";
 const BILL_CMS = "https://www.cms.gov/medical-bill-rights";
@@ -42,7 +46,11 @@ const BILL_AI_LANG = { en: "English", es: "Spanish", ru: "Russian", uk: "Ukraini
 .blpage #blptext{white-space:pre-wrap;font-size:13px;max-height:360px;overflow:auto}
 `; document.head.appendChild(st); }
 
-function billAllyPage() {
+window.billAllyPage = function (h) {
+  ({ $, t, esc, backLink, premOpen, LANG } = h);
+  billDraw();
+};
+function billDraw() {
   const ex = (href, label) => `<a class="btn gh" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
   $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage blpage">
     <h1 class="ptitle"><img src="app/icons/bill.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("ic_bill"))}</h1>
@@ -177,5 +185,6 @@ This is general help, not legal advice; remind me to check contacts before sendi
   g("cld").addEventListener("click", () => openSide("https://claude.ai/new?q=" + encodeURIComponent(prompt)));
   g("cpy").addEventListener("click", async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(prompt); b.textContent = billT("copied"); } catch { b.textContent = billT("copy_fail"); } setTimeout(() => { b.textContent = billT("btn_copy"); }, 2500); });
 }
-/* app.js may have routed to #billally before this file loaded: draw the page now. */
-if (location.hash === "#billally") billAllyPage();
+/* app.js may have routed to #billally before this file loaded (it then showed its placeholder): route again. */
+if (location.hash === "#billally") dispatchEvent(new HashChangeEvent("hashchange"));
+}
