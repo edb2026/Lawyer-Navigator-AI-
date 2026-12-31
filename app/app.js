@@ -408,6 +408,7 @@ const ABOUT_ITEMS = [
   [null, () => t("letter_title"), "d_letter"],
   ["news.webp", () => t("ic_news"), "d_news"],
   ["congress.webp", () => t("ic_cg"), "d_cg"],
+  ["lawyer.webp", () => t("ic_law"), "d_law"],
   ["uscis.webp?v=2", () => t("ic_uscis"), "d_uscis"],
   ["eoir.webp", () => t("ic_eoir"), "d_eoir"],
   ["address.webp", () => t("ic_addr"), "d_addr"],
@@ -428,7 +429,6 @@ const ABOUT_ITEMS = [
   ["taxsoft.webp", () => t("ic_tax"), "d_tax"],
   ["bizreg.webp", () => t("ic_bizreg"), "d_bizreg"],
   ["free.webp", () => t("ic_free"), "d_free"],
-  ["lawyer.webp", () => t("ic_law"), "d_law"],
   ["bill.webp", () => t("ic_bill"), "d_bill"],
   ["reviews.webp?v=2", () => LANG === "en" ? "Leave a Review" : t("rv_write"), "d_rv"],
 ];
@@ -505,6 +505,13 @@ function home() {
       <a class="appic" href="#news"><img class="aimg" src="app/icons/news.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_news"))}</span></a>
       <a class="appic" href="#congress"><img class="aimg" src="app/icons/congress.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_cg"))}</span></a>
     </nav>
+    <h2 class="apph"><span>${esc(t("grp_law"))}</span></h2>
+    <nav class="appgrid" aria-label="${esc(t("grp_law"))}">
+      <button type="button" class="appic" id="lawbtn" aria-expanded="${HOME_LAWYERS_OPEN}" aria-controls="lawpanel"><img class="aimg" src="app/icons/lawyer.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_law"))}</span></button>
+    </nav>
+    <div id="lawpanel" class="lawpanel" ${HOME_LAWYERS_OPEN ? "" : "hidden"}><h2 class="pick">${t("pick_title")}</h2>
+    <div class="chips big">${order.map(slug => [slug, cats[slug]]).map(([slug, label], i, all) => `<button class="chip ${slug === DET ? "det" : ""} ${i === all.length - 1 && all.filter(([k]) => k !== DET).length % 2 ? "wide" : ""}" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}"><span class="ci" aria-hidden="true">${CAT_ICON[slug] || ""}</span>${esc(label)}${t("cat_sub")[slug] ? `<small>${esc(t("cat_sub")[slug])}</small>` : ""}</button>`).join("")}</div>
+    </div>
     <h2 class="apph"><span>${esc(t("grp_imm"))}</span></h2>
     <nav class="appgrid" aria-label="${esc(t("grp_imm"))}">
       <a class="appic" href="${IMM_LINKS[0][1]}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/uscis.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_uscis"))}</span></a>
@@ -536,13 +543,9 @@ function home() {
     <h2 class="apph"><span>${esc(t("grp_free"))}</span></h2>
     <nav class="appgrid" aria-label="${esc(t("grp_free"))}">
       <a class="appic" href="#free"><img class="aimg" src="app/icons/free.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_free"))}</span></a>
-      <button type="button" class="appic" id="lawbtn" aria-expanded="${HOME_LAWYERS_OPEN}" aria-controls="lawpanel"><img class="aimg" src="app/icons/lawyer.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_law"))}</span></button>
       <a class="appic" href="#billally"><img class="aimg" src="app/icons/bill.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_bill"))}</span></a>
       <a class="appic" href="#review-new"><img class="aimg" src="app/icons/reviews.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(LANG === "en" ? "Leave a Review" : t("rv_write"))}</span></a>
     </nav>
-    <div id="lawpanel" class="lawpanel" ${HOME_LAWYERS_OPEN ? "" : "hidden"}><h2 class="pick">${t("pick_title")}</h2>
-    <div class="chips big">${order.map(slug => [slug, cats[slug]]).map(([slug, label], i, all) => `<button class="chip ${slug === DET ? "det" : ""} ${i === all.length - 1 && all.filter(([k]) => k !== DET).length % 2 ? "wide" : ""}" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}"><span class="ci" aria-hidden="true">${CAT_ICON[slug] || ""}</span>${esc(label)}${t("cat_sub")[slug] ? `<small>${esc(t("cat_sub")[slug])}</small>` : ""}</button>`).join("")}</div>
-    </div>
    </section>`;
   $("#app").innerHTML = `${pick}${started && S.state && !picking ? `<div class="stcorner"><button type="button" class="linkbtn chst" id="chst">📍 ${esc(stName(S.state))} · ${esc(t("st_change"))}</button></div>` : ""}${started ? `<section class="chat" aria-live="polite">${S.hist.map(m => m.r === "u" ? `<div class="bub u"><p>${esc(m.t)}</p></div>` : `<div class="bub a">${I.scales(20)}<div>${m.parts.map(p => `<p>${md(renderPart(p))}</p>`).join("")}</div></div>`).join("")}
   ${last && last.res.length ? `<div class="emg">${last.res.map(k => { const [n, c, x] = t("em." + k); return `<div><b>${esc(n)}:</b> ${c.startsWith("http") ? `<a href="${c}" target="_blank" rel="noopener">${c}</a>` : esc(c)} — ${esc(x)}</div>`; }).join("")}</div>` : ""}

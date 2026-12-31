@@ -214,3 +214,18 @@ Object.assign(window.I18N["ht"], {"grp_imm": "Imigrasyon", "grp_tax": "Taks", "g
 Object.assign(window.I18N["uk"], {"grp_imm": "Імміграція", "grp_tax": "Податки", "grp_biz": "Бізнес", "grp_free": "Безкоштовна допомога"});
 Object.assign(window.I18N["pt"], {"grp_imm": "Imigração", "grp_tax": "Impostos", "grp_biz": "Negócios", "grp_free": "Ajuda gratuita"});
 Object.assign(window.I18N["bn"], {"grp_imm": "অভিবাসন", "grp_tax": "কর", "grp_biz": "ব্যবসা", "grp_free": "বিনামূল্যে সাহায্য"});
+/* home icon group heading "Lawyers" (2026-12-31) */
+Object.assign(window.I18N["en"], {"grp_law": "Lawyers"});
+Object.assign(window.I18N["es"], {"grp_law": "Abogados"});
+Object.assign(window.I18N["ru"], {"grp_law": "Адвокаты"});
+Object.assign(window.I18N["zh"], {"grp_law": "律师"});
+Object.assign(window.I18N["ar"], {"grp_law": "المحامون"});
+Object.assign(window.I18N["hi"], {"grp_law": "वकील"});
+Object.assign(window.I18N["pl"], {"grp_law": "Prawnicy"});
+Object.assign(window.I18N["tl"], {"grp_law": "Mga abogado"});
+Object.assign(window.I18N["vi"], {"grp_law": "Luật sư"});
+Object.assign(window.I18N["ko"], {"grp_law": "변호사"});
+Object.assign(window.I18N["ht"], {"grp_law": "Avoka"});
+Object.assign(window.I18N["uk"], {"grp_law": "Адвокати"});
+Object.assign(window.I18N["pt"], {"grp_law": "Advogados"});
+Object.assign(window.I18N["bn"], {"grp_law": "আইনজীবী"});
