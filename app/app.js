@@ -411,6 +411,7 @@ const ABOUT_ITEMS = [
   ["bill.webp", () => t("ic_bill"), "d_bill"],
   ["uscis.webp?v=2", () => t("ic_uscis"), "d_uscis"],
   ["eoir.webp", () => t("ic_eoir"), "d_eoir"],
+  ["address.webp", () => t("ic_addr"), "d_addr"],
   ["irs.webp?v=2", () => t("ic_irs"), "d_irs"],
   ["itin.webp", () => t("ic_itin"), "d_itin"],
   ["taxsoft.webp", () => t("ic_tax"), "d_tax"],
@@ -506,6 +507,7 @@ function home() {
       <a class="appic" href="#billally"><img class="aimg" src="app/icons/bill.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_bill"))}</span></a>
       <a class="appic" href="${IMM_LINKS[0][1]}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/uscis.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_uscis"))}</span></a>
       <a class="appic" href="${IMM_LINKS[1][1]}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/eoir.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_eoir"))}</span></a>
+      <a class="appic" href="#address"><img class="aimg" src="app/icons/address.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_addr"))}</span></a>
       <a class="appic" href="${IRS_OLA}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/irs.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_irs"))}</span></a>
       <a class="appic" href="${IRS_ITIN.replace('irs.gov/tin/', 'irs.gov/' + ({ es: "es/", zh: "zh-hans/", ko: "ko/", ru: "ru/", vi: "vi/", ht: "ht/" }[LANG] || "") + 'tin/')}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/itin.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_itin"))}</span></a>
       <a class="appic" href="#taxsoft"><img class="aimg" src="app/icons/taxsoft.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_tax"))}</span></a>
@@ -1911,6 +1913,35 @@ function foiaPage() {
     catch { const r = document.createRange(); r.selectNodeContents(el); getSelection().removeAllRanges(); getSelection().addRange(r); }
   });
 }
+/* Change Your Immigration Address (#address): how to report a new address to USCIS and to the immigration court (EOIR). Owner's text (2026-12-31), 14 languages, data in address.js. Links and information only. */
+function addressPage() {
+  const A = window.ADDR; if (!A) { home(); return; }
+  const L = A.T[LANG] || A.T.en, E = s => esc(s);
+  const ul = a => `<ul>${a.map(x => `<li>${E(x)}</li>`).join("")}</ul>`;
+  const ol = a => `<ol>${a.map(x => `<li>${E(x)}</li>`).join("")}</ol>`;
+  const links = (urls, labels) => `<ul class="fosrc">${urls.map((u, i) => `<li>${brGo(u, E(labels[i]) + " ↗", "hrilink")}</li>`).join("")}</ul>`;
+  const kv = (k, v) => `<p><b>${E(L[k])}</b> ${v}</p>`;
+  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage fopage"><h1 class="ptitle"><img src="app/icons/address.webp" alt="" width="40" height="40" class="ptico"> ${E(L.title)}</h1>
+    ${L.intro.map((x, i) => i ? `<p class="warnbox"><b>${E(x)}</b></p>` : `<p>${E(x)}</p>`).join("")}
+    <h2 class="cgh">${E(L.h_uscis)}</h2>
+    ${kv("lbl_dead", `<b>${E(L.u_dead)}</b>`)}${kv("lbl_cost", E(L.free))}
+    ${L.u_paras.map(x => `<p>${E(x)}</p>`).join("")}
+    <div class="rs"><h3>${E(L.h_steps)}</h3>${ol(L.u_steps)}<p class="cft">${ext(A.u[1], "big", E(L.u_links[1]) + " ↗")}</p></div>
+    ${L.u_after.map(x => `<p>${E(x)}</p>`).join("")}
+    <h3>${E(L.h_links)}</h3>${links(A.u, L.u_links)}
+    <p>${E(L.u_vawa)}</p>
+    <h2 class="cgh">${E(L.h_eoir)}</h2>
+    ${kv("lbl_dead", `<b>${E(L.e_dead)}</b>`)}${kv("lbl_cost", E(L.free))}${kv("lbl_form", `<span lang="en" dir="ltr">EOIR-33/IC</span>`)}
+    ${L.e_paras.map(x => `<p>${E(x)}</p>`).join("")}
+    <div class="rs"><h3>${E(L.h_steps)}</h3>${ol(L.e_steps)}<p class="cft">${ext(A.e[0], "big", E(L.e_links[0]) + " ↗")}</p></div>
+    <p class="warnbox">${E(L.e_family)}</p>
+    <h3>${E(L.h_links)}</h3>${links(A.e, L.e_links)}
+    <h2 class="cgh">${E(L.h_diff)}</h2>
+    <div class="fotab adtab"><table><thead><tr><th></th><th>USCIS</th><th>${E(L.diff_court)}</th></tr></thead><tbody>${L.diff_rows.map(([a, b, c]) => `<tr><td><b>${E(a)}</b></td><td>${E(b)}</td><td>${E(c)}</td></tr>`).join("")}</tbody></table></div>
+    <h2 class="cgh">${E(L.h_know)}</h2>${ul(L.know)}
+    <p class="small muted">${E(L.src)}</p>
+    <p class="nllegal">${E(L.disc)}</p></section>`;
+}
 function mandamusPage() {
   const cat = t("cats").immigration;
   $("#app").innerHTML = `${delayHead("mandamus.webp", "ic_mand")}
@@ -1999,6 +2030,7 @@ function route(h) {
     return;
   }
   if (h === "foia") { foiaPage(); scrollTo(0, 0); return; }
+  if (h === "address") { addressPage(); scrollTo(0, 0); return; }
   if (h === "congress") { congressPage(); scrollTo(0, 0); return; } if (h === "billally") { billPage(); scrollTo(0, 0); return; } if (h === "account" || h === "premium") { CUR = "home"; try { history.replaceState(null, "", "#home"); } catch {} home(); scrollTo(0, 0); premOpen(); return; } if (h === "delay-time") { delayTimePage(); scrollTo(0, 0); return; } if (h === "delay-call") { delayCallPage(); scrollTo(0, 0); return; } if (h === "mandamus") { mandamusPage(); scrollTo(0, 0); return; }
   if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else if (h === "free") freePage(); else if (h === "states") statesPage(); else if (h.startsWith("st-")) statePage(h.slice(3)); else if (h === "letter") letterPage(); else if (h === "imm") immPage(); else if (h === "news") newsPage(); else if (h === "reviews") reviewsPage(); else if (h === "countries") countriesPage(); else if (h === "hrintl") hrIntlPage(); else if (h === "taxsoft") taxSoftPage(); else if (h === "bizreg") bizRegPage(); else if (h === "asymed") asyMedPage(); else if (h.startsWith("asymed-")) asyMedState(h.slice(7)); else if (h.startsWith("bizreg-")) bizRegState(h.slice(7)); else if (h === "review-new") reviewForm(); else home();
   scrollTo(0, 0);
