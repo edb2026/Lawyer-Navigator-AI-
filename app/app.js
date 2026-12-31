@@ -418,6 +418,7 @@ const ABOUT_ITEMS = [
   ["eoir.webp", () => t("ic_eoir"), "d_eoir"],
   ["judge.webp", () => t("ic_judge"), "d_judge"],
   ["cases.webp", () => t("ic_cases"), "d_cases"],
+  ["ice.webp", () => t("ic_ice"), "d_ice"],
   ["address.webp", () => t("ic_addr"), "d_addr"],
   ["feeuscis.webp?v=2", () => t("ic_feeuscis"), "d_feeuscis"],
   ["feecourt.webp", () => t("ic_feecourt"), "d_feecourt"],
@@ -609,6 +610,7 @@ function home() {
       <a class="appic" href="${IMM_LINKS[1][1]}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/eoir.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_eoir"))}</span></a>
       <a class="appic" href="#judge-stats"><img class="aimg" src="app/icons/judge.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_judge"))}</span></a>
       <a class="appic" href="#case-decisions"><img class="aimg" src="app/icons/cases.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_cases"))}</span></a>
+      <a class="appic" href="#ice-locator"><img class="aimg" src="app/icons/ice.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_ice"))}</span></a>
       <a class="appic" href="#address"><img class="aimg" src="app/icons/address.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_addr"))}</span></a>
       <a class="appic" href="${IMM_LINKS[3][1]}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/feeuscis.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_feeuscis"))}</span></a>
       <a class="appic" href="${IMM_LINKS[4][1]}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/feecourt.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_feecourt"))}</span></a>
@@ -2019,6 +2021,15 @@ function foiaPage() {
 }
 /* Immigration Judge Statistics (#judge-stats): links to three judge statistics resources. Owner's text (2026-12-31), 14 languages, data in judge.js.
    Owner's ask: the "not legal advice" line goes right after the intro, highlighted; the "Important information" block stays at the end. Links and information only. */
+/* ICE Detainee Locator (#ice-locator): owner's text (2026-12-31), 14 languages, data in ice.js. One button to the official locator.ice.gov. */
+function icePage() {
+  const A = window.ICELOC; if (!A) { home(); return; }
+  const L = A.T[LANG] || A.T.en, E = s => esc(s);
+  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage fopage jspage"><h1 class="ptitle"><img src="app/icons/ice.webp" alt="" width="40" height="40" class="ptico"> <span lang="en" dir="ltr">${E(A.title)}</span></h1>
+    <p class="lsub"><b>${E(L.sub)}</b></p>${L.p.map(x => `<p>${E(x)}</p>`).join("")}
+    <p class="warnbox"><b>${E(L.disc)}</b></p>
+    <p class="cft">${ext(A.u, "big jsgo", E(L.go) + `: <span lang="en" dir="ltr">locator.ice.gov</span> ↗`)}</p></section>`;
+}
 function judgePage() {
   const J = window.JUDGE; if (!J) { home(); return; }
   const L = J.T[LANG] || J.T.en, E = s => esc(s);
@@ -2172,6 +2183,7 @@ function route(h) {
   if (h === "address") { addressPage(); scrollTo(0, 0); return; }
   if (h === "judge-stats") { judgePage(); scrollTo(0, 0); return; }
   if (h === "case-decisions") { casesPage(); scrollTo(0, 0); return; }
+  if (h === "ice-locator") { icePage(); scrollTo(0, 0); return; }
   if (h === "congress") { congressPage(); scrollTo(0, 0); return; } if (h === "billally") { billPage(); scrollTo(0, 0); return; } if (h === "account" || h === "premium") { CUR = "home"; try { history.replaceState(null, "", "#home"); } catch {} home(); scrollTo(0, 0); premOpen(); return; } if (h === "delay-time") { delayTimePage(); scrollTo(0, 0); return; } if (h === "delay-call") { delayCallPage(); scrollTo(0, 0); return; } if (h === "mandamus") { mandamusPage(); scrollTo(0, 0); return; }
   if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else if (h === "free") freePage(); else if (h === "states") statesPage(); else if (h.startsWith("st-")) statePage(h.slice(3)); else if (h === "letter") letterPage(); else if (h === "imm") immPage(); else if (h === "news") newsPage(); else if (h === "reviews") reviewsPage(); else if (h === "countries") countriesPage(); else if (h === "hrintl") hrIntlPage(); else if (h === "taxsoft") taxSoftPage(); else if (h === "bizreg") bizRegPage(); else if (h === "asymed") asyMedPage(); else if (h.startsWith("asymed-")) asyMedState(h.slice(7)); else if (h.startsWith("bizreg-")) bizRegState(h.slice(7)); else if (h === "review-new") reviewForm(); else home();
   scrollTo(0, 0);
