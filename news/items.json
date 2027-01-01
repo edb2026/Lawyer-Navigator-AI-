@@ -1,5 +1,89 @@
 [
  {
+  "id": "fr:2026-26671",
+  "source": "fr_notice",
+  "title": "Extension of Ukraine Designation for Temporary Protected Status",
+  "url": "https://www.federalregister.gov/documents/2027/01/04/2026-26671/extension-of-ukraine-designation-for-temporary-protected-status",
+  "date": "2027-01-04",
+  "summary": "The designation of Ukraine for Temporary Protected Status (TPS), which was set to expire on October 19, 2026, is automatically extended to April 19, 2027. Under the TPS statute, if the Secretary of Homeland Security does not determine whether a foreign state continues to meet the conditions for designation for TPS at …",
+  "agency": "uscis",
+  "fr": {
+   "eff": "2026-10-20",
+   "comments": null,
+   "signed": null,
+   "dates": "The six-month automatic extension of Ukraine for TPS is effective October 20, 2026, and will remain in effect through April 19, 2027.",
+   "rin": [
+    "1615-ZB91"
+   ],
+   "docket": [
+    "CIS No. 2880-26",
+    "DHS Docket No. USCIS-2022-000"
+   ],
+   "subtype": ""
+  },
+  "tr": {},
+  "status": "in_effect",
+  "eff": "2026-10-20",
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "tps_parole"
+  ]
+ },
+ {
+  "id": "https://www.govinfo.gov/app/details/BILLS-119hr11605ih",
+  "source": "bill",
+  "agency": "congress",
+  "title": "H.R. 11605 (IH) - Immigration Medical Integrity Act",
+  "url": "https://www.govinfo.gov/app/details/BILLS-119hr11605ih",
+  "date": "2027-01-01",
+  "summary": "Content Files PDF XML TEXT Metadata download Descriptive Metadata (MODS) Preservation Metadata (PREMIS) All Content and Metadata files, including granules ZIP",
+  "tr": {},
+  "status": "proposed",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": []
+ },
+ {
+  "id": "https://www.govinfo.gov/app/details/BILLS-110s3462is",
+  "source": "bill",
+  "agency": "congress",
+  "title": "S. 3462 (IS) - To ensure that the courts of the United States may provide an impartial forum for claims brought by United States citizens and others against any railroad organized as a separate legal entity, arising from the deportation of United States citizens and others to Nazi concentration …",
+  "url": "https://www.govinfo.gov/app/details/BILLS-110s3462is",
+  "date": "2026-12-31",
+  "summary": "Content Files PDF XML TEXT Metadata download Descriptive Metadata (MODS) Preservation Metadata (PREMIS) All Content and Metadata files, including granules ZIP",
+  "tr": {},
+  "status": "proposed",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "court"
+  ]
+ },
+ {
+  "id": "https://www.govinfo.gov/app/details/BILLS-104hr1915ih",
+  "source": "bill",
+  "agency": "congress",
+  "title": "H.R. 1915 (IH) - To amend the Immigration and Nationality Act to improve deterrence of illegal immigration to the United States by increasing border patrol and investigative personnel, by increasing penalties for alien smuggling and for document fraud, by reforming exclusion and deportation law and …",
+  "url": "https://www.govinfo.gov/app/details/BILLS-104hr1915ih",
+  "date": "2026-12-31",
+  "summary": "Content Files PDF TEXT Metadata download Descriptive Metadata (MODS) Preservation Metadata (PREMIS) All Content and Metadata files, including granules ZIP",
+  "tr": {},
+  "status": "proposed",
+  "eff": null,
+  "comments": null,
+  "signed": null,
+  "court": false,
+  "topics": [
+   "court"
+  ]
+ },
+ {
   "id": "vb:2027-01-01",
   "source": "vb",
   "agency": "state",
@@ -9,7 +93,7 @@
   "summary": "",
   "start": "2027-01-01",
   "tr": {},
-  "status": "adopted",
+  "status": "in_effect",
   "eff": "2027-01-01",
   "comments": null,
   "signed": null,
@@ -57,7 +141,7 @@
    "subtype": ""
   },
   "tr": {},
-  "status": "adopted",
+  "status": "in_effect",
   "eff": "2027-01-01",
   "comments": null,
   "signed": null,
