@@ -587,7 +587,7 @@ function ccOpen() {
 }
 /* Icon reorder like an iPhone home screen (owner's ask 2027-01-01): long press (~0.55 s) on an icon makes the icons of that
    group wiggle and the icon can be dragged within its own group; release drops it and the wiggle stops. No buttons.
-   Top group (.apptop) never moves. Order is kept only in this browser (localStorage "sln-order-<group>"), nothing is sent
+   Top group too since 2027-01-01 (owner changed his rule), each group only within itself. Order is kept only in this browser (localStorage "sln-order-<group>"), nothing is sent
    anywhere. Icons missing from a saved order (new ones) go to the end; removed ones are skipped. Key = icon image file. */
 const ORD_KEY = g => "sln-order-" + g;
 const icKey = a => { const im = a.querySelector("img.aimg"); return im ? im.getAttribute("src").split("?")[0] : (a.getAttribute("href") || a.id || ""); };
@@ -641,7 +641,7 @@ function home() {
   const order = [...URGENCY.filter(k => k in cats), ...Object.keys(cats).filter(k => !URGENCY.includes(k))];
   const pick = started ? "" : `<section class="hero pickhero">${courthouse()}
     ${taglineHtml()}
-    <nav class="appgrid apptop">
+    <nav class="appgrid apptop" data-grp="grp_top">
       <button type="button" class="appic" id="aboutbtn" aria-haspopup="dialog"><img class="aimg" src="app/icons/about.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ab_btn"))}</span></button>
       <button type="button" class="appic" id="prembtn" aria-haspopup="dialog"><img class="aimg" src="app/icons/premium.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_prem"))}</span></button>
       <button type="button" class="appic" id="mwbtn" aria-haspopup="dialog"><img class="aimg" src="app/icons/mwatch.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_mw"))}</span></button>
