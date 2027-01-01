@@ -17,4 +17,4 @@
 ## App
 - [Smart Lawyer Navigator](https://smartlawyernavigator.com/): interactive app in 14 languages
 
-Updated 2026-12-30.
+Updated 2027-01-01.
