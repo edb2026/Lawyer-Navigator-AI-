@@ -584,6 +584,52 @@ function ccOpen() {
   document.body.appendChild(ov); document.documentElement.classList.add("abopen");
   ov.querySelector(".aboutcard").focus({ preventScroll: true });
 }
+/* Icon reorder like an iPhone home screen (owner's ask 2027-01-01): long press (~0.55 s) on an icon makes the icons of that
+   group wiggle and the icon can be dragged within its own group; release drops it and the wiggle stops. No buttons.
+   Top group (.apptop) never moves. Order is kept only in this browser (localStorage "sln-order-<group>"), nothing is sent
+   anywhere. Icons missing from a saved order (new ones) go to the end; removed ones are skipped. Key = icon image file. */
+const ORD_KEY = g => "sln-order-" + g;
+const icKey = a => { const im = a.querySelector("img.aimg"); return im ? im.getAttribute("src").split("?")[0] : (a.getAttribute("href") || a.id || ""); };
+function iconReorder() {
+  document.querySelectorAll("nav.appgrid[data-grp]").forEach(nav => {
+    const g = nav.dataset.grp; let saved = [];
+    try { saved = JSON.parse(localStorage.getItem(ORD_KEY(g)) || "[]"); } catch (e) { saved = []; }
+    const items = [...nav.querySelectorAll(":scope > .appic")];
+    if (saved.length) {
+      const pos = k => { const i = saved.indexOf(k); return i < 0 ? 1e6 : i; };
+      items.map((a, i) => [a, pos(icKey(a)), i]).sort((x, y) => x[1] - y[1] || x[2] - y[2]).forEach(([a]) => nav.appendChild(a));
+    }
+    nav.querySelectorAll(".appic, .appic *").forEach(el => el.setAttribute("draggable", "false"));
+    nav.addEventListener("contextmenu", e => { if (e.target.closest(".appic")) e.preventDefault(); });
+    nav.addEventListener("dragstart", e => e.preventDefault());
+    let timer = 0, drag = null, sx = 0, sy = 0, eatClick = false;
+    const stop = () => { clearTimeout(timer); timer = 0; };
+    const end = () => {
+      stop(); if (!drag) return;
+      drag.classList.remove("dragging"); nav.classList.remove("wiggle"); drag = null; eatClick = true;
+      setTimeout(() => { eatClick = false; }, 400);
+      try { localStorage.setItem(ORD_KEY(g), JSON.stringify([...nav.querySelectorAll(":scope > .appic")].map(icKey))); } catch (e) { }
+    };
+    nav.addEventListener("pointerdown", e => {
+      const a = e.target.closest(".appic"); if (!a || a.parentNode !== nav || (e.pointerType === "mouse" && e.button !== 0)) return;
+      sx = e.clientX; sy = e.clientY; stop();
+      const pid = e.pointerId;
+      timer = setTimeout(() => { timer = 0; drag = a; try { nav.setPointerCapture(pid); } catch (er) { } a.classList.add("dragging"); nav.classList.add("wiggle"); if (navigator.vibrate) try { navigator.vibrate(15); } catch (er) { } }, 550);
+    });
+    nav.addEventListener("pointermove", e => {
+      if (timer && Math.hypot(e.clientX - sx, e.clientY - sy) > 10) stop();   // finger moved first: it is a scroll, not a press
+      if (!drag) return;
+      e.preventDefault();
+      const el = document.elementFromPoint(e.clientX, e.clientY), o = el && el.closest(".appic");
+      if (!o || o === drag || o.parentNode !== nav) return;
+      const kids = [...nav.children], di = kids.indexOf(drag), oi = kids.indexOf(o);
+      nav.insertBefore(drag, di < oi ? o.nextSibling : o);
+    });
+    nav.addEventListener("touchmove", e => { if (drag) e.preventDefault(); }, { passive: false });
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach(ev => nav.addEventListener(ev, end));
+    nav.addEventListener("click", e => { if (eatClick || drag) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  });
+}
 let HOME_LAWYERS_OPEN = false;
 function home() {
   stripText();
@@ -604,7 +650,7 @@ function home() {
       <a class="appic" href="#congress"><img class="aimg" src="app/icons/congress.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_cg"))}</span></a>
     </nav>
     <h2 class="apph"><span>${esc(t("grp_law"))}</span></h2>
-    <nav class="appgrid" aria-label="${esc(t("grp_law"))}">
+    <nav class="appgrid" data-grp="grp_law" aria-label="${esc(t("grp_law"))}">
       <button type="button" class="appic" id="lawbtn" aria-expanded="${HOME_LAWYERS_OPEN}" aria-controls="lawpanel"><img class="aimg" src="app/icons/lawyer.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_law"))}</span></button>
       <a class="appic" href="#free"><img class="aimg" src="app/icons/free.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_free"))}</span></a>
       <a class="appic" href="#review-new"><img class="aimg" src="app/icons/reviews.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(LANG === "en" ? "Leave a Review" : t("rv_write"))}</span></a>
@@ -613,7 +659,7 @@ function home() {
     <div class="chips big">${order.map(slug => [slug, cats[slug]]).map(([slug, label], i, all) => `<button class="chip ${slug === DET ? "det" : ""} ${i === all.length - 1 && all.filter(([k]) => k !== DET).length % 2 ? "wide" : ""}" data-spec="${slug}" data-say="${esc(t("cat_msg", { cat: label }))}"><span class="ci" aria-hidden="true">${CAT_ICON[slug] || ""}</span>${esc(label)}${t("cat_sub")[slug] ? `<small>${esc(t("cat_sub")[slug])}</small>` : ""}</button>`).join("")}</div>
     </div>
     <h2 class="apph"><span>${esc(t("grp_imm"))}</span></h2>
-    <nav class="appgrid" aria-label="${esc(t("grp_imm"))}">
+    <nav class="appgrid" data-grp="grp_imm" aria-label="${esc(t("grp_imm"))}">
       <a class="appic" href="#news"><img class="aimg" src="app/icons/news.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_news"))}</span></a>
       <a class="appic" href="${IMM_LINKS[0][1]}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/uscis.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_uscis"))}</span></a>
       <a class="appic" href="${IMM_LINKS[1][1]}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/eoir.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_eoir"))}</span></a>
@@ -640,12 +686,12 @@ function home() {
       <a class="appic" href="#citizenship-test"><img class="aimg" src="app/icons/citizen.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_cit"))}</span></a>
     </nav>
     <h2 class="apph"><span>${esc(t("grp_tax"))}</span></h2>
-    <nav class="appgrid" aria-label="${esc(t("grp_tax"))}">
+    <nav class="appgrid" data-grp="grp_tax" aria-label="${esc(t("grp_tax"))}">
       <a class="appic" href="${IRS_OLA}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/irs.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_irs"))}</span></a>
       <a class="appic" href="#taxsoft"><img class="aimg" src="app/icons/taxsoft.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_tax"))}</span></a>
     </nav>
     <h2 class="apph"><span>${esc(t("grp_biz"))}</span></h2>
-    <nav class="appgrid" aria-label="${esc(t("grp_biz"))}">
+    <nav class="appgrid" data-grp="grp_biz" aria-label="${esc(t("grp_biz"))}">
       <a class="appic" href="#bizreg"><img class="aimg" src="app/icons/bizreg.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_bizreg"))}</span></a>
       <a class="appic" href="${IRS_ITIN.replace('irs.gov/tin/', 'irs.gov/' + ({ es: "es/", zh: "zh-hans/", ko: "ko/", ru: "ru/", vi: "vi/", ht: "ht/" }[LANG] || "") + 'tin/')}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/itin.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_itin"))}</span></a>
     </nav>
@@ -673,6 +719,7 @@ function home() {
   const pb = $("#prembtn"); if (pb) pb.onclick = premOpen;
   const mb = $("#mwbtn"); if (mb) mb.onclick = mwOpen;
   const cb = $("#ccbtn"); if (cb) cb.onclick = ccOpen;
+  iconReorder();
   const lb = $("#lawbtn"), lp = $("#lawpanel");
   if (lb && lp) lb.onclick = () => { HOME_LAWYERS_OPEN = lp.hidden; lp.hidden = !HOME_LAWYERS_OPEN; lb.setAttribute("aria-expanded", HOME_LAWYERS_OPEN); if (HOME_LAWYERS_OPEN) { lp.scrollIntoView({ behavior: "smooth", block: "start" }); window.slnPop && window.slnPop("lawyers"); } };
   document.querySelectorAll(".chst").forEach(b => b.onclick = () => {   // pick another state: back to the list of all states
