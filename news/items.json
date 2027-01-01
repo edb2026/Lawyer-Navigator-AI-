@@ -48,42 +48,6 @@
   "topics": []
  },
  {
-  "id": "https://www.govinfo.gov/app/details/BILLS-110s3462is",
-  "source": "bill",
-  "agency": "congress",
-  "title": "S. 3462 (IS) - To ensure that the courts of the United States may provide an impartial forum for claims brought by United States citizens and others against any railroad organized as a separate legal entity, arising from the deportation of United States citizens and others to Nazi concentration …",
-  "url": "https://www.govinfo.gov/app/details/BILLS-110s3462is",
-  "date": "2026-12-31",
-  "summary": "Content Files PDF XML TEXT Metadata download Descriptive Metadata (MODS) Preservation Metadata (PREMIS) All Content and Metadata files, including granules ZIP",
-  "tr": {},
-  "status": "proposed",
-  "eff": null,
-  "comments": null,
-  "signed": null,
-  "court": false,
-  "topics": [
-   "court"
-  ]
- },
- {
-  "id": "https://www.govinfo.gov/app/details/BILLS-104hr1915ih",
-  "source": "bill",
-  "agency": "congress",
-  "title": "H.R. 1915 (IH) - To amend the Immigration and Nationality Act to improve deterrence of illegal immigration to the United States by increasing border patrol and investigative personnel, by increasing penalties for alien smuggling and for document fraud, by reforming exclusion and deportation law and …",
-  "url": "https://www.govinfo.gov/app/details/BILLS-104hr1915ih",
-  "date": "2026-12-31",
-  "summary": "Content Files PDF TEXT Metadata download Descriptive Metadata (MODS) Preservation Metadata (PREMIS) All Content and Metadata files, including granules ZIP",
-  "tr": {},
-  "status": "proposed",
-  "eff": null,
-  "comments": null,
-  "signed": null,
-  "court": false,
-  "topics": [
-   "court"
-  ]
- },
- {
   "id": "vb:2027-01-01",
   "source": "vb",
   "agency": "state",

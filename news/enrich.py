@@ -261,6 +261,16 @@ def fetch_vb(get, official, today):
     return out
 
 
+def old_congress(link, today=None):
+    """True for a GovInfo bill or law from an earlier Congress (GovInfo feeds also list old documents it adds
+    to its archive, e.g. 1995 bills). Keeps the current and the previous Congress."""
+    m = re.search(r"(?:BILLS|PLAW)-(\d+)", link or "")
+    if not m:
+        return False
+    y = (today or datetime.now(timezone.utc).date()).year
+    return int(m.group(1)) < (y - 1789) // 2  # current Congress is (y-1789)//2+1
+
+
 def fetch_congress(get, text, official):
     out = []
     for kind, url in GOVINFO.items():
@@ -274,7 +284,7 @@ def fetch_congress(get, text, official):
                     d = parsedate_to_datetime(it.findtext("pubDate")).astimezone(timezone.utc).date().isoformat()
                 except Exception:
                     continue
-                if title and official(link) and CONGRESS_IMM.search(title + " " + desc) and not RESOLUTION.search(title):
+                if title and official(link) and not old_congress(link) and CONGRESS_IMM.search(title + " " + desc) and not RESOLUTION.search(title):
                     out.append({"id": link, "source": kind, "agency": "congress", "title": title, "url": link,
                                 "date": d, "summary": desc if desc != title else ""})
                     n += 1

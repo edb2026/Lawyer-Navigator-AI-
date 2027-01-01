@@ -299,6 +299,7 @@ def main():
     new = [] if args.no_fetch else (fetch_uscis() + enrich.fetch_fr_all(get, text, official) + enrich.fetch_wh(get, text, official)
                                     + enrich.fetch_vb(get, official, today) + enrich.fetch_congress(get, text, official))
     items = merge(old, new)
+    items = [i for i in items if not enrich.old_congress(i.get("id", ""))]
     if not args.no_fetch:
         enrich.backfill_fr(items, get, text, official)
     enrich.enrich(items, today)
