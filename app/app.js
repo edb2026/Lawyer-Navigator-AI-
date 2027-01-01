@@ -1048,7 +1048,7 @@ function newsSrc(i) {
 /* "Explain with AI": opens the visitor's chosen AI with the question, the news and its official link (news/ai.json).
    AIs with a documented or widely used ?q= link get it prefilled; for the others the question is copied first. */
 function newsAsk(i, title, sum) {
-  return `${NL("ai_q")}\n\n${title}${sum ? "\n" + sum : ""}\n${NL("f_src")}: ${i.url}\n\n${NL("ai_tail")}`;
+  return `${NL("ai_q")}\n\n${title}${sum ? "\n" + sum : ""}\n${NL("f_src")}: ${i.url}`;
 }
 function newsAI(i, title, sum) {
   const q = newsAsk(i, title, sum), enc = encodeURIComponent(q);
