@@ -2130,7 +2130,7 @@ function csmbPage() {
   const step1 = s => E(s).replace(/\[\[(.+?)\]\]/, (m, x) => `<a href="${esc(U.start)}" target="_blank" rel="noopener">${x} ↗</a>`);
   $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage fopage jspage csmbpage"><h1 class="ptitle"><img src="app/icons/claude-smb.webp" alt="" width="40" height="40" class="ptico"> <span lang="en" dir="ltr">Claude for Small Business</span></h1>
     <p class="lsub"><b>${E(L.sub)}</b></p><p>${E(L.intro)}</p>
-    ${go(U.off, L.btn_off)}
+    ${go(U.add, L.btn_add)}
     <h2 class="cgh">${E(L.feat_h)}</h2>${L.g.map(([h, a]) => `<div class="rs"><h3>${E(h)}</h3>${ul(a)}</div>`).join("")}
     <h2 class="cgh">${E(L.who_h)}</h2>${ul(L.who)}
     <h2 class="cgh">${E(L.int_h)}</h2><p>${E(L.int_p)}</p>
@@ -2138,7 +2138,7 @@ function csmbPage() {
     <h2 class="cgh">${E(L.inst_h)}</h2><ol>${L.inst.map((x, i) => `<li>${i === 0 ? step1(x) : E(x)}</li>`).join("")}</ol>
     <p class="small">${E(L.inst_alt)}</p><p>${E(L.ex)}</p>
     <h2 class="cgh">${E(L.price_h)}</h2><p>${E(L.price_p)}</p>
-    ${go(U.start, L.btn_start)}${go(U.guide, L.btn_guide)}${go(U.price, L.btn_price)}
+    ${go(U.add, L.btn_start)}${go(U.guide, L.btn_guide)}${go(U.off, L.btn_off)}${go(U.price, L.btn_price)}
     <p class="warnbox"><b>${E(L.disc)}</b></p>
     <p class="small">${E(L.checked)}</p></section>`;
 }
