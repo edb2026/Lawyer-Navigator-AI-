@@ -195,7 +195,7 @@ def item_html(i, L, T, topic_names, title, summary, inner_lang, tr):
     if tr:
         h += f'<br><span class=muted>{e(T["mt"])}</span>'
     h += f'<br><span class="fl">{e(L["f_src"])}:</span> <a href="{e(i["url"])}" rel="noopener">{e(T["orig"])}</a>'
-    q = f'{L["ai_q"]}\n\n{title}' + (f'\n{summary}' if summary else "") + f'\n{L["f_src"]}: {i["url"]}'
+    q = f'{L["ai_q"]}\n\n{title}' + (f'\n{summary}' if summary else "") + f'\n{L["f_src"]}: {i["url"]}\n\n{L["ai_tail"]}'
     btns = "".join(f'<button type="button" class="aib" data-ai="{k}">{e(x["name"])} {"⧉" if x.get("copy") else "↗"}</button>' for k, x in enumerate(AI))
     h += (f'<details class="aiask" data-q="{e(q)}"><summary>🤖 {e(L["ai_btn"])}</summary><div class="aibox"><span class="muted">{e(L["ai_hint"])}</span>'
           f'<div class="ailist">{btns}</div><span class="muted aimsg" aria-live="polite"></span><span class="muted">{e(L["ai_note"])}</span></div></details>')
