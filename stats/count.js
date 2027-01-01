@@ -3,6 +3,11 @@
  * Runs only on smartlawyernavigator.com; the owner's own device can opt out from the stats page. */
 (function () {
   if (location.hostname !== "smartlawyernavigator.com") return;
+  // ?ignore=1 on any page stops counting this browser (owner, our own checks); ?count=1 counts it again
+  try { var qs = new URLSearchParams(location.search);
+    if (qs.get("ignore") === "1") { localStorage.setItem("sln-nocount", "1"); localStorage.removeItem("sln-countme"); }
+    if (qs.get("count") === "1") { localStorage.removeItem("sln-nocount"); localStorage.setItem("sln-countme", "1"); }
+  } catch (e) {}
   try { if (localStorage.getItem("sln-nocount") === "1") return; } catch (e) {}
   // search engines, link previews and automated browsers (including our own site checks) are not visitors
   try { var ua = navigator.userAgent || "";
@@ -19,7 +24,7 @@
     if (p[0] === "stats") return null;
     if (p[0] === "demo" || !p.length) {
       var h = (location.hash || "#home").slice(1).split(/[-?/]/)[0] || "home";
-      if (h === "a") h = "profile"; if (!/^[a-z]{2,20}$/.test(h)) h = "home";
+      if (h === "a") h = "profile"; if (!/^[a-z0-9]{2,20}$/.test(h)) h = "home";
       return "app-" + h;
     }
     if (p[1] === "immigration-news") return "news-pages";
@@ -53,8 +58,15 @@
     try { if (localStorage.getItem("sln-nocount") === "1") return; } catch (e) {}
     try { if (!sessionStorage.getItem("sln-src")) { var s0 = source(); sessionStorage.setItem("sln-src", "1"); if (s0) hit("s-" + isoWeek(nyDate()) + "-" + s0); } } catch (e) {}
     count();
-    addEventListener("hashchange", count);
+    // the app moves between screens with history.pushState, which fires no "hashchange", so also look for a new address
+    addEventListener("hashchange", count); addEventListener("popstate", count); setInterval(count, 1000);
   }
+  // pop-up windows and panels on the home screen that do not change the address (About, Ultimate Access, ...)
+  window.slnPop = function (name) {
+    try { if (localStorage.getItem("sln-nocount") === "1") return; } catch (e) {}
+    if (!/^[a-z0-9]{2,20}$/.test(name || "")) return;
+    var d = nyDate(); hit("v-" + d); hit("p-" + isoWeek(d) + "-pop-" + name);
+  };
   var started = false;
   function arm() { if (started || document.visibilityState !== "visible") return; setTimeout(function () { if (!started && document.visibilityState === "visible") { started = true; start(); } }, 2000); }
   arm(); document.addEventListener("visibilitychange", arm);

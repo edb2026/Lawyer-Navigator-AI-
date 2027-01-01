@@ -444,6 +444,7 @@ const ABOUT_ITEMS = [
 ];
 function aboutOpen() {
   if (document.getElementById("aboutov")) return;
+  window.slnPop && window.slnPop("about");
   const letterIco = document.querySelector(".appic .aletter")?.outerHTML.replace('class="aimg aletter"', 'class="abico aletter"') || "";
   const ov = document.createElement("div");
   ov.id = "aboutov"; ov.className = "aboutov";
@@ -477,6 +478,7 @@ function aboutOpen() {
   for (const l in PM) if (I18N[l]) Object.assign(I18N[l], PM[l]); }
 function premOpen() {
   if (document.getElementById("aboutov")) return;
+  window.slnPop && window.slnPop("prem");
   const ov = document.createElement("div");
   ov.id = "aboutov"; ov.className = "aboutov";
   ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", t("pm_dialog"));
@@ -511,6 +513,7 @@ function premOpen() {
   for (const l in MW3) if (I18N[l]) Object.assign(I18N[l], MW3[l]); }
 function mwOpen() {
   if (document.getElementById("aboutov")) return;
+  window.slnPop && window.slnPop("mwatch");
   const ov = document.createElement("div");
   ov.id = "aboutov"; ov.className = "aboutov";
   ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", t("ic_mw"));
@@ -551,6 +554,7 @@ const CC_PRICE = "$59.37", CC_PRICE_SUB = "$9.37";
   for (const l in CC) if (I18N[l]) Object.assign(I18N[l], CC[l]); }
 function ccOpen() {
   if (document.getElementById("aboutov")) return;
+  window.slnPop && window.slnPop("ccond");
   const ov = document.createElement("div");
   ov.id = "aboutov"; ov.className = "aboutov";
   ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", t("cc_dialog"));
@@ -670,7 +674,7 @@ function home() {
   const mb = $("#mwbtn"); if (mb) mb.onclick = mwOpen;
   const cb = $("#ccbtn"); if (cb) cb.onclick = ccOpen;
   const lb = $("#lawbtn"), lp = $("#lawpanel");
-  if (lb && lp) lb.onclick = () => { HOME_LAWYERS_OPEN = lp.hidden; lp.hidden = !HOME_LAWYERS_OPEN; lb.setAttribute("aria-expanded", HOME_LAWYERS_OPEN); if (HOME_LAWYERS_OPEN) lp.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  if (lb && lp) lb.onclick = () => { HOME_LAWYERS_OPEN = lp.hidden; lp.hidden = !HOME_LAWYERS_OPEN; lb.setAttribute("aria-expanded", HOME_LAWYERS_OPEN); if (HOME_LAWYERS_OPEN) { lp.scrollIntoView({ behavior: "smooth", block: "start" }); window.slnPop && window.slnPop("lawyers"); } };
   document.querySelectorAll(".chst").forEach(b => b.onclick = () => {   // pick another state: back to the list of all states
     S.state = null; S.city = null; S.zip = null; S.noted = null; S.ny = null; S.results = []; S.picking = true;
     delete S.ans.location; delete S.ans.city;
@@ -2241,4 +2245,4 @@ addEventListener("popstate", () => route());
 route();
 }
 /* visit counter (only on smartlawyernavigator.com; nothing personal is sent, see /stats/count.js) */
-if (location.hostname === "smartlawyernavigator.com") { const sc = document.createElement("script"); sc.src = "/stats/count.js"; sc.defer = true; document.head.appendChild(sc); }
+if (location.hostname === "smartlawyernavigator.com") { const sc = document.createElement("script"); sc.src = "/stats/count.js?v=2"; sc.defer = true; document.head.appendChild(sc); }
