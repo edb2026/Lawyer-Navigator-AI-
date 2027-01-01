@@ -438,9 +438,9 @@ const ABOUT_ITEMS = [
   ["greencard.webp?v=2", () => t("ic_dv"), "d_dv"],
   ["citizen.webp", () => t("ic_cit"), "d_cit"],
   ["irs.webp?v=2", () => t("ic_irs"), "d_irs"],
-  ["itin.webp", () => t("ic_itin"), "d_itin"],
   ["taxsoft.webp", () => t("ic_tax"), "d_tax"],
   ["bizreg.webp", () => t("ic_bizreg"), "d_bizreg"],
+  ["itin.webp", () => t("ic_itin"), "d_itin"],
 ];
 function aboutOpen() {
   if (document.getElementById("aboutov")) return;
@@ -642,12 +642,12 @@ function home() {
     <h2 class="apph"><span>${esc(t("grp_tax"))}</span></h2>
     <nav class="appgrid" aria-label="${esc(t("grp_tax"))}">
       <a class="appic" href="${IRS_OLA}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/irs.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_irs"))}</span></a>
-      <a class="appic" href="${IRS_ITIN.replace('irs.gov/tin/', 'irs.gov/' + ({ es: "es/", zh: "zh-hans/", ko: "ko/", ru: "ru/", vi: "vi/", ht: "ht/" }[LANG] || "") + 'tin/')}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/itin.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_itin"))}</span></a>
       <a class="appic" href="#taxsoft"><img class="aimg" src="app/icons/taxsoft.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_tax"))}</span></a>
     </nav>
     <h2 class="apph"><span>${esc(t("grp_biz"))}</span></h2>
     <nav class="appgrid" aria-label="${esc(t("grp_biz"))}">
       <a class="appic" href="#bizreg"><img class="aimg" src="app/icons/bizreg.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_bizreg"))}</span></a>
+      <a class="appic" href="${IRS_ITIN.replace('irs.gov/tin/', 'irs.gov/' + ({ es: "es/", zh: "zh-hans/", ko: "ko/", ru: "ru/", vi: "vi/", ht: "ht/" }[LANG] || "") + 'tin/')}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/itin.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_itin"))}</span></a>
     </nav>
    </section>`;
   $("#app").innerHTML = `${pick}${started && S.state && !picking ? `<div class="stcorner"><button type="button" class="linkbtn chst" id="chst">📍 ${esc(stName(S.state))} · ${esc(t("st_change"))}</button></div>` : ""}${started ? `<section class="chat" aria-live="polite">${S.hist.map(m => m.r === "u" ? `<div class="bub u"><p>${esc(m.t)}</p></div>` : `<div class="bub a">${I.scales(20)}<div>${m.parts.map(p => `<p>${md(renderPart(p))}</p>`).join("")}</div></div>`).join("")}
