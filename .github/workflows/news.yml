@@ -8,7 +8,8 @@ on:
   workflow_dispatch:
   schedule:
     # GitHub cron runs in UTC. 6 pm in New York is 22:00 UTC in summer (EDT) and 23:00 UTC in winter (EST),
-    # so both are scheduled and the first step lets only the run that lands at 18:xx New York time go on.
+    # so both are scheduled and the first step lets a run go on only from 18:00 New York time (GitHub often starts
+    # scheduled runs hours late; a strict 18:xx check skipped every run on Dec 30-31, 2026).
     - cron: "0 22 * * *"
     - cron: "0 23 * * *"
   push:
@@ -35,8 +36,8 @@ jobs:
         id: gate
         run: |
           h=$(TZ=America/New_York date +%H)
-          if [ "${{ github.event_name }}" != "schedule" ] || [ "$h" = "18" ]; then echo "run=true" >> "$GITHUB_OUTPUT"
-          else echo "run=false" >> "$GITHUB_OUTPUT"; echo "It is ${h}:xx in New York, not 18:xx: skipping this run."; fi
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$h" -ge 18 ]; then echo "run=true" >> "$GITHUB_OUTPUT"
+          else echo "run=false" >> "$GITHUB_OUTPUT"; echo "It is ${h}:xx in New York, before 18:00: skipping this run."; fi
       - uses: actions/checkout@v4
         if: steps.gate.outputs.run == 'true'
       - uses: actions/setup-python@v5
