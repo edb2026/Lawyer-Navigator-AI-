@@ -441,6 +441,7 @@ const ABOUT_ITEMS = [
   ["taxsoft.webp", () => t("ic_tax"), "d_tax"],
   ["bizreg.webp", () => t("ic_bizreg"), "d_bizreg"],
   ["itin.webp", () => t("ic_itin"), "d_itin"],
+  ["claude-smb.webp", () => t("ic_csmb"), "d_csmb"],
 ];
 function aboutOpen() {
   if (document.getElementById("aboutov")) return;
@@ -694,6 +695,7 @@ function home() {
     <nav class="appgrid" data-grp="grp_biz" aria-label="${esc(t("grp_biz"))}">
       <a class="appic" href="#bizreg"><img class="aimg" src="app/icons/bizreg.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_bizreg"))}</span></a>
       <a class="appic" href="${IRS_ITIN.replace('irs.gov/tin/', 'irs.gov/' + ({ es: "es/", zh: "zh-hans/", ko: "ko/", ru: "ru/", vi: "vi/", ht: "ht/" }[LANG] || "") + 'tin/')}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/itin.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_itin"))}</span></a>
+      <a class="appic" href="#claude-smb"><img class="aimg" src="app/icons/claude-smb.webp" alt="" width="180" height="180"><span class="alab" lang="en" dir="ltr">${esc(t("ic_csmb"))}</span></a>
     </nav>
    </section>`;
   $("#app").innerHTML = `${pick}${started && S.state && !picking ? `<div class="stcorner"><button type="button" class="linkbtn chst" id="chst">📍 ${esc(stName(S.state))} · ${esc(t("st_change"))}</button></div>` : ""}${started ? `<section class="chat" aria-live="polite">${S.hist.map(m => m.r === "u" ? `<div class="bub u"><p>${esc(m.t)}</p></div>` : `<div class="bub a">${I.scales(20)}<div>${m.parts.map(p => `<p>${md(renderPart(p))}</p>`).join("")}</div></div>`).join("")}
@@ -2117,6 +2119,29 @@ function judgePage() {
     ${res(1, 0)}${res(2, 1)}${res(3, 2)}
     <h2 class="cgh">${E(L.imp_h)}</h2>${L.imp_p.map(x => `<p>${E(x)}</p>`).join("")}</section>`;
 }
+/* Claude for Small Business (#claude-smb), Business group: owner's text (2027-01-01), 14 languages, data in claude-smb.js.
+   Information about Anthropic's plugin and links to Anthropic's official pages only; facts checked against them 2027-01-01. Owner's disclaimer at the end, highlighted. */
+function csmbPage() {
+  const A = window.CSMB; if (!A) { home(); return; }
+  const L = A.T[LANG] || A.T.en, E = s => esc(s), U = A.u;
+  const host = u => new URL(u).hostname.replace(/^www\./, "");
+  const go = (u, label) => `<p class="cft">${ext(u, "big jsgo", `<span>${E(label)}: <span lang="en" dir="ltr">${E(host(u))}</span> ↗</span>`)}</p>`;
+  const ul = a => `<ul>${a.map(x => `<li>${E(x)}</li>`).join("")}</ul>`;
+  const step1 = s => E(s).replace(/\[\[(.+?)\]\]/, (m, x) => `<a href="${esc(U.start)}" target="_blank" rel="noopener">${x} ↗</a>`);
+  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage fopage jspage csmbpage"><h1 class="ptitle"><img src="app/icons/claude-smb.webp" alt="" width="40" height="40" class="ptico"> <span lang="en" dir="ltr">Claude for Small Business</span></h1>
+    <p class="lsub"><b>${E(L.sub)}</b></p><p>${E(L.intro)}</p>
+    ${go(U.off, L.btn_off)}
+    <h2 class="cgh">${E(L.feat_h)}</h2>${L.g.map(([h, a]) => `<div class="rs"><h3>${E(h)}</h3>${ul(a)}</div>`).join("")}
+    <h2 class="cgh">${E(L.who_h)}</h2>${ul(L.who)}
+    <h2 class="cgh">${E(L.int_h)}</h2><p>${E(L.int_p)}</p>
+    <h2 class="cgh">${E(L.adv_h)}</h2>${ul(L.adv)}
+    <h2 class="cgh">${E(L.inst_h)}</h2><ol>${L.inst.map((x, i) => `<li>${i === 0 ? step1(x) : E(x)}</li>`).join("")}</ol>
+    <p class="small">${E(L.inst_alt)}</p><p>${E(L.ex)}</p>
+    <h2 class="cgh">${E(L.price_h)}</h2><p>${E(L.price_p)}</p>
+    ${go(U.start, L.btn_start)}${go(U.guide, L.btn_guide)}${go(U.price, L.btn_price)}
+    <p class="warnbox"><b>${E(L.disc)}</b></p>
+    <p class="small">${E(L.checked)}</p></section>`;
+}
 /* Immigration Case Decisions (#case-decisions): four officially published BIA asylum decisions with links to justice.gov. Owner's text (2026-12-31), 14 languages, data in cases.js.
    Facts checked against the official decisions. The "not legal advice" line goes right after the first paragraph, highlighted (as on #judge-stats); "Important information" stays at the end. */
 function casesPage() {
@@ -2259,6 +2284,7 @@ function route(h) {
   if (h === "address") { addressPage(); scrollTo(0, 0); return; }
   if (h === "judge-stats") { judgePage(); scrollTo(0, 0); return; }
   if (h === "case-decisions") { casesPage(); scrollTo(0, 0); return; }
+  if (h === "claude-smb") { csmbPage(); scrollTo(0, 0); return; }
   if (h === "ice-locator") { icePage(); scrollTo(0, 0); return; }
   if (Object.hasOwn(IMM5_ROUTES, h || "")) { imm5Page(h); scrollTo(0, 0); return; }
   if (h === "congress") { congressPage(); scrollTo(0, 0); return; } if (h === "billally") { billPage(); scrollTo(0, 0); return; } if (h === "account" || h === "premium") { CUR = "home"; try { history.replaceState(null, "", "#home"); } catch {} home(); scrollTo(0, 0); premOpen(); return; } if (h === "delay-time") { delayTimePage(); scrollTo(0, 0); return; } if (h === "delay-call") { delayCallPage(); scrollTo(0, 0); return; } if (h === "mandamus") { mandamusPage(); scrollTo(0, 0); return; }
