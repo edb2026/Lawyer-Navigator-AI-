@@ -1043,6 +1043,10 @@ function newsStatus(i) {             // "adopted" turns into "in effect" once it
   const today = new Date().toISOString().slice(0, 10);
   return i.status === "adopted" && i.eff && i.eff <= today ? "in_effect" : (i.status || "info");
 }
+function newsPending(i) {            // Federal Register document not formally published yet (public inspection / later issue date)
+  const today = new Date().toISOString().slice(0, 10);
+  return /^fr_/.test(i.source || "") && (i.date || "") > today;
+}
 function newsSrc(i) {
   const k = "news_src_" + i.source, own = t(k);
   let s = (own && own !== k ? own : "") || NL("src_" + i.source) || i.source;
@@ -1075,8 +1079,8 @@ function newsItem(i) {
   const st = newsStatus(i), names = t("nl_topic") || {};
   const row = (k, v, a = "") => `<p class="nf"><span class="muted">${esc(NL(k))}:</span> <span${a}>${v}</span></p>`;
   const later = i.later ? `<p class="nlater">⚠ ${esc(NL("st_" + i.later.kind))}. ${esc(NL("f_later"))}: <a href="${esc(i.later.url)}" target="_blank" rel="noopener" lang="en">${esc(i.later.title || i.later.url)}</a>${i.later.date ? " (" + esc(i.later.date) + ")" : ""}</p>` : "";
-  return `<li class="rs newsitem st-${esc(st)}"><p class="small muted">${esc(i.date)} · ${esc(newsSrc(i))} <span class="nst">${esc(NL("st_" + st))}</span>${i.court && st !== "blocked" ? ` <span class="nst court">⚖ ${esc(NL("st_court"))}</span>` : ""}</p>
-    <h3${en}><a class="ntitle" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(title)}</a></h3>${sum ? row("f_what", esc(sum), en) : ""}
+  return `<li class="rs newsitem st-${esc(st)}"><p class="small muted">${esc(i.date)} · ${esc(newsSrc(i))} <span class="nst">${esc(NL("st_" + st))}</span>${newsPending(i) ? ` <span class="nst pend">⏳ ${esc(NL("st_pending"))}</span>` : ""}${i.court && st !== "blocked" ? ` <span class="nst court">⚖ ${esc(NL("st_court"))}</span>` : ""}</p>
+    <h3${en}><a class="ntitle" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(title)}</a></h3>${newsPending(i) ? row("f_pub", `<b>${esc(i.date)}</b>`) : ""}${sum ? row("f_what", esc(sum), en) : ""}
     ${i.eff ? row("f_eff", `<b>${esc(i.eff)}</b>`) : ""}${i.comments ? row("f_comments", `<b>${esc(i.comments)}</b>`) : ""}${i.signed ? row("f_signed", esc(i.signed)) : ""}
     ${(i.topics || []).length ? row("f_who", esc(i.topics.map(c => names[c] || c).join(" · "))) : ""}${later}
     ${tr ? `<p class="small muted">${esc(t("news_mt"))}</p>` : ""}

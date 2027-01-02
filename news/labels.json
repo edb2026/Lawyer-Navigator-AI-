@@ -32,7 +32,9 @@
   "ai_hint": "Pick an AI: it opens in a new tab with this question. For Gemini and Grok the question is copied first, so paste it there.",
   "ai_copied": "Question copied. Paste it into the chat.",
   "ai_note": "An AI's answer is not legal advice. The official source counts; ask a lawyer about your case.",
-  "ai_tail": "Tell me what is already clear and what I can do based on this news."
+  "ai_tail": "Tell me what is already clear and what I can do based on this news.",
+  "st_pending": "Not yet officially published",
+  "f_pub": "Official publication date"
  },
  "es": {
   "intro": "Novedades de 9 fuentes oficiales del gobierno de EE. UU.: USCIS, DHS, el Federal Register, las cortes de inmigración (EOIR), el Departamento de Estado (incluido el Boletín de Visas), la Casa Blanca, ICE, CBP y el Congreso. Cada noticia muestra su estado y enlaza al original oficial.",
@@ -67,7 +69,9 @@
   "ai_hint": "Elija una IA: se abre en una pestaña nueva con esta pregunta. Para Gemini y Grok la pregunta se copia primero; péguela allí.",
   "ai_copied": "Pregunta copiada. Péguela en el chat.",
   "ai_note": "La respuesta de una IA no es asesoría legal. Vale la fuente oficial; consulte su caso con un abogado.",
-  "ai_tail": "Dime qué está ya claro y qué puedo hacer a partir de esta noticia."
+  "ai_tail": "Dime qué está ya claro y qué puedo hacer a partir de esta noticia.",
+  "st_pending": "Aún no publicado oficialmente",
+  "f_pub": "Fecha de publicación oficial"
  },
  "ru": {
   "intro": "Новое из 9 официальных источников правительства США: USCIS, DHS, Federal Register, иммиграционные суды (EOIR), Госдепартамент (включая Visa Bulletin), Белый дом, ICE, CBP и Конгресс. У каждой новости указан статус и есть ссылка на официальный оригинал.",
@@ -102,7 +106,9 @@
   "ai_hint": "Выберите AI: он откроется в новой вкладке с этим вопросом. Для Gemini и Grok вопрос сначала копируется, вставьте его там.",
   "ai_copied": "Вопрос скопирован. Вставьте его в чат.",
   "ai_note": "Ответ AI не является юридической консультацией. Действует официальный источник; по своему делу спросите адвоката.",
-  "ai_tail": "Расскажи, что уже понятно и что я могу сделать на основании этой новости."
+  "ai_tail": "Расскажи, что уже понятно и что я могу сделать на основании этой новости.",
+  "st_pending": "Ещё не опубликовано официально",
+  "f_pub": "Официальная публикация"
  },
  "zh": {
   "intro": "来自 9 个美国政府官方来源的最新动态：USCIS、DHS、Federal Register（联邦公报）、移民法庭（EOIR）、国务院（包括签证公告 Visa Bulletin）、白宫、ICE、CBP 和国会。每条新闻都标明状态，并附有官方原文链接。",
@@ -137,7 +143,9 @@
   "ai_hint": "选择一个 AI：它会在新标签页中打开并带上这个问题。使用 Gemini 和 Grok 时会先复制问题，请在那里粘贴。",
   "ai_copied": "问题已复制，请粘贴到聊天中。",
   "ai_note": "AI 的回答不是法律建议。以官方来源为准；关于您的案件请咨询律师。",
-  "ai_tail": "请告诉我哪些已经明确，以及我可以根据这条新闻做些什么。"
+  "ai_tail": "请告诉我哪些已经明确，以及我可以根据这条新闻做些什么。",
+  "st_pending": "尚未正式发布",
+  "f_pub": "正式发布日期"
  },
  "ar": {
   "intro": "آخر التحديثات من 9 مصادر رسمية للحكومة الأمريكية: USCIS وDHS وFederal Register (السجل الفيدرالي) ومحاكم الهجرة (EOIR) ووزارة الخارجية (بما في ذلك نشرة التأشيرات Visa Bulletin) والبيت الأبيض وICE وCBP والكونغرس. كل خبر يوضح حالته ويحتوي على رابط للأصل الرسمي.",
@@ -172,7 +180,9 @@
   "ai_hint": "اختر أداة ذكاء اصطناعي: ستُفتح في علامة تبويب جديدة مع هذا السؤال. في Gemini وGrok يُنسخ السؤال أولاً، فالصقه هناك.",
   "ai_copied": "تم نسخ السؤال. الصقه في المحادثة.",
   "ai_note": "إجابة الذكاء الاصطناعي ليست استشارة قانونية. المصدر الرسمي هو المعتمد؛ اسأل محامياً عن قضيتك.",
-  "ai_tail": "أخبرني بما هو واضح بالفعل وما يمكنني فعله بناءً على هذا الخبر."
+  "ai_tail": "أخبرني بما هو واضح بالفعل وما يمكنني فعله بناءً على هذا الخبر.",
+  "st_pending": "لم يُنشر رسميًا بعد",
+  "f_pub": "تاريخ النشر الرسمي"
  },
  "hi": {
   "intro": "अमेरिकी सरकार के 9 आधिकारिक स्रोतों से नई जानकारी: USCIS, DHS, Federal Register (संघीय रजिस्टर), इमिग्रेशन अदालतें (EOIR), विदेश विभाग (Visa Bulletin सहित), व्हाइट हाउस, ICE, CBP और कांग्रेस। हर खबर पर उसकी स्थिति लिखी है और आधिकारिक मूल का लिंक है।",
@@ -207,7 +217,9 @@
   "ai_hint": "एक AI चुनें: वह इस सवाल के साथ नए टैब में खुलेगा। Gemini और Grok के लिए सवाल पहले कॉपी होता है, उसे वहाँ पेस्ट करें।",
   "ai_copied": "सवाल कॉपी हो गया। इसे चैट में पेस्ट करें।",
   "ai_note": "AI का जवाब कानूनी सलाह नहीं है। आधिकारिक स्रोत ही मान्य है; अपने मामले के बारे में वकील से पूछें।",
-  "ai_tail": "मुझे बताओ कि क्या पहले से स्पष्ट है और इस खबर के आधार पर मैं क्या कर सकता हूँ।"
+  "ai_tail": "मुझे बताओ कि क्या पहले से स्पष्ट है और इस खबर के आधार पर मैं क्या कर सकता हूँ।",
+  "st_pending": "अभी आधिकारिक रूप से प्रकाशित नहीं",
+  "f_pub": "आधिकारिक प्रकाशन की तारीख"
  },
  "pl": {
   "intro": "Nowości z 9 oficjalnych źródeł rządu USA: USCIS, DHS, Federal Register (Dziennik Federalny), sądy imigracyjne (EOIR), Departament Stanu (w tym Visa Bulletin), Biały Dom, ICE, CBP i Kongres. Każda wiadomość ma status i link do oficjalnego oryginału.",
@@ -242,7 +254,9 @@
   "ai_hint": "Wybierz AI: otworzy się w nowej karcie z tym pytaniem. W Gemini i Grok pytanie najpierw się kopiuje, wklej je tam.",
   "ai_copied": "Pytanie skopiowane. Wklej je w czacie.",
   "ai_note": "Odpowiedź AI nie jest poradą prawną. Liczy się oficjalne źródło; o swoją sprawę zapytaj prawnika.",
-  "ai_tail": "Powiedz mi, co jest już jasne i co mogę zrobić na podstawie tej wiadomości."
+  "ai_tail": "Powiedz mi, co jest już jasne i co mogę zrobić na podstawie tej wiadomości.",
+  "st_pending": "Jeszcze nie opublikowano oficjalnie",
+  "f_pub": "Data oficjalnej publikacji"
  },
  "tl": {
   "intro": "Mga bagong update mula sa 9 na opisyal na source ng gobyerno ng U.S.: USCIS, DHS, Federal Register, ang mga immigration court (EOIR), ang State Department (kasama ang Visa Bulletin), ang White House, ICE, CBP at Kongreso. Nakasaad sa bawat balita ang status nito at may link ito sa opisyal na orihinal.",
@@ -277,7 +291,9 @@
   "ai_hint": "Pumili ng AI: bubukas ito sa bagong tab kasama ang tanong na ito. Sa Gemini at Grok, kokopyahin muna ang tanong, i-paste mo roon.",
   "ai_copied": "Nakopya na ang tanong. I-paste ito sa chat.",
   "ai_note": "Hindi legal na payo ang sagot ng AI. Ang opisyal na source ang masusunod; tanungin ang abogado tungkol sa kaso mo.",
-  "ai_tail": "Sabihin mo sa akin kung ano na ang malinaw at ano ang magagawa ko batay sa balitang ito."
+  "ai_tail": "Sabihin mo sa akin kung ano na ang malinaw at ano ang magagawa ko batay sa balitang ito.",
+  "st_pending": "Hindi pa opisyal na nailalathala",
+  "f_pub": "Petsa ng opisyal na paglalathala"
  },
  "vi": {
   "intro": "Cập nhật từ 9 nguồn chính thức của chính phủ Hoa Kỳ: USCIS, DHS, Federal Register (Công báo Liên bang), tòa án di trú (EOIR), Bộ Ngoại giao (bao gồm Visa Bulletin), Nhà Trắng, ICE, CBP và Quốc hội. Mỗi tin đều ghi rõ tình trạng và có liên kết đến bản gốc chính thức.",
@@ -312,7 +328,9 @@
   "ai_hint": "Chọn một AI: nó sẽ mở trong thẻ mới với câu hỏi này. Với Gemini và Grok, câu hỏi được sao chép trước, hãy dán vào đó.",
   "ai_copied": "Đã sao chép câu hỏi. Hãy dán vào cuộc trò chuyện.",
   "ai_note": "Câu trả lời của AI không phải là tư vấn pháp lý. Nguồn chính thức mới có giá trị; hãy hỏi luật sư về hồ sơ của bạn.",
-  "ai_tail": "Hãy cho tôi biết điều gì đã rõ và tôi có thể làm gì dựa trên tin này."
+  "ai_tail": "Hãy cho tôi biết điều gì đã rõ và tôi có thể làm gì dựa trên tin này.",
+  "st_pending": "Chưa được công bố chính thức",
+  "f_pub": "Ngày công bố chính thức"
  },
  "ko": {
   "intro": "미국 정부의 9개 공식 출처에서 나온 새 소식: USCIS, DHS, Federal Register(연방 관보), 이민 법원(EOIR), 국무부(Visa Bulletin 포함), 백악관, ICE, CBP, 의회. 각 뉴스에는 현재 상태와 공식 원문 링크가 있습니다.",
@@ -347,7 +365,9 @@
   "ai_hint": "AI를 선택하세요: 이 질문과 함께 새 탭에서 열립니다. Gemini와 Grok은 질문이 먼저 복사되니 그곳에 붙여 넣으세요.",
   "ai_copied": "질문이 복사되었습니다. 채팅에 붙여 넣으세요.",
   "ai_note": "AI의 답변은 법률 자문이 아닙니다. 공식 출처가 기준이며, 본인 사건은 변호사에게 문의하세요.",
-  "ai_tail": "이미 분명한 것은 무엇이고 이 뉴스를 바탕으로 내가 무엇을 할 수 있는지 알려 줘."
+  "ai_tail": "이미 분명한 것은 무엇이고 이 뉴스를 바탕으로 내가 무엇을 할 수 있는지 알려 줘.",
+  "st_pending": "아직 공식 게재 전",
+  "f_pub": "공식 게재일"
  },
  "ht": {
   "intro": "Nouvo enfòmasyon ki soti nan 9 sous ofisyèl gouvènman Etazini: USCIS, DHS, Federal Register, tribinal imigrasyon yo (EOIR), Depatman Deta (ansanm ak Visa Bulletin), Mezon Blanch, ICE, CBP ak Kongrè a. Chak nouvèl montre estati li epi li gen yon lyen pou orijinal ofisyèl la.",
@@ -382,7 +402,9 @@
   "ai_hint": "Chwazi yon AI: l ap louvri nan yon nouvo onglè ak kesyon sa a. Pou Gemini ak Grok, kesyon an kopye anvan, kole l la.",
   "ai_copied": "Kesyon an kopye. Kole l nan chat la.",
   "ai_note": "Repons yon AI se pa konsèy legal. Se sous ofisyèl la ki konte; mande yon avoka pou ka ou.",
-  "ai_tail": "Di m sa ki deja klè ak sa m ka fè sou baz nouvèl sa a."
+  "ai_tail": "Di m sa ki deja klè ak sa m ka fè sou baz nouvèl sa a.",
+  "st_pending": "Poko pibliye ofisyèlman",
+  "f_pub": "Dat piblikasyon ofisyèl"
  },
  "uk": {
   "intro": "Нове з 9 офіційних джерел уряду США: USCIS, DHS, Federal Register (Федеральний реєстр), імміграційні суди (EOIR), Держдепартамент (зокрема Visa Bulletin), Білий дім, ICE, CBP і Конгрес. У кожної новини вказано статус і є посилання на офіційний оригінал.",
@@ -417,7 +439,9 @@
   "ai_hint": "Виберіть AI: він відкриється в новій вкладці з цим питанням. Для Gemini і Grok питання спершу копіюється, вставте його там.",
   "ai_copied": "Питання скопійовано. Вставте його в чат.",
   "ai_note": "Відповідь AI не є юридичною консультацією. Чинним є офіційне джерело; щодо своєї справи запитайте адвоката.",
-  "ai_tail": "Розкажи, що вже зрозуміло і що я можу зробити на підставі цієї новини."
+  "ai_tail": "Розкажи, що вже зрозуміло і що я можу зробити на підставі цієї новини.",
+  "st_pending": "Ще не опубліковано офіційно",
+  "f_pub": "Офіційна публікація"
  },
  "pt": {
   "intro": "Novidades de 9 fontes oficiais do governo dos EUA: USCIS, DHS, o Federal Register, os tribunais de imigração (EOIR), o Departamento de Estado (incluindo o Visa Bulletin), a Casa Branca, ICE, CBP e o Congresso. Cada notícia mostra o seu status e tem um link para o original oficial.",
@@ -452,7 +476,9 @@
   "ai_hint": "Escolha uma IA: ela abre em uma nova aba com esta pergunta. No Gemini e no Grok a pergunta é copiada antes; cole-a lá.",
   "ai_copied": "Pergunta copiada. Cole no chat.",
   "ai_note": "A resposta de uma IA não é aconselhamento jurídico. Vale a fonte oficial; pergunte a um advogado sobre o seu caso.",
-  "ai_tail": "Diga-me o que já está claro e o que posso fazer com base nesta notícia."
+  "ai_tail": "Diga-me o que já está claro e o que posso fazer com base nesta notícia.",
+  "st_pending": "Ainda não publicado oficialmente",
+  "f_pub": "Data de publicação oficial"
  },
  "bn": {
   "intro": "মার্কিন সরকারের ৯টি সরকারি সূত্র থেকে নতুন খবর: USCIS, DHS, Federal Register (ফেডারেল রেজিস্টার), অভিবাসন আদালত (EOIR), পররাষ্ট্র দপ্তর (Visa Bulletin সহ), হোয়াইট হাউস, ICE, CBP এবং কংগ্রেস। প্রতিটি খবরে তার অবস্থা লেখা আছে এবং সরকারি মূল লেখার লিংক আছে।",
@@ -487,6 +513,8 @@
   "ai_hint": "একটি AI বেছে নিন: এই প্রশ্নসহ নতুন ট্যাবে খুলবে। Gemini ও Grok-এর জন্য প্রশ্নটি আগে কপি হয়, সেখানে পেস্ট করুন।",
   "ai_copied": "প্রশ্ন কপি হয়েছে। চ্যাটে পেস্ট করুন।",
   "ai_note": "AI-এর উত্তর আইনি পরামর্শ নয়। সরকারি সূত্রই গ্রহণযোগ্য; আপনার মামলা নিয়ে আইনজীবীকে জিজ্ঞাসা করুন।",
-  "ai_tail": "আমাকে বলো কী ইতিমধ্যে পরিষ্কার এবং এই খবরের ভিত্তিতে আমি কী করতে পারি।"
+  "ai_tail": "আমাকে বলো কী ইতিমধ্যে পরিষ্কার এবং এই খবরের ভিত্তিতে আমি কী করতে পারি।",
+  "st_pending": "এখনও আনুষ্ঠানিকভাবে প্রকাশিত হয়নি",
+  "f_pub": "আনুষ্ঠানিক প্রকাশের তারিখ"
  }
 }

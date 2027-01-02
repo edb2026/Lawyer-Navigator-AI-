@@ -9,7 +9,7 @@ Code: `news/enrich.py` (fetchers, status, topics, cancellations) called by `news
 |---|---|
 | USCIS | USCIS "All News" RSS (`uscis.gov/news/rss-feed/59144`, fallback: News Releases feed mirror) + Federal Register documents from USCIS |
 | DHS | Federal Register documents from DHS, immigration-related only |
-| Federal Register | API `federalregister.gov/api/v1/documents.json`: final rules, proposed rules, notices, presidential documents |
+| Federal Register | API `federalregister.gov/api/v1/documents.json`: final rules, proposed rules, notices, presidential documents; plus **public inspection** (`/api/v1/public-inspection-documents/current.json`) with the same agency and immigration filter, taken early (owner's ask 2027-01-02) |
 | EOIR (immigration courts) | Federal Register documents from EOIR (EOIR has no news feed) |
 | State Department | Visa Bulletin page (current and coming month's bulletin) + Federal Register visa documents, immigration-related only |
 | White House | presidential actions feed (`whitehouse.gov/presidential-actions/feed/`) + presidential documents in the Federal Register, immigration-related only (the same order from both is shown once) |
@@ -56,3 +56,16 @@ with "Explain this news to me again in simple words" (visitor's language) + the 
 ChatGPT (`chatgpt.com/?q=`), Claude (`claude.ai/new?q=`), Microsoft Copilot (`copilot.microsoft.com/?q=`) and Perplexity (`perplexity.ai/search/new?q=`) get the question prefilled.
 Gemini and Grok have no documented web link that prefills a question, so the question is copied to the clipboard and the site opens; the visitor pastes it.
 The box always shows "an AI's answer is not legal advice; the official source counts". Item titles also link to the official source.
+
+
+## Not yet officially published (public inspection)
+
+Federal Register documents are often readable on public inspection a day or more before their formal publication date.
+Since 2027-01-02 the news run takes them early: `enrich.fetch_fr_pi()` reads the public inspection list with the same
+agencies (USCIS, EOIR, ICE in full; DHS, CBP, State immigration-related only; presidential documents immigration-related
+only). Any Federal Register item whose publication date is later than today gets `"pending": true` in `news/items.json`
+and, on the site and in the app, the badge "⏳ Not yet officially published" (`st_pending`, 14 languages) and the line
+"Official publication date: <date>" (`f_pub`). The item keeps the id `fr:<document number>`, so when the document is
+formally published the Federal Register record (with its abstract, dates and the federalregister.gov/documents link)
+replaces the public inspection record: no duplicate. The badge disappears by itself on the publication date.
+The newsletter should show the same badge for items with `"pending": true`.

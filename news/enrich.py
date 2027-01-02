@@ -34,6 +34,8 @@ from datetime import date, datetime, timezone
 from email.utils import parsedate_to_datetime
 
 FR_API = "https://www.federalregister.gov/api/v1/documents.json"
+# Documents on public inspection: filed and readable, but formally published in the Federal Register on a later day.
+FR_PI_API = "https://www.federalregister.gov/api/v1/public-inspection-documents/current.json"
 FR_FIELDS = ["title", "abstract", "html_url", "publication_date", "type", "document_number", "agencies",
              "effective_on", "comments_close_on", "signing_date", "dates", "regulation_id_numbers", "docket_ids",
              "subtype"]
@@ -195,6 +197,46 @@ def fetch_fr_all(get, text, official):
         out += docs
     return out
 
+
+
+def fetch_fr_pi(get, text, official):
+    """Federal Register documents on public inspection (owner's ask 2027-01-02: take them early). Same agencies and
+    immigration filter as the published ones. They carry the same id ("fr:" + document number), so once the document
+    is formally published the Federal Register record replaces this one (no duplicate)."""
+    out = []
+    try:
+        data = json.loads(get(FR_PI_API))
+    except Exception as ex:
+        print(f"Federal Register public inspection failed: {ex}", file=sys.stderr)
+        return out
+    kinds = {"Rule": "fr_rule", "Proposed Rule": "fr_prorule", "Notice": "fr_notice", "Presidential Document": "fr_presdocu"}
+    core, wide = set(CORE), set(WIDE)
+    for r in data.get("results", []):
+        kind = kinds.get(r.get("type"))
+        url = r.get("html_url") or ""
+        if not (kind and r.get("title") and r.get("document_number") and official(url)):
+            continue
+        slugs = {a.get("slug") for a in r.get("agencies") or [] if isinstance(a, dict)}
+        title = text(r["title"], 300)
+        if kind == "fr_presdocu":
+            ok = imm(title, title)
+        elif slugs & core:
+            ok = True
+        elif slugs & wide:
+            ok = imm(title, title)
+        else:
+            ok = False
+        if not ok:
+            continue
+        ags = [code for slug, code in AGENCY.items() if slug in slugs]
+        pub = r.get("publication_date") or ""
+        out.append({"id": "fr:" + r["document_number"], "source": kind, "title": title, "url": url,
+                    "date": pub, "summary": "", "pi": True,
+                    "agency": ("wh" if kind == "fr_presdocu" else (ags[0] if ags else "")),
+                    "fr": {"eff": None, "comments": None, "signed": None, "dates": "", "rin": [],
+                           "docket": r.get("docket_numbers") or [], "subtype": ""}})
+    print(f"Federal Register public inspection: {len(out)} items", file=sys.stderr)
+    return out
 
 def rss_items(get, url):
     root = ET.fromstring(get(url))
@@ -398,6 +440,8 @@ def enrich(items, today):
     for i in items:
         if i.get("summary") and GOVINFO_BOILER.search(i["summary"]):
             i["summary"] = ""
+        # Federal Register: not formally published yet (public inspection, or an issue dated later than today)
+        i["pending"] = bool(i["source"].startswith("fr_") and i.get("date", "") > today)
         i.pop("later", None)
         own_status(i, today)
         i["topics"] = topics(i)

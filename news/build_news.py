@@ -176,7 +176,10 @@ def item_html(i, L, T, topic_names, title, summary, inner_lang, tr):
     h = (f'<span class="muted">{e(i["date"])} · {e(src_label(i, T, L))}</span> '
          f'<span class="nst">{e(L["st_" + st])}</span>'
          + (f' <span class="nst court">⚖ {e(L["st_court"])}</span>' if i.get("court") and st != "blocked" else "")
+         + (f' <span class="nst pend">⏳ {e(L["st_pending"])}</span>' if i.get("pending") else "")
          + f'<br><b{inner_lang}><a class="ntitle" href="{e(i["url"])}" rel="noopener">{e(title)}</a></b>')
+    if i.get("pending"):
+        h += row("f_pub", f'<b>{e(i["date"])}</b>')
     if summary:
         h += row("f_what", e(summary), inner_lang)
     if i.get("eff"):
@@ -243,7 +246,7 @@ li b{{color:#f4ecd6}}.note{{background:rgba(227,180,91,.1);border:1px solid rgba
 .muted{{color:#a39d8c;font-size:.9rem}}.fl{{color:#a39d8c}}.f{{display:inline-block;margin-top:4px}}
 .nst{{display:inline-block;font-size:.78rem;font-weight:700;padding:1px 8px;border-radius:999px;background:#2a2f3c;color:#ece7da;vertical-align:1px}}
 .st-proposed .nst{{background:#3b3420;color:#f0d68f}}.st-adopted .nst{{background:#1e3350;color:#9cc6ff}}.st-in_effect .nst{{background:#1c3b28;color:#8fe0a8}}
-.st-rescinded .nst,.st-paused .nst,.st-blocked .nst{{background:#4a1f1f;color:#ffb4a8}}.nst.court{{background:#2a2f3c!important;color:#e6c87a!important}}
+.st-rescinded .nst,.st-paused .nst,.st-blocked .nst{{background:#4a1f1f;color:#ffb4a8}}.nst.court{{background:#2a2f3c!important;color:#e6c87a!important}}.nst.pend{{background:#3a2a10!important;color:#ffcf70!important}}
 .ntitle{{color:#f4ecd6}}.aiask{{margin-top:8px}}.aih{{font-weight:700;color:#f4ecd6;font-size:1rem}}
 .aibox{{margin-top:8px;padding:10px 12px;border:1px solid #2a2f3c;border-radius:10px;display:flex;flex-direction:column;gap:6px;font-size:.92rem}}
 .ailist{{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}}.aib{{display:block;text-align:center;padding:10px;border-radius:10px;border:1px solid #c9a24a;background:#151922;color:#e6c87a;font-weight:600;font:inherit;text-decoration:none;cursor:pointer;min-height:44px}}
@@ -297,7 +300,7 @@ def main():
     args = ap.parse_args()
     old = json.load(open(ITEMS, encoding="utf-8")) if os.path.exists(ITEMS) else []
     today = datetime.now(timezone.utc).date().isoformat()
-    new = [] if args.no_fetch else (fetch_uscis() + enrich.fetch_fr_all(get, text, official) + enrich.fetch_wh(get, text, official)
+    new = [] if args.no_fetch else (fetch_uscis() + enrich.fetch_fr_pi(get, text, official) + enrich.fetch_fr_all(get, text, official) + enrich.fetch_wh(get, text, official)
                                     + enrich.fetch_vb(get, official, today) + enrich.fetch_congress(get, text, official))
     items = merge(old, new)
     items = [i for i in items if not enrich.old_congress(i.get("id", ""))]
