@@ -1960,7 +1960,7 @@ const cgSenate = st => `https://www.senate.gov/senators/senators-contact.htm?Sta
 let CG_ZIP = null, cgLoading = null;
 function cgLoad() {   // the ZIP table is large, so it loads only on this page
   if (window.CONGRESS) return Promise.resolve(window.CONGRESS);
-  if (!cgLoading) cgLoading = new Promise(res => { const s = document.createElement("script"); s.src = "congress.js?v=" + (document.querySelector('script[src*="app.js"]')?.src.split("v=")[1] || "1"); s.onload = () => res(window.CONGRESS || null); s.onerror = () => { cgLoading = null; res(null); }; document.head.appendChild(s); });
+  if (!cgLoading) cgLoading = new Promise(res => { const s = document.createElement("script"); s.src = "app/congress.js?v=" + (document.querySelector('script[src*="app.js"]')?.src.split("v=")[1] || "1"); s.onload = () => res(window.CONGRESS || null); s.onerror = () => { cgLoading = null; res(null); }; document.head.appendChild(s); });
   return cgLoading;
 }
 function cgZipIndex() {
