@@ -114,7 +114,7 @@ textarea{min-height:110px;resize:vertical}
 </div>
 <script src="/app/countries.js"></script>
 <script src="cc-i18n.js?v=7"></script>
-<script src="sample-ukraine-religion.js?v=2"></script>
+<script src="sample-ukraine-religion.js?v=3"></script>
 <script>
 (function(){
 var UI=window.CC_UI,LANGS=window.CC_LANGS;
@@ -150,7 +150,7 @@ function renderReport(){
   var p1=document.getElementById("pdf1"),p2=document.getElementById("pdf2"),r=rl(),o=r==="ru"?"en":"ru";
   p1.textContent=u["pdf_"+r];p1.href="sample-ukraine-religion-"+r+".pdf";
   p2.textContent=u["pdf_"+o];p2.href="sample-ukraine-religion-"+o+".pdf";
-  h+='<h2 style="margin-top:0">'+esc(t.doc_title)+'</h2><p class="src">'+esc(t.doc_sub)+'</p>';
+  h+='<h2 style="margin-top:0">'+esc(t.doc_title)+'</h2><p class="src">'+esc(t.doc_sub).replace(/\n/g,"<br>")+'</p>';
   h+='<dl class="req">'+t.req.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join("")+'</dl>';
   h+='<div class="legal"><b>'+esc(t.legal)+'</b><p>'+esc(t.indep)+'</p></div>';
   h+='<h2>'+esc(t.sum_h)+'</h2>'+t.summary.map(function(p){return '<p>'+esc(p)+'</p>'}).join("");
