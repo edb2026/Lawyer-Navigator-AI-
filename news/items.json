@@ -29,7 +29,8 @@
   "court": false,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-9a549f2819"
  },
  {
   "id": "https://www.govinfo.gov/app/details/BILLS-119hr11605ih",
@@ -45,7 +46,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-c4327a3fab"
  },
  {
   "id": "vb:2027-01-01",
@@ -64,7 +66,8 @@
   "court": false,
   "topics": [
    "visa_bulletin"
-  ]
+  ],
+  "anchor": "n-0d173ded62"
  },
  {
   "id": "vb:2026-12-01",
@@ -83,7 +86,8 @@
   "court": false,
   "topics": [
    "visa_bulletin"
-  ]
+  ],
+  "anchor": "n-fc452a9551"
  },
  {
   "id": "fr:2026-26241",
@@ -112,7 +116,8 @@
   "court": false,
   "topics": [
    "eb"
-  ]
+  ],
+  "anchor": "n-771dcc1138"
  },
  {
   "id": "fr:2026-26175",
@@ -137,7 +142,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-e63d4ce2e6"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/hsi-uscis-interagency-partners-conduct-stem-opt-compliance-operation-in-national-capital-region",
@@ -155,7 +161,8 @@
   "topics": [
    "work",
    "students"
-  ]
+  ],
+  "anchor": "n-39aa397bbe"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/department-of-justice-files-case-in-us-alien-terrorist-removal-court-to-deport-iraqi-alien-who-led",
@@ -173,7 +180,8 @@
   "topics": [
    "asylum",
    "court"
-  ]
+  ],
+  "anchor": "n-208291a84b"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-updates-naturalization-application-to-collect-additional-vetting-information",
@@ -191,7 +199,8 @@
   "topics": [
    "citizenship",
    "fees_forms"
-  ]
+  ],
+  "anchor": "n-4775d48d67"
  },
  {
   "id": "fr:2026-25758",
@@ -223,7 +232,8 @@
   "court": false,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-9724f4f69a"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/dhs-terminates-temporary-protected-status-for-sudan",
@@ -240,7 +250,8 @@
   "court": false,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-d2afc5c7e8"
  },
  {
   "id": "fr:2026-25329",
@@ -272,7 +283,8 @@
   "court": false,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-6eb7f61c72"
  },
  {
   "id": "fr:2026-25257",
@@ -305,7 +317,8 @@
   "court": false,
   "topics": [
    "work"
-  ]
+  ],
+  "anchor": "n-8e88356ce8"
  },
  {
   "id": "fr:2026-25224",
@@ -337,7 +350,8 @@
   "topics": [
    "family",
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-b0c58e75a8"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-temporary-protected-status-for-lebanon",
@@ -354,7 +368,8 @@
   "court": false,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-7edaaf5beb"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-chain-migration-loopholes-prone-to-fraud-and-abuse-threats-to-national-security",
@@ -372,7 +387,8 @@
   "topics": [
    "family",
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-5de7899560"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-updated-guidance-on-address-reporting-requirements",
@@ -387,7 +403,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-1f35a77bec"
  },
  {
   "id": "fr:2026-24768",
@@ -414,7 +431,8 @@
   "court": false,
   "topics": [
    "visitors"
-  ]
+  ],
+  "anchor": "n-799f91ea27"
  },
  {
   "id": "fr:2026-23320",
@@ -446,7 +464,8 @@
   "court": false,
   "topics": [
    "court"
-  ]
+  ],
+  "anchor": "n-567354ec56"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/under-president-trumps-leadership-uscis-takes-unprecedented-22-million-enforcement-actions",
@@ -461,7 +480,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-b87180cb69"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/litigation-related-update-sileiri-doe-class-members-may-request-reopening-or-reconsideration-of-an",
@@ -480,7 +500,8 @@
    "visitors",
    "tps_parole",
    "fees_forms"
-  ]
+  ],
+  "anchor": "n-fe1a960cbc"
  },
  {
   "id": "fr:2026-21024",
@@ -513,7 +534,8 @@
   "court": false,
   "topics": [
    "court"
-  ]
+  ],
+  "anchor": "n-c8c6ee6deb"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/justice-department-moves-to-strip-citizenship-from-40-criminals-in-largest-single-period-filing",
@@ -530,7 +552,8 @@
   "court": false,
   "topics": [
    "citizenship"
-  ]
+  ],
+  "anchor": "n-e65f8ec603"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-opens-asylum-office-in-charlotte",
@@ -547,7 +570,8 @@
   "court": false,
   "topics": [
    "asylum"
-  ]
+  ],
+  "anchor": "n-201e5bf80a"
  },
  {
   "id": "fr:2026-20318",
@@ -574,7 +598,8 @@
   "court": false,
   "topics": [
    "asylum"
-  ]
+  ],
+  "anchor": "n-f20581d2d8"
  },
  {
   "id": "fr:2026-20186",
@@ -601,7 +626,8 @@
   "court": false,
   "topics": [
    "fees_forms"
-  ]
+  ],
+  "anchor": "n-62fb08fbd8"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-announces-fy-2027-inflation-increase-for-certain-immigration-related-fees",
@@ -618,7 +644,8 @@
   "court": false,
   "topics": [
    "fees_forms"
-  ]
+  ],
+  "anchor": "n-a181a341e6"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-adjusts-eb-5-fees-to-cover-program-costs-and-strengthen-integrity-measures",
@@ -636,7 +663,8 @@
   "topics": [
    "eb",
    "fees_forms"
-  ]
+  ],
+  "anchor": "n-d0ab521858"
  },
  {
   "id": "fr:2026-19841",
@@ -666,7 +694,8 @@
   "topics": [
    "court",
    "fees_forms"
-  ]
+  ],
+  "anchor": "n-f45b8fa397"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/romanian-alien-admits-conspiring-to-commit-marriage-fraud",
@@ -683,7 +712,8 @@
   "court": false,
   "topics": [
    "citizenship"
-  ]
+  ],
+  "anchor": "n-5ba2579d74"
  },
  {
   "id": "fr:2026-19555",
@@ -710,7 +740,8 @@
   "court": false,
   "topics": [
    "work"
-  ]
+  ],
+  "anchor": "n-28f399dfa1"
  },
  {
   "id": "fr:2026-19554",
@@ -738,7 +769,8 @@
   "topics": [
    "work",
    "visitors"
-  ]
+  ],
+  "anchor": "n-d7d87c73d1"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/department-of-justice-removes-alien-terrorist-in-first-use-of-united-states-alien-terrorist-removal",
@@ -753,7 +785,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-c5eb3f729e"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-reaches-h-2b-cap-for-first-half-of-fy-2027",
@@ -770,7 +803,8 @@
   "court": false,
   "topics": [
    "work"
-  ]
+  ],
+  "anchor": "n-04fd05d166"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/dhs-announces-rule-for-certain-children-born-in-the-united-states-to-foreign-government-employees",
@@ -785,7 +819,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-f27fc92261"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/court-order-on-diversity-immigrant-visa-program-hold-policy",
@@ -802,7 +837,8 @@
   "court": true,
   "topics": [
    "greencard_lottery"
-  ]
+  ],
+  "anchor": "n-55ed6752e8"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-opens-new-international-field-office-in-ethiopia-to-support-fraud-prevention",
@@ -817,7 +853,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-c857c586ce"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/recent-court-order-on-hold-policies",
@@ -832,7 +869,8 @@
   "comments": null,
   "signed": null,
   "court": true,
-  "topics": []
+  "topics": [],
+  "anchor": "n-29bba39c19"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-proposes-additional-h-1b-fee",
@@ -850,7 +888,8 @@
   "topics": [
    "work",
    "fees_forms"
-  ]
+  ],
+  "anchor": "n-e78324a9cc"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-to-publish-new-edition-of-form-i-485-older-editions-will-be-rejected-starting-sept-18",
@@ -867,7 +906,8 @@
   "court": false,
   "topics": [
    "fees_forms"
-  ]
+  ],
+  "anchor": "n-7240aa75c8"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-issues-guidance-on-making-public-charge-inadmissibility-determination",
@@ -882,7 +922,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-9946e90074"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/denaturalization-case-filed-against-man-who-procured-us-citizenship-under-false-identity",
@@ -899,7 +940,8 @@
   "court": false,
   "topics": [
    "citizenship"
-  ]
+  ],
+  "anchor": "n-ef33167299"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/justice-department-files-record-25-denaturalization-cases-against-naturalized-criminals-including",
@@ -916,7 +958,8 @@
   "court": false,
   "topics": [
    "citizenship"
-  ]
+  ],
+  "anchor": "n-5c7e27ecb2"
  },
  {
   "id": "fr:2026-16403",
@@ -943,7 +986,8 @@
   "court": false,
   "topics": [
    "citizenship"
-  ]
+  ],
+  "anchor": "n-d6beda0b4b"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-to-require-electronic-filing-of-forms-strengthening-national-security",
@@ -958,7 +1002,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-8ad2429de0"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-to-reduce-frivolous-immigration-benefits-requests-by-reinforcing-evidence-standards",
@@ -973,7 +1018,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-ed7b545c62"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-announces-rule-change-to-asylum-system-to-reduce-backlog",
@@ -990,7 +1036,8 @@
   "court": false,
   "topics": [
    "asylum"
-  ]
+  ],
+  "anchor": "n-58a27d1ec1"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-and-department-of-justice-announce-move-to-revoke-us-citizenship-from-10-naturalized-criminals",
@@ -1007,7 +1054,8 @@
   "court": false,
   "topics": [
    "citizenship"
-  ]
+  ],
+  "anchor": "n-332469a438"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-reaches-fiscal-year-2027-h-1b-cap",
@@ -1024,7 +1072,8 @@
   "court": false,
   "topics": [
    "work"
-  ]
+  ],
+  "anchor": "n-fce0e1f377"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/us-citizenship-and-immigration-services-rescinds-2022-public-charge-regulation",
@@ -1039,7 +1088,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-c7ff0f7497"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-opens-asylum-office-in-atlanta",
@@ -1056,7 +1106,8 @@
   "court": false,
   "topics": [
    "asylum"
-  ]
+  ],
+  "anchor": "n-183b0b4e2f"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/important-notice-for-clients-of-former-immigration-attorney-alexandra-lozano",
@@ -1071,7 +1122,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-214901200c"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/justice-department-moves-to-strip-us-citizenship-from-17-naturalized-sex-offenders-fraudsters-drug",
@@ -1088,7 +1140,8 @@
   "court": false,
   "topics": [
    "citizenship"
-  ]
+  ],
+  "anchor": "n-39429657dd"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/court-order-on-hold-policies",
@@ -1103,7 +1156,8 @@
   "comments": null,
   "signed": null,
   "court": true,
-  "topics": []
+  "topics": [],
+  "anchor": "n-a7877cde21"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-opens-asylum-office-in-san-antonio",
@@ -1120,7 +1174,8 @@
   "court": false,
   "topics": [
    "asylum"
-  ]
+  ],
+  "anchor": "n-772d42ab51"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/dhs-automatically-extends-temporary-protected-status-for-lebanon",
@@ -1137,7 +1192,8 @@
   "court": false,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-25b2bc4ec4"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/us-citizenship-and-immigration-services-will-grant-adjustment-of-status-only-in-extraordinary",
@@ -1154,7 +1210,8 @@
   "court": true,
   "topics": [
    "court"
-  ]
+  ],
+  "anchor": "n-afdc755ce3"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-and-doj-take-steps-to-denaturalize-12-individuals-for-concealing-terrorist-support-war-crimes",
@@ -1171,7 +1228,8 @@
   "court": false,
   "topics": [
    "citizenship"
-  ]
+  ],
+  "anchor": "n-303231daa6"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/cap-reached-for-second-allocation-of-returning-worker-h-2b-visas-for-fiscal-year-2026",
@@ -1188,7 +1246,8 @@
   "court": false,
   "topics": [
    "work"
-  ]
+  ],
+  "anchor": "n-c188f9f1de"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/justice-department-files-case-to-revoke-us-citizenship-of-mastermind-behind-multimillion-dollar-tax",
@@ -1205,7 +1264,8 @@
   "court": false,
   "topics": [
    "citizenship"
-  ]
+  ],
+  "anchor": "n-15bff114b2"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/fy-2027-h-1b-initial-registration-selection-process-completed",
@@ -1222,7 +1282,8 @@
   "court": false,
   "topics": [
    "work"
-  ]
+  ],
+  "anchor": "n-8c82cea4f0"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/update-on-uscis-strengthened-screening-and-vetting",
@@ -1237,7 +1298,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-ecaf28fac2"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-reaches-h-2b-cap-for-second-half-of-fy-2026-and-filing-dates-now-available-for-supplemental",
@@ -1254,7 +1316,8 @@
   "court": false,
   "topics": [
    "work"
-  ]
+  ],
+  "anchor": "n-ec7da24a6e"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-temporary-protected-status-for-yemen-0",
@@ -1271,7 +1334,8 @@
   "court": false,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-cc6158a557"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/salvadoran-child-molester-in-north-carolina-denaturalized-and-ordered-deported",
@@ -1289,7 +1353,8 @@
   "topics": [
    "citizenship",
    "court"
-  ]
+  ],
+  "anchor": "n-a0a4773fa2"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-plays-key-role-in-denaturalization-process-to-begin-for-former-mayor-of-the-city-of-north",
@@ -1306,7 +1371,8 @@
   "court": false,
   "topics": [
    "citizenship"
-  ]
+  ],
+  "anchor": "n-6d7b70e802"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-proposes-rule-to-prioritize-americans-safety-by-strengthening-screening-of-asylum-seekers",
@@ -1323,7 +1389,8 @@
   "court": false,
   "topics": [
    "asylum"
-  ]
+  ],
+  "anchor": "n-b758d9dbb1"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-temporary-protected-status-for-yemen",
@@ -1340,7 +1407,8 @@
   "court": false,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-e6ff7966c9"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/cap-reached-for-first-allocation-of-returning-worker-h-2b-visas-fy-2026",
@@ -1357,7 +1425,8 @@
   "court": false,
   "topics": [
    "work"
-  ]
+  ],
+  "anchor": "n-e0c0eac9c1"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/fy-2027-h-1b-cap-initial-registration-period-opens-on-march-4",
@@ -1374,7 +1443,8 @@
   "court": false,
   "topics": [
    "work"
-  ]
+  ],
+  "anchor": "n-dfe5f4944b"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-reduces-wait-times-for-thousands-of-religious-workers-abroad",
@@ -1389,7 +1459,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-6bac7ebe9a"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/homeland-security-terminates-somalias-temporary-protected-status-designation",
@@ -1406,7 +1477,8 @@
   "court": false,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-14a0681c01"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-launches-landmark-uscis-fraud-investigation-in-minnesota",
@@ -1423,7 +1495,8 @@
   "court": false,
   "topics": [
    "asylum"
-  ]
+  ],
+  "anchor": "n-b3a9e1a5f1"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-to-increase-premium-processing-fees",
@@ -1440,7 +1513,8 @@
   "court": false,
   "topics": [
    "fees_forms"
-  ]
+  ],
+  "anchor": "n-93cacfd885"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/dhs-doj-announce-rule-to-bar-asylum-for-aliens-who-pose-security-threats-and-public-health-risks",
@@ -1457,7 +1531,8 @@
   "court": false,
   "topics": [
    "asylum"
-  ]
+  ],
+  "anchor": "n-74e4ac233a"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-changes-process-for-awarding-h-1b-work-visas-to-better-protect-american-workers",
@@ -1474,7 +1549,8 @@
   "court": false,
   "topics": [
    "work"
-  ]
+  ],
+  "anchor": "n-6b345df8bc"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/making-america-safe-again-us-citizenship-and-immigration-services-end-of-year-review-demonstrates",
@@ -1489,7 +1565,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-583850f156"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-restores-integrity-to-the-vawa-domestic-abuse-program-after-finding-rampant-fraud",
@@ -1504,7 +1581,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-c595cefe77"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-clarifies-requirements-for-professional-athletes",
@@ -1519,7 +1597,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-94d98db470"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-announces-the-termination-of-temporary-protected-status-for-ethiopia",
@@ -1536,7 +1615,8 @@
   "court": false,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-c72c449e75"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/new-photo-policy-helps-prevent-immigration-fraud-through-enhanced-identity-verification",
@@ -1551,7 +1631,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-fbce1973d3"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/dhs-ends-the-abuse-of-the-humanitarian-parole-process-and-terminates-family-reunification-parole",
@@ -1569,7 +1650,8 @@
   "topics": [
    "family",
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-d88fac85f0"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/us-citizenship-and-immigration-services-establishes-new-center-to-strengthen-immigration-screening",
@@ -1584,7 +1666,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-e97875daae"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-updates-policy-on-biometrics-for-detainees",
@@ -1599,7 +1682,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-5a0995835f"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-increases-screening-vetting-of-aliens-working-in-us",
@@ -1616,7 +1700,8 @@
   "court": false,
   "topics": [
    "work"
-  ]
+  ],
+  "anchor": "n-3cfb3f2615"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-implements-additional-national-security-measures-in-the-wake-of-national-guard-shooting-by",
@@ -1631,7 +1716,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-0fd5010780"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/dhs-terminates-temporary-protected-status-for-haiti",
@@ -1648,7 +1734,8 @@
   "court": false,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-92379099fa"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-terminating-temporary-protected-status-for-burma",
@@ -1665,7 +1752,8 @@
   "court": false,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-f7250d86c8"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-announces-fy-2026-inflation-increase-for-certain-immigration-related-fees",
@@ -1682,7 +1770,8 @@
   "court": false,
   "topics": [
    "fees_forms"
-  ]
+  ],
+  "anchor": "n-4b406cdc01"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/court-order-on-partial-stay-of-dhs-2024-uscis-fee-rule",
@@ -1700,7 +1789,8 @@
   "topics": [
    "eb",
    "fees_forms"
-  ]
+  ],
+  "anchor": "n-c648440870"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-strengthens-integrity-in-nations-immigration-system-returns-to-commonsense-legal-immigration",
@@ -1715,7 +1805,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-290b46f6b2"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-received-35000-applications-for-homeland-defenders-most-for-any-job-in-agency-history",
@@ -1730,7 +1821,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-21f65154e0"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/dhs-terminates-designation-of-south-sudan-for-temporary-protected-status",
@@ -1747,7 +1839,8 @@
   "court": false,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-c08f364f80"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-ends-automatic-extension-of-employment-authorization",
@@ -1764,7 +1857,8 @@
   "court": false,
   "topics": [
    "work"
-  ]
+  ],
+  "anchor": "n-f9163c8ed7"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-to-mandate-electronic-payments-for-applications",
@@ -1779,7 +1873,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-83769af1be"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/presidential-proclamation-on-restriction-on-entry-of-certain-nonimmigrant-workers",
@@ -1797,7 +1892,8 @@
   "topics": [
    "work",
    "visitors"
-  ]
+  ],
+  "anchor": "n-f806f36f32"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-implements-new-immigration-parole-fee-required-by-hr-1",
@@ -1815,7 +1911,8 @@
   "topics": [
    "tps_parole",
    "fees_forms"
-  ]
+  ],
+  "anchor": "n-35fc47179f"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-announces-results-of-operation-twin-shield-a-large-scale-immigration-fraud-investigation",
@@ -1830,7 +1927,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-0874554493"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-streamlines-the-filing-process-for-certain-agricultural-workers",
@@ -1845,7 +1943,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-e06aa720ca"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-updates-guidance-on-military-naturalization",
@@ -1862,7 +1961,8 @@
   "court": false,
   "topics": [
    "citizenship"
-  ]
+  ],
+  "anchor": "n-649e012372"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/h-1b-faq",
@@ -1880,7 +1980,8 @@
   "topics": [
    "work",
    "visitors"
-  ]
+  ],
+  "anchor": "n-25b6b71f91"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/secretary-noem-announces-the-termination-of-temporary-protected-status-for-syria",
@@ -1897,7 +1998,8 @@
   "court": false,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-74487cd5d8"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-unveils-first-changes-to-naturalization-test-in-multi-step-overhaul-of-american-citizenship",
@@ -1914,7 +2016,8 @@
   "court": false,
   "topics": [
    "citizenship"
-  ]
+  ],
+  "anchor": "n-93694bc582"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/on-constitution-day-president-trump-urges-naturalized-citizens-to-honor-and-respect-american-law-and",
@@ -1931,7 +2034,8 @@
   "court": false,
   "topics": [
    "citizenship"
-  ]
+  ],
+  "anchor": "n-2a238007fc"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-reaches-h-2b-cap-for-first-half-of-fiscal-year-2026",
@@ -1948,7 +2052,8 @@
   "court": false,
   "topics": [
    "work"
-  ]
+  ],
+  "anchor": "n-e540600021"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/international-pakistani-con-man-apprehended",
@@ -1963,7 +2068,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-55349c18b4"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/dhs-terminates-2021-designation-of-venezuela-for-temporary-protected-status-sept-05-2025",
@@ -1980,7 +2086,8 @@
   "court": false,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-97a0899b38"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-to-add-special-agents-with-new-law-enforcement-authorities",
@@ -1995,7 +2102,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-a394789077"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-2021-designation-of-venezuela-for-temporary-protected-status",
@@ -2012,7 +2120,8 @@
   "court": false,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-5fa2be5de1"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-to-modernize-fee-payments-with-electronic-funds",
@@ -2029,7 +2138,8 @@
   "court": false,
   "topics": [
    "fees_forms"
-  ]
+  ],
+  "anchor": "n-704780b40c"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-to-enforce-consequences-for-aliens-who-falsify-information",
@@ -2046,7 +2156,8 @@
   "court": false,
   "topics": [
    "citizenship"
-  ]
+  ],
+  "anchor": "n-3eb43e27ba"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-to-consider-anti-americanism-in-immigrant-benefit-requests",
@@ -2063,7 +2174,8 @@
   "court": false,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-a72316ef07"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-assists-federal-operation-targeting-nebraska-human-trafficking-ring-at-area-hotels",
@@ -2078,7 +2190,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-61c86f8507"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-updates-policy-on-cspa-age-calculation",
@@ -2095,7 +2208,8 @@
   "court": false,
   "topics": [
    "visa_bulletin"
-  ]
+  ],
+  "anchor": "n-89d0ed0c4a"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-assists-in-investigation-leading-to-removal-of-fugitive-criminal-predator",
@@ -2110,7 +2224,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-8ead8556f6"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-updating-policy-to-protect-womens-sports",
@@ -2125,7 +2240,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-3ca7a729ba"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-continues-to-put-the-safety-of-americans-first-by-reestablishing-screening-and-vetting",
@@ -2144,7 +2260,8 @@
    "family",
    "asylum",
    "fees_forms"
-  ]
+  ],
+  "anchor": "n-f907abdf52"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-issues-guidance-regarding-family-based-immigration-policy",
@@ -2161,7 +2278,8 @@
   "court": false,
   "topics": [
    "family"
-  ]
+  ],
+  "anchor": "n-a2e7f22170"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-report-uncovers-significant-abuses-in-the-special-immigrant-juvenile-program",
@@ -2176,7 +2294,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-ddc4d26021"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/joseph-b-edlow-begins-service-as-director-of-us-citizenship-and-immigration-services",
@@ -2191,7 +2310,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-c4fb225535"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-updates-fees-based-on-hr-1",
@@ -2208,7 +2328,8 @@
   "court": false,
   "topics": [
    "fees_forms"
-  ]
+  ],
+  "anchor": "n-c5bf43ebd6"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-reaches-fiscal-year-2026-h-1b-cap",
@@ -2225,7 +2346,8 @@
   "court": false,
   "topics": [
    "work"
-  ]
+  ],
+  "anchor": "n-24c7230f8a"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/new-fees-for-certain-immigration-benefit-requests",
@@ -2242,7 +2364,8 @@
   "court": false,
   "topics": [
    "fees_forms"
-  ]
+  ],
+  "anchor": "n-1b22c21cee"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/with-improved-conditions-dhs-ends-tps-for-honduras",
@@ -2259,7 +2382,8 @@
   "court": false,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-ce25b5538a"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-tps-for-nicaragua-it-was-never-meant-to-last-25-years",
@@ -2276,7 +2400,8 @@
   "court": false,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-b3b159ba3e"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-celebrates-independence-day-2025-welcoming-those-who-earned-citizenship-the-right-way",
@@ -2293,7 +2418,8 @@
   "court": false,
   "topics": [
    "citizenship"
-  ]
+  ],
+  "anchor": "n-7e02684c6f"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-haiti-tps-encourages-haitians-to-obtain-lawful-status",
@@ -2310,7 +2436,8 @@
   "court": false,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-145211cb8f"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-updates-guidance-on-validity-of-alien-refugee-and-asylee-marriages",
@@ -2328,7 +2455,8 @@
   "topics": [
    "family",
    "asylum"
-  ]
+  ],
+  "anchor": "n-b62c314a89"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/update-to-policy-on-disability-exceptions-to-naturalization-requirements",
@@ -2346,7 +2474,8 @@
   "topics": [
    "citizenship",
    "fees_forms"
-  ]
+  ],
+  "anchor": "n-9108616b60"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-initiates-removal-proceedings-against-26000-aliens-since-february",
@@ -2363,7 +2492,8 @@
   "court": false,
   "topics": [
    "court"
-  ]
+  ],
+  "anchor": "n-f19bb57c78"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-issues-guidance-regarding-disclosure-of-derogatory-information",
@@ -2378,7 +2508,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-b699b373ba"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-changes-validity-period-for-any-form-i-693-signed-on-or-after-nov-1-2023",
@@ -2395,7 +2526,8 @@
   "court": false,
   "topics": [
    "fees_forms"
-  ]
+  ],
+  "anchor": "n-c3932da3bf"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/president-trump-tells-citizens-to-fiercely-guard-american-way-of-life-in-new-naturalization-ceremony",
@@ -2413,7 +2545,8 @@
   "topics": [
    "family",
    "citizenship"
-  ]
+  ],
+  "anchor": "n-d7caf25ea8"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/litigation-related-update-supreme-court-stay-of-chnv-preliminary-injunction",
@@ -2430,7 +2563,8 @@
   "court": true,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-60458d9411"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/dhs-terminates-temporary-protected-status-for-nepal",
@@ -2447,7 +2581,8 @@
   "court": false,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-856c6ad8a6"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/cbp-ice-and-uscis-to-ramp-up-crackdown-on-visa-overstays-following-boulder-terrorist-attack",
@@ -2462,7 +2597,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-5c28bdfee8"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/dhs-terminates-temporary-protected-status-for-cameroon",
@@ -2479,7 +2615,8 @@
   "court": false,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-592dbb8cbf"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-deploys-common-sense-tools-to-verify-voters",
@@ -2496,7 +2633,8 @@
   "court": false,
   "topics": [
    "citizenship"
-  ]
+  ],
+  "anchor": "n-c794abbdef"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-terminating-temporary-protected-status-for-afghanistan",
@@ -2513,7 +2651,8 @@
   "court": false,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-cde54615cd"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/first-100-days-uscis-delivering-on-making-america-safe-again",
@@ -2530,7 +2669,8 @@
   "court": false,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-0bfcfa5c26"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-assists-with-ice-investigation-that-dismantled-a-nationwide-marriage-fraud-operation",
@@ -2545,7 +2685,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-671850fe6f"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/cap-reached-for-additional-returning-worker-h-2b-visas-for-the-early-second-half-of-fy-2025",
@@ -2562,7 +2703,8 @@
   "court": false,
   "topics": [
    "work"
-  ]
+  ],
+  "anchor": "n-103a914f99"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/dhs-to-begin-screening-aliens-social-media-activity-for-antisemitism",
@@ -2577,7 +2719,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-c472fe7e4d"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-announces-employment-authorization-document-application-procedures-for-certain-hong-kong",
@@ -2594,7 +2737,8 @@
   "court": false,
   "topics": [
    "work"
-  ]
+  ],
+  "anchor": "n-f66b2a6b5b"
  },
  {
   "id": "https://www.uscis.gov/newsroom/news-releases/uscis-updates-policy-to-recognize-two-biological-sexes",
@@ -2609,7 +2753,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-0a2cf2a160"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/fy-2026-h-1b-initial-registration-selection-process-completed",
@@ -2626,7 +2771,8 @@
   "court": false,
   "topics": [
    "work"
-  ]
+  ],
+  "anchor": "n-9091dff23f"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-reaches-h-2b-cap-for-second-half-of-fy-2025-and-filing-dates-now-available-for-supplemental",
@@ -2643,7 +2789,8 @@
   "court": false,
   "topics": [
    "work"
-  ]
+  ],
+  "anchor": "n-3948ca918e"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/uscis-probationary-reinstatements",
@@ -2658,7 +2805,8 @@
   "comments": null,
   "signed": null,
   "court": true,
-  "topics": []
+  "topics": [],
+  "anchor": "n-42dfbfcdb3"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/update-on-tps-for-haiti",
@@ -2675,7 +2823,8 @@
   "court": true,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-ea55e403e2"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/tools-outage",
@@ -2690,7 +2839,8 @@
   "comments": null,
   "signed": null,
   "court": false,
-  "topics": []
+  "topics": [],
+  "anchor": "n-fbf586adde"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/fy-2026-h-1b-cap-initial-registration-period-opens-on-march-7",
@@ -2707,7 +2857,8 @@
   "court": false,
   "topics": [
    "work"
-  ]
+  ],
+  "anchor": "n-64e199b1cc"
  },
  {
   "id": "https://www.uscis.gov/newsroom/alerts/dhs-terminates-the-2023-designation-of-venezuela-for-temporary-protected-status",
@@ -2724,6 +2875,7 @@
   "court": false,
   "topics": [
    "tps_parole"
-  ]
+  ],
+  "anchor": "n-5338081f99"
  }
 ]
