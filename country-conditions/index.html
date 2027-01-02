@@ -108,6 +108,10 @@ textarea{min-height:110px;resize:vertical}
 
   <label class="f" data-t="q_get">6. Как получить отчёт</label>
   <p class="why" data-t="w_get"></p>
+  <div class="help exg"><b data-t="lang_note"></b></div>
+  <label class="f" for="lang2" data-t="lang2" style="margin-top:8px;font-weight:500"></label>
+  <select id="lang2"></select>
+  <p class="hint" data-t="lang_en_only" style="margin-bottom:8px"></p>
   <label class="opt"><input type="radio" name="get" checked><span><span data-t="get1">На экране и в PDF</span><small data-t="get1s">Сразу после сборки, с кнопкой «Скачать PDF»</small></span></label>
 
   <button type="button" class="btn" id="go" data-t="go">Собрать отчёт</button>
@@ -126,7 +130,7 @@ textarea{min-height:110px;resize:vertical}
 <p class="foot" data-t="foot">Smart Lawyer Navigator · Это не юридическая консультация. Сайт не является юридической фирмой.</p>
 </div>
 <script src="/app/countries.js"></script>
-<script src="cc-i18n.js?v=8"></script>
+<script src="cc-i18n.js?v=9"></script>
 <script src="sample-ukraine-religion.js?v=5"></script>
 <script>
 (function(){
@@ -141,6 +145,9 @@ function fillForm(){
   var ls=document.getElementById("langsel");ls.setAttribute("aria-label",u.lang_label);ls.innerHTML=LANGS.map(function(l){return '<option value="'+l.code+'"'+(l.code===lang?" selected":"")+'>'+esc(l.label)+'</option>'}).join("");
   document.querySelectorAll("[data-t]").forEach(function(el){if(u[el.dataset.t])el.textContent=u[el.dataset.t]});
   document.querySelectorAll("[data-tp]").forEach(function(el){el.placeholder=u[el.dataset.tp]});
+  var l2=document.getElementById("lang2"),keep=l2.dataset.touched?l2.value:lang;
+  l2.innerHTML=LANGS.map(function(x){return '<option value="'+x.code+'">'+esc(x.label)+'</option>'}).join("");
+  l2.value=keep;l2.onchange=function(){l2.dataset.touched="1"};
   document.getElementById("tips").innerHTML=(u.tips||[]).map(function(x){return "<li>"+esc(x)+"</li>"}).join("");
   var gr=document.getElementById("grounds"),gw=[].map.call(gr.querySelectorAll("input"),function(i){return i.checked});
   gr.innerHTML=u.grounds.map(function(p,i){var on=gw.length?gw[i]:i===1;return '<label class="chip"><input type="checkbox" value="'+i+'"'+(on?" checked":"")+'>'+esc(p)+'</label>'}).join("");
