@@ -418,7 +418,7 @@ const ABOUT_ITEMS = [
   ["eoir.webp", () => t("ic_eoir"), "d_eoir"],
   ["judge.webp", () => t("ic_judge"), "d_judge"],
   ["cases.webp", () => t("ic_cases"), "d_cases"],
-  ["ice.webp", () => t("ic_ice"), "d_ice"],
+  ["ice.webp?v=2", () => t("ic_ice"), "d_ice"],
   ["address.webp", () => t("ic_addr"), "d_addr"],
   ["i94.webp", () => t("ic_i94"), "d_i94"],
   ["forms.webp", () => t("ic_forms"), "d_forms"],
@@ -666,7 +666,7 @@ function home() {
       <a class="appic" href="${IMM_LINKS[1][1]}" target="_blank" rel="noopener"><img class="aimg" src="app/icons/eoir.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_eoir"))}</span></a>
       <a class="appic" href="#judge-stats"><img class="aimg" src="app/icons/judge.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_judge"))}</span></a>
       <a class="appic" href="#case-decisions"><img class="aimg" src="app/icons/cases.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_cases"))}</span></a>
-      <a class="appic" href="#ice-locator"><img class="aimg" src="app/icons/ice.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_ice"))}</span></a>
+      <a class="appic" href="#ice-locator"><img class="aimg" src="app/icons/ice.webp?v=2" alt="" width="180" height="180"><span class="alab">${esc(t("ic_ice"))}</span></a>
       <a class="appic" href="#address"><img class="aimg" src="app/icons/address.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_addr"))}</span></a>
       <a class="appic" href="#i94"><img class="aimg" src="app/icons/i94.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_i94"))}</span></a>
       <a class="appic" href="#forms-fees"><img class="aimg" src="app/icons/forms.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_forms"))}</span></a>
@@ -2088,7 +2088,7 @@ function foiaPage() {
 function icePage() {
   const A = window.ICELOC; if (!A) { home(); return; }
   const L = A.T[LANG] || A.T.en, E = s => esc(s);
-  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage fopage jspage"><h1 class="ptitle"><img src="app/icons/ice.webp" alt="" width="40" height="40" class="ptico"> <span lang="en" dir="ltr">${E(A.title)}</span></h1>
+  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage fopage jspage"><h1 class="ptitle"><img src="app/icons/ice.webp?v=2" alt="" width="40" height="40" class="ptico"> <span lang="en" dir="ltr">${E(A.title)}</span></h1>
     <p class="lsub"><b>${E(L.sub)}</b></p>${L.p.map((x, i) => `<p>${E(x)}</p>` + (i === 1 && L.cond ? `<p><b>${E(L.cond)}</b></p>` : "")).join("")}
     <p class="warnbox"><b>${E(L.disc)}</b></p>
     <p class="cft">${ext(A.u, "big jsgo", `<span>${E(L.go)}: <span lang="en" dir="ltr">locator.ice.gov</span> ↗</span>`)}</p></section>`;
