@@ -26,6 +26,10 @@ h3{font-size:1.02rem;margin:16px 0 4px;color:#f4ecd6}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
 label.f{display:block;font-weight:600;margin:14px 0 6px}
 .hint{color:var(--muted);font-size:.86rem;margin:4px 0 0}
+.why{color:var(--muted);font-size:.88rem;margin:-2px 0 8px}
+.help{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:.9rem}
+.help b{display:block;margin-bottom:4px}.help ul{margin:0;padding-left:18px}.help li{margin:2px 0}
+.exg{border-left:3px solid var(--gold)}.exn{border-left:3px solid var(--bad)}.help p{margin:2px 0}.help small{color:var(--muted)}
 select,textarea{width:100%;font:inherit;color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
 textarea{min-height:110px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -76,25 +80,34 @@ textarea{min-height:110px;resize:vertical}
 
 <form id="q" class="card" autocomplete="off" onsubmit="return false">
   <label class="f" for="country" data-t="q_country">1. Страна</label>
+  <p class="why" data-t="w_country"></p>
   <select id="country"></select>
 
   <label class="f" for="find" data-t="q_find">2. Что вы хотите найти для подтверждения?</label>
+  <p class="why" data-t="w_find"></p>
   <p class="hint" data-t="find_hint" style="margin:0 0 8px"></p>
+  <div class="help"><b data-t="tips_h"></b><ul id="tips"></ul></div>
+  <div class="help exg"><b data-t="good_h"></b><p data-t="good_ex"></p></div>
+  <div class="help exn"><b data-t="bad_h"></b><p data-t="bad_ex"></p><small data-t="bad_why"></small></div>
   <div class="chips" id="examples"></div>
   <textarea id="find" maxlength="1500" data-tp="find_ph" style="margin-top:10px"></textarea>
   <p class="hint" data-t="q_sit_hint"></p>
 
   <label class="f" data-t="q_grounds">3. Основание (можно выбрать одно или несколько)</label>
+  <p class="why" data-t="w_grounds"></p>
   <div class="chips" id="grounds"></div>
 
   <label class="f" for="period" data-t="q_period">4. Период</label>
+  <p class="why" data-t="w_period"></p>
   <select id="period"></select>
 
   <label class="f" data-t="q_src">5. Где мы ищем</label>
+  <p class="why" data-t="w_src"></p>
   <div class="opt" style="display:block;cursor:default"><b data-t="src_six"></b><small data-t="sec1s"></small></div>
   <div class="opt" style="display:block;cursor:default"><b data-t="src_more"></b><ul id="srcmore" class="steps" style="margin:4px 0 0;font-size:.92rem;color:var(--muted)"></ul></div>
 
   <label class="f" data-t="q_get">6. Как получить отчёт</label>
+  <p class="why" data-t="w_get"></p>
   <label class="opt"><input type="radio" name="get" checked><span><span data-t="get1">На экране и в PDF</span><small data-t="get1s">Сразу после сборки, с кнопкой «Скачать PDF»</small></span></label>
 
   <button type="button" class="btn" id="go" data-t="go">Собрать отчёт</button>
@@ -113,7 +126,7 @@ textarea{min-height:110px;resize:vertical}
 <p class="foot" data-t="foot">Smart Lawyer Navigator · Это не юридическая консультация. Сайт не является юридической фирмой.</p>
 </div>
 <script src="/app/countries.js"></script>
-<script src="cc-i18n.js?v=7"></script>
+<script src="cc-i18n.js?v=8"></script>
 <script src="sample-ukraine-religion.js?v=3"></script>
 <script>
 (function(){
@@ -128,6 +141,7 @@ function fillForm(){
   var ls=document.getElementById("langsel");ls.setAttribute("aria-label",u.lang_label);ls.innerHTML=LANGS.map(function(l){return '<option value="'+l.code+'"'+(l.code===lang?" selected":"")+'>'+esc(l.label)+'</option>'}).join("");
   document.querySelectorAll("[data-t]").forEach(function(el){if(u[el.dataset.t])el.textContent=u[el.dataset.t]});
   document.querySelectorAll("[data-tp]").forEach(function(el){el.placeholder=u[el.dataset.tp]});
+  document.getElementById("tips").innerHTML=(u.tips||[]).map(function(x){return "<li>"+esc(x)+"</li>"}).join("");
   var gr=document.getElementById("grounds"),gw=[].map.call(gr.querySelectorAll("input"),function(i){return i.checked});
   gr.innerHTML=u.grounds.map(function(p,i){var on=gw.length?gw[i]:i===1;return '<label class="chip"><input type="checkbox" value="'+i+'"'+(on?" checked":"")+'>'+esc(p)+'</label>'}).join("");
   var exs=document.getElementById("examples");
