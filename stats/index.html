@@ -19,7 +19,7 @@ a{color:#e6c87a}
 <h2>По дням</h2><div id="days" class="box"></div>
 <h2>Откуда пришли на этой неделе</h2><div id="srcs" class="box"><p class="muted">Загружаю…</p></div>
 <h2>Страницы на этой неделе</h2><div id="pages" class="box"><p class="muted">Загружаю…</p></div>
-<p class="muted">Просмотры: сколько раз открывали страницы. Посетители: сколько разных устройств заходило за день. Время по Нью-Йорку. Данные без cookie и без личных данных посетителей.</p>
+<p class="muted">Просмотры: сколько раз открывали страницы. Посетители: сколько разных устройств заходило за день. Дни считаются по тихоокеанскому времени (Сиэтл, Лос-Анджелес) с вечера 1 января, раньше считались по Нью-Йорку. Данные без cookie и без личных данных посетителей.</p>
 </div></div>
 <script>
 (function () {
@@ -32,7 +32,7 @@ a{color:#e6c87a}
     ["app-countries","Доклады по странам"],["app-hrintl","Human Rights Reports International"],["app-asymed","Медэкспертиза для убежища"],["app-taxsoft","Налоговые программы"],["app-bizreg","Регистрация бизнеса"],["app-claude","Claude for Small Business"],
     ["app-states","16 штатов"],["app-st","Страница штата"],["app-ny","Проверить адвоката"],["app-method","Методика"],["app-compare","Сравнение"],["app-profile","Карточка адвоката"],
     ["city-new-york","Страницы: Нью-Йорк"],["city-long-island","Страницы: Лонг-Айленд"],["city-miami","Страницы: Майами"],["city-los-angeles","Страницы: Лос-Анджелес"],["city-seattle","Страницы: Сиэтл"],["city-hub","Страницы: список городов"],["news-pages","Страницы новостей"]];
-  function nyDate(off) { var d = new Date(Date.now() - (off || 0) * 864e5); return d.toLocaleDateString("en-CA", { timeZone: "America/New_York" }); }
+  function nyDate(off) { var d = new Date(Date.now() - (off || 0) * 864e5); return d.toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" }); }
   function isoWeek(ds) { var d = new Date(ds + "T12:00:00Z"), day = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - day + 3);
     var y = d.getUTCFullYear(), w = 1 + Math.round(((d - Date.UTC(y, 0, 4)) / 864e5 - 3 + ((new Date(Date.UTC(y, 0, 4)).getUTCDay() + 6) % 7)) / 7); return y + "-w" + (w < 10 ? "0" : "") + w; }
   var q = [], busy = false, done = 0, asked = 0, failed = 0;   // the free counter allows 30 requests per 10 seconds, so ask one at a time

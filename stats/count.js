@@ -15,7 +15,7 @@
     if (!navigator.languages || !navigator.languages.length || !screen.width || !screen.height) return;   // headless and scripted browsers
   } catch (e) {}
   var NS = "smartlawyernavigator.com", API = "https://abacus.jasoncameron.dev/hit/" + NS + "/";
-  function nyDate() { return new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" }); }   // YYYY-MM-DD
+  function nyDate() { return new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" }); }   // YYYY-MM-DD, owner's time (Pacific) since 2027-01-02; older days are New York days
   function isoWeek(ds) { var d = new Date(ds + "T12:00:00Z"), day = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - day + 3);
     var y = d.getUTCFullYear(), w = 1 + Math.round(((d - Date.UTC(y, 0, 4)) / 864e5 - 3 + ((new Date(Date.UTC(y, 0, 4)).getUTCDay() + 6) % 7)) / 7); return y + "-w" + (w < 10 ? "0" : "") + w; }
   function hit(key) { try { fetch(API + key, { mode: "cors", cache: "no-store", keepalive: true }).catch(function () {}); } catch (e) {} }

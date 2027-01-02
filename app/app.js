@@ -2375,4 +2375,4 @@ addEventListener("popstate", () => route());
 route();
 }
 /* visit counter (only on smartlawyernavigator.com; nothing personal is sent, see /stats/count.js) */
-if (location.hostname === "smartlawyernavigator.com") { const sc = document.createElement("script"); sc.src = "/stats/count.js?v=2"; sc.defer = true; document.head.appendChild(sc); }
+if (location.hostname === "smartlawyernavigator.com") { const sc = document.createElement("script"); sc.src = "/stats/count.js?v=3"; sc.defer = true; document.head.appendChild(sc); }
