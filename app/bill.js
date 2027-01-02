@@ -54,6 +54,7 @@ function billDraw() {
   const ex = (href, label) => `<a class="btn gh" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
   $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage blpage">
     <h1 class="ptitle"><img src="app/icons/bill.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("ic_bill"))}</h1>
+    <div class="cgdisc"><h2>${esc(t("bld_h"))}</h2>${t("bld").map(x => `<p>${esc(x)}</p>`).join("")}</div>
     <p class="nllegal">${esc(t("nl_legal"))}</p>
     <div class="blfree"><h2 class="blh">${esc(t("bl_free_h"))}</h2>
       <p>${esc(t("bl_free_p"))}</p>
