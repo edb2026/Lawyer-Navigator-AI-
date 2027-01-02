@@ -410,6 +410,8 @@ const ABOUT_ITEMS = [
   [null, () => t("letter_title"), "d_letter"],
   ["bill.webp", () => t("ic_bill"), "d_bill"],
   ["congress.webp", () => t("ic_cg"), "d_cg"],
+  ["bill.webp", () => t("ic_hf"), "d_hf"],
+  ["congress.webp", () => t("ic_rf"), "d_rf"],
   ["lawyer.webp", () => t("ic_law"), "d_law"],
   ["free.webp", () => t("ic_free"), "d_free"],
   ["reviews.webp?v=2", () => LANG === "en" ? "Leave a Review" : t("rv_write"), "d_rv"],
@@ -588,9 +590,9 @@ function ccOpen() {
 /* Icon reorder like an iPhone home screen (owner's ask 2027-01-01): long press (~0.55 s) on an icon makes the icons of that
    group wiggle and the icon can be dragged within its own group; release drops it and the wiggle stops. No buttons.
    Top group too since 2027-01-01 (owner changed his rule), each group only within itself. Order is kept only in this browser (localStorage "sln-order-<group>"), nothing is sent
-   anywhere. Icons missing from a saved order (new ones) go to the end; removed ones are skipped. Key = icon image file. */
+   anywhere. Icons missing from a saved order (new ones) go to the end; removed ones are skipped. Key = icon image file, or data-k when two icons share a picture (the free bill and Congress icons). */
 const ORD_KEY = g => "sln-order-" + g;
-const icKey = a => { const im = a.querySelector("img.aimg"); return im ? im.getAttribute("src").split("?")[0] : (a.getAttribute("href") || a.id || ""); };
+const icKey = a => { if (a.dataset.k) return a.dataset.k; const im = a.querySelector("img.aimg"); return im ? im.getAttribute("src").split("?")[0] : (a.getAttribute("href") || a.id || ""); };
 function iconReorder() {
   document.querySelectorAll("nav.appgrid[data-grp]").forEach(nav => {
     const g = nav.dataset.grp; let saved = [];
@@ -649,6 +651,8 @@ function home() {
       <a class="appic" href="#letter"><span class="aimg aletter"><svg class="envico" viewBox="-14 -20 152 152" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#2a2522" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 46 58 14q4-2.6 8 0l46 32v46H12Z" fill="#ec9a2f"/><g transform="rotate(4 62 44)"><rect x="28" y="18" width="62" height="54" rx="3" fill="#fff"/><path d="M38 32h40M38 42h40M38 52h40" stroke="#ebbfa6" stroke-width="3.4"/></g><path d="M12 46 62 74l50-28v46H12Z" fill="#f4b04a"/><path d="M12 92 55 62q7-5 14 0l43 30Z" fill="#f3ae47"/><circle cx="104" cy="22" r="16" fill="#d9534f"/><path d="M100 17l6-4v20" stroke="#fff" stroke-width="4.2"/></svg></span><span class="alab">${esc(t("letter_title"))}</span></a>
       <a class="appic" href="#billally"><img class="aimg" src="app/icons/bill.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_bill"))}</span></a>
       <a class="appic" href="#congress"><img class="aimg" src="app/icons/congress.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_cg"))}</span></a>
+      <a class="appic nocrown" href="#hospital-bill" data-k="#hospital-bill"><img class="aimg" src="app/icons/bill.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_hf"))}</span></a>
+      <a class="appic nocrown" href="#rep-finder" data-k="#rep-finder"><img class="aimg" src="app/icons/congress.webp" alt="" width="180" height="180"><span class="alab">${esc(t("ic_rf"))}</span></a>
     </nav>
     <h2 class="apph"><span>${esc(t("grp_law"))}</span></h2>
     <nav class="appgrid" data-grp="grp_law" aria-label="${esc(t("grp_law"))}">
@@ -2213,6 +2217,47 @@ function billPage() {
   $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage"><h1 class="ptitle"><img src="app/icons/bill.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("ic_bill"))}</h1>
     <p>${esc(t("bill_soon"))}</p><p class="nllegal">${esc(t("nl_legal"))}</p></section>`;
 }
+/* FREE top-group icons without a crown (owner's ask 2027-01-02): a short guide and official links; the visitor acts on their own.
+   Help writing the letter stays in Ultimate Access Premium (coming soon, no price, no buy button). Texts: app/free-help.js (14 languages). */
+function fhBadge() { return `<p class="fhfree">${esc(t("fh_free"))}</p>`; }
+function fhPrem(key) { return `<div class="blprem fhprem"><p>${esc(t(key))}</p><p><button type="button" class="blmore" id="fhmore">${esc(t("mw_more"))}</button></p></div>`; }
+function hospFreePage() {
+  const ex = (href, label) => ext(href, "gh", esc(label) + " ↗");
+  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage blpage">
+    <h1 class="ptitle"><img src="app/icons/bill.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("ic_hf"))}</h1>
+    ${fhBadge()}<p class="nllegal">${esc(t("nl_legal"))}</p>
+    <div class="blfree"><h2 class="blh">${esc(t("fh_can_h"))}</h2><ul class="fhlist">${t("fh_can").map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      <p>${esc(t("bl_free_p"))}</p>
+      <h3>${esc(t("bl_how_h"))}</h3>
+      <ol>${[1, 2, 3].map(i => `<li>${esc(t("bl_how" + i))}</li>`).join("")}</ol>
+      <p class="cft">${ex(FH_CMS, t("bl_l_cms"))}${ex(FH_IRS, t("bl_l_irs"))}</p></div>
+    ${fhPrem("fh_prem_bill")}
+  </section>`;
+  $("#fhmore").onclick = () => premOpen();
+}
+const FH_CMS = "https://www.cms.gov/medical-bill-rights", FH_IRS = "https://www.irs.gov/charities-non-profits/financial-assistance-policy-and-emergency-medical-care-policy-section-501r4";   // same official pages as the BillAlly free block (checked 2026-12-31)
+function repFreePage() {
+  $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage cgpage blpage">
+    <h1 class="ptitle"><img src="app/icons/congress.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("ic_rf"))}</h1>
+    ${fhBadge()}<p>${esc(t("cg_intro"))}</p><p class="nllegal">${esc(t("nl_legal"))}</p>
+    <form id="cgzf" class="chkf"><input type="text" id="cgzip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="${esc(t("cg_zip_ph"))}" aria-label="${esc(t("cg_zip_ph"))}" value="${esc(CG.zip)}"><button class="btn big">${esc(t("cg_find"))}</button></form>
+    <div id="cgmem">${CG.zip && !window.CONGRESS ? `<p class="small muted">…</p>` : cgMembers()}</div>
+    <p>${esc(t("fh_rep_self"))}</p>
+    ${fhPrem("fh_prem_rep")}
+  </section>`;
+  $("#fhmore").onclick = () => premOpen();
+  const find = async () => {
+    const z = $("#cgzip").value.replace(/\D/g, "");
+    if (z.length !== 5) { $("#cgmem").innerHTML = `<p class="warnbox">${esc(t("cg_zip_bad"))}</p>`; return; }
+    CG.zip = z; CG.dist = null;
+    if (!window.CONGRESS) { $("#cgmem").innerHTML = `<p class="small muted">…</p>`; await cgLoad(); if (!window.CONGRESS) { $("#cgmem").innerHTML = `<p class="warnbox">${esc(t("cg_zip_none"))}</p><p class="cft">${ext(CG_HOUSE, "gh", esc(t("cg_check_house")))}</p>`; return; } }
+    repFreePage(); $("#cgmem")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  $("#cgzf").onsubmit = e => { e.preventDefault(); find(); };
+  $("#cgzip").oninput = e => { const z = e.target.value.replace(/\D/g, ""); if (z.length === 5 && z !== CG.zip) find(); };
+  if (CG.zip && !window.CONGRESS) cgLoad().then(() => { if (CUR === "rep-finder") repFreePage(); });
+  else if (!window.CONGRESS) cgLoad();
+}
 function congressPage() {
   if (CG.letter && !CG.letter.ai && CG.letterLang !== LANG) { CG.letter = { en: cgTemplate("en"), native: LANG === "en" ? null : cgTemplate(LANG), ai: false }; CG.letterLang = LANG; }
   if (CG.letter && CG.letter.ai && CG.letterLang !== LANG) {   // the AI letter: translate the English version into the newly chosen language
@@ -2287,6 +2332,8 @@ function route(h) {
   if (h === "claude-smb") { csmbPage(); scrollTo(0, 0); return; }
   if (h === "ice-locator") { icePage(); scrollTo(0, 0); return; }
   if (Object.hasOwn(IMM5_ROUTES, h || "")) { imm5Page(h); scrollTo(0, 0); return; }
+  if (h === "hospital-bill") { hospFreePage(); scrollTo(0, 0); return; }
+  if (h === "rep-finder") { repFreePage(); scrollTo(0, 0); return; }
   if (h === "congress") { congressPage(); scrollTo(0, 0); return; } if (h === "billally") { billPage(); scrollTo(0, 0); return; } if (h === "account" || h === "premium") { CUR = "home"; try { history.replaceState(null, "", "#home"); } catch {} home(); scrollTo(0, 0); premOpen(); return; } if (h === "delay-time") { delayTimePage(); scrollTo(0, 0); return; } if (h === "delay-call") { delayCallPage(); scrollTo(0, 0); return; } if (h === "mandamus") { mandamusPage(); scrollTo(0, 0); return; }
   if (h.startsWith("a-")) profile(h.slice(2)); else if (h === "compare") compare(); else if (h === "method") method(); else if (h === "free") freePage(); else if (h === "states") statesPage(); else if (h.startsWith("st-")) statePage(h.slice(3)); else if (h === "letter") letterPage(); else if (h === "imm") immPage(); else if (h === "news") newsPage(); else if (h === "reviews") reviewsPage(); else if (h === "countries") countriesPage(); else if (h === "hrintl") hrIntlPage(); else if (h === "taxsoft") taxSoftPage(); else if (h === "bizreg") bizRegPage(); else if (h === "asymed") asyMedPage(); else if (h.startsWith("asymed-")) asyMedState(h.slice(7)); else if (h.startsWith("bizreg-")) bizRegState(h.slice(7)); else if (h === "review-new") reviewForm(); else home();
   scrollTo(0, 0);
