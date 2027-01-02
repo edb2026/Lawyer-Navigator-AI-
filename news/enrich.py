@@ -389,9 +389,15 @@ def relevant(i):
     return True
 
 
+# GovInfo feed descriptions are sometimes just its file-list boilerplate ("Content Files PDF XML TEXT Metadata ..."): not a summary.
+GOVINFO_BOILER = re.compile(r"^\s*Content Files\b|Metadata download|Descriptive Metadata", re.I)
+
+
 def enrich(items, today):
     items[:] = [i for i in items if relevant(i)]
     for i in items:
+        if i.get("summary") and GOVINFO_BOILER.search(i["summary"]):
+            i["summary"] = ""
         i.pop("later", None)
         own_status(i, today)
         i["topics"] = topics(i)
