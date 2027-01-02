@@ -31,6 +31,7 @@ textarea{min-height:110px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer;font-size:.93rem;user-select:none}
 .chip input{accent-color:var(--gold);margin:0}
+.exb{color:var(--fg);font:inherit;font-size:.9rem}.exb:active{border-color:var(--gold)}
 .chip:has(input:checked){border-color:var(--gold);color:var(--hi)}
 .opt{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;cursor:pointer}
 .opt input{accent-color:var(--gold);margin-top:4px}
@@ -77,22 +78,21 @@ textarea{min-height:110px;resize:vertical}
   <label class="f" for="country" data-t="q_country">1. Страна</label>
   <select id="country"></select>
 
-  <label class="f" data-t="q_grounds">2. Основание (можно выбрать одно или несколько)</label>
+  <label class="f" for="find" data-t="q_find">2. Что вы хотите найти для подтверждения?</label>
+  <p class="hint" data-t="find_hint" style="margin:0 0 8px"></p>
+  <div class="chips" id="examples"></div>
+  <textarea id="find" maxlength="1500" data-tp="find_ph" style="margin-top:10px"></textarea>
+  <p class="hint" data-t="q_sit_hint"></p>
+
+  <label class="f" data-t="q_grounds">3. Основание (можно выбрать одно или несколько)</label>
   <div class="chips" id="grounds"></div>
-
-  <label class="f" data-t="q_prob">2. Что произошло или чего вы опасаетесь</label>
-  <div class="chips" id="probs"></div>
-
-  <label class="f" for="sit" data-t="q_sit">3. Коротко опишите ситуацию (по желанию)</label>
-  <textarea id="sit" maxlength="1500" data-tp="q_sit_ph" placeholder="Например: я член церкви, после проповеди меня задержали и избили, потом вызывали на допрос."></textarea>
-  <p class="hint" data-t="q_sit_hint">По описанию отбираются подходящие материалы. Не пишите имена, адреса и номера документов. В прототипе этот текст никуда не отправляется и не сохраняется.</p>
 
   <label class="f" for="period" data-t="q_period">4. Период</label>
   <select id="period"></select>
 
-  <label class="f" data-t="q_sec">5. Разделы отчёта</label>
-  <label class="opt"><input type="checkbox" checked><span><span data-t="sec1">Шесть международных организаций</span><small data-t="sec1s">Human Rights Watch, Amnesty International, Forum 18, USCIRF, Freedom House, RSF</small></span></label>
-  <label class="opt"><input type="checkbox" checked><span><span data-t="sec2">Сама страна и другие государства</span><small data-t="sec2s">Законы, суды, местная пресса и что пишут о стране правительства других государств (США, Великобритания и другие)</small></span></label>
+  <label class="f" data-t="q_src">5. Где мы ищем</label>
+  <div class="opt" style="display:block;cursor:default"><b data-t="src_six"></b><small data-t="sec1s"></small></div>
+  <div class="opt" style="display:block;cursor:default"><b data-t="src_more"></b><ul id="srcmore" class="steps" style="margin:4px 0 0;font-size:.92rem;color:var(--muted)"></ul></div>
 
   <label class="f" data-t="q_get">6. Как получить отчёт</label>
   <label class="opt"><input type="radio" name="get" checked><span><span data-t="get1">На экране и в PDF</span><small data-t="get1s">Сразу после сборки, с кнопкой «Скачать PDF»</small></span></label>
@@ -130,8 +130,10 @@ function fillForm(){
   document.querySelectorAll("[data-tp]").forEach(function(el){el.placeholder=u[el.dataset.tp]});
   var gr=document.getElementById("grounds"),gw=[].map.call(gr.querySelectorAll("input"),function(i){return i.checked});
   gr.innerHTML=u.grounds.map(function(p,i){var on=gw.length?gw[i]:i===1;return '<label class="chip"><input type="checkbox" value="'+i+'"'+(on?" checked":"")+'>'+esc(p)+'</label>'}).join("");
-  var probs=document.getElementById("probs"),was=[].map.call(probs.querySelectorAll("input"),function(i){return i.checked});
-  probs.innerHTML=u.probs.map(function(p,i){var on=was.length?was[i]:i===0;return '<label class="chip"><input type="checkbox" value="'+i+'"'+(on?" checked":"")+'>'+esc(p)+'</label>'}).join("");
+  var exs=document.getElementById("examples");
+  exs.innerHTML=u.ex.map(function(p){return '<button type="button" class="chip exb">+ '+esc(p)+'</button>'}).join("");
+  [].forEach.call(exs.querySelectorAll(".exb"),function(b,i){b.onclick=function(){var ta=document.getElementById("find"),v=ta.value.trim();ta.value=(v?v+"; ":"")+u.ex[i];ta.focus()}});
+  document.getElementById("srcmore").innerHTML=u.src_list.map(function(x){return '<li>'+esc(x)+'</li>'}).join("");
   var per=document.getElementById("period"),pv=per.value||"2";
   per.innerHTML=u.periods.map(function(p,i){return '<option value="'+i+'">'+esc(p)+'</option>'}).join("");per.value=pv;
   var cs=document.getElementById("country"),cv=cs.value||"UA",dn=null;
@@ -144,8 +146,8 @@ function fillForm(){
 }
 function renderReport(){
   var u=UI[lang],t=S.t[rl()],h="";
-  var probs=[].filter.call(document.querySelectorAll("#probs input"),function(i){return i.checked}).map(function(i){return +i.value});
-  var other=document.getElementById("country").value!=="UA"||document.getElementById("period").value!=="2"||probs.length!==1||probs[0]!==0;
+  var gs=[].filter.call(document.querySelectorAll("#grounds input"),function(i){return i.checked}).map(function(i){return +i.value});
+  var other=document.getElementById("country").value!=="UA"||document.getElementById("period").value!=="2"||gs.length!==1||gs[0]!==1;
   document.getElementById("demonote").textContent=u.demo+(other?u.demo_other:"")+(lang!=="ru"&&lang!=="en"?u.sample_lang:"");
   var p1=document.getElementById("pdf1"),p2=document.getElementById("pdf2"),r=rl(),o=r==="ru"?"en":"ru";
   p1.textContent=u["pdf_"+r];p1.href="sample-ukraine-religion-"+r+".pdf";
