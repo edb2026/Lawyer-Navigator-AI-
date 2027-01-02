@@ -1055,8 +1055,8 @@ function newsAI(i, title, sum) {
   const list = (window.NEWS_AI || []).map((a, k) => a.copy
     ? `<button type="button" class="btn gh aicopy" data-u="${esc(a.url)}" data-q="${esc(q)}">${esc(a.name)} ⧉</button>`
     : `<a class="btn gh" href="${esc(a.url.replace("{q}", enc))}" target="_blank" rel="noopener">${esc(a.name)} ↗</a>`).join("");
-  return list ? `<details class="aiask"><summary class="btn gh">🤖 ${esc(NL("ai_btn"))}</summary><div class="aibox"><p class="small muted">${esc(NL("ai_hint"))}</p>
-    <div class="ailist">${list}</div><p class="small muted aimsg" aria-live="polite"></p><p class="small muted">${esc(NL("ai_note"))}</p></div></details>` : "";
+  return list ? `<div class="aiask"><div class="aibox"><p class="aih">🤖 ${esc(NL("ai_btn").replace("»", "").trim())}</p><p class="small muted">${esc(NL("ai_hint"))}</p>
+    <div class="ailist">${list}</div><p class="small muted aimsg" aria-live="polite"></p><p class="small muted">${esc(NL("ai_note"))}</p></div></div>` : "";
 }
 document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest(".aicopy"); if (!b) return;

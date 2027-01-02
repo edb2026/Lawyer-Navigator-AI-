@@ -197,8 +197,9 @@ def item_html(i, L, T, topic_names, title, summary, inner_lang, tr):
     h += f'<br><span class="fl">{e(L["f_src"])}:</span> <a href="{e(i["url"])}" rel="noopener">{e(T["orig"])}</a>'
     q = f'{L["ai_q"]}\n\n{title}' + (f'\n{summary}' if summary else "") + f'\n{L["f_src"]}: {i["url"]}\n\n{L["ai_tail"]}'
     btns = "".join(f'<button type="button" class="aib" data-ai="{k}">{e(x["name"])} {"⧉" if x.get("copy") else "↗"}</button>' for k, x in enumerate(AI))
-    h += (f'<details class="aiask" data-q="{e(q)}"><summary>🤖 {e(L["ai_btn"])}</summary><div class="aibox"><span class="muted">{e(L["ai_hint"])}</span>'
-          f'<div class="ailist">{btns}</div><span class="muted aimsg" aria-live="polite"></span><span class="muted">{e(L["ai_note"])}</span></div></details>')
+    head = L["ai_btn"].replace("»", "").strip()   # a plain heading, not a button: the AI list is always shown (owner's ask 2027-01-02)
+    h += (f'<div class="aiask" data-q="{e(q)}"><div class="aibox"><span class="aih">🤖 {e(head)}</span><span class="muted">{e(L["ai_hint"])}</span>'
+          f'<div class="ailist">{btns}</div><span class="muted aimsg" aria-live="polite"></span><span class="muted">{e(L["ai_note"])}</span></div></div>')
     return h
 
 
@@ -243,9 +244,9 @@ li b{{color:#f4ecd6}}.note{{background:rgba(227,180,91,.1);border:1px solid rgba
 .nst{{display:inline-block;font-size:.78rem;font-weight:700;padding:1px 8px;border-radius:999px;background:#2a2f3c;color:#ece7da;vertical-align:1px}}
 .st-proposed .nst{{background:#3b3420;color:#f0d68f}}.st-adopted .nst{{background:#1e3350;color:#9cc6ff}}.st-in_effect .nst{{background:#1c3b28;color:#8fe0a8}}
 .st-rescinded .nst,.st-paused .nst,.st-blocked .nst{{background:#4a1f1f;color:#ffb4a8}}.nst.court{{background:#2a2f3c!important;color:#e6c87a!important}}
-.ntitle{{color:#f4ecd6}}.aiask{{margin-top:8px}}.aiask>summary{{cursor:pointer;display:inline-block;list-style:none;border:1px solid #c9a24a;border-radius:10px;padding:8px 12px;color:#e6c87a;font-weight:600}}
-.aiask>summary::-webkit-details-marker{{display:none}}.aibox{{margin-top:8px;padding:10px 12px;border:1px solid #2a2f3c;border-radius:10px;display:flex;flex-direction:column;gap:6px;font-size:.92rem}}
-.ailist{{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}}.aib{{display:block;text-align:center;padding:10px;border-radius:10px;border:1px solid #2a2f3c;background:#0b0d12;color:#e6c87a;font:inherit;text-decoration:none;cursor:pointer;min-height:44px}}
+.ntitle{{color:#f4ecd6}}.aiask{{margin-top:8px}}.aih{{font-weight:700;color:#f4ecd6;font-size:1rem}}
+.aibox{{margin-top:8px;padding:10px 12px;border:1px solid #2a2f3c;border-radius:10px;display:flex;flex-direction:column;gap:6px;font-size:.92rem}}
+.ailist{{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}}.aib{{display:block;text-align:center;padding:10px;border-radius:10px;border:1px solid #c9a24a;background:#151922;color:#e6c87a;font-weight:600;font:inherit;text-decoration:none;cursor:pointer;min-height:44px}}
 #q{{width:100%;box-sizing:border-box;min-height:50px;padding:12px 14px;border:1px solid #c9a24a;border-radius:12px;background:#151922;color:#ece7da;font-size:16px;margin:6px 0}}li[hidden]{{display:none}}li:target{{border-color:#c9a24a;box-shadow:0 0 0 2px rgba(201,162,74,.45)}}li{{scroll-margin-top:12px}}
 .later{{display:inline-block;margin-top:6px;color:#ffb4a8}}.legend{{font-size:.9rem;color:#a39d8c;border-left:3px solid #2a2f3c;padding-left:10px}}.sitenote{{background:rgba(227,180,91,.12);border:1px solid rgba(227,180,91,.45);color:#e3b45b;border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:.88rem}}</style>
 </head><body>
