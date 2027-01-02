@@ -107,7 +107,7 @@ button,input,select,textarea{font:inherit}:focus-visible{outline:2px solid var(-
 <style id="top-crown">/* Gold crown on every top-group icon except About (owner's ask 2027-01-02). Overlay only, icon pictures unchanged; wiggles and scales with its icon. */
 .apptop .appic{position:relative;--cs:min(17vw,84px)}.apptop .appic:not(#aboutbtn):not(.nocrown)::after{content:"";position:absolute;z-index:1;pointer-events:none;top:calc(var(--cs)*-.1);left:calc(50% + var(--cs)*.3);width:calc(var(--cs)*.29);height:calc(var(--cs)*.265);background:url(app/icons/crown.svg) center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));transform-origin:calc(var(--cs)*-.3) calc(var(--cs)*.6);transition:transform .15s}
 .apptop .appic:not(#aboutbtn):not(.nocrown):active::after,.apptop .appic:not(#aboutbtn):not(.nocrown):hover::after{transform:scale(.96)}.appgrid.wiggle .appic::after{animation:slnwig .26s ease-in-out infinite}.appgrid.wiggle .appic:nth-child(2n)::after{animation-delay:-.13s}.appgrid .appic.dragging::after{animation:none;transform:scale(1.15)}</style>
-<style id="free-help">/* free top-group pages (#hospital-bill, #rep-finder) */.fhfree{display:inline-block;margin:4px 0 8px;padding:8px 12px;border-radius:12px;background:#e8f5e9;color:#1b5e20;border:1px solid #2e7d32;font-weight:600;font-size:15px;line-height:1.35}.blpage .fhlist{margin:6px 0 10px;padding-inline-start:22px;display:grid;gap:6px}.blpage .fhprem p{margin:6px 0}.cgdisc{margin:10px 0 14px;padding:12px 14px;border:2px solid #c9a24a;border-radius:14px;background:rgba(201,162,74,.08)}.cgdisc h2{margin:0 0 6px;font-size:1.1rem}.cgdisc p{margin:6px 0;font-size:14px;line-height:1.45}</style>
+<style id="free-help">/* free top-group pages (#hospital-bill, #rep-finder) */.fhfree{display:inline-block;margin:4px 0 8px;padding:8px 12px;border-radius:12px;background:#e8f5e9;color:#1b5e20;border:1px solid #2e7d32;font-weight:600;font-size:15px;line-height:1.35}.blpage .fhlist{margin:6px 0 10px;padding-inline-start:22px;display:grid;gap:6px}.blpage .fhprem p{margin:6px 0}.cgdisc{margin:10px 0 14px;padding:12px 14px;border:2px solid #c9a24a;border-radius:14px;background:rgba(201,162,74,.08)}.cgdisc h2{margin:0 0 6px;font-size:1.1rem}.cgdisc p{margin:6px 0;font-size:14px;line-height:1.45}.aihint{margin:0 0 16px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.18)}.aihint p{margin:6px 0}.aihint .aiprem{font-weight:700;color:#e3c470}</style>
 <style id="app-groups">.appic .alab{-webkit-hyphens:auto;hyphens:auto}
 .appgrid[data-grp] .appic{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.appgrid[data-grp] .appic img{-webkit-user-drag:none}
 @keyframes slnwig{0%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}100%{transform:rotate(-2.5deg)}}.appgrid.wiggle .appic .aimg{animation:slnwig .26s ease-in-out infinite}.appgrid.wiggle .appic:nth-child(2n) .aimg{animation-delay:-.13s}.appgrid.wiggle{touch-action:none}.appgrid .appic.dragging .aimg{animation:none;transform:scale(1.15);box-shadow:0 10px 26px rgba(0,0,0,.6)}.appgrid .appic.dragging{z-index:2;position:relative}
@@ -208,10 +208,10 @@ footer{max-width:1000px;margin:0 auto;padding:26px 16px 40px;color:var(--muted);
 <script src="app/judge.js?v=3"></script>
 <script src="app/cases.js?v=2"></script>
 <script src="app/claude-smb.js?v=3"></script>
-<script src="app/free-help.js?v=3"></script>
+<script src="app/free-help.js?v=4"></script>
 <script src="app/ice.js?v=2"></script>
 <script src="app/imm5.js?v=3"></script>
-<script src="app/app.js?v=193"></script>
-<script src="app/bill-i18n.js?v=2"></script><script src="app/bill-parse.js?v=1"></script><script src="app/bill.js?v=3"></script>
+<script src="app/app.js?v=194"></script>
+<script src="app/bill-i18n.js?v=2"></script><script src="app/bill-parse.js?v=1"></script><script src="app/bill.js?v=4"></script>
 </body>
 </html>

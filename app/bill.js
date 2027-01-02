@@ -55,6 +55,7 @@ function billDraw() {
   $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage blpage">
     <h1 class="ptitle"><img src="app/icons/bill.webp" alt="" width="40" height="40" class="ptico"> ${esc(t("ic_bill"))}</h1>
     <div class="cgdisc"><h2>${esc(t("bld_h"))}</h2>${t("bld").map(x => `<p>${esc(x)}</p>`).join("")}</div>
+    <div class="aihint"><p>${esc(t("aih_t"))}</p><p class="aiprem">${esc(t("aih_prem"))}</p><p><a class="btn big" href="#lawfinder">${esc(t("aih_btn"))}</a></p></div>
     <p class="nllegal">${esc(t("nl_legal"))}</p>
     <div class="blfree"><h2 class="blh">${esc(t("bl_free_h"))}</h2>
       <p>${esc(t("bl_free_p"))}</p>

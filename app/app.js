@@ -2273,6 +2273,7 @@ function congressPage() {
   const types = t("cg_types");
   $("#app").innerHTML = `${backLink("#home", "← " + t("nav_home"))}<section class="onepage cgpage"><h1 class="ptitle">${I.column(30)} ${esc(t("cg_title"))}</h1>
     <div class="cgdisc"><h2>${esc(t("cgd_h"))}</h2>${t("cgd").map(x => `<p>${esc(x)}</p>`).join("")}</div>
+    <div class="aihint"><p>${esc(t("aih_t"))}</p><p class="aiprem">${esc(t("aih_prem"))}</p><p><a class="btn big" href="#lawfinder">${esc(t("aih_btn"))}</a></p></div>
     <p class="lsub">${esc(t("cg_card_s"))}</p><p>${esc(t("cg_intro"))}</p><p class="nllegal">${esc(t("nl_legal"))}</p>
     <h2 class="cgh">${esc(t("cg_s1"))}</h2>
     <form id="cgzf" class="chkf"><input type="text" id="cgzip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="${esc(t("cg_zip_ph"))}" aria-label="${esc(t("cg_zip_ph"))}" value="${esc(CG.zip)}"><button class="btn big">${esc(t("cg_find"))}</button></form>
@@ -2333,6 +2334,10 @@ function route(h) {
   if (h === "claude-smb") { csmbPage(); scrollTo(0, 0); return; }
   if (h === "ice-locator") { icePage(); scrollTo(0, 0); return; }
   if (Object.hasOwn(IMM5_ROUTES, h || "")) { imm5Page(h); scrollTo(0, 0); return; }
+  if (h === "lawfinder") {   // "Find a lawyer" button on the letter-assistant pages: home with the lawyer panel open
+    S = fresh(); HOME_LAWYERS_OPEN = true; CUR = "home"; try { history.replaceState(null, "", "#home"); } catch {}
+    home(); scrollTo(0, 0); setTimeout(() => $("#lawpanel")?.scrollIntoView({ block: "start" }), 50); return;
+  }
   if (h === "hospital-bill") { hospFreePage(); scrollTo(0, 0); return; }
   if (h === "rep-finder") { repFreePage(); scrollTo(0, 0); return; }
   if (h === "congress") { congressPage(); scrollTo(0, 0); return; } if (h === "billally") { billPage(); scrollTo(0, 0); return; } if (h === "account" || h === "premium") { CUR = "home"; try { history.replaceState(null, "", "#home"); } catch {} home(); scrollTo(0, 0); premOpen(); return; } if (h === "delay-time") { delayTimePage(); scrollTo(0, 0); return; } if (h === "delay-call") { delayCallPage(); scrollTo(0, 0); return; } if (h === "mandamus") { mandamusPage(); scrollTo(0, 0); return; }
